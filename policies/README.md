@@ -1,3 +1,3 @@
 # OPA/Rego
 
-Migração dos contratos e testes nativos pendente. Sem autorização efetiva ou implantação.
+Sete artefatos candidatos OPA migrados para canonical/. Testes nativos configurados em CI com OPA 1.0.0; resultados dependem da execução. Nenhuma autorização efetiva ou implantação.

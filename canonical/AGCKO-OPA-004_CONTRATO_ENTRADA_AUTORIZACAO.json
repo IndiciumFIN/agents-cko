@@ -1,0 +1,378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agents-cko:opa:authorization-input:0.2.0",
+  "title": "AGCKO-OPA-004 — contrato de entrada OPA-003",
+  "description": "Envelope de contexto resolvido pelo gateway confiável; validade estrutural não significa autorização. Sem defaults.",
+  "type": "object",
+  "properties": {
+    "context": {
+      "type": "object",
+      "properties": {
+        "verified": {
+          "type": "boolean"
+        },
+        "policy_version": {
+          "const": "0.1.0"
+        },
+        "now_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kill_switch": {
+          "type": "boolean"
+        },
+        "within_limits": {
+          "type": "boolean"
+        },
+        "audit_ready": {
+          "type": "boolean"
+        },
+        "trace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "verified",
+        "policy_version",
+        "now_ns",
+        "kill_switch",
+        "within_limits",
+        "audit_ready",
+        "trace_id",
+        "request_id"
+      ],
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspended",
+            "retired"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "tenant_id",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "prohibited": {
+          "type": "boolean"
+        },
+        "financial": {
+          "type": "boolean"
+        },
+        "contractual": {
+          "type": "boolean"
+        },
+        "irreversible": {
+          "type": "boolean"
+        },
+        "external": {
+          "type": "boolean"
+        },
+        "risk_level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "draft",
+            "execute"
+          ]
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "tenant_id",
+        "prohibited",
+        "financial",
+        "contractual",
+        "irreversible",
+        "external",
+        "risk_level",
+        "operation",
+        "resource_id",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "risk_level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "risk_level"
+      ],
+      "additionalProperties": false
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "ALLOW",
+            "DENY",
+            "HOLD_RIGHTS",
+            "EXPIRED",
+            "REVOKED"
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "action_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "expires_ns": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "decision",
+        "verified",
+        "action_digest",
+        "tenant_id",
+        "expires_ns"
+      ],
+      "additionalProperties": false
+    },
+    "permissions": {
+      "type": "array",
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "type": "boolean"
+          },
+          "agent_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "agent_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "tool_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "tool_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "read",
+              "draft",
+              "execute"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "expires_ns": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "verified",
+          "agent_id",
+          "agent_version",
+          "tenant_id",
+          "tool_id",
+          "tool_version",
+          "operation",
+          "resource_id",
+          "expires_ns"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "verified": {
+          "type": "boolean"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "APPROVED",
+            "REJECTED",
+            "REVOKED"
+          ]
+        },
+        "human": {
+          "type": "boolean"
+        },
+        "approver_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "agent_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "agent_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "action_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policy_version": {
+          "const": "0.1.0"
+        },
+        "issued_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expires_ns": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "verified",
+        "decision",
+        "human",
+        "approver_id",
+        "agent_id",
+        "agent_version",
+        "tenant_id",
+        "action_id",
+        "action_digest",
+        "policy_version",
+        "issued_ns",
+        "expires_ns"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "context",
+    "agent",
+    "action",
+    "tool",
+    "rights",
+    "permissions"
+  ],
+  "additionalProperties": false
+}

@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 23,
-  "pending": 96,
+  "migrated": 31,
+  "pending": 88,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -166,6 +166,62 @@
       "path": "canonical/AGCKO-DAT-020_PARECER_HOMOLOGACAO.json",
       "git_blob": "9ed1a3f9ad99c4b82f399541db0b2c7207d9f372",
       "sha256": "74e358fe6d8dd17efec16a293fb9afdb71dd233c332f28cb89a0c824728ad0af",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-023_EXTRACAO_METADADOS.sql",
+      "git_blob": "fe31bd7458e2900ef4f5ecfc0921b3d17fccefdd",
+      "sha256": "5db62710d03a0ecec93416994eb45740cfa4665b6fb722bbf59320c26905ca19",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OPA-002_POLITICAS_EXECUTAVEIS_BASE.md",
+      "git_blob": "e743b23f88565ba6bfe9d95fbf49063c85f749e0",
+      "sha256": "75aa5f8bf096ce16410f19a1c8254fe3f6e1148cef9e191d1daa8bc21256265b",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+      "git_blob": "5cabe70c3786d8e0d2ceafb278d11b3274492a52",
+      "sha256": "94b0aa893447f18176cb461796f84b4eabc54f99f8422e175ed2c065624ef46c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OPA-004_CONTRATO_ENTRADA_AUTORIZACAO.json",
+      "git_blob": "821fdb2472a0e6766a3ec7237b6900b74700bd1c",
+      "sha256": "93a83a7abfe1c8860383d20f9fe8737712903dda26a43325c09817766fdbcd24",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OPA-005_VALIDADOR_SCHEMA.py",
+      "git_blob": "1570ecf811cfb33a9399d3c6a6a40cca798631f5",
+      "sha256": "93415eb73483a3a027f37f113eb4a6ca41974fec44f3f8ceee7f43163ee67cb4",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego",
+      "git_blob": "5895d7a9d85cae76baac0e348e77f7ff86dd985e",
+      "sha256": "f98cabe4ded36ee807f1d93deca4dc79ba4fcd95c3a3f57ab008caa72f90b8f6",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py",
+      "git_blob": "826f34c775a54ad8899d338379b1bb8cbe00d136",
+      "sha256": "29125dfd22b4b9f3bca0b81d22d7f426b16356fb86e2cef9f39fe685a94aaa17",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OPA-001_CONTRATO_POLICY_AS_CODE.json",
+      "git_blob": "e3604d038feab0309f9a730426ee308c5aa31340",
+      "sha256": "c823eb549f5ab587464da110bd2b7040fb6ae154dc8666fcd4d8d1942e81f065",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
