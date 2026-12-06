@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "scope": "M06F batch 02, source metadata only",
+  "state": "METADATA_OBSERVED_NOT_CONTENT_VERIFIED",
+  "records": [
+    {
+      "path": "STD-ISO-9001/00_identity.json",
+      "source_size": 457,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/01_source_registry.json",
+      "source_size": 98,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/02_version_snapshot.json",
+      "source_size": 163,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/03_population.json",
+      "source_size": 108,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-9001/05_applicability.json",
+      "source_size": 103,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-9001/08_caat.json",
+      "source_size": 80,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/09_ipe.json",
+      "source_size": 79,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-9001/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-9001/12_exposure.json",
+      "source_size": 159,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/13_progress.json",
+      "source_size": 332,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/README.md",
+      "source_size": 141,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-9001/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/00_identity.json",
+      "source_size": 415,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/01_source_registry.json",
+      "source_size": 72,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/02_version_snapshot.json",
+      "source_size": 113,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/03_population.json",
+      "source_size": 105,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-TOGAF/05_applicability.json",
+      "source_size": 100,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-TOGAF/08_caat.json",
+      "source_size": 77,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/09_ipe.json",
+      "source_size": 76,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-TOGAF/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-TOGAF/12_exposure.json",
+      "source_size": 155,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/13_progress.json",
+      "source_size": 329,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/README.md",
+      "source_size": 82,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-TOGAF/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/00_identity.json",
+      "source_size": 436,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/01_source_registry.json",
+      "source_size": 74,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/02_version_snapshot.json",
+      "source_size": 115,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/03_population.json",
+      "source_size": 107,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ZACHMAN/05_applicability.json",
+      "source_size": 102,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ZACHMAN/08_caat.json",
+      "source_size": 79,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/09_ipe.json",
+      "source_size": 78,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ZACHMAN/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ZACHMAN/12_exposure.json",
+      "source_size": 157,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/13_progress.json",
+      "source_size": 331,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/README.md",
+      "source_size": 96,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ZACHMAN/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    }
+  ]
+}
