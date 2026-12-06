@@ -78,3 +78,7 @@ Seis grupos recuperados (84 não vazios), 24 vazios anteriormente preservados; 4
 ## Recuperação B01 — rc.37
 
 Três grupos recuperados (42 não vazios), 12 vazios anteriormente preservados; 535/897 físicos, 416/778 legados, 252/610 não vazios. Direitos normativos HOLD. CI pendente.
+
+## Recuperação B01 — rc.38
+
+42 auxiliares recuperados, 577/897 físicos. Hashes calculados dos bytes originais e confrontados com candidatos. Direitos normativos HOLD.

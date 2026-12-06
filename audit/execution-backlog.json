@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "48011f2142b97c644df58ec42bf6cc32906d171b",
-  "observed_run": 47620879970,
+  "observed_commit": "15d438d8f9889e5c5fd2402d0485ceea59ea1dc0",
+  "observed_run": 47622601670,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -59,7 +59,7 @@
       "priority": "P1",
       "title": "Recuperação de auxiliares",
       "status": "PARTIAL",
-      "evidence": "252/610 não vazios; 358 pendentes; quatro externos separados.",
+      "evidence": "294/610 não vazios; 316 pendentes; quatro externos separados.",
       "remaining": "Conteúdo, direitos, privacidade, hashes e CI dos novos grupos"
     },
     {

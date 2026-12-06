@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-31000",
+  "canonical_name": "ISO 31000:2018 — Risk management",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Enterprise risk",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N010",
+  "checkpoint_anchor": "R109",
+  "checkpoint_anchor_legacy": "R109",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

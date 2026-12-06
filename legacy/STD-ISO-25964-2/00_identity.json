@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-25964-2",
+  "canonical_name": "ISO 25964-2:2013 — Interoperability with other vocabularies",
+  "record_class": "FORMAL_STANDARD_LICENSED",
+  "authority": "",
+  "domain": "VOCABULARY_GOVERNANCE",
+  "priority": "UNASSESSED",
+  "candidate_status": "HISTORICAL_CANDIDATE_NOT_PROMOTED",
+  "front_id": "F1",
+  "front_item_id": "F1-N041",
+  "checkpoint_anchor": "R140",
+  "checkpoint_anchor_legacy": "",
+  "origin": "HISTORICAL_REFERENCE_UNIVERSE",
+  "rebase_lineage": "ANALYSIS_1_REFERENCE_UNIVERSE"
+}
