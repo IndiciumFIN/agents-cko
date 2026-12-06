@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "ENGINEERING_ACCEPTANCE_CANDIDATE_NOT_HOMOLOGATION",
-  "observed_commit": "83f98502118371bcd3bca244ac02e035e35c07a8",
+  "observed_commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
   "validated_run": 47616807562,
   "main_protected": false,
   "rows": [
@@ -51,8 +51,8 @@
       "id": "GH-07",
       "area": "Segurança",
       "status": "PARTIAL",
-      "evidence": "CodeQL Python e OSV executados; scan de imagens candidato",
-      "remaining": "Triagem de alertas, resultado Grype e secret scanning"
+      "evidence": "Grype candidatos: OPA zero ocorrências e 35/35 Rego; PostgreSQL/Python ainda FAIL (CI 47618511112)",
+      "remaining": "Revalidar novo pin OPA; remediar PostgreSQL/Python; triagem e secret scanning"
     },
     {
       "id": "GH-08",
@@ -65,8 +65,8 @@
       "id": "GH-09",
       "area": "Supply chain",
       "status": "PARTIAL",
-      "evidence": "Lock Python, ações e imagens de teste validados; CycloneDX parcial",
-      "remaining": "SBOM global, feature CLI, runner e vulnerabilidades residuais"
+      "evidence": "OPA 1.23.0-static candidato aprovado, novo pin de teste integrado",
+      "remaining": "CI do novo pin, CVEs das outras imagens, SBOM global e feature CLI"
     },
     {
       "id": "GH-10",
@@ -105,5 +105,7 @@
     }
   ],
   "formal_approval": false,
-  "production_authorized": false
+  "production_authorized": false,
+  "observed_run": 47618511112,
+  "observed_run_conclusion": "failure"
 }

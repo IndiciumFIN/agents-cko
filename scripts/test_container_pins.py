@@ -5,7 +5,7 @@ class ContainerTests(unittest.TestCase):
     def setUp(self):
         self.inv = {"ci_container_images":[
             {"name":"postgres","tag":"17","digest":"sha256:"+"a"*64},
-            {"name":"openpolicyagent/opa","tag":"1.0.0","digest":"sha256:"+"b"*64}]}
+            {"name":"openpolicyagent/opa","tag":"1.23.0-static","digest":"sha256:"+"b"*64}]}
         self.text = " ".join(x["name"]+":"+x["tag"]+"@"+x["digest"] for x in self.inv["ci_container_images"])
     def test_exact(self):
         self.assertEqual(verify(self.inv,self.text,self.text),2)

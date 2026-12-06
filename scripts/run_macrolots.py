@@ -105,7 +105,7 @@ def runtime(lot):
         return [{"check": "container_runtime", "status": "HOLD", "reason": "Docker unavailable"}]
     if lot == "L05":
         return [execute("opa_native", ["docker", "run", "--rm", "--network", "none",
-                "-v", str(ROOT/"canonical")+":/work:ro", "openpolicyagent/opa:1.0.0@sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3",
+                "-v", str(ROOT/"canonical")+":/work:ro", "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
                 "test", "-v", "/work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
                 "/work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego"])]
     # No exposed ports, no production credentials, unique container and guaranteed cleanup attempt.

@@ -30,18 +30,23 @@ def summarize_scan(raw, key, ref, commit):
     if not isinstance(matches,list):
         raise ValueError("invalid Grype results")
     counts={s:0 for s in SEVERITIES}
+    fix_states={"fixed":0,"not-fixed":0,"wont-fix":0,"unknown":0}
     for match in matches:
         sev=match["vulnerability"]["severity"]
         if sev not in counts:
             raise ValueError("unexpected severity")
         counts[sev]+=1
+        if sev in ("Critical","High"):
+            fix=match["vulnerability"].get("fix") or {}
+            state=fix.get("state","unknown")
+            fix_states[state if state in fix_states else "unknown"]+=1
     version=raw["descriptor"]["version"]
     if not isinstance(version,str) or not re.fullmatch(r"[A-Za-z0-9.+-]{1,80}",version):
         raise ValueError("invalid scanner version")
     # The image identity is supplied by the immutable CI scan input, not inferred
     # from Grype's platform-specific image IDs.
     return {"image_key":key,"image":ref,"commit":commit,"scanner":"Grype",
-            "scanner_version":version,"counts":counts,
+            "scanner_version":version,"counts":counts,"high_critical_fix_states":fix_states,
             "result":"FAIL" if counts["Critical"]+counts["High"] else "PASS",
             "scope":"reported_matches_not_unique_CVEs"}
 

@@ -8,6 +8,14 @@ class ClosureTests(unittest.TestCase):
     def test_scan_high_blocks(self):
         row=summarize_scan({"matches":[{"vulnerability":{"severity":"High"}}],"descriptor":{"version":"1.0"}},"opa","test","a"*40)
         self.assertEqual(row["result"],"FAIL")
+    def test_fix_state_triage(self):
+        raw={"matches":[{"vulnerability":{"severity":"High","fix":{"state":"fixed"}}},
+                        {"vulnerability":{"severity":"Critical","fix":{"state":"not-fixed"}}},
+                        {"vulnerability":{"severity":"Medium","fix":{"state":"fixed"}}}],
+             "descriptor":{"version":"1.0"}}
+        row=summarize_scan(raw,"opa","test","a"*40)
+        self.assertEqual(row["high_critical_fix_states"],{"fixed":1,"not-fixed":1,"wont-fix":0,"unknown":0})
+        self.assertEqual(row["result"],"FAIL")
     def test_empty_scan(self):
         row=summarize_scan({"matches":[],"descriptor":{"version":"1.0"}},"opa","test","a"*40)
         self.assertEqual(row["result"],"PASS")

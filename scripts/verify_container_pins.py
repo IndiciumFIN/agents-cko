@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {"postgres": "17", "openpolicyagent/opa": "1.0.0"}
+EXPECTED = {"postgres": "17", "openpolicyagent/opa": "1.23.0-static"}
 
 def verify(inventory, workflow, runner):
     rows = inventory["ci_container_images"]

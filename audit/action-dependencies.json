@@ -74,9 +74,9 @@
     },
     {
       "name": "openpolicyagent/opa",
-      "version": "1.0.0",
-      "state": "CI_DIGEST_PIN_VALIDATED",
-      "digest": "sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3"
+      "version": "1.23.0-static",
+      "state": "REMEDIATION_CANDIDATE_PASS_INTEGRATED_TEST_PIN_REVALIDATION_PENDING",
+      "digest": "sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d"
     },
     {
       "name": "mcr.microsoft.com/devcontainers/python",
@@ -110,10 +110,10 @@
     },
     {
       "name": "openpolicyagent/opa",
-      "tag": "1.0.0",
-      "digest": "sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3",
-      "source_run": 47614633725,
-      "source_job": 145971856069
+      "tag": "1.23.0-static",
+      "digest": "sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+      "source_run": 47618511112,
+      "source_job": 145984031664
     }
   ],
   "cyclonedx_schema_source": {
@@ -201,7 +201,7 @@
     "validated_run": 47617409271
   },
   "remediation": {
-    "state": "DIGESTS_RESOLVED_SCANNER_INSTALL_FAILED_RETRY_PENDING",
+    "state": "OPA_TEST_PIN_UPDATED_OTHER_TWO_HOLD",
     "auto_promotion": false,
     "config": "audit/container-remediation.json",
     "baseline_scan": [
@@ -251,6 +251,90 @@
       "opa": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
       "development": "python:3.12.16-trixie@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab"
     },
-    "scanner_release": "v0.110.0"
+    "scanner_release": "v0.110.0",
+    "latest_candidate_run": 47618511112,
+    "candidate_results": [
+      {
+        "image_key": "postgres",
+        "image": "postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+        "commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
+        "scanner": "Grype",
+        "scanner_version": "0.110.0",
+        "counts": {
+          "Critical": 6,
+          "High": 109,
+          "Medium": 64,
+          "Low": 6,
+          "Negligible": 0,
+          "Unknown": 2
+        },
+        "result": "FAIL",
+        "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+        "smoke_status": "success",
+        "run_id": "47618511112",
+        "run_attempt": "1",
+        "disposition": "HOLD",
+        "promotion_authorized": false,
+        "job": 145984031622
+      },
+      {
+        "image_key": "opa",
+        "image": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+        "commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
+        "scanner": "Grype",
+        "scanner_version": "0.110.0",
+        "counts": {
+          "Critical": 0,
+          "High": 0,
+          "Medium": 0,
+          "Low": 0,
+          "Negligible": 0,
+          "Unknown": 0
+        },
+        "result": "PASS",
+        "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+        "smoke_status": "success",
+        "run_id": "47618511112",
+        "run_attempt": "1",
+        "disposition": "REVIEW_CANDIDATE",
+        "promotion_authorized": false,
+        "job": 145984031664
+      },
+      {
+        "image_key": "development",
+        "image": "python:3.12.16-trixie@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab",
+        "commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
+        "scanner": "Grype",
+        "scanner_version": "0.110.0",
+        "counts": {
+          "Critical": 42,
+          "High": 393,
+          "Medium": 830,
+          "Low": 227,
+          "Negligible": 1047,
+          "Unknown": 7
+        },
+        "result": "FAIL",
+        "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+        "smoke_status": "success",
+        "run_id": "47618511112",
+        "run_attempt": "1",
+        "disposition": "HOLD",
+        "promotion_authorized": false,
+        "job": 145984031482
+      }
+    ],
+    "test_pin_change": {
+      "previous": {
+        "name": "openpolicyagent/opa",
+        "tag": "1.0.0",
+        "digest": "sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3",
+        "source_run": 47614633725,
+        "source_job": 145971856069
+      },
+      "current": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+      "scope": "CI and local disposable OPA test only",
+      "full_reexecution_pending": true
+    }
   }
 }

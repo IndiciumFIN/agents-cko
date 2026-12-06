@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.30 — 2026-12-06 (candidate)
+
+- rc.29 candidate scans and compatibility smokes completed. OPA 1.23.0-static had zero reported matches and 35/35 Rego tests passed; PostgreSQL Alpine and Python trixie still have high/critical findings. Overall closure remains FAIL.
+- Integrate exact observed OPA candidate digest in disposable test CI/local runner and update pin guard and inventory; keep other baseline pins unchanged. New full CI pending. Preserve all original canonical policies and legacy artifacts.
+- Add high/critical fix-state counts to sanitized Grype summaries for next triage, without changing acceptance threshold. No production authorization or deployment.
+
 ## v0.38.0-rc.29 — 2026-12-06 (candidate)
 
 - rc.28 all core jobs passed; all candidate pulls resolved exact digests. Candidate scans failed before installation due to incorrect Grype release tag 0.110.0 (HTTP 404). Verified upstream tag v0.110.0. Fix both scanner inputs and freeze three observed candidate digests; no baseline replacement.
