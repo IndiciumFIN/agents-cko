@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 92,
-  "pending": 27,
+  "migrated": 99,
+  "pending": 20,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -649,6 +649,55 @@
       "path": "canonical/AGCKO-RET-004_POLITICA_DESCOMISSIONAMENTO.json",
       "git_blob": "51e90f92b1941f82b86d8e930478c8a544f14dcb",
       "sha256": "23d36621cf6ff53d028ecfdb2e5c0c9dd4a067f57fc4c9ceeb5ddbaa128934ea",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-AGT-002_MATRIZ_AUTONOMIA_AUTORIDADE.md",
+      "git_blob": "27c9318c6f7d75d464a2143f67e4c1182071f131",
+      "sha256": "3e18f1129de99509aa344ecb0f1045c2e4a04ddf4bfc8e97798ea89d2805e8f3",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-AUD-001_AUDITORIA_PADRAO_DOCUMENTAL.md",
+      "git_blob": "d5ff1a0ff5e867a92be75fde90d618b44582188e",
+      "sha256": "3e0c214b86b0ad6b12519c968bf44d1ed11281bd7ac3e367d7493909ef6e8d8b",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-AUD-006_AUDITORIA_CONFORMIDADE_NORMATIVA.md",
+      "git_blob": "0e33fb8bed8ec6a45038b9dade8f550d4182d18c",
+      "sha256": "a0ed74e57dfaf75638f99e6efd37e12c6b874a73a66a1207684d78af3f8a999f",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-BCP-001_PLANO_CONTINUIDADE_RECUPERACAO.md",
+      "git_blob": "5c2ba3b9338a95daab44783cd60c1da08b971d95",
+      "sha256": "092ea56de6e952709101d5942fd930895c4e9103813cea309fa24d8f0711a267",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-CMP-003_APLICABILIDADE_SEGURANCA_TEMATICA.md",
+      "git_blob": "6faf2c15d7ca556d204fc1b8f290a902710f7c9c",
+      "sha256": "6e659554c109eb93431b79b4ab0b46eac8a58474d95da1c00b1bb675840eac4c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-EVD-001_AUDITORIA_AQUISICAO_FONTES.md",
+      "git_blob": "d13d2b68f83a46bb1b5c7cdb1f358a7db948fb42",
+      "sha256": "32e02b59c06c9bbd83bbb83697850a2bc2aea78e2dfaaacbc4702fef147d90cc",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-EVD-002_GESTAO_EVIDENCIAS.md",
+      "git_blob": "8103f3398b7a7b09a44e69e4bfee56730860b58a",
+      "sha256": "e089627434d7bb895cd4ad09adabee02aebd60bd9a8a32882cb1876674ca4063",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
