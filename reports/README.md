@@ -1,3 +1,3 @@
 # Indicadores
 
-119/119 versões atuais migradas e CI de integridade aprovada. Censo Drive: 119 arquivos, 371 revisões (252 históricas). 2 textos históricos preservados, 0 revisões históricas com hash original verificado. Biblioteca legada: 43 subpastas diretas; censo recursivo pendente. Git main é a única origem de novos desenvolvimentos. Exclusão Drive HOLD; homologação independente pendente.
+119/119 artefatos canônicos migrados; CI de reconciliação aprovada. Biblioteca legada: 43 grupos, 129 subpastas verificadas, 778 arquivos, 164 vazios, 4 fontes externas em HOLD. Universo físico ampliado: 897 arquivos atuais; 119 migrados (13,27%). Histórico canônico: 371 revisões, 252 anteriores, 8 textos recuperados, 0 hashes originais comprovados. Git main é a fonte única dos novos desenvolvimentos. Exclusão Drive HOLD; homologação pendente.

@@ -1,0 +1,383 @@
+{
+  "scope": "Separate legacy library referenced by frozen v0.37.0 manifest",
+  "root_folder_count": 43,
+  "descendant_folder_count": 86,
+  "folders_listed": 129,
+  "root_files": 0,
+  "group_direct_files": 688,
+  "nested_files": 90,
+  "total_files": 778,
+  "zero_byte_files": 164,
+  "nonempty_files": 614,
+  "external_source_files": [
+    {
+      "path": "STD-ABNT-NBR5891/sources/abnt-catalog-search-nbr5891-20260911.html",
+      "bytes": 77041,
+      "state": "HOLD_PUBLICATION_RIGHTS_AND_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/sources/ucum-spec-2.2-page.html",
+      "bytes": 545722,
+      "state": "HOLD_PUBLICATION_RIGHTS_AND_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/sources/ucum-license-v1.1.html",
+      "bytes": 31763,
+      "state": "HOLD_PUBLICATION_RIGHTS_AND_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/sources/ucum-spec-2.2-extracted.txt",
+      "bytes": 240739,
+      "state": "HOLD_PUBLICATION_RIGHTS_AND_CONTENT_REVIEW"
+    }
+  ],
+  "non_external_candidates": 774,
+  "group_rows": [
+    {
+      "name": "WATCH-ISO-DIS-30401",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "WATCH-ISO-9001-ED6",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "WATCH-ISO-31000-ED3",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ZACHMAN",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-TOGAF",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-9001",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-80000-1",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-8000-61",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-8000-140",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-8000-130",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-8000-115",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-8000-110",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-8000-100",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-45001",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-42010",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-38505-1",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-38500",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-37301",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-31000",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-30401",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-25964-2",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-25964-1",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-25012",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-25010",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-19011",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-15489-1",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-12207",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-11179-31",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-11179-3",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-11179-1",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-10015",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ISO-10007",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-IEEE-754",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-IEC-31010",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ASTM-E29",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ARCHIMATE",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "STD-ABNT-NBR5891",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 1,
+      "zero_byte_files": 0
+    },
+    {
+      "name": "SPEC-UCUM22",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 3,
+      "zero_byte_files": 0
+    },
+    {
+      "name": "REF-ALCOA-PLUS",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "FRAME-ITIL",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "FRAME-COSO-ERM",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "FRAME-COPSOQ3",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    },
+    {
+      "name": "FRAME-COBIT",
+      "direct_files": 16,
+      "nested_folders": 2,
+      "nested_readme_files": 2,
+      "external_files": 0,
+      "zero_byte_files": 4
+    }
+  ],
+  "classification": "Metadata inventory only; no content-wide rights clearance; no deletion",
+  "migrated_files": 0
+}

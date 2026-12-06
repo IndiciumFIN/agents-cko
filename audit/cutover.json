@@ -769,6 +769,66 @@
         "reported_source_size": 29207,
         "utf8_size": 29207,
         "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-004",
+        "revision_id": "0B1NnC8Uinv0BKzFyZ004K3NRYVF5ZGFISlFCdzRkMXVibkc0PQ",
+        "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BKzFyZ004K3NRYVF5ZGFISlFCdzRkMXVibkc0PQ.md",
+        "git_blob": "2331c94db216272e29f74e40bc7e4e74031800fa",
+        "reported_source_size": 28201,
+        "utf8_size": 28201,
+        "modified_at": "2026-12-06T02:41:17.131Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-004",
+        "revision_id": "0B1NnC8Uinv0BODdyamtYMlVRY2x4aTFESTM3K2U1Q0hmcFdNPQ",
+        "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BODdyamtYMlVRY2x4aTFESTM3K2U1Q0hmcFdNPQ.md",
+        "git_blob": "332fefbc6a508b9152a68589b098752589b8464d",
+        "reported_source_size": 27510,
+        "utf8_size": 27510,
+        "modified_at": "2026-12-06T02:31:31.809Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-004",
+        "revision_id": "0B1NnC8Uinv0BUnJIZkMzVkg2OFBPY0VFem5XcGpndkVYU2trPQ",
+        "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BUnJIZkMzVkg2OFBPY0VFem5XcGpndkVYU2trPQ.md",
+        "git_blob": "f5634c6cc7d92802f31da41915a45afa5c0c039c",
+        "reported_source_size": 26841,
+        "utf8_size": 26841,
+        "modified_at": "2026-12-06T02:22:18.064Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-PMO-001",
+        "revision_id": "0B1NnC8Uinv0BbjRHN0UwYnQyak1vSUJ0TGhlbHFOMElBQTcwPQ",
+        "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BbjRHN0UwYnQyak1vSUJ0TGhlbHFOMElBQTcwPQ.md",
+        "git_blob": "1f72a991400777baefefb07e7c680ace3e7aaebf",
+        "reported_source_size": 65694,
+        "utf8_size": 65694,
+        "modified_at": "2026-12-06T02:31:27.895Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-PMO-001",
+        "revision_id": "0B1NnC8Uinv0BVFlHTWVLNzlMWlhZdEVLdUxhd2J2alZTY3hNPQ",
+        "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BVFlHTWVLNzlMWlhZdEVLdUxhd2J2alZTY3hNPQ.md",
+        "git_blob": "9a22c2cbd7c9172048aaec9f5e8e8ff346bca933",
+        "reported_source_size": 65025,
+        "utf8_size": 65025,
+        "modified_at": "2026-12-06T02:22:14.088Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-PMO-001",
+        "revision_id": "0B1NnC8Uinv0BYUVpa2N3Y1RtaHIvWUg5S3YzMGc5dHhGQTYwPQ",
+        "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BYUVpa2N3Y1RtaHIvWUg5S3YzMGc5dHhGQTYwPQ.md",
+        "git_blob": "896715ec9ac6ea03886b09de80cd990308c0f08b",
+        "reported_source_size": 66385,
+        "utf8_size": 66385,
+        "modified_at": "2026-12-06T02:41:13.157Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
       }
     ],
     "exact_historical_hash_verified": 0,
@@ -782,20 +842,40 @@
   },
   "legacy_library": {
     "direct_subfolders": 43,
-    "recursive_contents": "NOT_CENSUSED",
+    "recursive_contents": "CENSUS_COMPLETE_METADATA_ONLY",
     "publication_rights": "HOLD",
-    "deletion": "HOLD"
+    "deletion": "HOLD",
+    "folders_listed": 129,
+    "total_files": 778,
+    "zero_byte_files": 164,
+    "external_source_files": 4,
+    "migrated_files": 0,
+    "inventory_path": "audit/legacy-inventory.json"
   },
   "decommission": {
     "drive_removed": 0,
     "state": "HOLD",
     "reasons": [
       "Historical original bytes not verified",
-      "Legacy normative library not inventoried recursively",
+      "778 legacy files remain unmigrated; four external source files require rights review",
       "Rights/retention disposition pending",
-      "No deletion until verified recovery and explicit scope"
+      "No deletion until verified recovery and scope reconciliation"
     ]
   },
   "engineering_authority": "Git main for all new development; Drive retained read-only in migration workflow, not as a competing canonical source",
-  "approval": "PENDING_INDEPENDENT_REVIEW"
+  "approval": "PENDING_INDEPENDENT_REVIEW",
+  "expanded_physical_scope": {
+    "current_project_files": 119,
+    "legacy_files": 778,
+    "total_files": 897,
+    "migrated_current_files": 119,
+    "migrated_legacy_files": 0,
+    "scope": "Physical current file copies, distinct from 119 canonical artifact identities and historical revisions"
+  },
+  "post_cutover_ci": {
+    "run_id": 47605459696,
+    "integrity": "PASS",
+    "ddl_smoke": "PASS",
+    "opa_native": "PASS"
+  }
 }
