@@ -1,0 +1,573 @@
+{
+  "artifact_id": "AGCKO-RET-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Evidência de revogação e eliminação",
+  "document_profile": "EVD",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Segurança / Privacidade",
+  "approver_role_candidate": "Autoridade independente a designar",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "RET-02",
+      "artifact": "Evidência de revogação e eliminação",
+      "purpose_minimum_content": "revogar identidade/tokens/tools, apagar memória/dados conforme política, destruir secrets, arquivar artefatos",
+      "responsible_approver_proposed": "IAM/Data/Ops → security/privacy",
+      "phase_review": "retirement",
+      "expected_evidence": "deletion/revocation logs",
+      "source_reference": "ISO 27001/27701; LGPD quando aplicável",
+      "source_class": "NORM/LEGAL",
+      "applicability_dependencies": "Toda desativação",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.4.0",
+      "sha256": "33decdf108ac60640e1d2b063745a440556928643e73a4b6182f1cb663e9b7f8"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-RET-001",
+      "version": "0.3.0",
+      "sha256": "6679780d95b2a4f550161d31f10b187d098ab2f76fd347b2fcc8d3f4cff99275"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-015",
+      "version": "0.4.0",
+      "sha256": "bd2805924adf390cb86da7d079b884ecd9f5198fc1424fac37e5708040884e0d"
+    },
+    {
+      "artifact_id": "AGCKO-MEM-001",
+      "version": "0.1.0",
+      "sha256": "7e87304825f851b2aa8d37be7aa4f7012d69d16f0aeb2fec25b2293df9a59f9c"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-RET-001",
+    "AGCKO-DAT-015",
+    "AGCKO-MEM-001"
+  ],
+  "identity_rule": {
+    "grain": "Uma evidência por ação, recurso e escopo.",
+    "candidate_unique_key": [
+      "evidence_id",
+      "resource_ref",
+      "scope_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "evidence_id": "PENDING_INSTANCE",
+    "source_ref": "PENDING_INSTANCE",
+    "captured_at": "PENDING_INSTANCE",
+    "custody": "PENDING_INSTANCE",
+    "integrity_hash": "PENDING_INSTANCE",
+    "control_refs": [
+      "RET-002-01",
+      "RET-002-02",
+      "RET-002-03"
+    ]
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-RET-002.evidence_id",
+      "name": "evidence_id",
+      "definition": "Identidade da evidência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade da evidência",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.resource_ref",
+      "name": "resource_ref",
+      "definition": "Recurso e versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Recurso e versão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.scope_ref",
+      "name": "scope_ref",
+      "definition": "Tenant e ambiente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Tenant e ambiente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.revocation_ref",
+      "name": "revocation_ref",
+      "definition": "Revogação de identidade, token e ferramenta",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Revogação de identidade, token e ferramenta",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.deletion_ref",
+      "name": "deletion_ref",
+      "definition": "Eliminação conforme regra",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Eliminação conforme regra",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.hold_check_ref",
+      "name": "hold_check_ref",
+      "definition": "Verificação de legal hold",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Verificação de legal hold",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.secret_ref",
+      "name": "secret_ref",
+      "definition": "Destruição de segredos sem expor conteúdo",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Destruição de segredos sem expor conteúdo",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.archive_ref",
+      "name": "archive_ref",
+      "definition": "Preservação de artefatos autorizados",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Preservação de artefatos autorizados",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.captured_at",
+      "name": "captured_at",
+      "definition": "Data de captura",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Data de captura",
+        "format": "date-time"
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.integrity_hash",
+      "name": "integrity_hash",
+      "definition": "SHA256 dos bytes de evidência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "SHA256 dos bytes de evidência",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.custody_ref",
+      "name": "custody_ref",
+      "definition": "Cadeia de custódia",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Cadeia de custódia",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-RET-002.verification_ref",
+      "name": "verification_ref",
+      "definition": "Verificação de eficácia e exceções",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "RET-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Verificação de eficácia e exceções",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Evidência de revogação e eliminação — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "evidence_id": {
+        "type": "string",
+        "description": "Identidade da evidência",
+        "minLength": 1
+      },
+      "resource_ref": {
+        "type": "string",
+        "description": "Recurso e versão",
+        "minLength": 1
+      },
+      "scope_ref": {
+        "type": "string",
+        "description": "Tenant e ambiente",
+        "minLength": 1
+      },
+      "revocation_ref": {
+        "type": "string",
+        "description": "Revogação de identidade, token e ferramenta",
+        "minLength": 1
+      },
+      "deletion_ref": {
+        "type": "string",
+        "description": "Eliminação conforme regra",
+        "minLength": 1
+      },
+      "hold_check_ref": {
+        "type": "string",
+        "description": "Verificação de legal hold",
+        "minLength": 1
+      },
+      "secret_ref": {
+        "type": "string",
+        "description": "Destruição de segredos sem expor conteúdo",
+        "minLength": 1
+      },
+      "archive_ref": {
+        "type": "string",
+        "description": "Preservação de artefatos autorizados",
+        "minLength": 1
+      },
+      "captured_at": {
+        "type": "string",
+        "description": "Data de captura",
+        "format": "date-time"
+      },
+      "integrity_hash": {
+        "type": "string",
+        "description": "SHA256 dos bytes de evidência",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "custody_ref": {
+        "type": "string",
+        "description": "Cadeia de custódia",
+        "minLength": 1
+      },
+      "verification_ref": {
+        "type": "string",
+        "description": "Verificação de eficácia e exceções",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "evidence_id",
+      "resource_ref",
+      "scope_ref",
+      "revocation_ref",
+      "deletion_ref",
+      "hold_check_ref",
+      "secret_ref",
+      "archive_ref",
+      "captured_at",
+      "integrity_hash",
+      "custody_ref",
+      "verification_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "evidence_id": "SYN-EVIDENCE_ID-01",
+      "resource_ref": "SYN-RESOURCE_REF-01",
+      "scope_ref": "SYN-SCOPE_REF-01",
+      "revocation_ref": "SYN-REVOCATION_REF-01",
+      "deletion_ref": "SYN-DELETION_REF-01",
+      "hold_check_ref": "SYN-HOLD_CHECK_REF-01",
+      "secret_ref": "SYN-SECRET_REF-01",
+      "archive_ref": "SYN-ARCHIVE_REF-01",
+      "captured_at": "2027-01-01T00:00:00Z",
+      "integrity_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "custody_ref": "SYN-CUSTODY_REF-01",
+      "verification_ref": "SYN-VERIFICATION_REF-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-RET-002-01",
+      "criterion": "Eliminação respeita hold e retenção",
+      "field_refs": [
+        "AGCKO-RET-002.hold_check_ref",
+        "AGCKO-RET-002.deletion_ref",
+        "AGCKO-RET-002.archive_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Eliminação respeita hold e retenção",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Hold ativo com deleção",
+      "expected_negative": "Negar deleção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-RET-002-02",
+      "criterion": "Revogação comprovada por tentativa posterior negada",
+      "field_refs": [
+        "AGCKO-RET-002.revocation_ref",
+        "AGCKO-RET-002.secret_ref",
+        "AGCKO-RET-002.verification_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Revogação comprovada por tentativa posterior negada",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Token ainda utilizável",
+      "expected_negative": "HOLD encerramento",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-RET-002-03",
+      "criterion": "Evidência íntegra e rastreável",
+      "field_refs": [
+        "AGCKO-RET-002.captured_at",
+        "AGCKO-RET-002.integrity_hash",
+        "AGCKO-RET-002.custody_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Evidência íntegra e rastreável",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Hash divergente",
+      "expected_negative": "Rejeitar evidência",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 38,
+    "schema_shape_total": 38,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

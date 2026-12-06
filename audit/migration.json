@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 73,
-  "pending": 46,
+  "migrated": 80,
+  "pending": 39,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -516,6 +516,55 @@
       "path": "canonical/AGCKO-TST-001_CASOS_RESULTADOS.json",
       "git_blob": "396942548a3e892e70601c55b9ce7b29cd74c121",
       "sha256": "c0c4339b359017692b9cb21d7925acdfc134ba899b3874a1c016506441947562",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-CHG-001_REGISTRO_MUDANCA.json",
+      "git_blob": "01fa130ac6109229f191ddecb128c7c2b511d756",
+      "sha256": "dcaa65fcf3d62289b857d27577b0c24f155866bc97d8f380ab6c247a84eff9a5",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-CHG-002_POLITICA_MUDANCAS_RELEASES.json",
+      "git_blob": "8ec45c8881b2abb1f2012578045df93f885dfbb8",
+      "sha256": "1e44b4c42428604f23fcd0f7859c633bbe2bfac86e5047385ddfa6ba5f87816c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OBS-003_MONITORAMENTO_POS_IMPLANTACAO.json",
+      "git_blob": "c8aef688492d5974cf10b7f9240c5d1b2c39f698",
+      "sha256": "5ef5be12bd6a30b8f5bb34cdf587aa8c757da44c00d17cf7d97e4339a75689eb",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-REL-002_DOSSIÊ_ACEITE.json",
+      "git_blob": "9198ef51db39f2652330b8b7fd52572b0c8232fb",
+      "sha256": "678adae24018848a90a521d86fbf4dee9237b56643f59c2f5af103d2e5f93100",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RET-002_EVIDENCIA_REVOGACAO.json",
+      "git_blob": "3ae3b0ded91b995e6343cf460c92447e83a3bf63",
+      "sha256": "fde23020fb74710b2fd9849e8dfaca7910db3386452955fb08ad657a28562640",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RET-003_RELATORIO_ENCERRAMENTO.json",
+      "git_blob": "e3e1ea1cc200bbd86307c18d2801a0adcfad6b73",
+      "sha256": "a87c897499cfb1be6dfdd09aff50301db701a7bd6f3c9a6a98a08ab3e8c99ae2",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-SUP-002_DOSSIÊ_FORNECEDOR.json",
+      "git_blob": "3150550ee94865ce770ff99a8cf40f66febb9d2d",
+      "sha256": "f6e7a4ddad979a085416a6e7fcffd6788095306db67590442a8f4afc552f6546",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
