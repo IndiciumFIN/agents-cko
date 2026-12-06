@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Python validator dependencies and capture resolved archives
-        run: python -m pip install --isolated --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report python-install-report.json jsonschema==4.23.0
+        run: >-
+          python -m pip install --isolated --ignore-installed --only-binary=:all:
+          --index-url https://pypi.org/simple --report python-install-report.json jsonschema==4.23.0
       - name: Run all eight macrolot static checks
         run: python scripts/run_macrolots.py --all --static-only --report macrolot-report.json --pip-report python-install-report.json --sbom python-sbom.json
       - name: Retain individual macrolot report

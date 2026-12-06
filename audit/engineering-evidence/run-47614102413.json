@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_AND_LOCAL_FRAGMENT_REPRODUCTION",
+  "commit": "d05b7975904dba13ed287ec70c857ef0aeed5722",
+  "run_id": 47614102413,
+  "conclusion": "failure",
+  "job_count": 0,
+  "diagnostic": {
+    "observed": "No workflow jobs returned by both jobs endpoints",
+    "reproduced": "YAML mapping values are not allowed here at --only-binary=:all: followed by space",
+    "test": "Local PyYAML parse of exact command fragment; corrected folded scalar returns identical shell command",
+    "platform_annotation": "NOT_RETRIEVED",
+    "full_workflow_validation": "PENDING_CI"
+  },
+  "sbom_runtime": "NOT_RUN",
+  "formal_homologation": false
+}

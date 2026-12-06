@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.17 — 2026-12-06 (candidate)
+
+- rc.16 CI 47614102413 failed before job creation (zero jobs). Reproduced a YAML parsing error at the unquoted pip --only-binary=:all: argument; replaced plain scalar with folded block scalar preserving the command. Local PyYAML reproduction of the exact command fragment failed before and parsed after correction. New full CI pending.
+- No dependency changes, new migration, production deployment or formal approval. SBOM runtime evidence and transitive lock remain pending.
+
 ## v0.38.0-rc.16 — 2026-12-06 (candidate)
 
 - rc.15 CI 47613887351 passed all four jobs. Recorded artifact metadata.

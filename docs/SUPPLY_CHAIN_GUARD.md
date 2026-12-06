@@ -13,3 +13,7 @@ A evidência da rc.11 consta em `audit/engineering-evidence/run-47612750935.json
 ## SBOM Python — candidato rc.16
 
 O CI captura a resolução efetivamente instalada com pip --report, restringindo a origem a PyPI e wheels, e o executor gera um documento CycloneDX 1.6 parcial. Os nomes, versões e SHA-256 dos arquivos de distribuição são registrados; a versão instalada é comparada com o relatório. O JSON bruto do pip não é publicado. O SBOM indica composição incompleta e não contém grafo de dependências, inventário das imagens, licenças, análise de vulnerabilidades ou attestations. Validação independente pelo schema CycloneDX e lock transitivo com hashes continuam pendentes. Sete testes sintéticos cobrem a geração e rejeições. A execução local sem --pip-report/--sbom continua rodando os testes do gerador, sem gerar um SBOM real. Referências: https://pip.pypa.io/en/stable/reference/installation-report/ e https://cyclonedx.org/specification/overview/.
+
+### Correção de sintaxe do workflow — rc.17
+
+A execução 47614102413 terminou com falha e zero jobs. O fragmento YAML de instalação foi reproduzido localmente: `--only-binary=:all:` em scalar simples seguido de espaço gerava erro de parsing. A instrução usa agora scalar dobrado `>-`, preservando o comando e todos os controles. Para mudanças futuras, validar a sintaxe integral dos workflows antes de integrar; a validação de referências de ações não substitui um parser YAML. A execução efetiva do SBOM depende da nova CI.
