@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.19 — 2026-12-06 (candidate)
+
+- rc.18 CI 47614633725 passed all four jobs with hash-locked Python installation. Captured exact PostgreSQL and OPA image digests directly from successful pull logs.
+- Pin both test images by digest in CI and local macrolot executor; add scoped reference guard and six synthetic regression tests. Full digest-pinned reexecution pending. Image signature, CVE assessment, devcontainer pinning, complete SBOM and attestations remain pending.
+- No source migration, administrative settings change or production deployment.
+
 ## v0.38.0-rc.18 — 2026-12-06 (candidate)
 
 - rc.17 CI 47614371708 passed all four jobs and eight static lots; downloaded artifact 15973020877, independently matched its archive SHA-256 and ZIP CRC, inspected six observed Python distributions.

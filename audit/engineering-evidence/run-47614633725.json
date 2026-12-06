@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_AND_CONTAINER_PULL_LOGS_NOT_ATTESTATION",
+  "commit": "77ac1dc7ba4eacd5859e6804f290bcb0529787cf",
+  "run_id": 47614633725,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success"
+  },
+  "images": [
+    {
+      "name": "postgres",
+      "tag": "17",
+      "digest": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "source_run": 47614633725,
+      "source_job": 145971855921
+    },
+    {
+      "name": "openpolicyagent/opa",
+      "tag": "1.0.0",
+      "digest": "sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3",
+      "source_run": 47614633725,
+      "source_job": 145971856069
+    }
+  ],
+  "python_lock_distributions": 6,
+  "formal_homologation": false
+}

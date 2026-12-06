@@ -26,6 +26,8 @@ CHECKS = {
         ("action_pin_tests", [PY, "scripts/test_action_pins.py"]),
         ("macrolot_runner_tests", [PY, "scripts/test_macrolots.py"]),
         ("sbom_generator_tests", [PY, "scripts/test_python_sbom.py"]),
+        ("container_pins", [PY, "scripts/verify_container_pins.py"]),
+        ("container_pin_tests", [PY, "scripts/test_container_pins.py"]),
     ],
     "L01": [
         ("migration", [PY, "scripts/verify_migration.py"]),
@@ -97,7 +99,7 @@ def runtime(lot):
         return [{"check": "container_runtime", "status": "HOLD", "reason": "Docker unavailable"}]
     if lot == "L05":
         return [execute("opa_native", ["docker", "run", "--rm", "--network", "none",
-                "-v", str(ROOT/"canonical")+":/work:ro", "openpolicyagent/opa:1.0.0",
+                "-v", str(ROOT/"canonical")+":/work:ro", "openpolicyagent/opa:1.0.0@sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3",
                 "test", "-v", "/work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
                 "/work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego"])]
     # No exposed ports, no production credentials, unique container and guaranteed cleanup attempt.
@@ -106,7 +108,7 @@ def runtime(lot):
     try:
         started = execute("postgres_start", ["docker", "run", "-d", "--name", name,
                           "--network", "none", "-e", "POSTGRES_PASSWORD=synthetic-ci-only",
-                          "-e", "POSTGRES_DB=agcko_test", "postgres:17"])
+                          "-e", "POSTGRES_DB=agcko_test", "postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"])
         results.append(started)
         if started["status"] != "PASS":
             return results

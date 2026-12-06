@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 10
     services:
       postgres:
-        image: postgres:17
+        image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: synthetic-ci-only
@@ -68,7 +68,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Execute candidate Rego tests in isolated container
-        run: docker run --rm --network none -v "$PWD/canonical:/work:ro" openpolicyagent/opa:1.0.0 test -v /work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego /work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego
+        run: docker run --rm --network none -v "$PWD/canonical:/work:ro" openpolicyagent/opa:1.0.0@sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3 test -v /work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego /work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego
 
   evidence:
     if: ${{ always() }}
