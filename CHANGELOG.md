@@ -2,6 +2,13 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.2 — 2026-12-06 (candidate)
+
+- Individual legacy metadata census: 108/778 paths (6/43 groups), including 24 already-preserved empty files and 84 nonempty files held for content review. Commits ce604723 and 2310cb2d.
+- PR #5 merged at 7ca598a8 after successful CI 47608249767: checkout and setup-python upgraded to v7; no change in workflow permissions.
+- Individual census reconciliation script and CI gate: 2ef39de7 and 0be4a809. Post-change CI pending at recording time.
+- Physical migration remains 283/897. No external source publication, source deletion or formal homologation.
+
 ## v0.38.0-rc.1 — 2026-12-06 (candidate)
 
 ### Consolidation
