@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "scope": "M06F batch 13, source metadata only",
+  "state": "METADATA_OBSERVED_NOT_CONTENT_VERIFIED",
+  "records": [
+    {
+      "path": "REF-ALCOA-PLUS/00_identity.json",
+      "source_size": 480,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/01_source_registry.json",
+      "source_size": 77,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/02_version_snapshot.json",
+      "source_size": 133,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/03_population.json",
+      "source_size": 110,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/05_applicability.json",
+      "source_size": 105,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/08_caat.json",
+      "source_size": 82,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/09_ipe.json",
+      "source_size": 81,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/12_exposure.json",
+      "source_size": 160,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/13_progress.json",
+      "source_size": 334,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/README.md",
+      "source_size": 115,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "REF-ALCOA-PLUS/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/00_identity.json",
+      "source_size": 448,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/01_source_registry.json",
+      "source_size": 1297,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/02_version_snapshot.json",
+      "source_size": 1125,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/03_population.json",
+      "source_size": 3652,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/04_extraction.jsonl",
+      "source_size": 229842,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/05_applicability.json",
+      "source_size": 769,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/07_derived_cko_controls.jsonl",
+      "source_size": 2617,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/08_caat.json",
+      "source_size": 1363,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/09_ipe.json",
+      "source_size": 1738,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/10_test_plans.jsonl",
+      "source_size": 970,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/11_test_execution.jsonl",
+      "source_size": 749,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/12_exposure.json",
+      "source_size": 763,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/13_progress.json",
+      "source_size": 531,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/14_local_manifest.csv",
+      "source_size": 1957,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/README.md",
+      "source_size": 977,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "SPEC-UCUM22/sources/ucum-license-v1.1.html",
+      "source_size": 31763,
+      "mime": "text/html",
+      "publication_status": "HOLD_EXTERNAL"
+    },
+    {
+      "path": "SPEC-UCUM22/sources/ucum-spec-2.2-extracted.txt",
+      "source_size": 240739,
+      "mime": "text/plain",
+      "publication_status": "HOLD_EXTERNAL"
+    },
+    {
+      "path": "SPEC-UCUM22/sources/ucum-spec-2.2-page.html",
+      "source_size": 545722,
+      "mime": "text/html",
+      "publication_status": "HOLD_EXTERNAL"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/00_identity.json",
+      "source_size": 491,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/01_source_registry.json",
+      "source_size": 1258,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/02_version_snapshot.json",
+      "source_size": 1067,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/03_population.json",
+      "source_size": 321,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/04_extraction.jsonl",
+      "source_size": 2764,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/05_applicability.json",
+      "source_size": 576,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/07_derived_cko_controls.jsonl",
+      "source_size": 1296,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/08_caat.json",
+      "source_size": 987,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/09_ipe.json",
+      "source_size": 1021,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/10_test_plans.jsonl",
+      "source_size": 606,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/11_test_execution.jsonl",
+      "source_size": 460,
+      "mime": "application/jsonl",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/12_exposure.json",
+      "source_size": 437,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/13_progress.json",
+      "source_size": 568,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/14_local_manifest.csv",
+      "source_size": 1758,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/README.md",
+      "source_size": 944,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/sources/abnt-catalog-search-nbr5891-20260911.html",
+      "source_size": 77041,
+      "mime": "text/html",
+      "publication_status": "HOLD_EXTERNAL"
+    },
+    {
+      "path": "STD-ABNT-NBR5891/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    }
+  ]
+}
