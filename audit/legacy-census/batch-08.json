@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "scope": "M06F batch 08, source metadata only",
+  "state": "METADATA_OBSERVED_NOT_CONTENT_VERIFIED",
+  "records": [
+    {
+      "path": "STD-ISO-25010/00_identity.json",
+      "source_size": 443,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/01_source_registry.json",
+      "source_size": 99,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/02_version_snapshot.json",
+      "source_size": 132,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/03_population.json",
+      "source_size": 109,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25010/05_applicability.json",
+      "source_size": 104,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25010/08_caat.json",
+      "source_size": 81,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/09_ipe.json",
+      "source_size": 80,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25010/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25010/12_exposure.json",
+      "source_size": 160,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/13_progress.json",
+      "source_size": 333,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/README.md",
+      "source_size": 125,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25010/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/00_identity.json",
+      "source_size": 436,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/01_source_registry.json",
+      "source_size": 99,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/02_version_snapshot.json",
+      "source_size": 132,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/03_population.json",
+      "source_size": 109,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25012/05_applicability.json",
+      "source_size": 104,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25012/08_caat.json",
+      "source_size": 81,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/09_ipe.json",
+      "source_size": 80,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25012/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25012/12_exposure.json",
+      "source_size": 160,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/13_progress.json",
+      "source_size": 333,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/README.md",
+      "source_size": 122,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25012/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/00_identity.json",
+      "source_size": 520,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/01_source_registry.json",
+      "source_size": 96,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/02_version_snapshot.json",
+      "source_size": 145,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/03_population.json",
+      "source_size": 111,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25964-1/05_applicability.json",
+      "source_size": 106,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25964-1/08_caat.json",
+      "source_size": 83,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/09_ipe.json",
+      "source_size": 82,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25964-1/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "STD-ISO-25964-1/12_exposure.json",
+      "source_size": 162,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/13_progress.json",
+      "source_size": 335,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/README.md",
+      "source_size": 155,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "STD-ISO-25964-1/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    }
+  ]
+}
