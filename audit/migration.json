@@ -2,11 +2,11 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 113,
-  "pending": 6,
+  "migrated": 119,
+  "pending": 0,
   "drive_removal": 0,
-  "status": "MIGRATION_IN_PROGRESS",
-  "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
+  "status": "CURRENT_SNAPSHOT_MIGRATED_PENDING_FINAL_AUDIT",
+  "source_authority": "Git main for current snapshots; Drive retained as historical source evidence pending final audit, revision recovery and decommissioning.",
   "records": [
     {
       "path": "canonical/AGCKO-DAT-002_CONTRATO_COLUNA.json",
@@ -796,6 +796,48 @@
       "path": "canonical/AGCKO-NOR-007_ALINHAMENTO_ISO_27001.md",
       "git_blob": "63df515f581a1aa894ad4fb6652d59d90d8dc8a5",
       "sha256": "7bb7d32bd1a46a7ebe193c0e638e4afefdb2593a5fb51317fa7de343bd4d4634",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-LIC-001_POLITICA_DIREITOS.md",
+      "git_blob": "246e3c2ca2acc1c5a54208144244dcd291bb6a2e",
+      "sha256": "eafae2379cc09351bc721059efe3186fb626a527619417cce7604cec69741224",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+      "git_blob": "622963e1339f06f16da6616d9a9bcd42e4767436",
+      "sha256": "fdab2fbd925890d74dda735774eeeaa79fc24fb823550689fb74ab366b30d334",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-NOR-008_ANALISE_NORMATIVO_BANCO_DADOS.md",
+      "git_blob": "66d99f1afe3206701f089cfcb47ceb944ac258d9",
+      "sha256": "291e3cb8e53a89998650a0d1989fc019329240a807e97f29fea2f35142779d54",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json",
+      "git_blob": "2b8dea2fecad30fda2866308eff3473a1ce8806c",
+      "sha256": "925866e2756d64db520c329369d6809750f219bc9bb936fc5f98bda6d731b5b2",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-SRC-001_POLITICA_FONTES.md",
+      "git_blob": "cf5c17ab5ba9676855812966c9ea8a247419017f",
+      "sha256": "57b02db00f285534b96bf1f61d3d17bb7d19721ca8e17390ebd11e5cbf81845f",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-SRC-002_INVENTARIO_FONTES.csv",
+      "git_blob": "ce204af4adf5d2525808175619cfdb6f48312891",
+      "sha256": "87acb890b94adb69c27bfc4b9b1b29cc0b1262d7259a0fef4b044e8d977c2b96",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
