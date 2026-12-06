@@ -2,6 +2,13 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.3 — 2026-12-06 (candidate)
+
+- Completed individual metadata collection for all 778 legacy files across 43 normative groups, in 15 versioned batches. This round added 670 records across batches 03–15.
+- Classification: 164 empty records already preserved, 610 nonempty auxiliary records held for content review, four external source records held for rights review. No new source content published.
+- CI completeness gate now requires all 778 unique paths, all 43 groups, matching empty-file paths and external HOLD records (commit 5d1f4f2b).
+- Physical migration remains 283/897; formal homologation and historical revisions remain pending. Version identifier is documentary, not a Git tag or formal release.
+
 ## v0.38.0-rc.2 — 2026-12-06 (candidate)
 
 - Individual legacy metadata census: 108/778 paths (6/43 groups), including 24 already-preserved empty files and 84 nonempty files held for content review. Commits ce604723 and 2310cb2d.
