@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.7 — 2026-12-06 (candidate)
+
+- M06F-02 batch 02: 14 operational records of WATCH-ISO-9001-ED6 integrated with exact source hashes; normative text remains HOLD. Historical status fields preserved, not independently revalidated.
+- Legacy migration 192/778; 28/610 nonempty auxiliary files; physical migration 311/897 (34.67%). No originals deleted or new branches created.
+
 ## v0.38.0-rc.6 — 2026-12-06 (candidate)
 
 - Hardened offline migration preflight against same-count file substitution, size drift and incomplete or duplicate census records. Exact 778-path census is now mandatory; previously migrated nonempty files remain reconciled.

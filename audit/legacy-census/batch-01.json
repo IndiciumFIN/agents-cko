@@ -115,25 +115,25 @@
       "path": "WATCH-ISO-9001-ED6/00_identity.json",
       "source_size": 457,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/01_source_registry.json",
       "source_size": 89,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/02_version_snapshot.json",
       "source_size": 174,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/03_population.json",
       "source_size": 114,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/04_extraction.jsonl",
@@ -145,13 +145,13 @@
       "path": "WATCH-ISO-9001-ED6/05_applicability.json",
       "source_size": 109,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/06_crosswalks.csv",
       "source_size": 86,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/07_derived_cko_controls.jsonl",
@@ -163,13 +163,13 @@
       "path": "WATCH-ISO-9001-ED6/08_caat.json",
       "source_size": 86,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/09_ipe.json",
       "source_size": 85,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/10_test_plans.jsonl",
@@ -187,37 +187,37 @@
       "path": "WATCH-ISO-9001-ED6/12_exposure.json",
       "source_size": 164,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/13_progress.json",
       "source_size": 338,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/14_local_manifest.csv",
       "source_size": 27,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/evidence/README.md",
       "source_size": 55,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/README.md",
       "source_size": 126,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-9001-ED6/sources/README.md",
       "source_size": 92,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/00_identity.json",
