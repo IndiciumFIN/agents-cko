@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 99,
-  "pending": 20,
+  "migrated": 106,
+  "pending": 13,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -698,6 +698,55 @@
       "path": "canonical/AGCKO-EVD-002_GESTAO_EVIDENCIAS.md",
       "git_blob": "8103f3398b7a7b09a44e69e4bfee56730860b58a",
       "sha256": "e089627434d7bb895cd4ad09adabee02aebd60bd9a8a32882cb1876674ca4063",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-PRI-001_RIPD.md",
+      "git_blob": "e59c062c43cfdfbee865f4f54c74b648c4d5ec42",
+      "sha256": "03f4068618c32f1cccca55021c218b1b8b49ebb6b04606346075a0e52024e93c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RET-001_PLANO_DESATIVACAO.md",
+      "git_blob": "585cfcbc05906987e743a1fcd63a9db9e4023e1b",
+      "sha256": "6679780d95b2a4f550161d31f10b187d098ab2f76fd347b2fcc8d3f4cff99275",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RSK-003_MAPA_RISCOS_IA_EMERGENTES.md",
+      "git_blob": "4a4bdf268b0145ead6340b01a143f2ac495db51f",
+      "sha256": "20568a9a7ee843267b26e8f1ba4bdbb21a62e06c8471c7050931f24110d379dc",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RSK-004_MATRIZ_RISCOS_IA.md",
+      "git_blob": "f85d86445c209644d40416a5e73c912e56721623",
+      "sha256": "ddb1d843052dce845e6c1c0077c1f63d868c055c497d5187014fd1d9dc6ea7f3",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json",
+      "git_blob": "b22d5e8e3fdc6a0af1285e4ec59e94249bd2a221",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md",
+      "git_blob": "eabed6360568971707a78c7498c7cbab539639cb",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TST-STD-001_VALIDAR_CONTRATO_DOCUMENTAL.py",
+      "git_blob": "6703984739401779d9f9e9d8ce22bc0f8f643fe6",
+      "sha256": "dcc57c4e3f035ca80740bd704809718f4d039d501d91830cc44fdce7ac740aef",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
