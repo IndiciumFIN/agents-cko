@@ -62,13 +62,40 @@ def array_count(value):
         return None
     return sum(len(x) for x in value)
 
-def audit(scan_dir, commit, core_status, scan_status, get=query):
+def candidate_results(directory, commit, status):
+    config=json.loads((ROOT/"audit/container-remediation.json").read_text())
+    rows=[]
+    for key in KEYS:
+        item=config["images"][key]
+        ref=item["tag"]+"@"+item["digest"]
+        try:
+            run=os.environ["GITHUB_RUN_ID"]
+            attempt=os.environ["GITHUB_RUN_ATTEMPT"]
+            p=directory/f"remediation-{key}-{run}-{attempt}"/"remediation-result.json"
+            row=json.loads(p.read_text())
+            c=row["counts"]
+            expected="FAIL" if c["Critical"]+c["High"] else "PASS"
+            if (row["image_key"]!=key or row["image"]!=ref or row["commit"]!=commit
+                or row["run_id"]!=run or row["run_attempt"]!=attempt
+                or row["scanner_version"].lstrip("v")!="0.110.0"
+                or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
+                or row["result"]!=expected or row["promotion_authorized"] is not False
+                or row["disposition"]!=("REVIEW_CANDIDATE" if expected=="PASS" and row["smoke_status"]=="success" else "HOLD")):
+                raise ValueError("invalid candidate evidence")
+            rows.append(row)
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            rows.append({"image_key":key,"image":ref,"disposition":"HOLD","reason":"missing or invalid candidate evidence"})
+    return {"job_status":status,"rows":rows,"automatic_promotion":False}
+
+def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown"):
     prefix="repos/"+REPO
     repo=get(prefix)
     branch=get(prefix+"/branches/main")
     rules=array_count(get(prefix+"/rulesets?per_page=100",True))
     alerts=array_count(get(prefix+"/code-scanning/alerts?state=open&per_page=100",True))
     env=get(prefix+"/environments?per_page=100")
+    packages=array_count(get("users/IndiciumFIN/packages?package_type=container&per_page=100",True))
+    codespaces=get(prefix+"/codespaces?per_page=100")
     tags=array_count(get(prefix+"/tags?per_page=100",True))
     releases=array_count(get(prefix+"/releases?per_page=100",True))
     protected=branch.get("protected") if isinstance(branch,dict) else None
@@ -97,16 +124,20 @@ def audit(scan_dir, commit, core_status, scan_status, get=query):
       {"id":"P0-01","area":"CodeQL","status":"FAIL" if core_status=="failure" else "HOLD",
        "scan_and_package_status":core_status,"open_alerts":alerts,"remaining":"independent alert triage"},
       {"id":"P0-02","area":"Container vulnerabilities","status":scan_result,"images":scan,
+       "remediation":candidate_results(remediation_dir,commit,remediation_status) if remediation_dir is not None else None,
        "remaining":"review findings, freshness and residual vulnerabilities"},
       {"id":"P0-03","area":"Secret scanning","status":"HOLD","secret_scanning":setting("secret_scanning"),
        "push_protection":setting("secret_scanning_push_protection"),"remaining":"admin confirmation and private alert review"},
       {"id":"P0-04","area":"Main protection","status":"HOLD_ADMIN","protected":protected,"ruleset_count":rules,
        "remaining":"effective required checks, review and bypass policy"},
-      {"id":"P1-01","area":"Projects and Packages","status":"HOLD","remaining":"authorized owner-level project/registry inventory, cost and scope"},
+      {"id":"P1-01","area":"Projects and Packages","status":"HOLD",
+       "repository_projects_setting":repo.get("has_projects") if isinstance(repo,dict) else None,
+       "owner_container_package_count":packages,"remaining":"authorized owner-level project/registry inventory, cost and scope"},
       {"id":"P1-02","area":"CD and environments","status":"HOLD","environment_count":env.get("total_count") if isinstance(env,dict) else None,
        "remaining":"authorized environment protections and promotion rehearsal"},
       {"id":"P1-03","area":"Dev Container lifecycle","status":"HOLD","remaining":"base image validated; full feature and lifecycle runtime not tested"},
-      {"id":"P1-04","area":"Codespaces","status":"HOLD","remaining":"quota approval and actual hosted lifecycle"},
+      {"id":"P1-04","area":"Codespaces","status":"HOLD",
+       "visible_codespace_count":codespaces.get("total_count") if isinstance(codespaces,dict) else None,"remaining":"quota approval and actual hosted lifecycle"},
       {"id":"P2-01","area":"Tags and releases","status":"HOLD","tag_count":tags,"release_count":releases,
        "remaining":"authorized signed tag, release and permanent retention"},
     ]
@@ -122,6 +153,8 @@ def main():
     p.add_argument("--summarize",type=Path)
     p.add_argument("--image-key",choices=KEYS)
     p.add_argument("--scan-dir",type=Path,default=Path("closure-scans"))
+    p.add_argument("--remediation-dir",type=Path)
+    p.add_argument("--remediation-status",default="unknown")
     p.add_argument("--report",type=Path)
     p.add_argument("--commit",default=os.environ.get("GITHUB_SHA",""))
     p.add_argument("--core-status",default="unknown")
@@ -142,7 +175,8 @@ def main():
             p.error("--image-key required")
         result=summarize_scan(json.loads(a.summarize.read_text()),a.image_key,images()[a.image_key],a.commit)
     else:
-        result=audit(a.scan_dir,a.commit,a.core_status,a.scan_status)
+        result=audit(a.scan_dir,a.commit,a.core_status,a.scan_status,
+                     remediation_dir=a.remediation_dir,remediation_status=a.remediation_status)
     with target.open("x",encoding="utf-8") as f:
         json.dump(result,f,indent=2)
         f.write("\n")

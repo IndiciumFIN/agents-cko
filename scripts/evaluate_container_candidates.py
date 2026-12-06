@@ -30,11 +30,20 @@ def pinned(tag,digests):
     if len(ds)!=1:
         raise ValueError("ambiguous candidate digest")
     return tag+"@"+ds.pop()
-def resolve(key):
+def candidate_ref(key):
     tag=candidate(key)
-    run("docker","pull","--platform","linux/amd64",tag)
-    x=run("docker","image","inspect","--format","{{json .RepoDigests}}",tag,capture_output=True,text=True)
-    return pinned(tag,json.loads(x.stdout))
+    data=json.loads((ROOT/"audit/container-remediation.json").read_text())
+    digest=data["images"][key]["digest"]
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}",digest):
+        raise ValueError("invalid reviewed candidate digest")
+    return tag+"@"+digest
+def resolve(key):
+    ref=candidate_ref(key)
+    run("docker","pull","--platform","linux/amd64",ref)
+    x=run("docker","image","inspect","--format","{{json .RepoDigests}}",ref,capture_output=True,text=True)
+    if pinned(candidate(key),json.loads(x.stdout)) != ref:
+        raise ValueError("candidate digest mismatch")
+    return ref
 def smoke(key,ref):
     if key=="opa":
         run("docker","run","--rm","--network","none","-v",str(ROOT/"canonical")+":/work:ro",ref,
@@ -83,13 +92,17 @@ def main():
             f.write("ref="+ref+"\n")
         print("Resolved candidate: "+ref)
         return
-    if not a.ref or not re.fullmatch(re.escape(candidate(a.key))+r"@sha256:[0-9a-f]{64}",a.ref):
+    if a.ref != candidate_ref(a.key):
         p.error("candidate digest reference required")
     if a.mode=="smoke":
         smoke(a.key,a.ref)
         return
     row=summarize_scan(json.loads(a.scan.read_text()),a.key,a.ref,os.environ["GITHUB_SHA"])
+    if row["scanner_version"].lstrip("v") != "0.110.0":
+        raise ValueError("unexpected scanner version")
     row["smoke_status"]=a.smoke_status
+    row["run_id"]=os.environ["GITHUB_RUN_ID"]
+    row["run_attempt"]=os.environ["GITHUB_RUN_ATTEMPT"]
     row["disposition"]="REVIEW_CANDIDATE" if row["result"]=="PASS" and a.smoke_status=="success" else "HOLD"
     row["promotion_authorized"]=False
     row["scope"]="CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION"

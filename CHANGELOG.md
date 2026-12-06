@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.29 — 2026-12-06 (candidate)
+
+- rc.28 all core jobs passed; all candidate pulls resolved exact digests. Candidate scans failed before installation due to incorrect Grype release tag 0.110.0 (HTTP 404). Verified upstream tag v0.110.0. Fix both scanner inputs and freeze three observed candidate digests; no baseline replacement.
+- Single closure job now waits for remediation and reads run/attempt/commit-bound candidate summaries. Add read-only package/Codespace counts where accessible, preserve HOLD on administrative gaps; two regression methods. New CI pending. No publication, paid provisioning or promotion.
+
 ## v0.38.0-rc.28 — 2026-12-06 (candidate)
 
 - rc.27: all three baseline image scans completed; high/critical findings block engineering acceptance. Recorded observed counts from Grype 0.110.0 logs; no unique-CVE claim.

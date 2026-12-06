@@ -1,5 +1,5 @@
 import unittest
-from evaluate_container_candidates import candidate, pinned, KEYS
+from evaluate_container_candidates import candidate, candidate_ref, pinned, KEYS
 
 class CandidateTests(unittest.TestCase):
     def test_three_candidates(self):
@@ -13,5 +13,8 @@ class CandidateTests(unittest.TestCase):
     def test_ambiguous_digest(self):
         with self.assertRaises(ValueError):
             pinned("postgres:17",["postgres@sha256:"+"a"*64,"postgres@sha256:"+"b"*64])
+    def test_candidate_refs_locked(self):
+        for key in KEYS:
+            self.assertRegex(candidate_ref(key), r"@sha256:[a-f0-9]{64}$")
 if __name__=="__main__":
     unittest.main()

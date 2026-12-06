@@ -1,23 +1,33 @@
 {
   "schema_version": 1,
   "scope": "EVALUATION_ONLY_NO_PROMOTION",
-  "source_run": 47617409271,
+  "source_run": 47617825521,
   "images": {
     "postgres": {
       "tag": "postgres:17.12-alpine3.24",
       "scope": "PostgreSQL 17 DDL and synthetic constraint compatibility",
-      "source": "https://hub.docker.com/_/postgres"
+      "source": "https://hub.docker.com/_/postgres",
+      "digest": "sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "source_run": 47617825521,
+      "source_job": 145981886323
     },
     "opa": {
       "tag": "openpolicyagent/opa:1.23.0-static",
       "scope": "OPA Rego native tests",
-      "source": "https://github.com/open-policy-agent/opa/releases/tag/v1.23.0"
+      "source": "https://github.com/open-policy-agent/opa/releases/tag/v1.23.0",
+      "digest": "sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+      "source_run": 47617825521,
+      "source_job": 145981886346
     },
     "development": {
       "tag": "python:3.12.16-trixie",
       "scope": "Linux x86_64 Python bootstrap only; not full Dev Container",
-      "source": "https://hub.docker.com/_/python/tags?name=3.12"
+      "source": "https://hub.docker.com/_/python/tags?name=3.12",
+      "digest": "sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab",
+      "source_run": 47617825521,
+      "source_job": 145981886380
     }
   },
-  "auto_promotion": false
+  "auto_promotion": false,
+  "scanner_release": "v0.110.0"
 }

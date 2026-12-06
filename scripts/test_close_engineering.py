@@ -1,7 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from close_engineering import summarize_scan, array_count, audit, images
+from close_engineering import summarize_scan, array_count, audit, images, candidate_results
+from unittest.mock import patch
 
 class ClosureTests(unittest.TestCase):
     def test_scan_high_blocks(self):
@@ -25,6 +26,13 @@ class ClosureTests(unittest.TestCase):
     def test_images_pinned(self):
         self.assertEqual(len(images()),3)
         self.assertTrue(all("@sha256:" in v for v in images().values()))
+
+    def test_missing_candidate_reports_hold(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ",{"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1"}):
+            r=candidate_results(Path(d),"a"*40,"failure")
+        self.assertEqual(len(r["rows"]),3)
+        self.assertTrue(all(x["disposition"]=="HOLD" for x in r["rows"]))
+        self.assertFalse(r["automatic_promotion"])
 
 if __name__=="__main__":
     unittest.main()

@@ -195,13 +195,13 @@
     "state": "BASELINE_CONTAINER_FINDINGS_BLOCK_ACCEPTANCE",
     "fronts": 9,
     "scanner": "Anchore/Grype",
-    "scanner_version": "Grype 0.110.0 observed",
+    "scanner_version": "v0.110.0 release tag fixed for both matrices",
     "scope": "three pinned images and read-only closure assessment",
     "gate": "FAIL on high or critical findings, scanner or core failure; HOLD not approval",
     "validated_run": 47617409271
   },
   "remediation": {
-    "state": "CANDIDATES_PENDING_CI",
+    "state": "DIGESTS_RESOLVED_SCANNER_INSTALL_FAILED_RETRY_PENDING",
     "auto_promotion": false,
     "config": "audit/container-remediation.json",
     "baseline_scan": [
@@ -244,6 +244,13 @@
         },
         "result": "FAIL"
       }
-    ]
+    ],
+    "resolved_run": 47617825521,
+    "resolved_refs": {
+      "postgres": "postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "opa": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+      "development": "python:3.12.16-trixie@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab"
+    },
+    "scanner_release": "v0.110.0"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_LOGS_NOT_HOMOLOGATION",
+  "commit": "777f9983569ce8daea02a3847d2f3879af0f02c2",
+  "run_id": 47617825521,
+  "conclusion": "failure",
+  "core_jobs": "PASS",
+  "closure": "FAIL",
+  "candidate_resolution": {
+    "postgres": "postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "opa": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+    "development": "python:3.12.16-trixie@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab"
+  },
+  "candidate_scan": "NOT_EXECUTED_INSTALLER_404",
+  "scanner_release_verified": "https://github.com/anchore/grype/releases/tag/v0.110.0",
+  "formal_homologation": false
+}

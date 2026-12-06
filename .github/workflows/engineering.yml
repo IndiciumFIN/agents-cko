@@ -299,6 +299,7 @@ jobs:
           fail-build: false
           only-fixed: false
           cache-db: false
+          grype-version: 'v0.110.0'
       - name: Retain sanitized severity counts only
         env:
           IMAGE_KEY: ${{ matrix.image-key }}
@@ -315,7 +316,7 @@ jobs:
 
   engineering-closure:
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
-    needs: [candidate-package, container-vulnerabilities]
+    needs: [candidate-package, container-vulnerabilities, remediation-candidates]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -333,12 +334,20 @@ jobs:
           pattern: closure-scan-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: closure-scans
           merge-multiple: true
+      - name: Retrieve candidate remediation summaries
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: remediation-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: remediation-results
+          merge-multiple: false
       - name: Run all nine closure assessments
         env:
           GH_TOKEN: ${{ github.token }}
           CORE_STATUS: ${{ needs.candidate-package.result }}
           SCAN_STATUS: ${{ needs.container-vulnerabilities.result }}
-        run: python3 scripts/close_engineering.py --scan-dir closure-scans --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
+          REMEDIATION_STATUS: ${{ needs.remediation-candidates.result }}
+        run: python3 scripts/close_engineering.py --scan-dir closure-scans --remediation-dir remediation-results --remediation-status "$REMEDIATION_STATUS" --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
       - name: Retain closure report even when findings block acceptance
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -376,7 +385,7 @@ jobs:
           fail-build: false
           only-fixed: false
           cache-db: false
-          grype-version: '0.110.0'
+          grype-version: 'v0.110.0'
       - name: Execute compatibility smoke
         id: smoke
         continue-on-error: true

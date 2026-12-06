@@ -5,3 +5,7 @@ Em terminal com GitHub CLI autorizada, executar `gh workflow run engineering.yml
 ## Remediação de containers — rc.28
 
 A execução 47617409271 reprovou as três imagens de referência. A matriz remediation-candidates avalia três alternativas separadamente, resolve digest no pull e executa scan e testes de compatibilidade. Os resultados não substituem os controles das imagens atualmente fixadas. A alternativa Python é somente uma base candidata para bootstrap, não um Dev Container completo. Nenhuma troca automática ou autorização de produção; candidatos com findings ou falha de smoke ficam em HOLD. A versão Grype 0.110.0 é fixada para o experimento; a origem binária e o banco de vulnerabilidades não constituem cadeia de proveniência integral. Requer revisão de findings e reexecução de todos os gates antes de trocar referências.
+
+## Execução unificada — rc.29
+
+Corrigida a tag do instalador Grype para `v0.110.0`, confirmada no release upstream. As três alternativas usam exatamente os digests observados na rc.28, não tags mutáveis. O job de encerramento agora aguarda a matriz de remediação, incorpora os relatórios de candidatos vinculados ao commit/run/attempt e preserva os resultados baseline separadamente. O relatório também consulta contagens visíveis de packages e Codespaces, sem ativá-los. Ausência de permissão retorna null/HOLD. Não há promoção automática de candidatos nem criação de serviços. O comando permanece `gh workflow run engineering.yml -R IndiciumFIN/agents-cko --ref main`; o push desta rodada já dispara a execução.
