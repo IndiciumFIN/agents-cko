@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.11 — 2026-12-06 (candidate)
+
+- User-approved eight-front macrolot plan with GitHub engineering as transversal P0. Actual repository census at rc.10: one branch, no open PRs, no rulesets, main unprotected, no releases or Actions artifacts; detailed protection endpoint denied.
+- Added consolidated CI evidence and aggregate gate for three existing jobs, 30-day public-safe evidence artifact. Execution and artifact creation pending CI; no administrative settings changed.
+- Physical migration unchanged: 325/897. No production deployment, Drive deletion or formal homologation.
+
 ## v0.38.0-rc.10 — 2026-12-06 (candidate)
 
 - CI for rc.9 passed (47611223323). M06F-02 batch 03: 14 reviewed WATCH-ISO-31000-ED3 operational artifacts integrated; provider checksums captured directly. No normative source text published.

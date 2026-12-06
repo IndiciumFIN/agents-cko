@@ -62,3 +62,55 @@ jobs:
           persist-credentials: false
       - name: Execute candidate Rego tests in isolated container
         run: docker run --rm --network none -v "$PWD/canonical:/work:ro" openpolicyagent/opa:1.0.0 test -v /work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego /work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego
+
+  evidence:
+    if: ${{ always() }}
+    needs: [integrity, ddl-smoke, opa-native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Generate public-safe engineering evidence
+        env:
+          RESULT_INTEGRITY: ${{ needs.integrity.result }}
+          RESULT_DDL: ${{ needs.ddl-smoke.result }}
+          RESULT_OPA: ${{ needs.opa-native.result }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          statuses = {
+              "integrity": os.environ["RESULT_INTEGRITY"],
+              "ddl-smoke": os.environ["RESULT_DDL"],
+              "opa-native": os.environ["RESULT_OPA"],
+          }
+          report = {
+              "schema_version": 1,
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "commit": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "event": os.environ["GITHUB_EVENT_NAME"],
+              "jobs": statuses,
+              "all_required_jobs_passed": all(v == "success" for v in statuses.values()),
+              "scope": "CI_ONLY_NOT_FORMAL_HOMOLOGATION",
+          }
+          Path("engineering-evidence.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("## Agents-CKO engineering evidence\n\n")
+              out.write("| Job | Result |\n|---|---|\n")
+              for job, result in statuses.items():
+                  out.write(f"| {job} | {result} |\n")
+              out.write(f"\nCommit: `{report['commit']}`\n")
+          PY
+      - name: Retain CI evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: engineering-evidence.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Enforce aggregate engineering gate
+        run: |
+          python3 -c 'import json; raise SystemExit(0 if json.load(open("engineering-evidence.json"))["all_required_jobs_passed"] else 1)'

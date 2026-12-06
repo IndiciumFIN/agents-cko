@@ -11,3 +11,7 @@ Biblioteca e ambiente de engenharia independentes para projetos com agentes de I
 - Sem dependências operacionais do CE/CKO/NCOS ou WU-TRIB; sem deploy de produção.
 
 A migração e os testes operacionais ainda não estão concluídos. A criação de arquivos e a aprovação de testes estruturais não implicam conformidade normativa.
+
+## Plano de execução
+
+Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano diretor](docs/EXECUTION_MACROLOTS.md) e [diagnóstico de engenharia](audit/github-engineering-baseline.json).
