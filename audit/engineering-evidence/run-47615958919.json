@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_NOT_HOMOLOGATION",
+  "commit": "54b1fe767b01a4564688b418c3742e2effd6597d",
+  "run_id": 47615958919,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success",
+    "provenance": "success",
+    "candidate-package": "success"
+  },
+  "rollback_drill": "CI_PASS_SYNTHETIC_ONLY",
+  "formal_homologation": false
+}

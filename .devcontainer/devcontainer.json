@@ -4,7 +4,7 @@
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "python -m pip install jsonschema==4.23.0 && python scripts/verify_migration.py && python scripts/verify_cutover.py && python scripts/verify_legacy.py",
+  "postCreateCommand": "python scripts/bootstrap_dev.py",
   "customizations": {
     "vscode": {
       "extensions": [

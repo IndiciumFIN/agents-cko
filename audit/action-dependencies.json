@@ -140,7 +140,14 @@
     "artifact_id": 15973835294
   },
   "rollback_drill": {
-    "state": "LOCAL_SYNTHETIC_REVERT_PASS_VERSIONED_TESTS_PENDING_CI",
+    "state": "CI_SYNTHETIC_REVERT_AND_CONFLICT_ABORT_VALIDATED",
     "scope": "disposable synthetic clone without remote; no database or live project rollback"
+  },
+  "developer_bootstrap": {
+    "state": "BASE_IMAGE_SMOKE_PENDING_CI",
+    "platform": "CPython 3.12 Linux x86_64",
+    "lock": "requirements/ci-python312-linux-x86_64.txt",
+    "codespaces_provisioned": false,
+    "feature_runtime_verified": false
   }
 }

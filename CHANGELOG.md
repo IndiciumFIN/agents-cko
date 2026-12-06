@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.24 — 2026-12-06 (candidate)
+
+- rc.23 CI 47615958919 passed six jobs including rollback rehearsal tests.
+- GH-04/GH-05/GH-14: shared isolated hash-locked developer bootstrap, four regression tests, actual base-image Docker smoke configured in integrity job, and Dev Container lifecycle command updated. Base image tag remains mutable pending observed digest; feature and real Codespace lifecycle not tested. No paid provisioning, administrative changes, release or deployment. New CI pending.
+
 ## v0.38.0-rc.23 — 2026-12-06 (candidate)
 
 - rc.22 CI 47615670496 passed all six jobs. Retrieved candidate artifact 15973835294 and verified outer digest, both ZIP CRCs, inner SHA-256 and all four manifest hashes locally.

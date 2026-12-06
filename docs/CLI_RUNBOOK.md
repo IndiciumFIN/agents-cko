@@ -39,3 +39,7 @@ Substitua COMMIT_SHA pelo SHA completo da execução consultada; repita para mac
 ## Pacote candidato e rollback
 
 Consultar [runbook de release candidata](RELEASE_CANDIDATE.md). O job candidate-package cria somente artefato de CI; não publica release nem tag. Usar git revert revisado, nunca force-push, para corrigir a main.
+
+## Bootstrap de desenvolvimento — rc.24
+
+O Dev Container usa `python scripts/bootstrap_dev.py` no postCreateCommand. O bootstrap exige CPython 3.12 Linux x86_64, cria venv em diretório temporário exclusivo, instala o lock com hashes obrigatórios e executa os oito lotes estáticos, SBOM e OSV. O caminho do venv é impresso para ativação; não instala no Python global. O relatório bruto pip é removido. Limpar o diretório temporário após uso conforme necessidade. O CI roda a mesma rotina dentro da imagem-base em Docker com checkout somente leitura, sem montar credenciais ou socket Docker. A imagem ainda é referenciada por tag para capturar o digest real na execução. O teste não executa o mecanismo de lifecycle do Dev Containers, a feature CLI ou um Codespace real, nem os jobs PostgreSQL/OPA dentro do devcontainer. A CLI hospedada já foi validada para attestations. Não provisionar Codespaces sem aprovação de cota. A action devcontainers/ci v0.3 foi consultada e seu commit upstream não possui assinatura verificada; não incorporada ao workflow.
