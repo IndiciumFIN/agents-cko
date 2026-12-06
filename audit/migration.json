@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 7,
-  "pending": 112,
+  "migrated": 15,
+  "pending": 104,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -54,6 +54,62 @@
       "path": "canonical/AGCKO-DAT-019_REGISTRO_MUDANCAS_ESTRUTURAIS.json",
       "git_blob": "c14226d103fa7ca586de178815b9badb9d0a58f8",
       "sha256": "a149cfc38cccc1fdc62cf1085470b2667234f92e232148d01b96cf240caac532",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+      "git_blob": "bdc900a0936ac3fab6a0a2a4c870488ea78102fe",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-003_MODELO_CONCEITUAL.md",
+      "git_blob": "0c69d7e5bad74d9c0d8f27299c5f7d2c8c12f759",
+      "sha256": "5a22b205686f743981d9caafc32c20f12b5f2dd00d8047890195cb87180bc31b",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-004_MODELO_LOGICO.json",
+      "git_blob": "4dfed391bcbc9665ad9705d401629b466fb37467",
+      "sha256": "828f8cf476069b866c7672fabfc4f1340393b6eb2447a4e832be99e73193e0a7",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-006_CATALOGO_SCHEMAS_ENTIDADES.csv",
+      "git_blob": "0d4e7fd3ab7735706c3df84b8c6901d839e4ea8c",
+      "sha256": "35ff2aa4ef8f45a94dbb7db20aa1cf524c498106bb8a75b3cdba59a0905f430c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-007_DICIONARIO_DADOS.csv",
+      "git_blob": "3575f245713ce46444c20272561251beae3553b5",
+      "sha256": "4a63b9d84a918b4935ab868168de082f53b777d59a34ab06eb69e63c4087e057",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-008_DOMINIOS_VALORES.csv",
+      "git_blob": "728d8d81b2bf0923c518d356ac1acd6f2f3e4e6a",
+      "sha256": "a35850fd7b4f2e280305023855c69b5f2583c3fd07040d52e16d3e0784a36b9d",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-009_MATRIZ_CONSTRAINTS.csv",
+      "git_blob": "46bb6da6e7f4131576335de98c287bdcf6bfbdd3",
+      "sha256": "c553cf4a418b836d33381a1ed41c49ef642cb2d4eee978f9f236649a304865f2",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-010_MATRIZ_RELACIONAMENTOS.csv",
+      "git_blob": "fbd2f3a060729f9a3dbb6a0c6186635e202368fe",
+      "sha256": "a49bfd4e24e908f4ce22355406fb226f653bcf41a0540e2d4d51fef95e036c27",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
