@@ -25,6 +25,7 @@ CHECKS = {
         ("action_pins", [PY, "scripts/verify_action_pins.py"]),
         ("action_pin_tests", [PY, "scripts/test_action_pins.py"]),
         ("macrolot_runner_tests", [PY, "scripts/test_macrolots.py"]),
+        ("sbom_generator_tests", [PY, "scripts/test_python_sbom.py"]),
     ],
     "L01": [
         ("migration", [PY, "scripts/verify_migration.py"]),
@@ -157,7 +158,7 @@ def summarize(rows):
         return "HOLD"
     return "PASS" if "PASS" in statuses else "HOLD"
 
-def run(lots, static_only=False):
+def run(lots, static_only=False, sbom_args=None):
     if not lots or lots[0] != "L07" or list(lots) != select(False, lots):
         raise ValueError("macrolots must be unique and ordered with L07 first")
     results = []
@@ -166,6 +167,8 @@ def run(lots, static_only=False):
             checks = [{"check": "engineering_prerequisite", "status": "HOLD"}]
         else:
             checks = [execute(name, cmd) for name, cmd in CHECKS[lot]]
+            if lot == "L07" and sbom_args and summarize(checks) == "PASS":
+                checks.append(execute("python_sbom", [PY, "scripts/generate_python_sbom.py", *sbom_args]))
             if lot in {"L04", "L05"}:
                 if static_only:
                     checks.append({"check": "native_runtime", "status": "DELEGATED",
@@ -186,11 +189,17 @@ def main():
     mode.add_argument("--lots", nargs="+", choices=ORDER)
     parser.add_argument("--static-only", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--pip-report", type=Path)
+    parser.add_argument("--sbom", type=Path)
     args = parser.parse_args()
+    if bool(args.pip_report) != bool(args.sbom):
+        parser.error("--pip-report and --sbom must be supplied together")
     target = args.report.resolve()
     if target.exists() or target.is_relative_to(ROOT/"canonical") or target.is_relative_to(ROOT/"legacy"):
         parser.error("report must be a new file outside frozen source trees")
-    report = run(select(args.all, args.lots or []), args.static_only)
+    sbom_args = (["--pip-report", str(args.pip_report.resolve()), "--output", str(args.sbom.resolve())]
+                 if args.pip_report else None)
+    report = run(select(args.all, args.lots or []), args.static_only, sbom_args)
     with target.open("x", encoding="utf-8") as out:
         json.dump(report, out, ensure_ascii=False, indent=2)
         out.write("\n")

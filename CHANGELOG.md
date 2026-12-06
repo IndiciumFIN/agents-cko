@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.16 — 2026-12-06 (candidate)
+
+- rc.15 CI 47613887351 passed all four jobs. Recorded artifact metadata.
+- GH-09: capture actual PyPI wheel install report and generate a scoped CycloneDX 1.6 candidate with archive SHA-256 and installed version checks. Explicit incomplete scope; no raw installation report publication. Seven synthetic tests and integration into the single macrolot runner. Full CI pending; full SBOM validation, transitive lock, image digests, vulnerability review and attestations remain HOLD.
+- No new migration, administrative configuration change or formal homologation.
+
 ## v0.38.0-rc.15 — 2026-12-06 (candidate)
 
 - rc.14 CI failed only at the policy-incidence selection: 8 POL documents passed (63 rules, 503 targets), but AGCKO-OPA-002 is SPC, not POL. All 20 physical PostgreSQL cases, 24 documentary requirements, 268 document contract cases and 8 mutation cases passed. Aggregate gate correctly failed.

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_NOT_ATTESTATION",
+  "commit": "e4b799bc2ea7ac28f8027333ced38c6945d24479",
+  "run_id": 47613887351,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success"
+  },
+  "artifacts": [
+    {
+      "id": 15972417606,
+      "name": "engineering-evidence-47613887351-1",
+      "digest": "sha256:0a2f764b3d496d51c2f6ad0b7478db57a10731aef971885607586929b9ce4097",
+      "size_bytes": 422
+    },
+    {
+      "id": 15972073386,
+      "name": "macrolot-report-47613887351-1",
+      "digest": "sha256:0ce00109a4d6d1055a0887fdb6bb3bc37c95d12038a878774463a8262c3c81ac",
+      "size_bytes": 990
+    }
+  ],
+  "archive_contents": "NOT_DOWNLOADED"
+}
