@@ -7,12 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
+      - name: Check immutable action references
+        run: python scripts/verify_action_pins.py
+      - name: Test action pin inventory guard
+        run: python scripts/test_action_pins.py
       - run: python scripts/verify_migration.py
       - run: python scripts/verify_cutover.py
       - name: Verify legacy migration subset
@@ -43,7 +47,7 @@ jobs:
           --health-timeout 5s
           --health-retries 12
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Apply candidate DDL in disposable database
@@ -57,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Execute candidate Rego tests in isolated container
@@ -105,7 +109,7 @@ jobs:
               out.write(f"\nCommit: `{report['commit']}`\n")
           PY
       - name: Retain CI evidence
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: engineering-evidence.json

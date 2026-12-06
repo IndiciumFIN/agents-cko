@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.12 — 2026-12-06 (candidate)
+
+- rc.11 CI 47612750935: four jobs PASS, first evidence artifact confirmed with provider digest and expiry; sanitized metadata preserved in Git.
+- GH-09: pin three upstream actions to verified commit SHAs, record dependency inventory and enforce source-level action pin checks with eight synthetic regression tests. Image digests, Python transitive lock, SBOM and attestations remain pending. Full CI pending.
+- No new migration or administrative setting change; main protection remains an administrative blocker. No production deployment.
+
 ## v0.38.0-rc.11 — 2026-12-06 (candidate)
 
 - User-approved eight-front macrolot plan with GitHub engineering as transversal P0. Actual repository census at rc.10: one branch, no open PRs, no rulesets, main unprotected, no releases or Actions artifacts; detailed protection endpoint denied.

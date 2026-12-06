@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "GitHub Actions remote uses references, not a complete SBOM",
+  "observed_at": "2026-12-06",
+  "actions": [
+    {
+      "action": "actions/checkout",
+      "observed_tag": "v7",
+      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/checkout/commits/v7"
+    },
+    {
+      "action": "actions/setup-python",
+      "observed_tag": "v7",
+      "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/setup-python/commits/v7"
+    },
+    {
+      "action": "actions/upload-artifact",
+      "observed_tag": "v7",
+      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/upload-artifact/commits/v7"
+    }
+  ],
+  "other_dependencies": [
+    {
+      "name": "jsonschema",
+      "version": "4.23.0",
+      "state": "DIRECT_VERSION_PIN_ONLY_TRANSITIVE_LOCK_PENDING"
+    },
+    {
+      "name": "postgres",
+      "version": "17",
+      "state": "MUTABLE_IMAGE_TAG_DIGEST_PENDING"
+    },
+    {
+      "name": "openpolicyagent/opa",
+      "version": "1.0.0",
+      "state": "IMAGE_TAG_DIGEST_PENDING"
+    },
+    {
+      "name": "mcr.microsoft.com/devcontainers/python",
+      "version": "1-3.12-bookworm",
+      "state": "DEVCONTAINER_IMAGE_DIGEST_PENDING"
+    },
+    {
+      "name": "ghcr.io/devcontainers/features/github-cli",
+      "version": "1",
+      "state": "DEVCONTAINER_FEATURE_PIN_PENDING"
+    },
+    {
+      "name": "ubuntu-latest",
+      "state": "HOSTED_RUNNER_ROLLING_IMAGE"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_NOT_ATTESTATION",
+  "commit": "0d2e74f902935b7f78562025f7ee3601401db824",
+  "run_id": 47612750935,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success"
+  },
+  "artifact": {
+    "id": 15971639184,
+    "name": "engineering-evidence-47612750935-1",
+    "digest": "sha256:6e9250db39266a4f4cdb382a1c1959918f06ba222a629c3ff7444775a0f9b896",
+    "size_bytes": 423,
+    "expires_at": "2027-01-05T05:22:43Z",
+    "archive_contents": "NOT_DOWNLOADED_IN_THIS_ROUND"
+  },
+  "source": "GitHub workflow jobs and artifacts API; archive digest is provider metadata; not a signature or formal homologation."
+}
