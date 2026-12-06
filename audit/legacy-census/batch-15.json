@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "scope": "M06F batch 15, source metadata only",
+  "state": "METADATA_OBSERVED_NOT_CONTENT_VERIFIED",
+  "records": [
+    {
+      "path": "FRAME-COBIT/00_identity.json",
+      "source_size": 398,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/01_source_registry.json",
+      "source_size": 74,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/02_version_snapshot.json",
+      "source_size": 115,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/03_population.json",
+      "source_size": 107,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COBIT/05_applicability.json",
+      "source_size": 102,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COBIT/08_caat.json",
+      "source_size": 79,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/09_ipe.json",
+      "source_size": 78,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COBIT/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COBIT/12_exposure.json",
+      "source_size": 157,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/13_progress.json",
+      "source_size": 331,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/README.md",
+      "source_size": 84,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COBIT/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    }
+  ]
+}
