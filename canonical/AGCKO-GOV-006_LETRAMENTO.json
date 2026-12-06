@@ -1,0 +1,639 @@
+{
+  "artifact_id": "AGCKO-GOV-006",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Plano de competências e letramento em IA",
+  "document_profile": "PLN",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "RH / Governança de IA",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approver_role_candidate": "Direção",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; fontes reportadas como referência temática; PROP/E5.",
+  "source_rows": [
+    {
+      "source_artifact_id": "ORG-07",
+      "artifact": "Competência e letramento em IA",
+      "purpose_minimum_content": "perfis, competências, treinamento por risco, evidências",
+      "responsible_approver_proposed": "HR/AI governance → direção",
+      "phase_review": "Admissão/anual",
+      "expected_evidence": "trilhas, presença, avaliações",
+      "source_reference": "ISO 42001; COSO princípio 4; EU AI Act AI literacy quando aplicável",
+      "source_class": "NORM/LEGAL",
+      "applicability_dependencies": "Papel/jurisdição dependente",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.1.0",
+      "sha256": "a9b1020afa2b670994bb130be882e4e1209db4194defb6ed45e54055ebaf03b0"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-002",
+      "version": "0.5.0",
+      "sha256": "e0308608d00accb8d19b15f840aa69901293872d61d0417bfd7042436a84e084"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-003",
+      "version": "0.3.0",
+      "sha256": "7dccb09d5b57c0867c512a614743e6472a1891122f94172561df4abcc9ed63aa"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-GOV-002",
+    "AGCKO-GOV-003"
+  ],
+  "identity_rule": {
+    "grain": "Cada trilha tem versão, papel e classe de risco; registros de participação são evidências por pessoa, não autorizações.",
+    "candidate_unique_key": [
+      "training_plan_id",
+      "plan_version",
+      "role_ref",
+      "risk_profile"
+    ],
+    "uniqueness_scope": "within authorized repository; database constraint not implemented"
+  },
+  "instructions": [
+    "Instanciar somente com contexto e titular designado; não reutilizar os valores sintéticos.",
+    "Referências devem resolver identidade e versão; aplicar classificação, retenção, direitos e escopo antes do uso.",
+    "Campos adicionais e alterações exigem revisão versionada; exceções justificadas e independentes.",
+    "Para cada requisito aplicável anexar evidência, teste e decisão; não inferir conformidade normativa ou autorização."
+  ],
+  "profile_content": {
+    "work_packages": [
+      {
+        "id": "TRN-01",
+        "activity": "Trilha contempla competências por papel e risco",
+        "owner_role": "RH / Governança de IA",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-002",
+          "AGCKO-GOV-003"
+        ],
+        "acceptance": "HOLD designação"
+      },
+      {
+        "id": "TRN-02",
+        "activity": "Aceite baseado em avaliação",
+        "owner_role": "RH / Governança de IA",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-002",
+          "AGCKO-GOV-003"
+        ],
+        "acceptance": "HOLD competência"
+      },
+      {
+        "id": "TRN-03",
+        "activity": "Mudança material exige revisão",
+        "owner_role": "RH / Governança de IA",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-002",
+          "AGCKO-GOV-003"
+        ],
+        "acceptance": "HOLD operação"
+      },
+      {
+        "id": "TRN-04",
+        "activity": "Treinamento não concede permissão",
+        "owner_role": "RH / Governança de IA",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-002",
+          "AGCKO-GOV-003"
+        ],
+        "acceptance": "Negar acesso"
+      }
+    ],
+    "dependencies": [
+      "AGCKO-TPL-STD-001",
+      "AGCKO-TPL-CON-001",
+      "AGCKO-CMP-001",
+      "AGCKO-CMP-002",
+      "AGCKO-GOV-001",
+      "AGCKO-DAT-001",
+      "AGCKO-GOV-002",
+      "AGCKO-GOV-003"
+    ],
+    "milestones": [
+      "contexto definido",
+      "design revisado",
+      "validação independente",
+      "decisão humana"
+    ],
+    "resources": "PENDING_PROJECT_RESOURCES",
+    "acceptance": "todos critérios aplicáveis comprovados; HOLD até avaliação independente"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-GOV-006.training_plan_id",
+      "name": "training_plan_id",
+      "definition": "Identidade da trilha",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.plan_version",
+      "name": "plan_version",
+      "definition": "Versão da trilha",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.role_ref",
+      "name": "role_ref",
+      "definition": "Papel destinatário",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.risk_profile",
+      "name": "risk_profile",
+      "definition": "Classe de risco contextual",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.competency_requirements",
+      "name": "competency_requirements",
+      "definition": "Competências técnicas, éticas e de segurança",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.learning_modules",
+      "name": "learning_modules",
+      "definition": "Módulos, objetivos e materiais autorizados",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.assessment_method",
+      "name": "assessment_method",
+      "definition": "Forma de avaliação prática e teórica",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.acceptance_threshold",
+      "name": "acceptance_threshold",
+      "definition": "Limiar aprovado, não presumido",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.review_trigger",
+      "name": "review_trigger",
+      "definition": "Admissão, revisão anual ou mudança material",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.resources",
+      "name": "resources",
+      "definition": "Instrutores, materiais e capacidade",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.evidence_refs",
+      "name": "evidence_refs",
+      "definition": "Participação, avaliação, ciência e reciclagem",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.owner_role",
+      "name": "owner_role",
+      "definition": "Responsável pela execução",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-GOV-006.remediation",
+      "name": "remediation",
+      "definition": "Reforço e reavaliação de lacunas",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "ORG-07"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Plano de competências e letramento em IA — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "training_plan_id": {
+        "type": "string",
+        "description": "Identidade da trilha",
+        "minLength": 1
+      },
+      "plan_version": {
+        "type": "string",
+        "description": "Versão da trilha",
+        "minLength": 1
+      },
+      "role_ref": {
+        "type": "string",
+        "description": "Papel destinatário",
+        "minLength": 1
+      },
+      "risk_profile": {
+        "type": "string",
+        "description": "Classe de risco contextual",
+        "minLength": 1
+      },
+      "competency_requirements": {
+        "type": "array",
+        "description": "Competências técnicas, éticas e de segurança",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "learning_modules": {
+        "type": "array",
+        "description": "Módulos, objetivos e materiais autorizados",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "assessment_method": {
+        "type": "string",
+        "description": "Forma de avaliação prática e teórica",
+        "minLength": 1
+      },
+      "acceptance_threshold": {
+        "type": "string",
+        "description": "Limiar aprovado, não presumido",
+        "minLength": 1
+      },
+      "review_trigger": {
+        "type": "string",
+        "description": "Admissão, revisão anual ou mudança material",
+        "minLength": 1
+      },
+      "resources": {
+        "type": "array",
+        "description": "Instrutores, materiais e capacidade",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "evidence_refs": {
+        "type": "array",
+        "description": "Participação, avaliação, ciência e reciclagem",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "owner_role": {
+        "type": "string",
+        "description": "Responsável pela execução",
+        "minLength": 1
+      },
+      "remediation": {
+        "type": "string",
+        "description": "Reforço e reavaliação de lacunas",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "training_plan_id",
+      "plan_version",
+      "role_ref",
+      "risk_profile",
+      "competency_requirements",
+      "learning_modules",
+      "assessment_method",
+      "acceptance_threshold",
+      "review_trigger",
+      "resources",
+      "evidence_refs",
+      "owner_role",
+      "remediation"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "training_plan_id": "SYN-TRAINING_PLAN_ID-01",
+      "plan_version": "0.1.0",
+      "role_ref": "SYN-ROLE_REF-01",
+      "risk_profile": "SYN-RISK_PROFILE-01",
+      "competency_requirements": [
+        "SYN-COMPETENCY_REQUIREMENTS-01"
+      ],
+      "learning_modules": [
+        "SYN-LEARNING_MODULES-01"
+      ],
+      "assessment_method": "SYN-ASSESSMENT_METHOD-01",
+      "acceptance_threshold": "SYN-ACCEPTANCE_THRESHOLD-01",
+      "review_trigger": "SYN-REVIEW_TRIGGER-01",
+      "resources": [
+        "SYN-RESOURCES-01"
+      ],
+      "evidence_refs": [
+        "SYN-EVIDENCE_REFS-01"
+      ],
+      "owner_role": "SYN-OWNER_ROLE-01",
+      "remediation": "SYN-REMEDIATION-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-TRN-01",
+      "criterion": "Trilha contempla competências por papel e risco",
+      "negative_fixture": "Papel crítico sem módulo de segurança",
+      "expected_negative": "HOLD designação",
+      "positive_fixture": "Instância contextual que satisfaz: Trilha contempla competências por papel e risco",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-TRN-02",
+      "criterion": "Aceite baseado em avaliação",
+      "negative_fixture": "Somente presença sem avaliação exigida",
+      "expected_negative": "HOLD competência",
+      "positive_fixture": "Instância contextual que satisfaz: Aceite baseado em avaliação",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-TRN-03",
+      "criterion": "Mudança material exige revisão",
+      "negative_fixture": "Nova ferramenta crítica sem revisão da trilha",
+      "expected_negative": "HOLD operação",
+      "positive_fixture": "Instância contextual que satisfaz: Mudança material exige revisão",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-TRN-04",
+      "criterion": "Treinamento não concede permissão",
+      "negative_fixture": "Tentativa de acessar com certificado apenas",
+      "expected_negative": "Negar acesso",
+      "positive_fixture": "Instância contextual que satisfaz: Treinamento não concede permissão",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 28,
+    "schema_shape_total": 28,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema local: synthetic valid, missing/null each field, unexpected property. Not complete TPL-CON-001 instance validation."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; field-specific normative mapping HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; specific mapping HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; specialization HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; no permission",
+    "tests": "semantic_test_plan and shape tests",
+    "opinion": "DAT-020; specialized homologation HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "No formal normative claim, no decision of applicability, no real instance, no database/OPA implementation.",
+    "Template shape tests do not establish business correctness, rights or full profile conformance."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata em lote",
+      "approval": "PENDING"
+    }
+  ]
+}
