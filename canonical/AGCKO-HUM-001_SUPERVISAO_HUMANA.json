@@ -1,0 +1,803 @@
+{
+  "artifact_id": "AGCKO-HUM-001",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Plano de supervisão e intervenção humana",
+  "document_profile": "PLN",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Governança / Operações",
+  "approver_role_candidate": "Autoridade de risco",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-12",
+      "artifact": "Plano de supervisão e intervenção humana",
+      "purpose_minimum_content": "pontos de aprovação, override, timeout, contestação, competência do supervisor, anti-automation-bias",
+      "responsible_approver_proposed": "Product/Risk → business owner",
+      "phase_review": "pré-go-live; testes periódicos",
+      "expected_evidence": "procedimentos, registros HITL",
+      "source_reference": "ISO 42005; COSO AI; EU AI Act para casos abrangidos",
+      "source_class": "NORM/FRAME/LEGAL",
+      "applicability_dependencies": "Não presumir que “HITL” seja sempre exigido pela LGPD",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.2.0",
+      "sha256": "b48e4d8648a2c5750958ccce699e81205a7b30f09b99c5a500c73351267a10b3"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-005",
+      "version": "0.1.0",
+      "sha256": "07a5fc861c5679a0167b862f2ed4e955a9efd3b5f1a39d88fcdfc639a062b1e0"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-003",
+      "version": "0.4.0",
+      "sha256": "aaa5425444faa0f3565860cd23d93e390cc287042233cf7be61e263c95b0ffa5"
+    },
+    {
+      "artifact_id": "AGCKO-RSK-001",
+      "version": "0.1.0",
+      "sha256": "fa7790ac65db1207e935fe87271c8fdfb811684d7c63aa434b235eb90462acbe"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-GOV-005",
+    "AGCKO-AGT-003",
+    "AGCKO-RSK-001"
+  ],
+  "identity_rule": {
+    "grain": "Uma matriz de supervisão por tipo de ação, risco, sistema e versão; aprovação sempre específica.",
+    "candidate_unique_key": [
+      "supervision_id",
+      "plan_version",
+      "scope_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "work_packages": [
+      {
+        "id": "HUM-01",
+        "activity": "Aprovação requerida específica, válida e revalidada",
+        "owner_role": "Governança / Operações",
+        "acceptance": "Negar ação",
+        "dependencies": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-005",
+          "AGCKO-AGT-003",
+          "AGCKO-RSK-001"
+        ]
+      },
+      {
+        "id": "HUM-02",
+        "activity": "Supervisor competente e independente quando exigido",
+        "owner_role": "Governança / Operações",
+        "acceptance": "HOLD aprovação",
+        "dependencies": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-005",
+          "AGCKO-AGT-003",
+          "AGCKO-RSK-001"
+        ]
+      },
+      {
+        "id": "HUM-03",
+        "activity": "Timeout ou indisponibilidade aciona fallback seguro",
+        "owner_role": "Governança / Operações",
+        "acceptance": "Negar ação",
+        "dependencies": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-005",
+          "AGCKO-AGT-003",
+          "AGCKO-RSK-001"
+        ]
+      },
+      {
+        "id": "HUM-04",
+        "activity": "Permitir contestação e revisão efetiva, não mero aceite automático",
+        "owner_role": "Governança / Operações",
+        "acceptance": "HOLD decisão",
+        "dependencies": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-005",
+          "AGCKO-AGT-003",
+          "AGCKO-RSK-001"
+        ]
+      }
+    ],
+    "dependencies": [
+      "AGCKO-TPL-STD-001",
+      "AGCKO-TPL-CON-001",
+      "AGCKO-CMP-001",
+      "AGCKO-CMP-002",
+      "AGCKO-GOV-001",
+      "AGCKO-DAT-001",
+      "AGCKO-GOV-005",
+      "AGCKO-AGT-003",
+      "AGCKO-RSK-001"
+    ],
+    "milestones": [
+      "escopo",
+      "revisão independente",
+      "evidências",
+      "decisão"
+    ],
+    "resources": "PENDING_CONTEXT",
+    "acceptance": "Todos os critérios aplicáveis verificados e aceitos independentemente"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-HUM-001.supervision_id",
+      "name": "supervision_id",
+      "definition": "Identidade do plano",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do plano",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.plan_version",
+      "name": "plan_version",
+      "definition": "Versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.scope_ref",
+      "name": "scope_ref",
+      "definition": "Sistema, agente, ação e ambiente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Sistema, agente, ação e ambiente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.risk_profile_ref",
+      "name": "risk_profile_ref",
+      "definition": "Classificação de risco aplicável",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Classificação de risco aplicável",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.approval_points",
+      "name": "approval_points",
+      "definition": "Pontos de intervenção e decisão",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Pontos de intervenção e decisão",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.supervisor_role",
+      "name": "supervisor_role",
+      "definition": "Papel humano competente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Papel humano competente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.competency_ref",
+      "name": "competency_ref",
+      "definition": "Competências e treinamento demonstráveis",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Competências e treinamento demonstráveis",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.sod_ref",
+      "name": "sod_ref",
+      "definition": "Regra de independência e segregação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Regra de independência e segregação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.action_binding_ref",
+      "name": "action_binding_ref",
+      "definition": "Vínculo de aprovação a digest, tenant e ação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Vínculo de aprovação a digest, tenant e ação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.timeout_seconds",
+      "name": "timeout_seconds",
+      "definition": "Prazo de espera definido e positivo",
+      "type": "integer",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "integer",
+        "description": "Prazo de espera definido e positivo",
+        "minimum": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.expiry_rule_ref",
+      "name": "expiry_rule_ref",
+      "definition": "Regra de expiração e revalidação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Regra de expiração e revalidação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.intervention_ref",
+      "name": "intervention_ref",
+      "definition": "Override, suspensão e limites de autoridade",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Override, suspensão e limites de autoridade",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.contest_channel_ref",
+      "name": "contest_channel_ref",
+      "definition": "Contestação e revisão por humano",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Contestação e revisão por humano",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.bias_mitigation_ref",
+      "name": "bias_mitigation_ref",
+      "definition": "Verificação independente e prevenção de automation bias",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Verificação independente e prevenção de automation bias",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.fallback_ref",
+      "name": "fallback_ref",
+      "definition": "Resposta segura à indisponibilidade",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Resposta segura à indisponibilidade",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-001.review_evidence_refs",
+      "name": "review_evidence_refs",
+      "definition": "Evidências de supervisão e testes",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-12"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Evidências de supervisão e testes",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Plano de supervisão e intervenção humana — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "supervision_id": {
+        "type": "string",
+        "description": "Identidade do plano",
+        "minLength": 1
+      },
+      "plan_version": {
+        "type": "string",
+        "description": "Versão",
+        "minLength": 1
+      },
+      "scope_ref": {
+        "type": "string",
+        "description": "Sistema, agente, ação e ambiente",
+        "minLength": 1
+      },
+      "risk_profile_ref": {
+        "type": "string",
+        "description": "Classificação de risco aplicável",
+        "minLength": 1
+      },
+      "approval_points": {
+        "type": "array",
+        "description": "Pontos de intervenção e decisão",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "supervisor_role": {
+        "type": "string",
+        "description": "Papel humano competente",
+        "minLength": 1
+      },
+      "competency_ref": {
+        "type": "string",
+        "description": "Competências e treinamento demonstráveis",
+        "minLength": 1
+      },
+      "sod_ref": {
+        "type": "string",
+        "description": "Regra de independência e segregação",
+        "minLength": 1
+      },
+      "action_binding_ref": {
+        "type": "string",
+        "description": "Vínculo de aprovação a digest, tenant e ação",
+        "minLength": 1
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "description": "Prazo de espera definido e positivo",
+        "minimum": 1
+      },
+      "expiry_rule_ref": {
+        "type": "string",
+        "description": "Regra de expiração e revalidação",
+        "minLength": 1
+      },
+      "intervention_ref": {
+        "type": "string",
+        "description": "Override, suspensão e limites de autoridade",
+        "minLength": 1
+      },
+      "contest_channel_ref": {
+        "type": "string",
+        "description": "Contestação e revisão por humano",
+        "minLength": 1
+      },
+      "bias_mitigation_ref": {
+        "type": "string",
+        "description": "Verificação independente e prevenção de automation bias",
+        "minLength": 1
+      },
+      "fallback_ref": {
+        "type": "string",
+        "description": "Resposta segura à indisponibilidade",
+        "minLength": 1
+      },
+      "review_evidence_refs": {
+        "type": "array",
+        "description": "Evidências de supervisão e testes",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "supervision_id",
+      "plan_version",
+      "scope_ref",
+      "risk_profile_ref",
+      "approval_points",
+      "supervisor_role",
+      "competency_ref",
+      "sod_ref",
+      "action_binding_ref",
+      "timeout_seconds",
+      "expiry_rule_ref",
+      "intervention_ref",
+      "contest_channel_ref",
+      "bias_mitigation_ref",
+      "fallback_ref",
+      "review_evidence_refs"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "supervision_id": "SYN-SUPERVISION_ID-01",
+      "plan_version": "0.1.0",
+      "scope_ref": "SYN-SCOPE_REF-01",
+      "risk_profile_ref": "SYN-RISK_PROFILE_REF-01",
+      "approval_points": [
+        "SYN-APPROVAL_POINTS-01"
+      ],
+      "supervisor_role": "SYN-SUPERVISOR_ROLE-01",
+      "competency_ref": "SYN-COMPETENCY_REF-01",
+      "sod_ref": "SYN-SOD_REF-01",
+      "action_binding_ref": "SYN-ACTION_BINDING_REF-01",
+      "timeout_seconds": 60,
+      "expiry_rule_ref": "SYN-EXPIRY_RULE_REF-01",
+      "intervention_ref": "SYN-INTERVENTION_REF-01",
+      "contest_channel_ref": "SYN-CONTEST_CHANNEL_REF-01",
+      "bias_mitigation_ref": "SYN-BIAS_MITIGATION_REF-01",
+      "fallback_ref": "SYN-FALLBACK_REF-01",
+      "review_evidence_refs": [
+        "SYN-REVIEW_EVIDENCE_REFS-01"
+      ]
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-HUM-01",
+      "criterion": "Aprovação requerida específica, válida e revalidada",
+      "field_refs": [
+        "AGCKO-HUM-001.approval_points",
+        "AGCKO-HUM-001.action_binding_ref",
+        "AGCKO-HUM-001.expiry_rule_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Aprovação requerida específica, válida e revalidada",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Digest divergente ou aprovação vencida",
+      "expected_negative": "Negar ação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-HUM-02",
+      "criterion": "Supervisor competente e independente quando exigido",
+      "field_refs": [
+        "AGCKO-HUM-001.supervisor_role",
+        "AGCKO-HUM-001.competency_ref",
+        "AGCKO-HUM-001.sod_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Supervisor competente e independente quando exigido",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Mesmo executor aprova ato crítico próprio",
+      "expected_negative": "HOLD aprovação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-HUM-03",
+      "criterion": "Timeout ou indisponibilidade aciona fallback seguro",
+      "field_refs": [
+        "AGCKO-HUM-001.timeout_seconds",
+        "AGCKO-HUM-001.fallback_ref",
+        "AGCKO-HUM-001.intervention_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Timeout ou indisponibilidade aciona fallback seguro",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Timeout sem resposta humana",
+      "expected_negative": "Negar ação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-HUM-04",
+      "criterion": "Permitir contestação e revisão efetiva, não mero aceite automático",
+      "field_refs": [
+        "AGCKO-HUM-001.contest_channel_ref",
+        "AGCKO-HUM-001.bias_mitigation_ref",
+        "AGCKO-HUM-001.review_evidence_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Permitir contestação e revisão efetiva, não mero aceite automático",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Supervisor sem informação independente",
+      "expected_negative": "HOLD decisão",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 50,
+    "schema_shape_total": 50,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

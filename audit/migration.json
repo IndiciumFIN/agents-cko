@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 52,
-  "pending": 67,
+  "migrated": 59,
+  "pending": 60,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -369,6 +369,55 @@
       "path": "canonical/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
       "git_blob": "524648eda32244da50c7b91728653b0438498fe6",
       "sha256": "d8ad372076ed0a25355a77903c07833587bfbe893f2e7c10c0237252b4932972",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-HUM-001_SUPERVISAO_HUMANA.json",
+      "git_blob": "b5af151473584f0682914a5c8ffa749aeb9176d7",
+      "sha256": "4f82c58ab2fa6bf25891ecf0ba178e3348fa333e9cfa05840804ffa9999d56fe",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-IAM-001_ARQUITETURA_IDENTIDADE.json",
+      "git_blob": "36675b21b451b2a19fa3a2c9553ef28159213af4",
+      "sha256": "177e1f0f880511e7576beca746717c8b8bde6b2e87594a0f55302ae05f0fd544",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-IMP-001_AVALIACAO_IMPACTO.json",
+      "git_blob": "fe6c9f4fc7099e30dff87f91719b54ef418b1dad",
+      "sha256": "ff6ef2283526e7e19cb8524d12be9085b96c01096c67db6ff6e8961244973bc5",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-MAS-001_TOPOLOGIA_MULTIAGENTE.json",
+      "git_blob": "3845919d448a9b06d903d93057d6a248668f0955",
+      "sha256": "cd112a94dab07a8ead5dd2b4577beeadb03aa42dce0648cea95b4be30b1dbd1c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-MAS-002_CONTRATO_A2A.json",
+      "git_blob": "713b53a8cd5910696abdf558b5579734993072e0",
+      "sha256": "953af55fd0f45fbf1a5885e48148f681e56691a3db683e9ba865b12077e2441d",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json",
+      "git_blob": "139658e593f4872904071b4469b27f842b2f8ddb",
+      "sha256": "91de288c9300c617a935aeb921547aa91861b536f792871d91b5159bdcd07078",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TOL-002_PERFIL_MCP.json",
+      "git_blob": "9b28564d313c6c6756aab72a13e991a2f6f8333b",
+      "sha256": "b94109b28a6af5cfd047b8ab3b46121006bbb0f934248a01cce2b6fa473ab80f",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }

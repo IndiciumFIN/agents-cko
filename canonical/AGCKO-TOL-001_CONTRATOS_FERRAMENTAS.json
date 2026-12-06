@@ -1,0 +1,783 @@
+{
+  "artifact_id": "AGCKO-TOL-001",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Registro e contratos de ferramentas",
+  "document_profile": "CON",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Engenharia de ferramentas / Segurança",
+  "approver_role_candidate": "Design authority",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-13",
+      "artifact": "Registro e contratos de ferramentas",
+      "purpose_minimum_content": "nome, finalidade, schemas, side effects, dados acessados, escopos, timeout, idempotência, compensação, owner",
+      "responsible_approver_proposed": "Platform/Sec → architect",
+      "phase_review": "onboarding/change",
+      "expected_evidence": "tool registry/API schema",
+      "source_reference": "OWASP ASI02/05; MCP tools quando adotado",
+      "source_class": "TECH/PROP",
+      "applicability_dependencies": "Todo agente com tools",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.2.0",
+      "sha256": "b48e4d8648a2c5750958ccce699e81205a7b30f09b99c5a500c73351267a10b3"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-001",
+      "version": "0.1.0",
+      "sha256": "f136c1288af770232bef9538ef2c2daab7fab44b8e5bda8d4b0906506c96271a"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-003",
+      "version": "0.4.0",
+      "sha256": "aaa5425444faa0f3565860cd23d93e390cc287042233cf7be61e263c95b0ffa5"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-012",
+      "version": "0.2.0",
+      "sha256": "cd7e7f5a9ea5fffbbfae6b99323190da397851adfceffe6122887207d4c0f80b"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-AGT-001",
+    "AGCKO-AGT-003",
+    "AGCKO-DAT-012"
+  ],
+  "identity_rule": {
+    "grain": "Um contrato por ferramenta e versão; segredo não integra manifesto ou exemplo.",
+    "candidate_unique_key": [
+      "contract_id",
+      "contract_version",
+      "tool_id"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "contract_id": "AGCKO-TOL-001",
+    "contract_version": "0.1.0",
+    "schema_ref": "#/instance_schema",
+    "compatibility": "Validação por versão adotada; mudança incompatível exige nova versão e revisão",
+    "validation_rules": [
+      "T-TOL-01",
+      "T-TOL-02",
+      "T-TOL-03",
+      "T-TOL-04"
+    ]
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-TOL-001.contract_id",
+      "name": "contract_id",
+      "definition": "Identidade do contrato",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do contrato",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.contract_version",
+      "name": "contract_version",
+      "definition": "Versão de contrato",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão de contrato",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.tool_id",
+      "name": "tool_id",
+      "definition": "Identidade estável da ferramenta",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade estável da ferramenta",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.tool_version",
+      "name": "tool_version",
+      "definition": "Versão executável",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão executável",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.purpose",
+      "name": "purpose",
+      "definition": "Finalidade da chamada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Finalidade da chamada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.input_schema_ref",
+      "name": "input_schema_ref",
+      "definition": "Schema de entrada versionado",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Schema de entrada versionado",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.output_schema_ref",
+      "name": "output_schema_ref",
+      "definition": "Schema de saída versionado",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Schema de saída versionado",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.side_effect_class",
+      "name": "side_effect_class",
+      "definition": "Classe de efeito e reversibilidade",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Classe de efeito e reversibilidade",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.resource_scopes",
+      "name": "resource_scopes",
+      "definition": "Recursos e operações autorizáveis",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Recursos e operações autorizáveis",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.data_classification_ref",
+      "name": "data_classification_ref",
+      "definition": "Dados acessados e classificação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Dados acessados e classificação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.authentication_ref",
+      "name": "authentication_ref",
+      "definition": "Identidade e credencial por referência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade e credencial por referência",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.timeout_seconds",
+      "name": "timeout_seconds",
+      "definition": "Limite de execução positivo",
+      "type": "integer",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "integer",
+        "description": "Limite de execução positivo",
+        "minimum": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.idempotency_ref",
+      "name": "idempotency_ref",
+      "definition": "Chave e semântica de idempotência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Chave e semântica de idempotência",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.compensation_ref",
+      "name": "compensation_ref",
+      "definition": "Compensação ou proibição se irreversível",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Compensação ou proibição se irreversível",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.approval_policy_ref",
+      "name": "approval_policy_ref",
+      "definition": "Política de decisão antes de efeitos",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Política de decisão antes de efeitos",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.owner_ref",
+      "name": "owner_ref",
+      "definition": "Responsável humano",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Responsável humano",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.compatibility_ref",
+      "name": "compatibility_ref",
+      "definition": "Compatibilidade de versões",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Compatibilidade de versões",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-001.validation_refs",
+      "name": "validation_refs",
+      "definition": "Testes de contrato e efeitos",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-13"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Testes de contrato e efeitos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Registro e contratos de ferramentas — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "contract_id": {
+        "type": "string",
+        "description": "Identidade do contrato",
+        "minLength": 1
+      },
+      "contract_version": {
+        "type": "string",
+        "description": "Versão de contrato",
+        "minLength": 1
+      },
+      "tool_id": {
+        "type": "string",
+        "description": "Identidade estável da ferramenta",
+        "minLength": 1
+      },
+      "tool_version": {
+        "type": "string",
+        "description": "Versão executável",
+        "minLength": 1
+      },
+      "purpose": {
+        "type": "string",
+        "description": "Finalidade da chamada",
+        "minLength": 1
+      },
+      "input_schema_ref": {
+        "type": "string",
+        "description": "Schema de entrada versionado",
+        "minLength": 1
+      },
+      "output_schema_ref": {
+        "type": "string",
+        "description": "Schema de saída versionado",
+        "minLength": 1
+      },
+      "side_effect_class": {
+        "type": "string",
+        "description": "Classe de efeito e reversibilidade",
+        "minLength": 1
+      },
+      "resource_scopes": {
+        "type": "array",
+        "description": "Recursos e operações autorizáveis",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "data_classification_ref": {
+        "type": "string",
+        "description": "Dados acessados e classificação",
+        "minLength": 1
+      },
+      "authentication_ref": {
+        "type": "string",
+        "description": "Identidade e credencial por referência",
+        "minLength": 1
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "description": "Limite de execução positivo",
+        "minimum": 1
+      },
+      "idempotency_ref": {
+        "type": "string",
+        "description": "Chave e semântica de idempotência",
+        "minLength": 1
+      },
+      "compensation_ref": {
+        "type": "string",
+        "description": "Compensação ou proibição se irreversível",
+        "minLength": 1
+      },
+      "approval_policy_ref": {
+        "type": "string",
+        "description": "Política de decisão antes de efeitos",
+        "minLength": 1
+      },
+      "owner_ref": {
+        "type": "string",
+        "description": "Responsável humano",
+        "minLength": 1
+      },
+      "compatibility_ref": {
+        "type": "string",
+        "description": "Compatibilidade de versões",
+        "minLength": 1
+      },
+      "validation_refs": {
+        "type": "array",
+        "description": "Testes de contrato e efeitos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract_id",
+      "contract_version",
+      "tool_id",
+      "tool_version",
+      "purpose",
+      "input_schema_ref",
+      "output_schema_ref",
+      "side_effect_class",
+      "resource_scopes",
+      "data_classification_ref",
+      "authentication_ref",
+      "timeout_seconds",
+      "idempotency_ref",
+      "compensation_ref",
+      "approval_policy_ref",
+      "owner_ref",
+      "compatibility_ref",
+      "validation_refs"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "contract_id": "SYN-CONTRACT_ID-01",
+      "contract_version": "0.1.0",
+      "tool_id": "SYN-TOOL_ID-01",
+      "tool_version": "0.1.0",
+      "purpose": "SYN-PURPOSE-01",
+      "input_schema_ref": "SYN-INPUT_SCHEMA_REF-01",
+      "output_schema_ref": "SYN-OUTPUT_SCHEMA_REF-01",
+      "side_effect_class": "SYN-SIDE_EFFECT_CLASS-01",
+      "resource_scopes": [
+        "SYN-RESOURCE_SCOPES-01"
+      ],
+      "data_classification_ref": "SYN-DATA_CLASSIFICATION_REF-01",
+      "authentication_ref": "SYN-AUTHENTICATION_REF-01",
+      "timeout_seconds": 60,
+      "idempotency_ref": "SYN-IDEMPOTENCY_REF-01",
+      "compensation_ref": "SYN-COMPENSATION_REF-01",
+      "approval_policy_ref": "SYN-APPROVAL_POLICY_REF-01",
+      "owner_ref": "SYN-OWNER_REF-01",
+      "compatibility_ref": "SYN-COMPATIBILITY_REF-01",
+      "validation_refs": [
+        "SYN-VALIDATION_REFS-01"
+      ]
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-TOL-01",
+      "criterion": "Versão e contrato de entrada/saída verificados",
+      "field_refs": [
+        "AGCKO-TOL-001.tool_id",
+        "AGCKO-TOL-001.tool_version",
+        "AGCKO-TOL-001.input_schema_ref",
+        "AGCKO-TOL-001.output_schema_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Versão e contrato de entrada/saída verificados",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Input incompatível ou versão não registrada",
+      "expected_negative": "Negar chamada",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-TOL-02",
+      "criterion": "Autorizar recurso exato e classificar dados",
+      "field_refs": [
+        "AGCKO-TOL-001.resource_scopes",
+        "AGCKO-TOL-001.authentication_ref",
+        "AGCKO-TOL-001.data_classification_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Autorizar recurso exato e classificar dados",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Recurso fora do escopo",
+      "expected_negative": "Negar chamada",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-TOL-03",
+      "criterion": "Efeito externo passa por controle e aprovação aplicável",
+      "field_refs": [
+        "AGCKO-TOL-001.side_effect_class",
+        "AGCKO-TOL-001.approval_policy_ref",
+        "AGCKO-TOL-001.compensation_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Efeito externo passa por controle e aprovação aplicável",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Efeito irreversível não autorizado",
+      "expected_negative": "Negar ação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-TOL-04",
+      "criterion": "Limites e idempotência testados",
+      "field_refs": [
+        "AGCKO-TOL-001.timeout_seconds",
+        "AGCKO-TOL-001.idempotency_ref",
+        "AGCKO-TOL-001.validation_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Limites e idempotência testados",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Replay da mesma ação com efeito duplicado",
+      "expected_negative": "Negar repetição e investigar",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 56,
+    "schema_shape_total": 56,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

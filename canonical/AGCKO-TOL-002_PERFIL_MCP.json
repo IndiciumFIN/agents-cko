@@ -1,0 +1,825 @@
+{
+  "artifact_id": "AGCKO-TOL-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Perfil de integração MCP",
+  "document_profile": "CON",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Integrações / Segurança",
+  "approver_role_candidate": "Design authority",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-14",
+      "artifact": "Perfil de integração MCP",
+      "purpose_minimum_content": "versão do protocolo, server/client, tools/resources/prompts expostos, auth, scopes, SSRF controls, session binding",
+      "responsible_approver_proposed": "Platform → Security",
+      "phase_review": "integração; atualização MCP",
+      "expected_evidence": "config + testes",
+      "source_reference": "MCP spec 2026-07-28; security best practices",
+      "source_class": "TECH",
+      "applicability_dependencies": "Somente se MCP for usado",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.2.0",
+      "sha256": "b48e4d8648a2c5750958ccce699e81205a7b30f09b99c5a500c73351267a10b3"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-ARC-001",
+      "version": "0.1.0",
+      "sha256": "d3307c9d6fea39f8989e358755893bdec23b6e7ee05309c4e32d0b73616368a7"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-003",
+      "version": "0.4.0",
+      "sha256": "aaa5425444faa0f3565860cd23d93e390cc287042233cf7be61e263c95b0ffa5"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-012",
+      "version": "0.2.0",
+      "sha256": "cd7e7f5a9ea5fffbbfae6b99323190da397851adfceffe6122887207d4c0f80b"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-ARC-001",
+    "AGCKO-AGT-003",
+    "AGCKO-DAT-012"
+  ],
+  "identity_rule": {
+    "grain": "Um perfil por combinação cliente/servidor/versão do protocolo e ambiente; sem alegação de compatibilidade com versão externa não verificada.",
+    "candidate_unique_key": [
+      "contract_id",
+      "contract_version",
+      "environment"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "contract_id": "AGCKO-TOL-002",
+    "contract_version": "0.1.0",
+    "schema_ref": "#/instance_schema",
+    "compatibility": "Validação por versão adotada; mudança incompatível exige nova versão e revisão",
+    "validation_rules": [
+      "T-MCP-01",
+      "T-MCP-02",
+      "T-MCP-03",
+      "T-MCP-04"
+    ]
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-TOL-002.contract_id",
+      "name": "contract_id",
+      "definition": "Identidade do contrato de integração",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do contrato de integração",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.contract_version",
+      "name": "contract_version",
+      "definition": "Versão do contrato",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão do contrato",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.protocol_version",
+      "name": "protocol_version",
+      "definition": "Versão MCP adotada e verificada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão MCP adotada e verificada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.client_ref",
+      "name": "client_ref",
+      "definition": "Identidade e versão do cliente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade e versão do cliente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.server_ref",
+      "name": "server_ref",
+      "definition": "Identidade e versão do servidor",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade e versão do servidor",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.environment",
+      "name": "environment",
+      "definition": "Ambiente da conexão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Ambiente da conexão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.transport_profile",
+      "name": "transport_profile",
+      "definition": "Transporte e configuração aprovada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Transporte e configuração aprovada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.capability_refs",
+      "name": "capability_refs",
+      "definition": "Capacidades negociadas",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Capacidades negociadas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.tool_refs",
+      "name": "tool_refs",
+      "definition": "Ferramentas expostas e permitidas",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Ferramentas expostas e permitidas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.resource_refs",
+      "name": "resource_refs",
+      "definition": "Recursos expostos com escopo",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Recursos expostos com escopo",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.prompt_refs",
+      "name": "prompt_refs",
+      "definition": "Prompts expostos e versionados",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Prompts expostos e versionados",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.authentication_ref",
+      "name": "authentication_ref",
+      "definition": "Método autenticado e credencial indireta",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Método autenticado e credencial indireta",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.allowed_scopes",
+      "name": "allowed_scopes",
+      "definition": "Escopos mínimos aprováveis",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Escopos mínimos aprováveis",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.ssrf_control_ref",
+      "name": "ssrf_control_ref",
+      "definition": "Validação de destino, egress e redirecionamentos",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Validação de destino, egress e redirecionamentos",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.session_binding_ref",
+      "name": "session_binding_ref",
+      "definition": "Vínculo sessão a identidade, tenant e cliente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Vínculo sessão a identidade, tenant e cliente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.timeout_seconds",
+      "name": "timeout_seconds",
+      "definition": "Prazo máximo por chamada",
+      "type": "integer",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "integer",
+        "description": "Prazo máximo por chamada",
+        "minimum": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.compatibility_ref",
+      "name": "compatibility_ref",
+      "definition": "Matriz de versões e negociação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Matriz de versões e negociação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-TOL-002.validation_refs",
+      "name": "validation_refs",
+      "definition": "Testes de autorização, sessão e transporte",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-14"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Testes de autorização, sessão e transporte",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Perfil de integração MCP — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "contract_id": {
+        "type": "string",
+        "description": "Identidade do contrato de integração",
+        "minLength": 1
+      },
+      "contract_version": {
+        "type": "string",
+        "description": "Versão do contrato",
+        "minLength": 1
+      },
+      "protocol_version": {
+        "type": "string",
+        "description": "Versão MCP adotada e verificada",
+        "minLength": 1
+      },
+      "client_ref": {
+        "type": "string",
+        "description": "Identidade e versão do cliente",
+        "minLength": 1
+      },
+      "server_ref": {
+        "type": "string",
+        "description": "Identidade e versão do servidor",
+        "minLength": 1
+      },
+      "environment": {
+        "type": "string",
+        "description": "Ambiente da conexão",
+        "minLength": 1
+      },
+      "transport_profile": {
+        "type": "string",
+        "description": "Transporte e configuração aprovada",
+        "minLength": 1
+      },
+      "capability_refs": {
+        "type": "array",
+        "description": "Capacidades negociadas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "tool_refs": {
+        "type": "array",
+        "description": "Ferramentas expostas e permitidas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "resource_refs": {
+        "type": "array",
+        "description": "Recursos expostos com escopo",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "prompt_refs": {
+        "type": "array",
+        "description": "Prompts expostos e versionados",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "authentication_ref": {
+        "type": "string",
+        "description": "Método autenticado e credencial indireta",
+        "minLength": 1
+      },
+      "allowed_scopes": {
+        "type": "array",
+        "description": "Escopos mínimos aprováveis",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "ssrf_control_ref": {
+        "type": "string",
+        "description": "Validação de destino, egress e redirecionamentos",
+        "minLength": 1
+      },
+      "session_binding_ref": {
+        "type": "string",
+        "description": "Vínculo sessão a identidade, tenant e cliente",
+        "minLength": 1
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "description": "Prazo máximo por chamada",
+        "minimum": 1
+      },
+      "compatibility_ref": {
+        "type": "string",
+        "description": "Matriz de versões e negociação",
+        "minLength": 1
+      },
+      "validation_refs": {
+        "type": "array",
+        "description": "Testes de autorização, sessão e transporte",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract_id",
+      "contract_version",
+      "protocol_version",
+      "client_ref",
+      "server_ref",
+      "environment",
+      "transport_profile",
+      "capability_refs",
+      "tool_refs",
+      "resource_refs",
+      "prompt_refs",
+      "authentication_ref",
+      "allowed_scopes",
+      "ssrf_control_ref",
+      "session_binding_ref",
+      "timeout_seconds",
+      "compatibility_ref",
+      "validation_refs"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "contract_id": "SYN-CONTRACT_ID-01",
+      "contract_version": "0.1.0",
+      "protocol_version": "0.1.0",
+      "client_ref": "SYN-CLIENT_REF-01",
+      "server_ref": "SYN-SERVER_REF-01",
+      "environment": "SYN-ENVIRONMENT-01",
+      "transport_profile": "SYN-TRANSPORT_PROFILE-01",
+      "capability_refs": [
+        "SYN-CAPABILITY_REFS-01"
+      ],
+      "tool_refs": [
+        "SYN-TOOL_REFS-01"
+      ],
+      "resource_refs": [
+        "SYN-RESOURCE_REFS-01"
+      ],
+      "prompt_refs": [
+        "SYN-PROMPT_REFS-01"
+      ],
+      "authentication_ref": "SYN-AUTHENTICATION_REF-01",
+      "allowed_scopes": [
+        "SYN-ALLOWED_SCOPES-01"
+      ],
+      "ssrf_control_ref": "SYN-SSRF_CONTROL_REF-01",
+      "session_binding_ref": "SYN-SESSION_BINDING_REF-01",
+      "timeout_seconds": 60,
+      "compatibility_ref": "SYN-COMPATIBILITY_REF-01",
+      "validation_refs": [
+        "SYN-VALIDATION_REFS-01"
+      ]
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-MCP-01",
+      "criterion": "Negociar versão/capacidades compatíveis antes da chamada",
+      "field_refs": [
+        "AGCKO-TOL-002.protocol_version",
+        "AGCKO-TOL-002.capability_refs",
+        "AGCKO-TOL-002.compatibility_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Negociar versão/capacidades compatíveis antes da chamada",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Capacidade não negociada solicitada",
+      "expected_negative": "Negar chamada",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MCP-02",
+      "criterion": "Somente capacidades autorizadas em sessão autenticada",
+      "field_refs": [
+        "AGCKO-TOL-002.tool_refs",
+        "AGCKO-TOL-002.resource_refs",
+        "AGCKO-TOL-002.prompt_refs",
+        "AGCKO-TOL-002.allowed_scopes",
+        "AGCKO-TOL-002.authentication_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Somente capacidades autorizadas em sessão autenticada",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Recurso sem escopo",
+      "expected_negative": "Negar acesso",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MCP-03",
+      "criterion": "Destino e egress sujeitos a controles de rede",
+      "field_refs": [
+        "AGCKO-TOL-002.ssrf_control_ref",
+        "AGCKO-TOL-002.server_ref",
+        "AGCKO-TOL-002.transport_profile"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Destino e egress sujeitos a controles de rede",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Destino não autorizado ou redirecionamento fora da política",
+      "expected_negative": "Negar conexão",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MCP-04",
+      "criterion": "Sessão vinculada à identidade e expirada por política",
+      "field_refs": [
+        "AGCKO-TOL-002.session_binding_ref",
+        "AGCKO-TOL-002.client_ref",
+        "AGCKO-TOL-002.environment",
+        "AGCKO-TOL-002.timeout_seconds"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Sessão vinculada à identidade e expirada por política",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Sessão reutilizada por tenant divergente",
+      "expected_negative": "Negar chamada",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 56,
+    "schema_shape_total": 56,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

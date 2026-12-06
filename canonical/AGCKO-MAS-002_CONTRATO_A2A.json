@@ -1,0 +1,776 @@
+{
+  "artifact_id": "AGCKO-MAS-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Agent Card e contrato A2A",
+  "document_profile": "CON",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Integrações / Arquitetura",
+  "approver_role_candidate": "Design authority",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-15",
+      "artifact": "Agent Card/contrato A2A",
+      "purpose_minimum_content": "identidade, endpoint, skills/capabilities, auth, versões, task semantics, artefatos",
+      "responsible_approver_proposed": "Platform → architect",
+      "phase_review": "integração; mudança",
+      "expected_evidence": "Agent Card + conformance",
+      "source_reference": "A2A v1.0.0",
+      "source_class": "TECH",
+      "applicability_dependencies": "Somente se A2A for usado",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.2.0",
+      "sha256": "b48e4d8648a2c5750958ccce699e81205a7b30f09b99c5a500c73351267a10b3"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-ARC-001",
+      "version": "0.1.0",
+      "sha256": "d3307c9d6fea39f8989e358755893bdec23b6e7ee05309c4e32d0b73616368a7"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-001",
+      "version": "0.1.0",
+      "sha256": "f136c1288af770232bef9538ef2c2daab7fab44b8e5bda8d4b0906506c96271a"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-003",
+      "version": "0.4.0",
+      "sha256": "aaa5425444faa0f3565860cd23d93e390cc287042233cf7be61e263c95b0ffa5"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-ARC-001",
+    "AGCKO-AGT-001",
+    "AGCKO-AGT-003"
+  ],
+  "identity_rule": {
+    "grain": "Um contrato por agente e versão de interface A2A, sem endpoint operacional ou segredo.",
+    "candidate_unique_key": [
+      "contract_id",
+      "contract_version",
+      "agent_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "contract_id": "AGCKO-MAS-002",
+    "contract_version": "0.1.0",
+    "schema_ref": "#/instance_schema",
+    "compatibility": "Validação por versão adotada; mudança incompatível exige nova versão e revisão",
+    "validation_rules": [
+      "T-A2A-01",
+      "T-A2A-02",
+      "T-A2A-03",
+      "T-A2A-04"
+    ]
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-MAS-002.contract_id",
+      "name": "contract_id",
+      "definition": "Identidade do contrato",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do contrato",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.contract_version",
+      "name": "contract_version",
+      "definition": "Versão do contrato",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão do contrato",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.protocol_version",
+      "name": "protocol_version",
+      "definition": "Versão A2A adotada e verificada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão A2A adotada e verificada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.agent_ref",
+      "name": "agent_ref",
+      "definition": "Identidade e versão do agente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade e versão do agente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.endpoint_ref",
+      "name": "endpoint_ref",
+      "definition": "Endpoint autorizado referenciado, não credencial",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Endpoint autorizado referenciado, não credencial",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.skills",
+      "name": "skills",
+      "definition": "Habilidades identificadas e versionadas",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Habilidades identificadas e versionadas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.capabilities",
+      "name": "capabilities",
+      "definition": "Capacidades e modalidades de interação",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Capacidades e modalidades de interação",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.authentication_ref",
+      "name": "authentication_ref",
+      "definition": "Esquema de autenticação e autorização",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Esquema de autenticação e autorização",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.scope_ref",
+      "name": "scope_ref",
+      "definition": "Escopo de tenant e recurso",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Escopo de tenant e recurso",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.request_schema_ref",
+      "name": "request_schema_ref",
+      "definition": "Contrato de mensagens e tarefas",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Contrato de mensagens e tarefas",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.task_lifecycle_ref",
+      "name": "task_lifecycle_ref",
+      "definition": "Estados, transições e cancelamento de tarefa",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Estados, transições e cancelamento de tarefa",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.artifact_schema_refs",
+      "name": "artifact_schema_refs",
+      "definition": "Contratos de artefatos produzidos",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Contratos de artefatos produzidos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.correlation_ref",
+      "name": "correlation_ref",
+      "definition": "Correlação, replay e idempotência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Correlação, replay e idempotência",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.delegation_ref",
+      "name": "delegation_ref",
+      "definition": "Limites de delegação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Limites de delegação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.failure_ref",
+      "name": "failure_ref",
+      "definition": "Erros, timeout e fallback",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Erros, timeout e fallback",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.compatibility_ref",
+      "name": "compatibility_ref",
+      "definition": "Matriz de versões e capacidades",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Matriz de versões e capacidades",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MAS-002.validation_refs",
+      "name": "validation_refs",
+      "definition": "Testes de contrato e isolamento",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-15"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Testes de contrato e isolamento",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Agent Card e contrato A2A — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "contract_id": {
+        "type": "string",
+        "description": "Identidade do contrato",
+        "minLength": 1
+      },
+      "contract_version": {
+        "type": "string",
+        "description": "Versão do contrato",
+        "minLength": 1
+      },
+      "protocol_version": {
+        "type": "string",
+        "description": "Versão A2A adotada e verificada",
+        "minLength": 1
+      },
+      "agent_ref": {
+        "type": "string",
+        "description": "Identidade e versão do agente",
+        "minLength": 1
+      },
+      "endpoint_ref": {
+        "type": "string",
+        "description": "Endpoint autorizado referenciado, não credencial",
+        "minLength": 1
+      },
+      "skills": {
+        "type": "array",
+        "description": "Habilidades identificadas e versionadas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "capabilities": {
+        "type": "array",
+        "description": "Capacidades e modalidades de interação",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "authentication_ref": {
+        "type": "string",
+        "description": "Esquema de autenticação e autorização",
+        "minLength": 1
+      },
+      "scope_ref": {
+        "type": "string",
+        "description": "Escopo de tenant e recurso",
+        "minLength": 1
+      },
+      "request_schema_ref": {
+        "type": "string",
+        "description": "Contrato de mensagens e tarefas",
+        "minLength": 1
+      },
+      "task_lifecycle_ref": {
+        "type": "string",
+        "description": "Estados, transições e cancelamento de tarefa",
+        "minLength": 1
+      },
+      "artifact_schema_refs": {
+        "type": "array",
+        "description": "Contratos de artefatos produzidos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "correlation_ref": {
+        "type": "string",
+        "description": "Correlação, replay e idempotência",
+        "minLength": 1
+      },
+      "delegation_ref": {
+        "type": "string",
+        "description": "Limites de delegação",
+        "minLength": 1
+      },
+      "failure_ref": {
+        "type": "string",
+        "description": "Erros, timeout e fallback",
+        "minLength": 1
+      },
+      "compatibility_ref": {
+        "type": "string",
+        "description": "Matriz de versões e capacidades",
+        "minLength": 1
+      },
+      "validation_refs": {
+        "type": "array",
+        "description": "Testes de contrato e isolamento",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "contract_id",
+      "contract_version",
+      "protocol_version",
+      "agent_ref",
+      "endpoint_ref",
+      "skills",
+      "capabilities",
+      "authentication_ref",
+      "scope_ref",
+      "request_schema_ref",
+      "task_lifecycle_ref",
+      "artifact_schema_refs",
+      "correlation_ref",
+      "delegation_ref",
+      "failure_ref",
+      "compatibility_ref",
+      "validation_refs"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "contract_id": "SYN-CONTRACT_ID-01",
+      "contract_version": "0.1.0",
+      "protocol_version": "0.1.0",
+      "agent_ref": "SYN-AGENT_REF-01",
+      "endpoint_ref": "SYN-ENDPOINT_REF-01",
+      "skills": [
+        "SYN-SKILLS-01"
+      ],
+      "capabilities": [
+        "SYN-CAPABILITIES-01"
+      ],
+      "authentication_ref": "SYN-AUTHENTICATION_REF-01",
+      "scope_ref": "SYN-SCOPE_REF-01",
+      "request_schema_ref": "SYN-REQUEST_SCHEMA_REF-01",
+      "task_lifecycle_ref": "SYN-TASK_LIFECYCLE_REF-01",
+      "artifact_schema_refs": [
+        "SYN-ARTIFACT_SCHEMA_REFS-01"
+      ],
+      "correlation_ref": "SYN-CORRELATION_REF-01",
+      "delegation_ref": "SYN-DELEGATION_REF-01",
+      "failure_ref": "SYN-FAILURE_REF-01",
+      "compatibility_ref": "SYN-COMPATIBILITY_REF-01",
+      "validation_refs": [
+        "SYN-VALIDATION_REFS-01"
+      ]
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-A2A-01",
+      "criterion": "Card e capacidades correspondem à versão registrada",
+      "field_refs": [
+        "AGCKO-MAS-002.agent_ref",
+        "AGCKO-MAS-002.protocol_version",
+        "AGCKO-MAS-002.skills",
+        "AGCKO-MAS-002.capabilities"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Card e capacidades correspondem à versão registrada",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Skill não declarada solicitada",
+      "expected_negative": "Negar tarefa",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-A2A-02",
+      "criterion": "Autenticação, escopo e delegação validados",
+      "field_refs": [
+        "AGCKO-MAS-002.endpoint_ref",
+        "AGCKO-MAS-002.authentication_ref",
+        "AGCKO-MAS-002.scope_ref",
+        "AGCKO-MAS-002.delegation_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Autenticação, escopo e delegação validados",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Tenant diferente ou elevação de alçada",
+      "expected_negative": "Negar tarefa",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-A2A-03",
+      "criterion": "Transições de tarefa e mensagens correlacionadas",
+      "field_refs": [
+        "AGCKO-MAS-002.task_lifecycle_ref",
+        "AGCKO-MAS-002.request_schema_ref",
+        "AGCKO-MAS-002.correlation_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Transições de tarefa e mensagens correlacionadas",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Transição ilegal ou replay",
+      "expected_negative": "Rejeitar mensagem",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-A2A-04",
+      "criterion": "Artefato e falha validados sem efeito indevido",
+      "field_refs": [
+        "AGCKO-MAS-002.artifact_schema_refs",
+        "AGCKO-MAS-002.failure_ref",
+        "AGCKO-MAS-002.compatibility_ref",
+        "AGCKO-MAS-002.validation_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Artefato e falha validados sem efeito indevido",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Artefato incompatível ou timeout",
+      "expected_negative": "HOLD entrega",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 53,
+    "schema_shape_total": 53,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}
