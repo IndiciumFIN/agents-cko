@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "lot": "M06F-02-01",
+  "group": "WATCH-ISO-DIS-30401",
+  "source_census": 18,
+  "already_preserved_empty": 4,
+  "nonempty_recovered": 14,
+  "source_sha256_matches": 14,
+  "nonempty_bytes": 1927,
+  "format_counts": {
+    "json": 9,
+    "csv": 2,
+    "markdown": 3
+  },
+  "format_readable": 14,
+  "source_content_uploaded_to_git": 0,
+  "review_disposition": "HOLD_PUBLICATION_REVIEW",
+  "reason": "Source permission metadata does not indicate public access; exposure record does not grant public publication; independent rights clearance pending.",
+  "private_package": "Created for user custody with exact bytes and private per-file hash manifest; not stored in public Git.",
+  "originals_deleted": 0
+}
