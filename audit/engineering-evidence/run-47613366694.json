@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_AND_LOG_SUMMARY_NOT_HOMOLOGATION",
+  "commit": "42a1f553a59a17b67a388064683632221d7b9924",
+  "run_id": 47613366694,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success"
+  },
+  "lots": [
+    {
+      "lot": "L07",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L01",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L02",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L03",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L04",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L05",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L06",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L08",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    }
+  ],
+  "source_records": 73,
+  "rights_assessments": 730,
+  "agent_contracts": 5,
+  "artifacts": [
+    {
+      "id": 15972042837,
+      "name": "engineering-evidence-47613366694-1",
+      "digest": "sha256:f81e5c8de984349ef38375c7bdd9a584d9632929e621e27792714ee69f49f2d8",
+      "size_bytes": 421
+    },
+    {
+      "id": 15971969495,
+      "name": "macrolot-report-47613366694-1",
+      "digest": "sha256:c5f2f9b23fce551480fc09c613eb404f5518f8009d90dd7dbcfbff9abb595233",
+      "size_bytes": 950
+    }
+  ],
+  "archive_contents": "NOT_DOWNLOADED",
+  "observed_from": "Jobs, logs and artifacts API; digest copied from provider metadata."
+}

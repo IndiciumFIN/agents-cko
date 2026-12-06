@@ -15,6 +15,13 @@ class MacrolotTests(unittest.TestCase):
         self.assertEqual(summarize([{"status":"HOLD"},{"status":"FAIL"}]), "FAIL")
     def test_hold_is_not_pass(self):
         self.assertEqual(summarize([{"status":"PASS"},{"status":"HOLD"}]), "HOLD")
+    def test_unknown_status_fails(self):
+        self.assertEqual(summarize([{"status":"UNKNOWN"}]), "FAIL")
+    def test_delegated_only_is_hold(self):
+        self.assertEqual(summarize([{"status":"DELEGATED"}]), "HOLD")
+    def test_direct_call_requires_engineering_first(self):
+        with self.assertRaises(ValueError):
+            run(["L01"], True)
     @patch("run_macrolots.execute", return_value={"check":"synthetic","status":"FAIL"})
     def test_failed_engineering_blocks_later_lots(self, mock):
         report = run(["L07","L01"], True)

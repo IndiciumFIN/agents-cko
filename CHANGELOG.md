@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.14 — 2026-12-06 (candidate)
+
+- rc.13 CI 47613366694 passed all four jobs; eight available static lot checks PASS and completion HOLD. Retained two artifacts and recorded observed evidence metadata in Git.
+- Expanded unified command with documentary requirement, policy incidence and mutation validators; added real disposable PostgreSQL fixture (9 positive inserts, 11 exact named constraint rejection cases, rollback), shared by local runner and CI. Added three synthetic runner regression tests.
+- New execution pending CI. No new source migration, administrative protection change, normative rights approval or formal homologation.
+
 ## v0.38.0-rc.13 — 2026-12-06 (candidate)
 
 - rc.12 CI 47613080909 passed. Added single-command executor for eight macrolots with engineering first, selected-lot mode, fail-closed reporting, disposable local runtime checks, source/rights and agent contract baseline checks, and eight synthetic executor tests.

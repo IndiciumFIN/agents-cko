@@ -46,3 +46,7 @@ python scripts/run_macrolots.py --all --report macrolot-report.json
 Seleção: `--lots L01 L04 L05` (L07 é incluído automaticamente). Use um nome de relatório novo a cada execução. `--static-only` destina-se ao CI, que executa PostgreSQL e OPA nos jobs nativos separados; o relatório registra DELEGATED nesses casos, não PASS nativo.
 
 O executor roda os controles candidatos disponíveis das oito frentes, coleta resultados mesmo após falhas de uma frente, bloqueia as demais quando L07 falha e não altera a baseline. O runtime local usa containers descartáveis, sem portas publicadas e sem credenciais de produção; Docker pode precisar baixar as imagens. Sem Docker, a execução completa retorna HOLD. Exit codes: 0 checks PASS; 1 FAIL; 2 HOLD. Todos os lotes permanecem HOLD quanto à conclusão até evidência e homologação. Nenhuma migração de novos bytes, obtenção de direitos, implementação de agentes ou deploy é realizada pelo executor. Não confundir o comando com fechamento do backlog.
+
+## Onda v1.2.0 — execução ampliada
+
+O mesmo comando executa também a projeção dos requisitos documentais, incidência das políticas e testes de mutação existentes. L04 aplica nove inserções sintéticas positivas e onze rejeições negativas por SQLSTATE e constraint nomeada, na mesma base PostgreSQL descartável, com rollback. O runner rejeita estados desconhecidos e impede execução direta fora da ordem L07. Estes testes não demonstram RLS, autoridade humana, concorrência, todos os relacionamentos ou homologação física das 77 entidades.

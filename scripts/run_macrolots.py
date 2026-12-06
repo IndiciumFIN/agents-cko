@@ -35,13 +35,18 @@ CHECKS = {
     "L02": [("source_rights_register", [PY, "scripts/verify_macro_baseline.py", "sources"])],
     "L03": [
         ("document_contract", [PY, STD, C + "AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json"]),
+        ("document_requirements", [PY, STD, "--requirements", "canonical"]),
     ],
     "L04": [
         ("column_contract", [PY, C + "AGCKO-TST-DAT-001_VALIDAR_CONTRATO_COLUNA.py", C + "AGCKO-DAT-002_CONTRATO_COLUNA.json"]),
         ("database_reference_cases", [PY, C + "AGCKO-DAT-016_PLANO_TESTES_BANCO.py", C + "AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
         ("data_quality", [PY, C + "AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "canonical"]),
     ],
-    "L05": [("authorization_input", [PY, C + "AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py"])],
+    "L05": [
+        ("authorization_input", [PY, C + "AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py"]),
+        ("policy_incidence", [PY, STD, "--policies", "canonical"]),
+        ("policy_mutations", [PY, STD, "--policy-mutations", "canonical"]),
+    ],
     "L06": [("agent_contracts", [PY, "scripts/verify_macro_baseline.py", "agents"])],
     "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"])],
 }
@@ -126,6 +131,10 @@ def runtime(lot):
                                text=True, timeout=30)
             results.append({"check": "postgres_table_count",
                             "status": "PASS" if p.returncode == 0 and p.stdout.strip() == "19" else "FAIL"})
+        if results[-1]["status"] == "PASS":
+            with (ROOT/"tests/physical/ddl_constraints.sql").open("rb") as fixture:
+                results.append(execute("postgres_constraints", ["docker", "exec", "-i", name, "psql",
+                               "-U", "postgres", "-d", "agcko_test", "-v", "ON_ERROR_STOP=1"], stdin=fixture))
         return results
     except (OSError, subprocess.TimeoutExpired) as exc:
         results.append({"check": "postgres_runtime", "status": "FAIL", "error_type": type(exc).__name__})
@@ -141,13 +150,15 @@ def runtime(lot):
 
 def summarize(rows):
     statuses = {x["status"] for x in rows}
-    if "FAIL" in statuses:
+    if not statuses.issubset({"PASS", "FAIL", "HOLD", "DELEGATED"}) or "FAIL" in statuses:
         return "FAIL"
     if "HOLD" in statuses:
         return "HOLD"
-    return "PASS" if rows else "HOLD"
+    return "PASS" if "PASS" in statuses else "HOLD"
 
 def run(lots, static_only=False):
+    if not lots or lots[0] != "L07" or list(lots) != select(False, lots):
+        raise ValueError("macrolots must be unique and ordered with L07 first")
     results = []
     for lot in lots:
         if lot != "L07" and results[0]["check_status"] != "PASS":

@@ -49,6 +49,8 @@ jobs:
         run: |
           count=$(docker exec ${{ job.services.postgres.id }} psql -U postgres -d agcko_test -Atc "SELECT count(*) FROM information_schema.tables WHERE table_schema IN ('metadata','documents','policy','requirements','testing') AND table_type='BASE TABLE'")
           test "$count" = 19
+      - name: Execute synthetic positive and negative constraint tests
+        run: docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/ddl_constraints.sql
 
   opa-native:
     runs-on: ubuntu-latest
