@@ -1,0 +1,555 @@
+{
+  "artifact_id": "AGCKO-PRI-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Registro de operações de tratamento (RoPA) candidato",
+  "document_profile": "CAT",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Privacidade / Dados",
+  "approver_role_candidate": "Autoridade independente a designar",
+  "author_role": "Assistência técnica; responsável humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Proposta interna PROP/E5, sem instância real, sem alegação normativa.",
+  "source_scope": {
+    "reservation": "RoPA quando aplicável",
+    "relationship_to_PRI_001": "Complementar; evitar duplicação de instância e não equiparar obrigações de jurisdições distintas."
+  },
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d",
+      "verification": "PRIOR_MANIFEST_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.5.0",
+      "sha256": "710c8210a7fa10e6cb0af3e201bc7095401ccb8a448a7ed7833d798ce922ddac",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-PRI-001",
+      "version": "0.3.0",
+      "sha256": "03f4068618c32f1cccca55021c218b1b8b49ebb6b04606346075a0e52024e93c",
+      "verification": "PRIOR_MANIFEST_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-015",
+      "version": "0.4.0",
+      "sha256": "bd2805924adf390cb86da7d079b884ecd9f5198fc1424fac37e5708040884e0d",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-021",
+      "version": "0.4.0",
+      "sha256": "77f038dc472b1905bb0e29293771a3d5b6b3a6642a3c1e54d8f07e7bee25cb95",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-MEM-001",
+      "version": "0.1.0",
+      "sha256": "7e87304825f851b2aa8d37be7aa4f7012d69d16f0aeb2fec25b2293df9a59f9c",
+      "verification": "LOCAL_HASH_MATCH"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-GOV-001",
+    "AGCKO-CMP-002",
+    "AGCKO-DAT-001",
+    "AGCKO-PRI-001",
+    "AGCKO-DAT-015",
+    "AGCKO-DAT-021",
+    "AGCKO-MEM-001"
+  ],
+  "identity_rule": {
+    "grain": "Um registro por operação ou avaliação, versão e escopo.",
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar somente para contexto autorizado.",
+    "Referências sintéticas não são evidências.",
+    "Definir responsáveis, direitos, classificação, retenção e critérios aplicáveis; revisão independente antes da vigência."
+  ],
+  "profile_content": {
+    "entry_type": "Operação de tratamento",
+    "identity_rule": [
+      "operation_id"
+    ],
+    "entries": [],
+    "uniqueness_rule": "Uma identidade por operação e versão; persistência HOLD",
+    "steward": "Privacidade / Dados"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-PRI-002.operation_id",
+      "name": "operation_id",
+      "definition": "Identidade estável da operação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade estável da operação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.controller_ref",
+      "name": "controller_ref",
+      "definition": "Responsável contextual pelo tratamento",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Responsável contextual pelo tratamento",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.processor_refs",
+      "name": "processor_refs",
+      "definition": "Operadores e terceiros, ou registro explícito de ausência",
+      "type": "array",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Operadores e terceiros, ou registro explícito de ausência",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.purpose_ref",
+      "name": "purpose_ref",
+      "definition": "Finalidade delimitada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Finalidade delimitada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.legal_basis_review_ref",
+      "name": "legal_basis_review_ref",
+      "definition": "Fundamento e aplicabilidade avaliados por autoridade",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Fundamento e aplicabilidade avaliados por autoridade",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.data_categories",
+      "name": "data_categories",
+      "definition": "Categorias de dados, sem dados pessoais brutos",
+      "type": "array",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Categorias de dados, sem dados pessoais brutos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.subject_categories",
+      "name": "subject_categories",
+      "definition": "Categorias de titulares",
+      "type": "array",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Categorias de titulares",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.recipient_refs",
+      "name": "recipient_refs",
+      "definition": "Destinatários ou ausência justificada",
+      "type": "array",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Destinatários ou ausência justificada",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.transfer_review_ref",
+      "name": "transfer_review_ref",
+      "definition": "Avaliação de transferência e jurisdição",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Avaliação de transferência e jurisdição",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.retention_ref",
+      "name": "retention_ref",
+      "definition": "Decisão de retenção e descarte",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Decisão de retenção e descarte",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.security_control_refs",
+      "name": "security_control_refs",
+      "definition": "Medidas de segurança e acesso",
+      "type": "array",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Medidas de segurança e acesso",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-PRI-002.reviewed_at",
+      "name": "reviewed_at",
+      "definition": "Instante de revisão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Instante de revisão",
+        "format": "date-time"
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "operation_id": {
+        "type": "string",
+        "description": "Identidade estável da operação",
+        "minLength": 1
+      },
+      "controller_ref": {
+        "type": "string",
+        "description": "Responsável contextual pelo tratamento",
+        "minLength": 1
+      },
+      "processor_refs": {
+        "type": "array",
+        "description": "Operadores e terceiros, ou registro explícito de ausência",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "purpose_ref": {
+        "type": "string",
+        "description": "Finalidade delimitada",
+        "minLength": 1
+      },
+      "legal_basis_review_ref": {
+        "type": "string",
+        "description": "Fundamento e aplicabilidade avaliados por autoridade",
+        "minLength": 1
+      },
+      "data_categories": {
+        "type": "array",
+        "description": "Categorias de dados, sem dados pessoais brutos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "subject_categories": {
+        "type": "array",
+        "description": "Categorias de titulares",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "recipient_refs": {
+        "type": "array",
+        "description": "Destinatários ou ausência justificada",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "transfer_review_ref": {
+        "type": "string",
+        "description": "Avaliação de transferência e jurisdição",
+        "minLength": 1
+      },
+      "retention_ref": {
+        "type": "string",
+        "description": "Decisão de retenção e descarte",
+        "minLength": 1
+      },
+      "security_control_refs": {
+        "type": "array",
+        "description": "Medidas de segurança e acesso",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "reviewed_at": {
+        "type": "string",
+        "description": "Instante de revisão",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "operation_id",
+      "controller_ref",
+      "processor_refs",
+      "purpose_ref",
+      "legal_basis_review_ref",
+      "data_categories",
+      "subject_categories",
+      "recipient_refs",
+      "transfer_review_ref",
+      "retention_ref",
+      "security_control_refs",
+      "reviewed_at"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "operation_id": "SYN-OPERATION_ID",
+      "controller_ref": "SYN-CONTROLLER_REF",
+      "processor_refs": [
+        "SYN-PROCESSOR_REFS"
+      ],
+      "purpose_ref": "SYN-PURPOSE_REF",
+      "legal_basis_review_ref": "SYN-LEGAL_BASIS_REVIEW_REF",
+      "data_categories": [
+        "SYN-DATA_CATEGORIES"
+      ],
+      "subject_categories": [
+        "SYN-SUBJECT_CATEGORIES"
+      ],
+      "recipient_refs": [
+        "SYN-RECIPIENT_REFS"
+      ],
+      "transfer_review_ref": "SYN-TRANSFER_REVIEW_REF",
+      "retention_ref": "SYN-RETENTION_REF",
+      "security_control_refs": [
+        "SYN-SECURITY_CONTROL_REFS"
+      ],
+      "reviewed_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-PRI-002-1",
+      "criterion": "Finalidade e fundamento verificáveis",
+      "negative_fixture": "Fundamento ausente",
+      "expected_negative": "HOLD",
+      "positive_fixture": "Evidência de Finalidade e fundamento verificáveis",
+      "expected_positive": "Controle isolado satisfeito",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-PRI-002-2",
+      "criterion": "Categorias e destinatários correspondem ao fluxo",
+      "negative_fixture": "Destinatário omitido",
+      "expected_negative": "HOLD",
+      "positive_fixture": "Evidência de Categorias e destinatários correspondem ao fluxo",
+      "expected_positive": "Controle isolado satisfeito",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-PRI-002-3",
+      "criterion": "Retenção e transferência avaliadas",
+      "negative_fixture": "Transferência sem avaliação",
+      "expected_negative": "HOLD",
+      "positive_fixture": "Evidência de Retenção e transferência avaliadas",
+      "expected_positive": "Controle isolado satisfeito",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 38,
+    "schema_shape_total": 38,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo, inválido por campo e propriedade extra."
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem aprovação, vigência, implementação ou conformidade normativa.",
+    "Regras e referências não integradas à incidência canônica; verificar existência e validade de referências em execução."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata lote 13A",
+      "approval": "PENDING"
+    }
+  ]
+}
