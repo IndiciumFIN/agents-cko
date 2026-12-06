@@ -1,0 +1,33 @@
+# M06F — Legacy migration preflight and engineering controls
+
+Status: CANDIDATE. Scope: 610 non-empty auxiliary files after M06G. The 4 external sources remain HOLD; no Drive deletion, upload, or homologation is authorized by this procedure.
+
+## Offline migration gate
+1. Export the complete 778-file legacy directory into a private local directory; keep byte fidelity and separately preserve Drive metadata and historical revisions. A text export is not binary proof for a native Google document.
+2. Independently review each candidate for publication rights, personal/confidential data and secrets. Record the SHA-256 of the exact reviewed bytes. Record reviewer and traceable evidence in a private ledger. Do not store that ledger or unapproved data in the public repository or a public Codespace.
+3. Run the read-only planning command from the repository:
+```sh
+python scripts/preflight_legacy.py --source /private/legacy-export --ledger /private/review.json --output /private/plan.json
+python scripts/test_preflight_legacy.py
+```
+The ledger is a JSON object with a records array. Each approval includes path (relative to export root), decision = APPROVED_PUBLICATION, rights_reviewed, privacy_reviewed and secrets_reviewed (all true), reviewer, evidence_ref, source_size and sha256. Missing approvals remain pending; mismatches abort the preflight. The script does not authenticate the reviewer or infer rights from filenames. The group-level legacy census does not yet prove identity of every non-empty file; acquire the complete source path/ID/hash manifest before publication.
+4. A distinct reviewed write step must compare the preflight with source IDs and manifest, rerun hashes, enforce Git path isolation and check Git blob identity. Update legacy-migration.json only for verified committed files; run verify_legacy.py and the full CI; retain original files until final cutover approval.
+
+## GitHub activation checks (GH-05 through GH-14)
+
+Use authenticated local GitHub CLI and an account authorized for IndiciumFIN/agents-cko. Commands below are read-only discovery; availability depends on actual plan and settings. Do not include secrets or private source contents in public logs.
+
+| Capability | Verification | Gate before declaring active |
+|---|---|---|
+| CLI / Git | `gh auth status`, `git status --short` | Successful authenticated read, clean worktree |
+| Rulesets | `gh api repos/IndiciumFIN/agents-cko/rulesets` | Review actual rules, require all three CI jobs, prohibit main force-push and deletion |
+| Branch protection | `gh api repos/IndiciumFIN/agents-cko/branches/main/protection` | Inspect effective protections and bypass list; 404 alone does not prove disabled |
+| Pull requests | `gh pr checks 1 -R IndiciumFIN/agents-cko` | Check exact head SHA, independent approval and no unresolved blocking threads |
+| Issues | `gh issue list -R IndiciumFIN/agents-cko --state all` | Track work with acceptance evidence |
+| Codespaces | `gh codespace list -R IndiciumFIN/agents-cko` | Review quotas and permissions before provisioning; no private export in public environment |
+| Actions | `gh run list -R IndiciumFIN/agents-cko` | CI pass and evidence bound to commit |
+| Releases | `gh release list -R IndiciumFIN/agents-cko` | Immutable baseline, verified tag, change log, rollback and approval |
+| Dependency/security | `gh api repos/IndiciumFIN/agents-cko` | Confirm security settings; introduce reviewed dependency/security workflows separately |
+| Projects, Packages, attestations, CD | Inspect account/repo entitlement and settings | Confirm permissions, costs, evidence requirements, environment separation before activation |
+
+Never treat an API error, missing scope, or disabled setting as a successful check. Do not bypass main protection, fabricate approvals, create paid resources, publish third-party sources, or perform production deployments.
