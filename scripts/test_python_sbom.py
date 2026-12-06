@@ -1,5 +1,5 @@
 import unittest
-from generate_python_sbom import build
+from generate_python_sbom import build, parse_lock
 
 def fixture():
     names = ["jsonschema","attrs","jsonschema-specifications","referencing","rpds-py"]
@@ -40,6 +40,24 @@ class SbomTests(unittest.TestCase):
         r=fixture()
         r["install"][1]["is_yanked"]=True
         with self.assertRaises(ValueError): build(r,installed)
+
+    def test_lock_reconciliation(self):
+        r=fixture()
+        for x in r["install"]:
+            x["requested"]=True
+        lock = {x["metadata"]["name"]: (x["metadata"]["version"], "a"*64) for x in r["install"]}
+        self.assertEqual(len(build(r,installed,lock)["components"]),5)
+    def test_lock_hash_drift(self):
+        r=fixture()
+        for x in r["install"]:
+            x["requested"]=True
+        lock = {x["metadata"]["name"]: (x["metadata"]["version"], "b"*64) for x in r["install"]}
+        with self.assertRaises(ValueError): build(r,installed,lock)
+    def test_lock_duplicate(self):
+        line="jsonschema==4.23.0 --hash=sha256:"+"a"*64
+        with self.assertRaises(ValueError): parse_lock(line+"\n"+line)
+    def test_lock_invalid_hash(self):
+        with self.assertRaises(ValueError): parse_lock("jsonschema==4.23.0 --hash=sha256:bad")
 
 if __name__=="__main__":
     unittest.main()

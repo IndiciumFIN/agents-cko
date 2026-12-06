@@ -22,7 +22,20 @@ def require(ok, message):
 def normalized(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
-def build(report, installed_version=importlib.metadata.version):
+def parse_lock(text):
+    result = {}
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        match = re.fullmatch(r"([a-z0-9][a-z0-9-]*)==([A-Za-z0-9.+!_-]+) --hash=sha256:([0-9a-f]{64})", line)
+        require(match is not None, "invalid lock line")
+        name, version, digest = match.groups()
+        require(name not in result, "duplicate lock name")
+        result[name] = (version,digest)
+    require(result.get("jsonschema", ("", ""))[0] == "4.23.0", "invalid root dependency")
+    return result
+
+def build(report, installed_version=importlib.metadata.version, expected_lock=None):
     require(report.get("version") == "1", "unsupported pip report")
     rows = report.get("install", [])
     require(isinstance(rows, list) and bool(rows), "empty installation report")
@@ -53,8 +66,14 @@ def build(report, installed_version=importlib.metadata.version):
                            "bom-ref":purl,"purl":purl,
                            "hashes":[{"alg":"SHA-256","content":digest}],
                            "properties":[{"name":"agcko:hash_scope","value":"downloaded_distribution_archive"},
-                                         {"name":"agcko:requested","value":str(row["requested"]).lower()}]})
-    require(requested == [("jsonschema","4.23.0")], "unexpected direct requirement")
+                                         {"name":"agcko:requested_by_installer","value":str(row["requested"]).lower()}]})
+    if expected_lock is None:
+        require(requested == [("jsonschema","4.23.0")], "unexpected direct requirement")
+    else:
+        observed = {x["name"]: (x["version"], x["hashes"][0]["content"]) for x in components}
+        require(observed == expected_lock, "installed report differs from reviewed lock")
+        require(set(requested) == {(name, pair[0]) for name, pair in expected_lock.items()},
+                "locked package request set differs")
     require({"jsonschema","attrs","jsonschema-specifications","referencing","rpds-py"} <= seen,
             "expected dependency population incomplete")
     return {"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
@@ -73,7 +92,8 @@ def main():
     target = a.output.resolve()
     require(not target.exists() and not any(target.is_relative_to(ROOT/d)
             for d in ("canonical","legacy",".git")), "unsafe or existing output")
-    doc = build(json.loads(a.pip_report.read_text(encoding="utf-8")))
+    expected_lock = parse_lock((ROOT/"requirements/ci-python312-linux-x86_64.txt").read_text(encoding="utf-8"))
+    doc = build(json.loads(a.pip_report.read_text(encoding="utf-8")), expected_lock=expected_lock)
     with target.open("x",encoding="utf-8") as out:
         json.dump(doc,out,indent=2)
         out.write("\n")

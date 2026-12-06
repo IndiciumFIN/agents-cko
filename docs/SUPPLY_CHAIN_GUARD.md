@@ -17,3 +17,7 @@ O CI captura a resolução efetivamente instalada com pip --report, restringindo
 ### Correção de sintaxe do workflow — rc.17
 
 A execução 47614102413 terminou com falha e zero jobs. O fragmento YAML de instalação foi reproduzido localmente: `--only-binary=:all:` em scalar simples seguido de espaço gerava erro de parsing. A instrução usa agora scalar dobrado `>-`, preservando o comando e todos os controles. Para mudanças futuras, validar a sintaxe integral dos workflows antes de integrar; a validação de referências de ações não substitui um parser YAML. A execução efetiva do SBOM depende da nova CI.
+
+## Lock transitivo — rc.18
+
+A execução 47614371708 aprovou os quatro jobs e gerou SBOM de seis distribuições. O ZIP foi baixado; SHA-256 e CRC foram conferidos e os hashes dos wheels observados deram origem ao lock `requirements/ci-python312-linux-x86_64.txt`. O CI instala com --require-hashes e compara integralmente nome, versão e hash do relatório com o lock antes de aceitar o SBOM. O lock é específico para CPython 3.12 Linux x86_64 e não se aplica automaticamente ao Windows, ARM ou Codespaces de outra arquitetura. Os pacotes são todos solicitados explicitamente pelo lock, não classificados como dependências diretas do projeto. Não implica auditoria de vulnerabilidades ou validação integral CycloneDX. Novos hashes exigem revisão e CI. Devcontainer e outros ambientes ainda precisam de locks próprios ou validação de compatibilidade.

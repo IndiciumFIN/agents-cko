@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.18 — 2026-12-06 (candidate)
+
+- rc.17 CI 47614371708 passed all four jobs and eight static lots; downloaded artifact 15973020877, independently matched its archive SHA-256 and ZIP CRC, inspected six observed Python distributions.
+- Created CPython 3.12 Linux x86_64 wheel hash lock from actual CI evidence. CI requires hashes and exact lock/report equality; four additional synthetic SBOM tests. New CI pending. Other platforms, image digests, complete SBOM, vulnerability review and attestations remain HOLD.
+- Main protection remains administrative HOLD; no new migration or formal homologation.
+
 ## v0.38.0-rc.17 — 2026-12-06 (candidate)
 
 - rc.16 CI 47614102413 failed before job creation (zero jobs). Reproduced a YAML parsing error at the unquoted pip --only-binary=:all: argument; replaced plain scalar with folded block scalar preserving the command. Local PyYAML reproduction of the exact command fragment failed before and parsed after correction. New full CI pending.

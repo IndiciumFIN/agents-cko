@@ -29,7 +29,7 @@
     {
       "name": "jsonschema",
       "version": "4.23.0",
-      "state": "DIRECT_VERSION_PIN_ONLY_TRANSITIVE_LOCK_PENDING"
+      "state": "CI_TRANSITIVE_HASH_LOCK_CANDIDATE_PENDING_REEXECUTION"
     },
     {
       "name": "postgres",
@@ -55,5 +55,11 @@
       "name": "ubuntu-latest",
       "state": "HOSTED_RUNNER_ROLLING_IMAGE"
     }
-  ]
+  ],
+  "python_lock": {
+    "path": "requirements/ci-python312-linux-x86_64.txt",
+    "platform": "CPython 3.12 Linux x86_64",
+    "distributions": 6,
+    "source_ci": 47614371708
+  }
 }
