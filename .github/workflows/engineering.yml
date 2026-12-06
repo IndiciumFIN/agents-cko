@@ -347,3 +347,53 @@ jobs:
           path: engineering-closure.json
           retention-days: 30
           if-no-files-found: error
+
+  remediation-candidates:
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image-key: [postgres, opa, development]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Pull candidate and resolve exact digest
+        id: candidate
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+        run: python3 scripts/evaluate_container_candidates.py resolve --key "$IMAGE_KEY"
+      - name: Scan resolved candidate
+        id: scan
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        with:
+          image: ${{ steps.candidate.outputs.ref }}
+          output-format: json
+          fail-build: false
+          only-fixed: false
+          cache-db: false
+          grype-version: '0.110.0'
+      - name: Execute compatibility smoke
+        id: smoke
+        continue-on-error: true
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+          IMAGE_REF: ${{ steps.candidate.outputs.ref }}
+        run: python3 scripts/evaluate_container_candidates.py smoke --key "$IMAGE_KEY" --ref "$IMAGE_REF"
+      - name: Record candidate findings without promotion
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+          IMAGE_REF: ${{ steps.candidate.outputs.ref }}
+          SCAN_JSON: ${{ steps.scan.outputs.json }}
+          SMOKE_STATUS: ${{ steps.smoke.outcome }}
+        run: python3 scripts/evaluate_container_candidates.py report --key "$IMAGE_KEY" --ref "$IMAGE_REF" --scan "$SCAN_JSON" --smoke-status "$SMOKE_STATUS" --output remediation-result.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: remediation-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: remediation-result.json
+          retention-days: 30
+          if-no-files-found: error

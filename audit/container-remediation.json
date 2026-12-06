@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "EVALUATION_ONLY_NO_PROMOTION",
+  "source_run": 47617409271,
+  "images": {
+    "postgres": {
+      "tag": "postgres:17.12-alpine3.24",
+      "scope": "PostgreSQL 17 DDL and synthetic constraint compatibility",
+      "source": "https://hub.docker.com/_/postgres"
+    },
+    "opa": {
+      "tag": "openpolicyagent/opa:1.23.0-static",
+      "scope": "OPA Rego native tests",
+      "source": "https://github.com/open-policy-agent/opa/releases/tag/v1.23.0"
+    },
+    "development": {
+      "tag": "python:3.12.16-trixie",
+      "scope": "Linux x86_64 Python bootstrap only; not full Dev Container",
+      "source": "https://hub.docker.com/_/python/tags?name=3.12"
+    }
+  },
+  "auto_promotion": false
+}

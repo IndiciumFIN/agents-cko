@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.28 — 2026-12-06 (candidate)
+
+- rc.27: all three baseline image scans completed; high/critical findings block engineering acceptance. Recorded observed counts from Grype 0.110.0 logs; no unique-CVE claim.
+- Add parallel candidate image remediation experiment for PostgreSQL 17 Alpine, OPA 1.23.0 static and Python 3.12 trixie base. Resolve exact digest before scanning, use observed Grype version, exercise isolated compatibility tests and retain sanitized candidate result. No auto-promotion or accepted pin changes. Four regression methods; CI pending.
+- Administrative protection still HOLD. No production deployment, paid resources, tags or releases.
+
 ## v0.38.0-rc.27 — 2026-12-06 (candidate)
 
 - rc.26 CI 47616807562 passed seven jobs including CodeQL Python 2.27.6 SARIF upload. Independent alert triage pending.

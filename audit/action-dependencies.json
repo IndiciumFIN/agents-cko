@@ -192,11 +192,58 @@
     "validated_run": 47616807562
   },
   "closure": {
-    "state": "CANDIDATE_PENDING_CI",
+    "state": "BASELINE_CONTAINER_FINDINGS_BLOCK_ACCEPTANCE",
     "fronts": 9,
     "scanner": "Anchore/Grype",
-    "scanner_version": "OBSERVED_PER_RUN_NOT_INDEPENDENTLY_PINNED",
+    "scanner_version": "Grype 0.110.0 observed",
     "scope": "three pinned images and read-only closure assessment",
-    "gate": "FAIL on high or critical findings, scanner or core failure; HOLD not approval"
+    "gate": "FAIL on high or critical findings, scanner or core failure; HOLD not approval",
+    "validated_run": 47617409271
+  },
+  "remediation": {
+    "state": "CANDIDATES_PENDING_CI",
+    "auto_promotion": false,
+    "config": "audit/container-remediation.json",
+    "baseline_scan": [
+      {
+        "key": "development",
+        "job": 145980594738,
+        "counts": {
+          "Critical": 150,
+          "High": 1022,
+          "Medium": 1135,
+          "Low": 257,
+          "Negligible": 989,
+          "Unknown": 69
+        },
+        "result": "FAIL"
+      },
+      {
+        "key": "opa",
+        "job": 145980594812,
+        "counts": {
+          "Critical": 14,
+          "High": 126,
+          "Medium": 109,
+          "Low": 14,
+          "Negligible": 0,
+          "Unknown": 35
+        },
+        "result": "FAIL"
+      },
+      {
+        "key": "postgres",
+        "job": 145980594852,
+        "counts": {
+          "Critical": 7,
+          "High": 190,
+          "Medium": 164,
+          "Low": 37,
+          "Negligible": 116,
+          "Unknown": 3
+        },
+        "result": "FAIL"
+      }
+    ]
   }
 }

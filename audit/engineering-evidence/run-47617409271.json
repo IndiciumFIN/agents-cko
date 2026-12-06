@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_SCAN_LOGS_NOT_HOMOLOGATION",
+  "commit": "742d2433dbe6af634fd232697fe5124320fb3e01",
+  "run_id": 47617409271,
+  "closure_job": 145981117831,
+  "closure_conclusion": "failure",
+  "scanner": "Grype 0.110.0",
+  "scan_results": [
+    {
+      "key": "development",
+      "job": 145980594738,
+      "counts": {
+        "Critical": 150,
+        "High": 1022,
+        "Medium": 1135,
+        "Low": 257,
+        "Negligible": 989,
+        "Unknown": 69
+      },
+      "result": "FAIL"
+    },
+    {
+      "key": "opa",
+      "job": 145980594812,
+      "counts": {
+        "Critical": 14,
+        "High": 126,
+        "Medium": 109,
+        "Low": 14,
+        "Negligible": 0,
+        "Unknown": 35
+      },
+      "result": "FAIL"
+    },
+    {
+      "key": "postgres",
+      "job": 145980594852,
+      "counts": {
+        "Critical": 7,
+        "High": 190,
+        "Medium": 164,
+        "Low": 37,
+        "Negligible": 116,
+        "Unknown": 3
+      },
+      "result": "FAIL"
+    }
+  ],
+  "main_protected": false,
+  "rulesets": 0,
+  "release_count": 0,
+  "formal_homologation": false
+}
