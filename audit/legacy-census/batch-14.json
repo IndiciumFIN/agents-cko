@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "scope": "M06F batch 14, source metadata only",
+  "state": "METADATA_OBSERVED_NOT_CONTENT_VERIFIED",
+  "records": [
+    {
+      "path": "FRAME-COPSOQ3/00_identity.json",
+      "source_size": 443,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/01_source_registry.json",
+      "source_size": 76,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/02_version_snapshot.json",
+      "source_size": 117,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/03_population.json",
+      "source_size": 109,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COPSOQ3/05_applicability.json",
+      "source_size": 104,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COPSOQ3/08_caat.json",
+      "source_size": 81,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/09_ipe.json",
+      "source_size": 80,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COPSOQ3/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COPSOQ3/12_exposure.json",
+      "source_size": 159,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/13_progress.json",
+      "source_size": 333,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/README.md",
+      "source_size": 91,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COPSOQ3/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/00_identity.json",
+      "source_size": 405,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/01_source_registry.json",
+      "source_size": 77,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/02_version_snapshot.json",
+      "source_size": 118,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/03_population.json",
+      "source_size": 110,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COSO-ERM/05_applicability.json",
+      "source_size": 105,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COSO-ERM/08_caat.json",
+      "source_size": 82,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/09_ipe.json",
+      "source_size": 81,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COSO-ERM/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-COSO-ERM/12_exposure.json",
+      "source_size": 160,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/13_progress.json",
+      "source_size": 334,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/README.md",
+      "source_size": 90,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-COSO-ERM/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/00_identity.json",
+      "source_size": 423,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/01_source_registry.json",
+      "source_size": 73,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/02_version_snapshot.json",
+      "source_size": 114,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/03_population.json",
+      "source_size": 106,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/04_extraction.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-ITIL/05_applicability.json",
+      "source_size": 101,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/06_crosswalks.csv",
+      "source_size": 86,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-ITIL/08_caat.json",
+      "source_size": 78,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/09_ipe.json",
+      "source_size": 77,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/10_test_plans.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-ITIL/11_test_execution.jsonl",
+      "source_size": 0,
+      "mime": "application/jsonl",
+      "publication_status": "EMPTY_ALREADY_PRESERVED_RECONCILE"
+    },
+    {
+      "path": "FRAME-ITIL/12_exposure.json",
+      "source_size": 156,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/13_progress.json",
+      "source_size": 330,
+      "mime": "application/json",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/14_local_manifest.csv",
+      "source_size": 27,
+      "mime": "text/csv",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/evidence/README.md",
+      "source_size": 55,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/README.md",
+      "source_size": 82,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    },
+    {
+      "path": "FRAME-ITIL/sources/README.md",
+      "source_size": 92,
+      "mime": "text/markdown",
+      "publication_status": "HOLD_CONTENT_REVIEW"
+    }
+  ]
+}
