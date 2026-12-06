@@ -1,0 +1,56 @@
+"""Reconcile observed legacy metadata, without certifying source bytes."""
+import json
+from collections import Counter
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def main():
+    inventory = load(ROOT / "audit/legacy-inventory.json")
+    migration = load(ROOT / "audit/legacy-migration.json")
+    expected = {r["name"]: r for r in inventory["group_rows"]}
+    external = {r["path"]: r["bytes"] for r in inventory["external_source_files"]}
+    migrated = {r["path"].removeprefix("legacy/"): r["source_size"] for r in migration["records"]}
+    observed = {}
+    for batch in sorted((ROOT / "audit/legacy-census").glob("batch-*.json")):
+        doc = load(batch)
+        require(doc["schema_version"] == 1, "schema version")
+        require(doc["state"] == "METADATA_OBSERVED_NOT_CONTENT_VERIFIED", "unverified metadata only")
+        for row in doc["records"]:
+            path = row["path"]
+            p = PurePosixPath(path)
+            require(len(p.parts) >= 2 and not p.is_absolute() and p.as_posix() == path
+                    and ".." not in p.parts and "\\" not in path, "unsafe path")
+            require(p.parts[0] in expected and path not in observed, "unknown group or duplicate path")
+            size = row["source_size"]
+            require(type(size) is int and size >= 0, "unknown or invalid byte count")
+            require(row["mime"], "missing MIME type")
+            if path in external:
+                require(size == external[path], "external HOLD size drift")
+                require(row["publication_status"] == "HOLD_EXTERNAL", "external HOLD required")
+            elif size == 0:
+                require(path in migrated and migrated[path] == 0, "empty file not reconciled")
+                require(row["publication_status"] == "EMPTY_ALREADY_PRESERVED_RECONCILE", "empty state")
+            else:
+                require(row["publication_status"] == "HOLD_CONTENT_REVIEW", "unreviewed content must remain HOLD")
+            if path in migrated:
+                require(size == migrated[path], "migrated size drift")
+            observed[path] = size
+    require(observed, "no census records")
+    groups = Counter(p.split("/")[0] for p in observed)
+    for group, count in groups.items():
+        e = expected[group]
+        require(count == e["direct_files"] + e["nested_readme_files"] + e["external_files"], "incomplete group: " + group)
+        require(sum(v == 0 for p,v in observed.items() if p.startswith(group+"/")) == e["zero_byte_files"], "empty count mismatch: " + group)
+    require(len(observed) <= inventory["total_files"], "inventory overflow")
+    print(f"PASS: {len(observed)}/{inventory['total_files']} metadata records; {len(groups)}/{len(expected)} groups; "
+          f"{sum(v == 0 for v in observed.values())} reconciled empty paths; not content approval")
+if __name__ == "__main__":
+    main()
