@@ -1,0 +1,7 @@
+# STD-ISO-38500
+
+ISO/IEC 38500:2024 — Governance of IT
+
+Owner: F1
+Checkpoint: R141
+Candidate status: HISTORICAL_CANDIDATE_NOT_PROMOTED

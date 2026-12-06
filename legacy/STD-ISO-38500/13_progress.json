@@ -1,0 +1,14 @@
+{
+  "normative_id": "STD-ISO-38500",
+  "checkpoint_anchor": "R141",
+  "stages": {
+    "source": "NOT_STARTED",
+    "version": "NOT_STARTED",
+    "population": "NOT_STARTED",
+    "extraction": "NOT_STARTED",
+    "applicability": "NOT_STARTED",
+    "CAAT": "NOT_STARTED",
+    "IPE": "NOT_STARTED",
+    "downstream": "NOT_STARTED"
+  }
+}

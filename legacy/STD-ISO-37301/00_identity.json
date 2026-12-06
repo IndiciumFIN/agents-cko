@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-37301",
+  "canonical_name": "ISO 37301 — Compliance management systems",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Compliance",
+  "priority": "P1",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N022",
+  "checkpoint_anchor": "R121",
+  "checkpoint_anchor_legacy": "R121",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}
