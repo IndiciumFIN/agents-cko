@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.4 — 2026-12-06 (candidate)
+
+- M06F-02 recovery pilot: 14/14 nonempty records of one normative group recovered privately, matched against provider SHA-256 and inspected for format; 1,927 source bytes. Audit summary commit 48c41fc7.
+- Public exposure was not cleared; actual source bytes and per-file hash manifest remain in a user-custody private package, not in public Git. Physical Git migration remains 283/897. No source deletion or formal homologation.
+
 ## v0.38.0-rc.3 — 2026-12-06 (candidate)
 
 - Completed individual metadata collection for all 778 legacy files across 43 normative groups, in 15 versioned batches. This round added 670 records across batches 03–15.
