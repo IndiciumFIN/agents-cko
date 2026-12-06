@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "lot": "M06F-02-03",
+  "group": "WATCH-ISO-31000-ED3",
+  "source_census": 18,
+  "already_preserved_empty": 4,
+  "nonempty_recovered": 14,
+  "source_sha256_matches": 14,
+  "nonempty_bytes": 1953,
+  "format_counts": {
+    "json": 9,
+    "csv": 2,
+    "markdown": 3
+  },
+  "format_readable": 14,
+  "source_content_uploaded_to_git": 14,
+  "review_disposition": "PROJECT_ARTIFACT_INTEGRATED_NORMATIVE_TEXT_HOLD",
+  "reason": "12 original files inspected against exact reviewed text; two README files matched provider size and SHA-256 to previously CI-validated objects. Provider digests transferred programmatically. One unavailable Git blob was recreated from the exact reviewed text and checked by readback. Project status, headers and metadata only; no normative text, personal data or credentials identified. Historical claims not revalidated. Full object SHA-256 verification remains subject to CI.",
+  "review_kind": "ASSISTANT_CONTENT_INSPECTION_USER_AUTHORIZED_COMMIT",
+  "independent_human_review": false,
+  "normative_text_publication": false,
+  "originals_deleted": 0,
+  "records": [
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/README.md",
+      "source_size": 119,
+      "sha256": "5a69453a1a9693f8191526d972051eef3302c0f87461453dc0d08923b02d986d",
+      "git_blob": "9b5abb7ba89c4d059e495d44f4a482d6033a437d",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/13_progress.json",
+      "source_size": 339,
+      "sha256": "2bc39a1cd3c901d72cc7ab7812911c412cb272e5500c1b5441e1574090c6a71d",
+      "git_blob": "6b06bb97c4ee0fe6b5e336b1b66d3125d4731a23",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/12_exposure.json",
+      "source_size": 165,
+      "sha256": "195f5b8c3035f1a50eff2622cca1ce12402712bc9367cbc1c9cfa688c3746c99",
+      "git_blob": "c7f82c3934c33ddc7b02b25c0c2da3c692ea9de5",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/09_ipe.json",
+      "source_size": 86,
+      "sha256": "5f07c3c3c4aae3373191bd480220b9298d476ba936bbfcc5624712fd61b53ded",
+      "git_blob": "8e25f52e131ae63d0f192b51e9221a17f1e18944",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/08_caat.json",
+      "source_size": 87,
+      "sha256": "262740d871c36962514bbca52b394e16ce754151b0db25a5f19a503a52b52a02",
+      "git_blob": "0786a82dda87fff9922355a8db8423dbb6a7373c",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/05_applicability.json",
+      "source_size": 110,
+      "sha256": "07c8927b9efdcc48a8146134cec892f4d66680fdb982212cdec4695dc592edad",
+      "git_blob": "cc31dce4a5833e97f122de5a5554f2f4b98bdcd7",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/03_population.json",
+      "source_size": 115,
+      "sha256": "69a1e2bc36a90f87f23198e4f8ab6dd70262435c27e55ba29876916bad7dee50",
+      "git_blob": "c3da9558286507415fc30ed93e7cb1b5827ec394",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/00_identity.json",
+      "source_size": 438,
+      "sha256": "5d03095c7c60b174de1e120dadfdca67e2e3ec2c85a7af356b67d13916776503",
+      "git_blob": "dd3d62d0456c2aca19201c075df14f7af8ac5c68",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/01_source_registry.json",
+      "source_size": 90,
+      "sha256": "7130a95105289930756600baf85767cc9612d4e0e3c23079d6efdb3578a13b81",
+      "git_blob": "08f862e1a78173c488f93b4856607fdebfd7d0ca",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/02_version_snapshot.json",
+      "source_size": 144,
+      "sha256": "a2980cf252c7bd64ab6a24ccc310049db0d8292adba3cb0d8657ae4dc2ef2a07",
+      "git_blob": "27763a057f4c75769f5bc63de6dcec4a0d15d92b",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    }
+  ]
+}

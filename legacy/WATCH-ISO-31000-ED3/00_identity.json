@@ -1,0 +1,15 @@
+{
+  "normative_id": "WATCH-ISO-31000-ED3",
+  "canonical_name": "ISO/CD 31000 — Edition 3 draft",
+  "record_class": "DRAFT_STANDARD",
+  "authority": "ISO",
+  "domain": "Enterprise risk",
+  "priority": "P3",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N037",
+  "checkpoint_anchor": "R136",
+  "checkpoint_anchor_legacy": "R136",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

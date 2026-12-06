@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.10 — 2026-12-06 (candidate)
+
+- CI for rc.9 passed (47611223323). M06F-02 batch 03: 14 reviewed WATCH-ISO-31000-ED3 operational artifacts integrated; provider checksums captured directly. No normative source text published.
+- Legacy migration 206/778; 42/610 nonempty auxiliary records; total physical migration 325/897 (36.23%). Full post-commit CI pending. No Drive deletion or new branch.
+
 ## v0.38.0-rc.9 — 2026-12-06 (candidate)
 
 - Root cause of failed CI 47610920938: a truncated SHA-256 in the second migration batch manifest and review ledger. Corrected from the original Drive provider checksum, matching the previously validated identical Git blob and CI-computed digest. No source content changed.
