@@ -20,3 +20,7 @@ Official reference:
 - https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 - https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/add-security-policy
 - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets
+
+## Matriz de encerramento
+
+Consultar [ENGINEERING_ACCEPTANCE.md](ENGINEERING_ACCEPTANCE.md) e audit/engineering-acceptance.json. A consulta da main na rc.24 confirmou protected=false; nenhuma ativação administrativa foi realizada. Os estados PASS_SCOPE não equivalem a certificação.

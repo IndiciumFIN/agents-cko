@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.25 — 2026-12-06 (candidate)
+
+- rc.24 CI 47616226652 passed six jobs and the actual development base image bootstrap. Captured the image digest from the successful pull log.
+- GH-04/GH-14: pin the same development image in CI pull/run and Dev Container configuration; extend pin guard and add four regression cases. Pinned reexecution pending. Full feature/lifecycle and hosted Codespace validation still HOLD.
+- Record engineering acceptance matrix with explicit residual blockers and scope-limited evidence; no administrative changes, cloud provisioning, release or deployment.
+
 ## v0.38.0-rc.24 — 2026-12-06 (candidate)
 
 - rc.23 CI 47615958919 passed six jobs including rollback rehearsal tests.

@@ -43,3 +43,7 @@ Consultar [runbook de release candidata](RELEASE_CANDIDATE.md). O job candidate-
 ## Bootstrap de desenvolvimento — rc.24
 
 O Dev Container usa `python scripts/bootstrap_dev.py` no postCreateCommand. O bootstrap exige CPython 3.12 Linux x86_64, cria venv em diretório temporário exclusivo, instala o lock com hashes obrigatórios e executa os oito lotes estáticos, SBOM e OSV. O caminho do venv é impresso para ativação; não instala no Python global. O relatório bruto pip é removido. Limpar o diretório temporário após uso conforme necessidade. O CI roda a mesma rotina dentro da imagem-base em Docker com checkout somente leitura, sem montar credenciais ou socket Docker. A imagem ainda é referenciada por tag para capturar o digest real na execução. O teste não executa o mecanismo de lifecycle do Dev Containers, a feature CLI ou um Codespace real, nem os jobs PostgreSQL/OPA dentro do devcontainer. A CLI hospedada já foi validada para attestations. Não provisionar Codespaces sem aprovação de cota. A action devcontainers/ci v0.3 foi consultada e seu commit upstream não possui assinatura verificada; não incorporada ao workflow.
+
+## Imagem de desenvolvimento fixada — rc.25
+
+O digest foi obtido do pull aprovado na CI 47616226652. A configuração Dev Container e os comandos de pull/run do smoke usam a mesma referência imutável. O guard valida concordância e comando de bootstrap; a nova CI ainda precisa passar. A feature github-cli e o lifecycle completo não foram testados; não confundir smoke da imagem-base com Codespace operacional.

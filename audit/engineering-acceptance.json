@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "scope": "ENGINEERING_ACCEPTANCE_CANDIDATE_NOT_HOMOLOGATION",
+  "observed_commit": "4dd78579b19724a19fd397d992852a2a8a82e9d6",
+  "validated_run": 47616226652,
+  "main_protected": false,
+  "rows": [
+    {
+      "id": "GH-01",
+      "area": "Git/versionamento",
+      "status": "PASS_SCOPE",
+      "evidence": "Commits e histórico verificados; reversão sintética CI 47615958919",
+      "remaining": "Assinatura de commits/tags e regras administrativas separadas"
+    },
+    {
+      "id": "GH-02",
+      "area": "CI",
+      "status": "PASS_SCOPE",
+      "evidence": "Seis jobs PASS CI 47616226652",
+      "remaining": "Manter gate e revalidação a cada commit"
+    },
+    {
+      "id": "GH-03",
+      "area": "PR/Issues",
+      "status": "PASS_SCOPE",
+      "evidence": "PRs históricas integradas; Issue 3",
+      "remaining": "Revisão humana independente nas mudanças críticas"
+    },
+    {
+      "id": "GH-04",
+      "area": "Dev Containers",
+      "status": "PARTIAL",
+      "evidence": "Bootstrap real na imagem-base CI 47616226652; pin candidato",
+      "remaining": "Lifecycle, feature CLI e reexecução por digest"
+    },
+    {
+      "id": "GH-05",
+      "area": "CLI",
+      "status": "PARTIAL",
+      "evidence": "gh attestation verify aprovado CI 47615402806",
+      "remaining": "CLI local e fluxos autenticados de administração"
+    },
+    {
+      "id": "GH-06",
+      "area": "Proteção",
+      "status": "HOLD_ADMIN",
+      "evidence": "main protected=false na consulta desta rodada",
+      "remaining": "Rulesets, checks obrigatórios, revisão, no force push/delete"
+    },
+    {
+      "id": "GH-07",
+      "area": "Segurança",
+      "status": "PARTIAL",
+      "evidence": "OSV seis pacotes PyPI aprovado CI 47615154241",
+      "remaining": "CodeQL, CVEs de imagens, secret scanning e revisão de alertas"
+    },
+    {
+      "id": "GH-08",
+      "area": "Evidências",
+      "status": "PASS_SCOPE",
+      "evidence": "Relatórios e pacote aprovados CI 47615670496",
+      "remaining": "Retenção permanente autorizada"
+    },
+    {
+      "id": "GH-09",
+      "area": "Supply chain",
+      "status": "PARTIAL",
+      "evidence": "Lock Python, ações e imagens de teste validados; CycloneDX parcial",
+      "remaining": "SBOM global, feature CLI, runner e vulnerabilidades residuais"
+    },
+    {
+      "id": "GH-10",
+      "area": "Attestations",
+      "status": "PASS_SCOPE",
+      "evidence": "Quatro sujeitos verificados CI 47615402806",
+      "remaining": "Assinatura de commits/tags não demonstrada"
+    },
+    {
+      "id": "GH-11",
+      "area": "Release/rollback",
+      "status": "PARTIAL",
+      "evidence": "Pacote CI 47615670496; rollback sintético CI 47615958919",
+      "remaining": "Tags/releases, retenção e rollback de produto sujeitos a autorização"
+    },
+    {
+      "id": "GH-12",
+      "area": "Projects/Packages",
+      "status": "HOLD",
+      "evidence": "Não demonstrado",
+      "remaining": "Backlog, registry, escopo e custos; não provisionar"
+    },
+    {
+      "id": "GH-13",
+      "area": "CD/ambientes",
+      "status": "HOLD",
+      "evidence": "CI separada de CD",
+      "remaining": "Ambientes protegidos e promoção autorizada; sem produção"
+    },
+    {
+      "id": "GH-14",
+      "area": "Codespaces",
+      "status": "PARTIAL",
+      "evidence": "Bootstrap base CI 47616226652",
+      "remaining": "Cota, provisionamento e teste lifecycle autorizado"
+    }
+  ],
+  "formal_approval": false,
+  "production_authorized": false
+}

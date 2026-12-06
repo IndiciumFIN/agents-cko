@@ -26,11 +26,28 @@ def verify(inventory, workflow, runner):
                 raise ValueError(f"{label}: unexpected {name} image references")
     return len(rows)
 
+def verify_development(inventory, workflow, config):
+    row = inventory["development_image"]
+    name = "mcr.microsoft.com/devcontainers/python"
+    if row["name"] != name or row["tag"] != "1-3.12-bookworm":
+        raise ValueError("development image identity drift")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", row["digest"]):
+        raise ValueError("invalid development image digest")
+    ref = name + ":" + row["tag"] + "@" + row["digest"]
+    pattern = r"(?<![A-Za-z0-9_./-])" + re.escape(name) + r":[^\s\"'<>]+"
+    if re.findall(pattern, workflow) != [ref, ref]:
+        raise ValueError("development pull/run reference drift")
+    if config.get("image") != ref or config.get("postCreateCommand") != "python scripts/bootstrap_dev.py":
+        raise ValueError("development configuration drift")
+    return 1
+
 def main():
     inv = json.loads((ROOT/"audit/action-dependencies.json").read_text())
     count = verify(inv, (ROOT/".github/workflows/engineering.yml").read_text(),
                    (ROOT/"scripts/run_macrolots.py").read_text())
-    print(f"PASS: {count} observed container images pinned in CI and local executor")
+    count += verify_development(inv, (ROOT/".github/workflows/engineering.yml").read_text(),
+                                json.loads((ROOT/".devcontainer/devcontainer.json").read_text()))
+    print(f"PASS: {count} observed images pinned across scoped execution configurations")
 
 if __name__ == "__main__":
     main()
