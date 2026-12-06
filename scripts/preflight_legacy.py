@@ -19,7 +19,7 @@ def require(condition, message):
 def safe_path(value):
     require(isinstance(value, str) and value and "\\" not in value, "invalid path")
     p = PurePosixPath(value)
-    require(not p.is_absolute() and p.as_posix() == value and
+    require(len(p.parts) >= 2 and not p.is_absolute() and p.as_posix() == value and
             all(part not in (".", "..") for part in p.parts), "unsafe path")
     return p
 
@@ -28,13 +28,31 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def preflight(source, inventory, migrated, ledger):
+def preflight(source, inventory, migrated, ledger, census):
     require(inventory["total_files"] == migrated["source_total"] == 778, "inventory mismatch")
     groups = {x["name"] for x in inventory["group_rows"]}
     external = {x["path"] for x in inventory["external_source_files"]}
     require(len(external) == 4, "external HOLD count changed")
     already = {x["path"].removeprefix("legacy/") for x in migrated["records"]}
     require(len(already) == migrated["migrated"], "duplicate existing record")
+    expected = {}
+    require(isinstance(census, list), "census must contain records")
+    for row in census:
+        key = safe_path(row["path"]).as_posix()
+        size = row["source_size"]
+        require(PurePosixPath(key).parts[0] in groups and key not in expected,
+                "unknown or duplicate census path")
+        require(type(size) is int and size >= 0, "invalid census size")
+        expected[key] = size
+    require(len(expected) == 778, "incomplete census")
+    require(external <= expected.keys() and already <= expected.keys(), "census missing known paths")
+    require(sum(v == 0 for v in expected.values()) == 164, "census empty count mismatch")
+    for entry in inventory["external_source_files"]:
+        require(expected[entry["path"]] == entry["bytes"], "external census size mismatch")
+    for entry in migrated["records"]:
+        require(expected[entry["path"].removeprefix("legacy/")] == entry["source_size"],
+                "migrated census size mismatch")
+    require(not source.is_symlink(), "symlink export root")
     root = source.resolve(strict=True)
     require(root.is_dir(), "source must be an offline export directory")
     files = {}
@@ -45,7 +63,9 @@ def preflight(source, inventory, migrated, ledger):
             safe_path(key)
             require(PurePosixPath(key).parts[0] in groups, "unrecognized inventory group")
             files[key] = p
-    require(len(files) == 778, "export must contain all 778 legacy files")
+    require(set(files) == set(expected), "export paths differ from complete census")
+    for key, p in files.items():
+        require(p.stat().st_size == expected[key], "export size differs from census: " + key)
     require(external <= files.keys() and already <= files.keys(), "missing known paths")
     require(sum(p.stat().st_size == 0 for p in files.values()) == 164, "empty count mismatch")
     for entry in inventory["external_source_files"]:
@@ -76,7 +96,7 @@ def preflight(source, inventory, migrated, ledger):
                     for k in ("reviewer", "evidence_ref")), "missing review evidence")
         p = files[key]
         data = p.read_bytes()
-        require(len(data) > 0 and len(data) == row["source_size"], "size mismatch")
+        require(len(data) > 0 and len(data) == row["source_size"] == expected[key], "size mismatch")
         digest = sha256(data)
         require(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) is not None and
                 digest == row["sha256"], "source hash mismatch")
@@ -85,7 +105,8 @@ def preflight(source, inventory, migrated, ledger):
                      "verification": "SOURCE_BYTES_HASHED_REVIEW_DECLARED"})
     require(len(plan) + held == len(candidates), "unreconciled candidates")
     return {"mode": "DRY_RUN_ONLY", "source_total": 778, "already_migrated": len(already),
-            "external_hold": 4, "reviewed_candidates": len(plan), "pending_review": held,
+            "external_hold": 4, "census_paths_verified": len(expected),
+            "reviewed_candidates": len(plan), "pending_review": held,
             "records": plan}
 
 
@@ -100,8 +121,14 @@ def main():
     require(not target.is_relative_to(root) and not target.is_relative_to(args.source.resolve()),
             "output must be outside the repository and source export")
     load = lambda p: json.loads(p.read_text(encoding="utf-8"))
+    census = []
+    for batch in sorted((root / "audit/legacy-census").glob("batch-*.json")):
+        doc = load(batch)
+        require(doc["schema_version"] == 1 and
+                doc["state"] == "METADATA_OBSERVED_NOT_CONTENT_VERIFIED", "invalid census batch")
+        census.extend(doc["records"])
     report = preflight(args.source, load(root / "audit/legacy-inventory.json"),
-                       load(root / "audit/legacy-migration.json"), load(args.ledger))
+                       load(root / "audit/legacy-migration.json"), load(args.ledger), census)
     with target.open("x", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
         f.write("\n")

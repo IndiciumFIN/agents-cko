@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.6 — 2026-12-06 (candidate)
+
+- Hardened offline migration preflight against same-count file substitution, size drift and incomplete or duplicate census records. Exact 778-path census is now mandatory; previously migrated nonempty files remain reconciled.
+- Added five synthetic regression tests (13 total). CI validation pending at recording time. Source path/size checks are not proof of byte identity or publication rights.
+- Physical migration unchanged: 297/897. No source files published or deleted in this correction.
+
 ## v0.38.0-rc.5 — 2026-12-06 (candidate)
 
 - Corrected pilot classification: 14 reviewed project-only artifacts restored byte-for-byte; normative text remains HOLD and exposure field is unchanged. User-authorized integration, not independent homologation.

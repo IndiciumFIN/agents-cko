@@ -22,18 +22,21 @@ class LegacyPreflightTests(unittest.TestCase):
         self.migrated = {"source_total": 778, "migrated": 164, "records": [
             {"path": f"legacy/SYNTHETIC/file{i:03d}.json", "source_size": 0,
              "sha256": hashlib.sha256(b"").hexdigest()} for i in range(164)]}
+        self.census = [{"path": f"SYNTHETIC/file{i:03d}.json",
+                        "source_size": 0 if i < 164 else 9} for i in range(778)]
         self.review = {"path": "SYNTHETIC/file164.json", "decision": "APPROVED_PUBLICATION",
                        "rights_reviewed": True, "privacy_reviewed": True, "secrets_reviewed": True,
                        "reviewer": "synthetic reviewer", "evidence_ref": "synthetic evidence",
                        "source_size": 9, "sha256": hashlib.sha256(b"synthetic").hexdigest()}
 
     def run_plan(self, *rows):
-        return preflight(self.source, self.inventory, self.migrated, {"records": list(rows)})
+        return preflight(self.source, self.inventory, self.migrated, {"records": list(rows)}, self.census)
 
     def test_no_approval(self):
         report = self.run_plan()
         self.assertEqual(report["reviewed_candidates"], 0)
         self.assertEqual(report["pending_review"], 610)
+        self.assertEqual(report["census_paths_verified"], 778)
 
     def test_exact_reviewed_bytes(self):
         report = self.run_plan(self.review)
@@ -58,6 +61,35 @@ class LegacyPreflightTests(unittest.TestCase):
         (self.source / "SYNTHETIC/file164.json").unlink()
         with self.assertRaises(ValueError):
             self.run_plan()
+
+    def test_same_count_substitution(self):
+        (self.source / "SYNTHETIC/file165.json").rename(self.source / "SYNTHETIC/replacement.json")
+        with self.assertRaisesRegex(ValueError, "export paths differ"):
+            self.run_plan()
+
+    def test_unreviewed_size_drift(self):
+        (self.source / "SYNTHETIC/file165.json").write_bytes(b"changed length")
+        with self.assertRaisesRegex(ValueError, "export size differs"):
+            self.run_plan()
+
+    def test_duplicate_census(self):
+        self.census[-1] = dict(self.census[0])
+        with self.assertRaisesRegex(ValueError, "duplicate census"):
+            self.run_plan()
+
+    def test_incomplete_census(self):
+        self.census.pop()
+        with self.assertRaisesRegex(ValueError, "incomplete census"):
+            self.run_plan()
+
+    def test_nonempty_previously_migrated(self):
+        self.migrated["records"].append({"path": "legacy/SYNTHETIC/file165.json",
+                                        "source_size": 9,
+                                        "sha256": hashlib.sha256(b"synthetic").hexdigest()})
+        self.migrated["migrated"] += 1
+        report = self.run_plan()
+        self.assertEqual(report["already_migrated"], 165)
+        self.assertEqual(report["pending_review"], 609)
 
     def test_duplicate_review(self):
         with self.assertRaises(ValueError):
