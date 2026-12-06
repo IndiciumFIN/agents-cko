@@ -1,6 +1,6 @@
 """Verify the migrated legacy subset, never imply normative approval."""
 from pathlib import Path
-import hashlib,json
+import hashlib,json,subprocess
 root=Path(__file__).resolve().parents[1]
 m=json.loads((root/"audit/legacy-migration.json").read_text())
 i=json.loads((root/"audit/legacy-inventory.json").read_text())
@@ -16,8 +16,16 @@ for x in rows:
     assert p.resolve().is_relative_to(root/"legacy")
     assert x["path"].removeprefix("legacy/") not in external
     data=p.read_bytes()
+    # Compare Git object bytes and checkout bytes separately, without relaxing the manifest.
+    stored=subprocess.check_output(["git","cat-file","blob","HEAD:"+x["path"]],cwd=root)
+    stored_sha=hashlib.sha256(stored).hexdigest()
+    actual_sha=hashlib.sha256(data).hexdigest()
+    if len(stored)!=x["source_size"] or stored_sha!=x["sha256"]:
+        raise ValueError(f"{x['path']}: GIT_OBJECT_MISMATCH expected_size={x['source_size']} actual_size={len(stored)} expected_sha256={x['sha256']} actual_sha256={stored_sha}")
+    if stored!=data:
+        raise ValueError(f"{x['path']}: CHECKOUT_BYTES_MISMATCH git_sha256={stored_sha} checkout_sha256={actual_sha}")
     assert len(data)==x["source_size"],p
-    assert hashlib.sha256(data).hexdigest()==x["sha256"],p
+    assert actual_sha==x["sha256"],p
     assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==x["git_blob"],p
     if x["source_size"] > 0:
         assert x["publication_scope"] == "PROJECT_OPERATIONAL_ARTIFACT_ONLY"

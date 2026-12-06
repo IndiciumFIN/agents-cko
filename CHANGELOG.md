@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.8 — 2026-12-06 (candidate)
+
+- CI run 47610637002 reported a SHA-256 mismatch in WATCH-ISO-9001-ED6/evidence/README.md. Original Drive bytes were fetched again: 55 bytes, source SHA-256 and Git blob verified. Remote base64 read also matched; exact cause of CI discrepancy remains unconfirmed.
+- Rebind the failing path to the verified source blob and disable checkout text conversion under legacy/. Verify raw Git object and checkout bytes separately, with explicit hash diagnostics. Manifest hashes unchanged; no bypass of integrity checks.
+- No additional migration before CI succeeds. Physical inventory remains 311/897, subject to post-fix CI. No source deletion or new branch.
+
 ## v0.38.0-rc.7 — 2026-12-06 (candidate)
 
 - M06F-02 batch 02: 14 operational records of WATCH-ISO-9001-ED6 integrated with exact source hashes; normative text remains HOLD. Historical status fields preserved, not independently revalidated.

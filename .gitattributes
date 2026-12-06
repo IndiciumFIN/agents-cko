@@ -1,0 +1,2 @@
+# Preserve byte-exact legacy source artifacts; no EOL conversion.
+legacy/** -text -filter -ident -working-tree-encoding
