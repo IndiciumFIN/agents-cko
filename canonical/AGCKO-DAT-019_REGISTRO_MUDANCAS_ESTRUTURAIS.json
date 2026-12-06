@@ -1,0 +1,5769 @@
+{
+  "artifact_id": "AGCKO-DAT-019",
+  "version": "0.2.0",
+  "date": "2026-12-05",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "title": "Registro de mudanças estruturais e controle de migrations",
+  "basis": "E5; histórico por snapshots locais de manifestos, retenção e recuperação remota não demonstradas",
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-002",
+      "version": "0.3.0",
+      "sha256": "0d2692f29492cda49716165adeddb3affd74a39e7523fc3f8915c4407c541776"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-004",
+      "version": "0.3.0",
+      "sha256": "828f8cf476069b866c7672fabfc4f1340393b6eb2447a4e832be99e73193e0a7"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-005",
+      "version": "0.2.0",
+      "sha256": "21caf00432d63535347d8434bd6d424bb66b980b4818aa2db7e712b0a2050298"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-007",
+      "version": "0.7.0",
+      "sha256": "4a63b9d84a918b4935ab868168de082f53b777d59a34ab06eb69e63c4087e057"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-008",
+      "version": "0.4.0",
+      "sha256": "a35850fd7b4f2e280305023855c69b5f2583c3fd07040d52e16d3e0784a36b9d"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-009",
+      "version": "0.1.0",
+      "sha256": "c553cf4a418b836d33381a1ed41c49ef642cb2d4eee978f9f236649a304865f2"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-012",
+      "version": "0.1.0",
+      "sha256": "4d9179a420ec4c71475f877edaf132e4eefcf30f0fefdef1e4948de52c8126e2"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-013",
+      "version": "0.1.0",
+      "sha256": "46b8d28646d366f3bb4de94e53b1cfbe78b3a74586c8c318285a71b1cadc7acc"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-014",
+      "version": "0.1.0",
+      "sha256": "656e9dd3817e8e498786e187a0cd98a376d6ed890a3d9593e7907b719722d725"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-016",
+      "version": "0.1.0",
+      "sha256": "74de4c66aba97ac1356ef4ddc29c54e09ee4939db1faf6fcfd87e03031667a89"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-017",
+      "version": "0.4.0",
+      "sha256": "084b3d098c3a46a61b92682ceb1da146697b27bc69b9a09d9c6c19f3eb78e541"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-018",
+      "version": "0.3.0",
+      "sha256": "cc03bf09bbbbe0154268f69c1c1a6b002df72e7ce32776910a16e23e0e884a86"
+    },
+    {
+      "artifact_id": "AGCKO-PMO-001",
+      "version": "0.26.0",
+      "sha256": "02cea8f18169754c0d60c596fbeaa9662e1f7bd9a4fc7801744af64b90553eca"
+    },
+    {
+      "artifact_id": "AGCKO-AUD-004",
+      "version": "0.12.0",
+      "sha256": "46fdf7bbcd036de0f4081f19868fd05bdd01548df4d0d4ce71cb3c9456ee8ca8"
+    },
+    {
+      "artifact_id": "AGCKO-TST-DAT-001",
+      "version": "0.1.0",
+      "sha256": "2a14171d80d66da16b48f9b10c38218a8e6b5597bc5d2c3dc0df1e6a2aa13dcc"
+    }
+  ],
+  "history": [
+    {
+      "from": "0.22.0",
+      "to": "0.23.0",
+      "before_manifest_sha256": "78e5be3039f3a4e9caac69b573dbd5960b1f7150a42b7113fdbb5c043392ab40",
+      "after_manifest_sha256": "74b288b7acca04f6dedb735889472835ffcc96d9e3f832628d512ffe9e004789",
+      "changes": [
+        {
+          "artifact_id": "AGCKO-AUD-004",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.8.0",
+            "sha256": "4260a079691938ff99c3d6842d4b806db34c31ccbe53092d68ba8063668022de",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BazROZjljeGxkQWQrSkVpVnNqK2Y3b05qZGhNPQ"
+          },
+          "after": {
+            "semantic_version": "0.9.0",
+            "sha256": "48572b607ab638174e5a252bdd5674ae16fbe8307e4a19f57945e02ddf47ede8",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BWC9ldEcrRWxPUWY0KzN6S2ZKN2VIMVhGWGhRPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-007",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.5.0",
+            "sha256": "07591d1408174581f3f8540f0bea08622dfdfe75e85aeef5a752de2152677c73",
+            "drive_id": "1VZxO4VYa5gdIoISo35a04HmZuN1BjJ4d",
+            "drive_revision_id": "0B1NnC8Uinv0BYktENnZ2ZVdtMHMzbkZPdXd1cTFad2JDNThNPQ"
+          },
+          "after": {
+            "semantic_version": "0.6.0",
+            "sha256": "b8be0c8aaabfcfcd7da9233c65e87c22aafd91a2e5e3aaac18e689272aa15244",
+            "drive_id": "1VZxO4VYa5gdIoISo35a04HmZuN1BjJ4d",
+            "drive_revision_id": "0B1NnC8Uinv0BU1NGc0NUVVE2djQvaHlqTWhMbmwxT0hLNzRvPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-008",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.2.0",
+            "sha256": "a9d84a19d9d1a20fcd567ee6e19259f87aeb6f701fbedbd3f682076955cad065",
+            "drive_id": "1ZDlL2SaMt6Va1aEnCPPWLQ8WGeKB7Fnu",
+            "drive_revision_id": "0B1NnC8Uinv0BNWp6YWJQdWFkRUxWYVVGZjVoaTQ0RGhHQVcwPQ"
+          },
+          "after": {
+            "semantic_version": "0.3.0",
+            "sha256": "efd82f836ed65507538c62d9c27bbd0a2660b90addbfcf75b5f26c5dfc385118",
+            "drive_id": "1ZDlL2SaMt6Va1aEnCPPWLQ8WGeKB7Fnu",
+            "drive_revision_id": "0B1NnC8Uinv0BU3FBbVVkODRLbDNNWS9rbFQ0R0VYMEJyWU5rPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-018",
+          "action": "ADD",
+          "before": null,
+          "after": {
+            "semantic_version": "0.1.0",
+            "sha256": "40dc9c5511197f9cd26e4221140a0d2e237441f253fa9ccc85a3670ee58842eb",
+            "drive_id": "1hWHiMsCjdO254xPFQg2V3Rqevkz8H4wc",
+            "drive_revision_id": "0B1NnC8Uinv0BTEUrdEtDUlZCMUMzMUorMk5uc2puM2p2WFdFPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-PMO-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.22.0",
+            "sha256": "4c7093795edef9bdd91376f54bccede743df050ff42a3f610e946725386c3bf1",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BbEVpRmo2blliWXVVZHh2Y0U2T09zSXlMRzIwPQ"
+          },
+          "after": {
+            "semantic_version": "0.23.0",
+            "sha256": "e27a415f541f569bf3f7602b24ec5233aba0c7f5653f2da5ee1061034e89cdd3",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BQmpTWHNBaDdVdEY5Y1k0ekZjWGYyL2k0dDE0PQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-REL-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.22.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "after": {
+            "semantic_version": "0.23.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "0.23.0",
+      "to": "0.24.0",
+      "before_manifest_sha256": "74b288b7acca04f6dedb735889472835ffcc96d9e3f832628d512ffe9e004789",
+      "after_manifest_sha256": "f73335527497cd7d3213310e8b06436a41cef94148357440e6b7142c3dc90566",
+      "changes": [
+        {
+          "artifact_id": "AGCKO-AUD-004",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.9.0",
+            "sha256": "48572b607ab638174e5a252bdd5674ae16fbe8307e4a19f57945e02ddf47ede8",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BWC9ldEcrRWxPUWY0KzN6S2ZKN2VIMVhGWGhRPQ"
+          },
+          "after": {
+            "semantic_version": "0.10.0",
+            "sha256": "5f82ea0bc9b16d2e7b4f86c81d3397c8a5f0cb77639a6883b334083003783759",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BMlZFMy9BTDlUNW1CNkJGRFJNWmV5K2RVYkxZPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-018",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.1.0",
+            "sha256": "40dc9c5511197f9cd26e4221140a0d2e237441f253fa9ccc85a3670ee58842eb",
+            "drive_id": "1hWHiMsCjdO254xPFQg2V3Rqevkz8H4wc",
+            "drive_revision_id": "0B1NnC8Uinv0BTEUrdEtDUlZCMUMzMUorMk5uc2puM2p2WFdFPQ"
+          },
+          "after": {
+            "semantic_version": "0.2.0",
+            "sha256": "0e10dfa31693f45bbd38a1ca44483bdd91bbf93140bb8cb5016c61e2b0764343",
+            "drive_id": "1hWHiMsCjdO254xPFQg2V3Rqevkz8H4wc",
+            "drive_revision_id": "0B1NnC8Uinv0BTHlCZEJScFh3Rkl3a213UGIrNVJEWmhXSTY0PQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-PMO-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.23.0",
+            "sha256": "e27a415f541f569bf3f7602b24ec5233aba0c7f5653f2da5ee1061034e89cdd3",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BQmpTWHNBaDdVdEY5Y1k0ekZjWGYyL2k0dDE0PQ"
+          },
+          "after": {
+            "semantic_version": "0.24.0",
+            "sha256": "f6bcc8f981b7c3fb6dcaf21c6f24cceb10b4edf07999480d507d0896c2801551",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BeW1ROEd0aVhWUGxicnFDQmNZVFRMa2ZJQ2RVPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-REL-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.23.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "after": {
+            "semantic_version": "0.24.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "0.24.0",
+      "to": "0.25.0",
+      "before_manifest_sha256": "f73335527497cd7d3213310e8b06436a41cef94148357440e6b7142c3dc90566",
+      "after_manifest_sha256": "7d9d6357ec98cdbddfae06293ab282349e9476e17b97c74104587f09adf2e9b5",
+      "changes": [
+        {
+          "artifact_id": "AGCKO-AUD-004",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.10.0",
+            "sha256": "5f82ea0bc9b16d2e7b4f86c81d3397c8a5f0cb77639a6883b334083003783759",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BMlZFMy9BTDlUNW1CNkJGRFJNWmV5K2RVYkxZPQ"
+          },
+          "after": {
+            "semantic_version": "0.11.0",
+            "sha256": "9c4c95acbb2df3aa0d6b1c216e3e6a9b9cb266fe256cebfb00fd04978b01a275",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BRzNZenNnczh5SGFHcmdxN3NvNExwaVJjWHRZPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-016",
+          "action": "ADD",
+          "before": null,
+          "after": {
+            "semantic_version": "0.1.0",
+            "sha256": "74de4c66aba97ac1356ef4ddc29c54e09ee4939db1faf6fcfd87e03031667a89",
+            "drive_id": "1NAdJFwVwndt9cJd1d7CNjFp7S_zcxSlK",
+            "drive_revision_id": "0B1NnC8Uinv0BN1pINGNXckcrbHNnYWVYRml0K1l2SG5RSjhvPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-018",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.2.0",
+            "sha256": "0e10dfa31693f45bbd38a1ca44483bdd91bbf93140bb8cb5016c61e2b0764343",
+            "drive_id": "1hWHiMsCjdO254xPFQg2V3Rqevkz8H4wc",
+            "drive_revision_id": "0B1NnC8Uinv0BTHlCZEJScFh3Rkl3a213UGIrNVJEWmhXSTY0PQ"
+          },
+          "after": {
+            "semantic_version": "0.3.0",
+            "sha256": "cc03bf09bbbbe0154268f69c1c1a6b002df72e7ce32776910a16e23e0e884a86",
+            "drive_id": "1hWHiMsCjdO254xPFQg2V3Rqevkz8H4wc",
+            "drive_revision_id": "0B1NnC8Uinv0BMzNGYXdzYm54OFlIMmI1UFdvbmpTQ1ZRcCtvPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-PMO-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.24.0",
+            "sha256": "f6bcc8f981b7c3fb6dcaf21c6f24cceb10b4edf07999480d507d0896c2801551",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BeW1ROEd0aVhWUGxicnFDQmNZVFRMa2ZJQ2RVPQ"
+          },
+          "after": {
+            "semantic_version": "0.25.0",
+            "sha256": "ed2f8c865667353b665ce8af8802f9e989fd51ed1dee2b6b35ec7aca9c014ac2",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BeDFZd2M2OVNiRC9HZERyTGJncWZnV2diTzdrPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-REL-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.24.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "after": {
+            "semantic_version": "0.25.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "0.25.0",
+      "to": "0.26.0",
+      "before_manifest_sha256": "7d9d6357ec98cdbddfae06293ab282349e9476e17b97c74104587f09adf2e9b5",
+      "after_manifest_sha256": "6798b935527ff0e398570d970c796928f26a11590cea4f3932d22662469e073b",
+      "changes": [
+        {
+          "artifact_id": "AGCKO-AUD-004",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.11.0",
+            "sha256": "9c4c95acbb2df3aa0d6b1c216e3e6a9b9cb266fe256cebfb00fd04978b01a275",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BRzNZenNnczh5SGFHcmdxN3NvNExwaVJjWHRZPQ"
+          },
+          "after": {
+            "semantic_version": "0.12.0",
+            "sha256": "46fdf7bbcd036de0f4081f19868fd05bdd01548df4d0d4ce71cb3c9456ee8ca8",
+            "drive_id": "1xY0Ge5GnnlX2LemckybpoSSZj6nm6xbc",
+            "drive_revision_id": "0B1NnC8Uinv0BTHpQUDhkOGpnSVV3QTQzdjlVUXE5TVAxdDZzPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-007",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.6.0",
+            "sha256": "b8be0c8aaabfcfcd7da9233c65e87c22aafd91a2e5e3aaac18e689272aa15244",
+            "drive_id": "1VZxO4VYa5gdIoISo35a04HmZuN1BjJ4d",
+            "drive_revision_id": "0B1NnC8Uinv0BU1NGc0NUVVE2djQvaHlqTWhMbmwxT0hLNzRvPQ"
+          },
+          "after": {
+            "semantic_version": "0.7.0",
+            "sha256": "4a63b9d84a918b4935ab868168de082f53b777d59a34ab06eb69e63c4087e057",
+            "drive_id": "1VZxO4VYa5gdIoISo35a04HmZuN1BjJ4d",
+            "drive_revision_id": "0B1NnC8Uinv0BSDhvMHIzbkVvdUJlaW4vZklDRXBhdmFOdnI0PQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-008",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.3.0",
+            "sha256": "efd82f836ed65507538c62d9c27bbd0a2660b90addbfcf75b5f26c5dfc385118",
+            "drive_id": "1ZDlL2SaMt6Va1aEnCPPWLQ8WGeKB7Fnu",
+            "drive_revision_id": "0B1NnC8Uinv0BU3FBbVVkODRLbDNNWS9rbFQ0R0VYMEJyWU5rPQ"
+          },
+          "after": {
+            "semantic_version": "0.4.0",
+            "sha256": "a35850fd7b4f2e280305023855c69b5f2583c3fd07040d52e16d3e0784a36b9d",
+            "drive_id": "1ZDlL2SaMt6Va1aEnCPPWLQ8WGeKB7Fnu",
+            "drive_revision_id": "0B1NnC8Uinv0BeTRTb1JhcWdFb292WnhIaDdoL3greDNGeVVZPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-013",
+          "action": "ADD",
+          "before": null,
+          "after": {
+            "semantic_version": "0.1.0",
+            "sha256": "46b8d28646d366f3bb4de94e53b1cfbe78b3a74586c8c318285a71b1cadc7acc",
+            "drive_id": "1jllYlISqMGkctafKR-N4fqIeGxfLVUqY",
+            "drive_revision_id": "0B1NnC8Uinv0BNGg2UElrQjdIeTVWRXVlemxWNmFwb0hlN3RvPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-DAT-014",
+          "action": "ADD",
+          "before": null,
+          "after": {
+            "semantic_version": "0.1.0",
+            "sha256": "656e9dd3817e8e498786e187a0cd98a376d6ed890a3d9593e7907b719722d725",
+            "drive_id": "1zgO-HbshSPSKa88MOrvgLOUiCfonjjqs",
+            "drive_revision_id": "0B1NnC8Uinv0BbEVmKzM1R0tKaW1QSkh3QmlYVHVCNTdCL3pRPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-PMO-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.25.0",
+            "sha256": "ed2f8c865667353b665ce8af8802f9e989fd51ed1dee2b6b35ec7aca9c014ac2",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BeDFZd2M2OVNiRC9HZERyTGJncWZnV2diTzdrPQ"
+          },
+          "after": {
+            "semantic_version": "0.26.0",
+            "sha256": "02cea8f18169754c0d60c596fbeaa9662e1f7bd9a4fc7801744af64b90553eca",
+            "drive_id": "1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu",
+            "drive_revision_id": "0B1NnC8Uinv0BSjhDbldSN0IwS1l0clc5WmYrb3hlRDBTbkFZPQ"
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        },
+        {
+          "artifact_id": "AGCKO-REL-001",
+          "action": "REVISION",
+          "before": {
+            "semantic_version": "0.25.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "after": {
+            "semantic_version": "0.26.0",
+            "sha256": null,
+            "drive_id": "1Zt1HI9fB3RHuN3Dd4hNaIwcHmVIfXyB-",
+            "drive_revision_id": null
+          },
+          "source": "MANIFEST_COMPARISON_ONLY"
+        }
+      ]
+    }
+  ],
+  "history_start": "0.22.0; sem alegação de histórico integral anterior",
+  "change_contract": {
+    "required": [
+      "change_id",
+      "artifact_id",
+      "before_version",
+      "after_version",
+      "before_hash",
+      "after_hash",
+      "impact",
+      "dependency_refs",
+      "migration_ref_or_na",
+      "rollback_ref_or_na",
+      "validation_results",
+      "evidence_refs",
+      "reviewer",
+      "approver",
+      "status"
+    ],
+    "gate": "DRAFT → review → independent approval → test migration isolated → release; no deployment in this round",
+    "rollback": "Preservar baseline e testar restauração em ambiente descartável; sem comando destrutivo automático.",
+    "physical_ddl_change": "NONE"
+  },
+  "column_contract_audit": {
+    "summary": {
+      "records": 104,
+      "complete_shape_pass": 0,
+      "incomplete": 104,
+      "missing_required_counts": {
+        "classification": 104,
+        "concept_id": 104,
+        "derived": 104,
+        "element_id": 104,
+        "logical_type": 104,
+        "mutability": 104,
+        "personal_data": 104,
+        "purpose": 104,
+        "requirement_ids": 104,
+        "retention_rule_id": 104,
+        "source_id": 104,
+        "steward_id": 104,
+        "test_ids": 104,
+        "value_domain_id": 96
+      },
+      "non_required_error_counts": {},
+      "prior_non_required_error_counts": {
+        "const": 16
+      },
+      "resolved_prior_nullable_const": 16,
+      "default_kind_counts": {
+        "expression": 14,
+        "none": 80,
+        "literal": 10
+      },
+      "key_role_counts": {
+        "primary": 29,
+        "candidate": 18,
+        "none": 52,
+        "foreign": 23
+      },
+      "declared_pk_constraints": 19,
+      "declared_nonnullable_uq_constraints": 11,
+      "nullable_uq_constraints_held": 2,
+      "declared_fk_constraints": 20,
+      "fk_components": 24,
+      "scope": "Projeções estáticas incompletas; papéis e defaults derivados do DDL/catálogo, nenhuma decisão semântica ou autoridade inferida. UQ nullable não tratada como chave candidata incondicional."
+    },
+    "records": [
+      {
+        "column_ref": "metadata.concepts.concept_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concepts",
+          "column_name": "concept_id",
+          "definition": "Identificador do conceito.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-6888f8870b0bf868ce53",
+            "CST-fa07f976f7aed6fda34f"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-6888f8870b0bf868ce53",
+              "position": 1,
+              "columns": [
+                "concept_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concepts.code",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concepts",
+          "column_name": "code",
+          "definition": "Código estável do conceito.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-db7b352a3c1619c9a559",
+            "CST-4dd66d0d4cecc761c23a"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-4dd66d0d4cecc761c23a",
+              "position": 1,
+              "columns": [
+                "code"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concepts.definition",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concepts",
+          "column_name": "definition",
+          "definition": "Definição textual do conceito.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b6ef00e027d1b7a7e275"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concepts.language",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concepts",
+          "column_name": "language",
+          "definition": "Idioma da definição.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-affdf657835d8e73e575",
+            "CST-1d5204d92ceb72d2ec7e"
+          ],
+          "status": "draft",
+          "default_kind": "literal",
+          "default_value": "pt-BR",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concepts.steward_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concepts",
+          "column_name": "steward_id",
+          "definition": "Referência candidata ao responsável pela curadoria.",
+          "physical_type": "uuid",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concepts.created_at",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concepts",
+          "column_name": "created_at",
+          "definition": "Instante de criação do conceito.",
+          "physical_type": "timestamptz",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b849212badb790c01ebc",
+            "CST-c98f72516c118b38b8d0"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "now()",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concept_versions.concept_version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concept_versions",
+          "column_name": "concept_version_id",
+          "definition": "Identificador da revisão de conceito.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-f2dbd857b48829599bac",
+            "CST-0e70189d5e333308530d"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-f2dbd857b48829599bac",
+              "position": 1,
+              "columns": [
+                "concept_version_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concept_versions.concept_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concept_versions",
+          "column_name": "concept_id",
+          "definition": "Conceito ao qual a revisão pertence.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-07fc17b1ba25d50e9cc3",
+            "CST-7dc75ba2b8e286f54317",
+            "CST-3c5715794b3b7b888ff6"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate",
+            "foreign"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-3c5715794b3b7b888ff6",
+              "position": 1,
+              "columns": [
+                "concept_id",
+                "version"
+              ],
+              "kind": "candidate"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-7dc75ba2b8e286f54317",
+              "position": 1,
+              "local_columns": [
+                "concept_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "concepts",
+              "referenced_columns": [
+                "concept_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concept_versions.version",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concept_versions",
+          "column_name": "version",
+          "definition": "Identificador de versão do conceito.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-841186ecaf6442405f33",
+            "CST-3c5715794b3b7b888ff6"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-3c5715794b3b7b888ff6",
+              "position": 2,
+              "columns": [
+                "concept_id",
+                "version"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concept_versions.definition",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concept_versions",
+          "column_name": "definition",
+          "definition": "Definição textual desta revisão.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-6dd0e8400cc7d47f487f"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.concept_versions.status",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "concept_versions",
+          "column_name": "status",
+          "definition": "Estado declarado da revisão do conceito.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-209a3d9346f1f33f8fec",
+            "CST-b554475d7e3c3c44eb67"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-8bda84aa811fde0148e1",
+          "default_kind": "literal",
+          "default_value": "DRAFT",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.value_domains.domain_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "value_domains",
+          "column_name": "domain_id",
+          "definition": "Identificador do domínio de valores.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-1f397dfe99bf1989e734",
+            "CST-b6252b8c50e5aa2e0568"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-1f397dfe99bf1989e734",
+              "position": 1,
+              "columns": [
+                "domain_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.value_domains.code",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "value_domains",
+          "column_name": "code",
+          "definition": "Código do domínio.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-943ac2da0c4f4160132d",
+            "CST-6dc3fd9ddd95396d949d"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-6dc3fd9ddd95396d949d",
+              "position": 1,
+              "columns": [
+                "code",
+                "version"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.value_domains.data_type",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "value_domains",
+          "column_name": "data_type",
+          "definition": "Tipo de dado declarado para o domínio.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-c7ca87863609d85cfc7d"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.value_domains.unit",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "value_domains",
+          "column_name": "unit",
+          "definition": "Unidade de medida quando aplicável.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.value_domains.version",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "value_domains",
+          "column_name": "version",
+          "definition": "Versão do domínio.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-9c62663ad5c05a8e28db",
+            "CST-dfcd8d73dba9d16c73c8",
+            "CST-6dc3fd9ddd95396d949d"
+          ],
+          "status": "draft",
+          "default_kind": "literal",
+          "default_value": "1.0.0",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-6dc3fd9ddd95396d949d",
+              "position": 2,
+              "columns": [
+                "code",
+                "version"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.permitted_values.domain_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "permitted_values",
+          "column_name": "domain_id",
+          "definition": "Domínio ao qual o valor pertence.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-13461f232027c3de5307",
+            "CST-d3db3d74037bc06386d2",
+            "CST-ce919c49794fb62efe62"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-ce919c49794fb62efe62",
+              "position": 1,
+              "columns": [
+                "domain_id",
+                "code"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-d3db3d74037bc06386d2",
+              "position": 1,
+              "local_columns": [
+                "domain_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "value_domains",
+              "referenced_columns": [
+                "domain_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.permitted_values.code",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "permitted_values",
+          "column_name": "code",
+          "definition": "Código do valor permitido.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-c6083fc4e5db436f8457",
+            "CST-ce919c49794fb62efe62"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-ce919c49794fb62efe62",
+              "position": 2,
+              "columns": [
+                "domain_id",
+                "code"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.permitted_values.label",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "permitted_values",
+          "column_name": "label",
+          "definition": "Rótulo do valor permitido.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-af5824a95076f20ab499"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.permitted_values.valid_from",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "permitted_values",
+          "column_name": "valid_from",
+          "definition": "Início da validade do valor.",
+          "physical_type": "timestamptz",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.permitted_values.valid_to",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "permitted_values",
+          "column_name": "valid_to",
+          "definition": "Término exclusivo da validade do valor.",
+          "physical_type": "timestamptz",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.data_elements.element_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "data_elements",
+          "column_name": "element_id",
+          "definition": "Identificador do elemento de dados.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-6985dd64b42e85d21b37",
+            "CST-ec5002ebff5b44686bb2"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-6985dd64b42e85d21b37",
+              "position": 1,
+              "columns": [
+                "element_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.data_elements.concept_version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "data_elements",
+          "column_name": "concept_version_id",
+          "definition": "Versão do conceito representado pelo elemento.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-f612c2032f1aa6bfd5ca",
+            "CST-08d2625afb3214623cb0"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign"
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-08d2625afb3214623cb0",
+              "position": 1,
+              "local_columns": [
+                "concept_version_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "concept_versions",
+              "referenced_columns": [
+                "concept_version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.data_elements.domain_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "data_elements",
+          "column_name": "domain_id",
+          "definition": "Domínio de valores do elemento.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b65984072cd573e0bf6e",
+            "CST-a2920b60406cf09ce624"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign"
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-a2920b60406cf09ce624",
+              "position": 1,
+              "local_columns": [
+                "domain_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "value_domains",
+              "referenced_columns": [
+                "domain_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.data_elements.definition",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "data_elements",
+          "column_name": "definition",
+          "definition": "Definição textual do elemento.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-bab6c64dd62ed93eff8b"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.data_elements.representation",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "data_elements",
+          "column_name": "representation",
+          "definition": "Descrição da representação do elemento.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.model_versions.model_version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "model_versions",
+          "column_name": "model_version_id",
+          "definition": "Identificador da versão do modelo.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-348d58106d7dd21719cb",
+            "CST-809f5d7a4490974c1778"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-348d58106d7dd21719cb",
+              "position": 1,
+              "columns": [
+                "model_version_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.model_versions.model_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "model_versions",
+          "column_name": "model_id",
+          "definition": "Código de identidade do modelo.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-7da87ab2ba1e7e546791",
+            "CST-b994435968b743f3034a"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-b994435968b743f3034a",
+              "position": 1,
+              "columns": [
+                "model_id",
+                "version"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.model_versions.version",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "model_versions",
+          "column_name": "version",
+          "definition": "Versão declarada do modelo.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-e1bf01603280067196e1",
+            "CST-b994435968b743f3034a"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-b994435968b743f3034a",
+              "position": 2,
+              "columns": [
+                "model_id",
+                "version"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.model_versions.status",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "model_versions",
+          "column_name": "status",
+          "definition": "Estado documental do modelo.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-871f53a321e28173c217",
+            "CST-c6bdf5e4c60f69973b04"
+          ],
+          "status": "draft",
+          "default_kind": "literal",
+          "default_value": "DRAFT",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.model_versions.approval_status",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "model_versions",
+          "column_name": "approval_status",
+          "definition": "Estado de aprovação do modelo.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-79b13a3d8847a2041ec7",
+            "CST-3c034e3d62a8396f9270"
+          ],
+          "status": "draft",
+          "default_kind": "literal",
+          "default_value": "PENDING",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.model_versions.content_hash",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "model_versions",
+          "column_name": "content_hash",
+          "definition": "Hash de conteúdo declarado do modelo.",
+          "physical_type": "char(64)",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.schema_registry.schema_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "schema_registry",
+          "column_name": "schema_id",
+          "definition": "Identificador da entrada de schema.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-90a432f59fb039397233",
+            "CST-cb7061566a284231c719"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-90a432f59fb039397233",
+              "position": 1,
+              "columns": [
+                "schema_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.schema_registry.model_version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "schema_registry",
+          "column_name": "model_version_id",
+          "definition": "Versão do modelo a que pertence o schema.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-ac53dfb1a3d78d1cbdd2",
+            "CST-cd421b34ec85c23bd73a",
+            "CST-270039fbfa243a63fdc8"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate",
+            "foreign"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-270039fbfa243a63fdc8",
+              "position": 1,
+              "columns": [
+                "model_version_id",
+                "physical_name"
+              ],
+              "kind": "candidate"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-cd421b34ec85c23bd73a",
+              "position": 1,
+              "local_columns": [
+                "model_version_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "model_versions",
+              "referenced_columns": [
+                "model_version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.schema_registry.physical_name",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "schema_registry",
+          "column_name": "physical_name",
+          "definition": "Nome físico declarado do schema.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-5bbfa9474a6b795b79c0",
+            "CST-270039fbfa243a63fdc8"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-270039fbfa243a63fdc8",
+              "position": 2,
+              "columns": [
+                "model_version_id",
+                "physical_name"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.table_registry.table_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "table_registry",
+          "column_name": "table_id",
+          "definition": "Identificador da entrada de tabela.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-27cd52ac034f913726e8",
+            "CST-bb9aaac62922bb12b371"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-27cd52ac034f913726e8",
+              "position": 1,
+              "columns": [
+                "table_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.table_registry.schema_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "table_registry",
+          "column_name": "schema_id",
+          "definition": "Schema registrado ao qual a tabela pertence.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-f190353a15bd19a5cc20",
+            "CST-570d64b0311db2a6c52b",
+            "CST-5e87501879fbbc079121"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate",
+            "foreign"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-5e87501879fbbc079121",
+              "position": 1,
+              "columns": [
+                "schema_id",
+                "physical_name"
+              ],
+              "kind": "candidate"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-570d64b0311db2a6c52b",
+              "position": 1,
+              "local_columns": [
+                "schema_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "schema_registry",
+              "referenced_columns": [
+                "schema_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.table_registry.physical_name",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "table_registry",
+          "column_name": "physical_name",
+          "definition": "Nome físico declarado da tabela.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-2e9e6a1637986a8af20c",
+            "CST-5e87501879fbbc079121"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-5e87501879fbbc079121",
+              "position": 2,
+              "columns": [
+                "schema_id",
+                "physical_name"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.table_registry.grain",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "table_registry",
+          "column_name": "grain",
+          "definition": "Grão de uma instância da tabela.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.table_registry.owner_role",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "table_registry",
+          "column_name": "owner_role",
+          "definition": "Papel funcional responsável pela tabela.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.column_registry.column_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "column_registry",
+          "column_name": "column_id",
+          "definition": "Identificador da entrada de coluna.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-d33906cbd57266e5a3ca",
+            "CST-fd79ecf8acf8d394a801"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-d33906cbd57266e5a3ca",
+              "position": 1,
+              "columns": [
+                "column_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.column_registry.table_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "column_registry",
+          "column_name": "table_id",
+          "definition": "Tabela registrada à qual a coluna pertence.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b450567aee7c818687c9",
+            "CST-b907d721c043c2584484",
+            "CST-2c9dc075da3fd7b2626b",
+            "CST-f9af68b3f8a824315850"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate",
+            "foreign"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-2c9dc075da3fd7b2626b",
+              "position": 1,
+              "columns": [
+                "table_id",
+                "physical_name"
+              ],
+              "kind": "candidate"
+            },
+            {
+              "constraint_id": "CST-f9af68b3f8a824315850",
+              "position": 1,
+              "columns": [
+                "table_id",
+                "position"
+              ],
+              "kind": "candidate"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-b907d721c043c2584484",
+              "position": 1,
+              "local_columns": [
+                "table_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "table_registry",
+              "referenced_columns": [
+                "table_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.column_registry.element_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "column_registry",
+          "column_name": "element_id",
+          "definition": "Elemento de dados representado pela coluna.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-de0300eae3fe327d9368",
+            "CST-3d12a4753df2bed3452c"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign"
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-3d12a4753df2bed3452c",
+              "position": 1,
+              "local_columns": [
+                "element_id"
+              ],
+              "referenced_schema": "metadata",
+              "referenced_table": "data_elements",
+              "referenced_columns": [
+                "element_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.column_registry.physical_name",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "column_registry",
+          "column_name": "physical_name",
+          "definition": "Nome físico declarado da coluna.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-0beb0d4ef4014bc69eb1",
+            "CST-2c9dc075da3fd7b2626b"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-2c9dc075da3fd7b2626b",
+              "position": 2,
+              "columns": [
+                "table_id",
+                "physical_name"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.column_registry.position",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "column_registry",
+          "column_name": "position",
+          "definition": "Posição ordinal positiva da coluna.",
+          "physical_type": "integer",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-3de04c05fea2dbc88801",
+            "CST-3db4719775ecde01f94c",
+            "CST-f9af68b3f8a824315850"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-f9af68b3f8a824315850",
+              "position": 2,
+              "columns": [
+                "table_id",
+                "position"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "metadata.column_registry.nullable",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "metadata",
+          "table_name": "column_registry",
+          "column_name": "nullable",
+          "definition": "Indicação de nulabilidade declarada da coluna.",
+          "physical_type": "boolean",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-f865713f0614b529f3f6",
+            "CST-9c2ea28d1b6bc5ea266b"
+          ],
+          "status": "draft",
+          "default_kind": "literal",
+          "default_value": true,
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.artifacts.artifact_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "artifacts",
+          "column_name": "artifact_id",
+          "definition": "Identificador canônico do artefato.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-815c09551382ed9d1ad6",
+            "CST-9b7cac5a0d9cd8742423"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-815c09551382ed9d1ad6",
+              "position": 1,
+              "columns": [
+                "artifact_id"
+              ],
+              "kind": "primary"
+            },
+            {
+              "constraint_id": "CST-9b7cac5a0d9cd8742423",
+              "position": 1,
+              "columns": [
+                "artifact_id"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.artifacts.title",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "artifacts",
+          "column_name": "title",
+          "definition": "Título do artefato.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-ee3886bd43a326f577cb"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.artifacts.artifact_type",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "artifacts",
+          "column_name": "artifact_type",
+          "definition": "Tipo documental ou técnico do artefato.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-4b825748c95f6ec0b355"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.artifacts.canonical_name",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "artifacts",
+          "column_name": "canonical_name",
+          "definition": "Nome canônico do arquivo.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-8566a67d6ba66e8dd67f",
+            "CST-ce9cdf40c551acef4b45"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-8566a67d6ba66e8dd67f",
+              "position": 1,
+              "columns": [
+                "canonical_name"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.artifacts.drive_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "artifacts",
+          "column_name": "drive_id",
+          "definition": "Identificador do arquivo no Drive.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [
+            "CST-a072b9e33e5dc6dd2c34"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [
+          "CST-a072b9e33e5dc6dd2c34"
+        ],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "version_id",
+          "definition": "Identificador interno da revisão documental.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-a6c8817a424cc77ed225",
+            "CST-2b389e12d0b46f7a8952"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-a6c8817a424cc77ed225",
+              "position": 1,
+              "columns": [
+                "version_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.artifact_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "artifact_id",
+          "definition": "Artefato ao qual a revisão pertence.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-93d47e914fbdc704eb10",
+            "CST-b2e8716ec5f36cc7d651",
+            "CST-e69b6b5659afc67b005f"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate",
+            "foreign"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-e69b6b5659afc67b005f",
+              "position": 1,
+              "columns": [
+                "artifact_id",
+                "semantic_version"
+              ],
+              "kind": "candidate"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-b2e8716ec5f36cc7d651",
+              "position": 1,
+              "local_columns": [
+                "artifact_id"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "artifacts",
+              "referenced_columns": [
+                "artifact_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.semantic_version",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "semantic_version",
+          "definition": "Versão semântica da revisão.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-6738c8ace708feb55f3c",
+            "CST-e69b6b5659afc67b005f"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "candidate"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-e69b6b5659afc67b005f",
+              "position": 2,
+              "columns": [
+                "artifact_id",
+                "semantic_version"
+              ],
+              "kind": "candidate"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.document_state",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "document_state",
+          "definition": "Estado documental declarado.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-f5f16c6ba3cfbeed5caa",
+            "CST-a7bf8d037d8fc33efc32"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-21fd3b63a85b0ee62158",
+          "default_kind": "literal",
+          "default_value": "DRAFT",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.approval_state",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "approval_state",
+          "definition": "Estado da aprovação.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-ca673fc95f01d4cad7d3",
+            "CST-60ef9c8c24fcd53934c6"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-53a6b5bec7c9b0b4b32d",
+          "default_kind": "literal",
+          "default_value": "PENDING",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.effectiveness_state",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "effectiveness_state",
+          "definition": "Estado de vigência.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-01d5f57e59b4c0fade20",
+            "CST-41c7fb2b62db170565a2"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-9e7b95a37f54f4e45660",
+          "default_kind": "literal",
+          "default_value": "NOT_EFFECTIVE",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.issued_at",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "issued_at",
+          "definition": "Instante de emissão.",
+          "physical_type": "timestamptz",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b5f7ee7746845b132b01"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.revised_at",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "revised_at",
+          "definition": "Instante da revisão.",
+          "physical_type": "timestamptz",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-2b4cfdabd9fc0a70e456"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.sha256",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "sha256",
+          "definition": "Hash SHA-256 declarado dos bytes da revisão.",
+          "physical_type": "char(64)",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [
+            "CST-2b1ad89da1fba0a1a03a"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.drive_revision_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "drive_revision_id",
+          "definition": "Identificador da revisão no Drive.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [
+            "CST-04fea25c37a3337b4385"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [
+          "CST-04fea25c37a3337b4385"
+        ],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.change_reason",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "change_reason",
+          "definition": "Motivo da mudança.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-9e8cbe3304573eb5b0f5"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.effective_from",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "effective_from",
+          "definition": "Início da vigência declarada.",
+          "physical_type": "timestamptz",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.versions.effective_to",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "versions",
+          "column_name": "effective_to",
+          "definition": "Término exclusivo da vigência declarada.",
+          "physical_type": "timestamptz",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.lifecycle_events.event_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "lifecycle_events",
+          "column_name": "event_id",
+          "definition": "Identificador do evento de ciclo de vida.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-8a14ae7cca6479b19c51",
+            "CST-b2f029171b6bdcf9fe95"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-8a14ae7cca6479b19c51",
+              "position": 1,
+              "columns": [
+                "event_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.lifecycle_events.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "lifecycle_events",
+          "column_name": "version_id",
+          "definition": "Versão documental afetada.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-d60a530badce63050d8d",
+            "CST-1824d2beee8eb99d16ed"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign"
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-1824d2beee8eb99d16ed",
+              "position": 1,
+              "local_columns": [
+                "version_id"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "versions",
+              "referenced_columns": [
+                "version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.lifecycle_events.event_type",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "lifecycle_events",
+          "column_name": "event_type",
+          "definition": "Tipo do evento registrado.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-f79dc63e7cdbc95f5a2b"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.lifecycle_events.actor_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "lifecycle_events",
+          "column_name": "actor_id",
+          "definition": "Identificador declarado do ator.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-c861fe57fffaa3c61dfb"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.lifecycle_events.occurred_at",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "lifecycle_events",
+          "column_name": "occurred_at",
+          "definition": "Instante de ocorrência.",
+          "physical_type": "timestamptz",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-7afa198c3aa77f09fe51",
+            "CST-3509a74c8e6827a77653"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "now()",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.lifecycle_events.payload",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "lifecycle_events",
+          "column_name": "payload",
+          "definition": "Dados adicionais do evento; contrato específico pendente.",
+          "physical_type": "jsonb",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.approvals.decision_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "approvals",
+          "column_name": "decision_id",
+          "definition": "Identificador da decisão de aprovação.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-491c6073d0bc040b839c",
+            "CST-766582ef2f2e2f8ffd85"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "gen_random_uuid()",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-491c6073d0bc040b839c",
+              "position": 1,
+              "columns": [
+                "decision_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.approvals.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "approvals",
+          "column_name": "version_id",
+          "definition": "Versão documental submetida à decisão.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-78bdf25222807bf0e9b7",
+            "CST-cf54a19b80a2f9ffb70f"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign"
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-cf54a19b80a2f9ffb70f",
+              "position": 1,
+              "local_columns": [
+                "version_id"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "versions",
+              "referenced_columns": [
+                "version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.approvals.approver_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "approvals",
+          "column_name": "approver_id",
+          "definition": "Identificador declarado do aprovador.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-fcf853e75cb55bde4271"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.approvals.reviewer_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "approvals",
+          "column_name": "reviewer_id",
+          "definition": "Identificador declarado do revisor.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-4a9ba5869a372178cc03"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.approvals.decision",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "approvals",
+          "column_name": "decision",
+          "definition": "Resultado da decisão registrada.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-fb1f8161f80ce2efa190",
+            "CST-337d0ee277e34cfc6134"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-373744ac36e2c84b0330",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.approvals.decided_at",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "approvals",
+          "column_name": "decided_at",
+          "definition": "Instante da decisão.",
+          "physical_type": "timestamptz",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-50c6265b5ebd57077175",
+            "CST-1687d462dc8e8295ff34"
+          ],
+          "status": "draft",
+          "default_kind": "expression",
+          "default_value": "now()",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "documents.approvals.rationale",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "documents",
+          "table_name": "approvals",
+          "column_name": "rationale",
+          "definition": "Justificativa textual da decisão.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-c6673952de222cea6dad",
+            "CST-f6337430dbc693312224"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rules.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rules",
+          "column_name": "version_id",
+          "definition": "Versão documental à qual pertence a regra.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-1820e4d2f7447aeba398",
+            "CST-d4b0e13b672b59686ab0",
+            "CST-35b9d016a1786b3b0cbe"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-35b9d016a1786b3b0cbe",
+              "position": 1,
+              "columns": [
+                "version_id",
+                "rule_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-d4b0e13b672b59686ab0",
+              "position": 1,
+              "local_columns": [
+                "version_id"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "versions",
+              "referenced_columns": [
+                "version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rules.rule_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rules",
+          "column_name": "rule_id",
+          "definition": "Identificador da regra dentro da versão.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-9c09aedbc3378dc15706",
+            "CST-35b9d016a1786b3b0cbe"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-35b9d016a1786b3b0cbe",
+              "position": 2,
+              "columns": [
+                "version_id",
+                "rule_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rules.statement",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rules",
+          "column_name": "statement",
+          "definition": "Enunciado da regra.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-da7788863999cc3ea5f7"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rules.modality",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rules",
+          "column_name": "modality",
+          "definition": "Modalidade de obrigação da regra.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-5888e209878611717959"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-83d0c725d93e15adb005",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rules.condition",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rules",
+          "column_name": "condition",
+          "definition": "Condição de aplicabilidade da regra.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.targets.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "targets",
+          "column_name": "version_id",
+          "definition": "Versão da política à qual pertence o alvo.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-9d5d6badc3e4a072ef3e",
+            "CST-8b5b482e2809f2967e92",
+            "CST-5b41f0ce4f40ebd3d847"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-5b41f0ce4f40ebd3d847",
+              "position": 1,
+              "columns": [
+                "version_id",
+                "target_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-8b5b482e2809f2967e92",
+              "position": 1,
+              "local_columns": [
+                "version_id"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "versions",
+              "referenced_columns": [
+                "version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.targets.target_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "targets",
+          "column_name": "target_id",
+          "definition": "Identificador do alvo dentro da versão.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-5f1e2b5fbe178506fe57",
+            "CST-5b41f0ce4f40ebd3d847"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-5b41f0ce4f40ebd3d847",
+              "position": 2,
+              "columns": [
+                "version_id",
+                "target_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.targets.object_type",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "targets",
+          "column_name": "object_type",
+          "definition": "Tipo do objeto governado.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-c4fbe56fc86c0e4e0934"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.targets.field_ref",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "targets",
+          "column_name": "field_ref",
+          "definition": "Referência textual ao campo governado.",
+          "physical_type": "text",
+          "nullable": true,
+          "cardinality": "0..1",
+          "constraint_ids": [],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.targets.mapping_state",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "targets",
+          "column_name": "mapping_state",
+          "definition": "Estado declarado do mapeamento do alvo.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-ee67e795a659472c213e",
+            "CST-89a4fad6e4baba0da89f"
+          ],
+          "status": "draft",
+          "default_kind": "literal",
+          "default_value": "PROPOSED",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rule_targets.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rule_targets",
+          "column_name": "version_id",
+          "definition": "Versão comum da regra e do alvo.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-cdfed6f32b8206008f8b",
+            "CST-65ba19869ac4dc8ca1a7",
+            "CST-b090c5675dbcea07937d",
+            "CST-ee1748f95f2554ce7c5e"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-65ba19869ac4dc8ca1a7",
+              "position": 1,
+              "columns": [
+                "version_id",
+                "rule_id",
+                "target_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-b090c5675dbcea07937d",
+              "position": 1,
+              "local_columns": [
+                "version_id",
+                "rule_id"
+              ],
+              "referenced_schema": "policy",
+              "referenced_table": "rules",
+              "referenced_columns": [
+                "version_id",
+                "rule_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            },
+            {
+              "constraint_id": "CST-ee1748f95f2554ce7c5e",
+              "position": 1,
+              "local_columns": [
+                "version_id",
+                "target_id"
+              ],
+              "referenced_schema": "policy",
+              "referenced_table": "targets",
+              "referenced_columns": [
+                "version_id",
+                "target_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rule_targets.rule_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rule_targets",
+          "column_name": "rule_id",
+          "definition": "Identificador da regra vinculada.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b145909c9cbf286f9789",
+            "CST-65ba19869ac4dc8ca1a7",
+            "CST-b090c5675dbcea07937d"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-65ba19869ac4dc8ca1a7",
+              "position": 2,
+              "columns": [
+                "version_id",
+                "rule_id",
+                "target_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-b090c5675dbcea07937d",
+              "position": 2,
+              "local_columns": [
+                "version_id",
+                "rule_id"
+              ],
+              "referenced_schema": "policy",
+              "referenced_table": "rules",
+              "referenced_columns": [
+                "version_id",
+                "rule_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "policy.rule_targets.target_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "policy",
+          "table_name": "rule_targets",
+          "column_name": "target_id",
+          "definition": "Identificador do alvo vinculado.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-1588665f8a356dfd6380",
+            "CST-65ba19869ac4dc8ca1a7",
+            "CST-ee1748f95f2554ce7c5e"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-65ba19869ac4dc8ca1a7",
+              "position": 3,
+              "columns": [
+                "version_id",
+                "rule_id",
+                "target_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-ee1748f95f2554ce7c5e",
+              "position": 2,
+              "local_columns": [
+                "version_id",
+                "target_id"
+              ],
+              "referenced_schema": "policy",
+              "referenced_table": "targets",
+              "referenced_columns": [
+                "version_id",
+                "target_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "requirements.items.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "requirements",
+          "table_name": "items",
+          "column_name": "version_id",
+          "definition": "Versão documental do registro de requisito.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-c9ef9f28cbb693dfbb58",
+            "CST-582e06a378690839e798",
+            "CST-4c884b808231b39b4760"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-4c884b808231b39b4760",
+              "position": 1,
+              "columns": [
+                "version_id",
+                "requirement_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-582e06a378690839e798",
+              "position": 1,
+              "local_columns": [
+                "version_id"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "versions",
+              "referenced_columns": [
+                "version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "requirements.items.requirement_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "requirements",
+          "table_name": "items",
+          "column_name": "requirement_id",
+          "definition": "Identificador do requisito dentro da versão.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b6a631797a39b1048d1f",
+            "CST-4c884b808231b39b4760"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-4c884b808231b39b4760",
+              "position": 2,
+              "columns": [
+                "version_id",
+                "requirement_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "requirements.items.statement",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "requirements",
+          "table_name": "items",
+          "column_name": "statement",
+          "definition": "Enunciado do requisito.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-4a4cc488c4c6e5c13614"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "requirements.items.obligation_class",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "requirements",
+          "table_name": "items",
+          "column_name": "obligation_class",
+          "definition": "Classe da obrigação.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-30e45c4071c07d6f1a82"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-f5dd99c9638f689dd8f4",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "requirements.items.evidence_class",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "requirements",
+          "table_name": "items",
+          "column_name": "evidence_class",
+          "definition": "Classe da evidência de origem.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-05ccf6b1c02d662b4412"
+          ],
+          "status": "draft",
+          "value_domain_id": "DOM-67c868895f5783bd956c",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "requirements.items.acceptance_criterion",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "requirements",
+          "table_name": "items",
+          "column_name": "acceptance_criterion",
+          "definition": "Critério de aceitação do requisito.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-e1fb7c08956f01f8e958"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.cases.version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "cases",
+          "column_name": "version_id",
+          "definition": "Versão documental do caso de teste.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-1f9282167ea1ffe8cad7",
+            "CST-eead36140cbbe9e09fef",
+            "CST-a77416426e282d52e3fc"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-a77416426e282d52e3fc",
+              "position": 1,
+              "columns": [
+                "version_id",
+                "test_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-eead36140cbbe9e09fef",
+              "position": 1,
+              "local_columns": [
+                "version_id"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "versions",
+              "referenced_columns": [
+                "version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.cases.test_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "cases",
+          "column_name": "test_id",
+          "definition": "Identificador do caso dentro da versão.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-7895d5bbaa2f043685e7",
+            "CST-a77416426e282d52e3fc"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-a77416426e282d52e3fc",
+              "position": 2,
+              "columns": [
+                "version_id",
+                "test_id"
+              ],
+              "kind": "primary"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.cases.target_version",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "cases",
+          "column_name": "target_version",
+          "definition": "Versão alvo submetida ao teste.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-0eadf39f5849945f4e53",
+            "CST-99474bb342b6723321c3"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign"
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-99474bb342b6723321c3",
+              "position": 1,
+              "local_columns": [
+                "target_version"
+              ],
+              "referenced_schema": "documents",
+              "referenced_table": "versions",
+              "referenced_columns": [
+                "version_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.cases.expected_result",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "cases",
+          "column_name": "expected_result",
+          "definition": "Resultado esperado do caso.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-b43212f51a4c5dd5f43c"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "none"
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.requirement_links.requirement_version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "requirement_links",
+          "column_name": "requirement_version_id",
+          "definition": "Versão do requisito vinculado.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-68fc22c791b00405870e",
+            "CST-96cad889a6b9e4628459",
+            "CST-15ea04fcfe122c08cc36"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-96cad889a6b9e4628459",
+              "position": 1,
+              "columns": [
+                "requirement_version_id",
+                "requirement_id",
+                "test_version_id",
+                "test_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-15ea04fcfe122c08cc36",
+              "position": 1,
+              "local_columns": [
+                "requirement_version_id",
+                "requirement_id"
+              ],
+              "referenced_schema": "requirements",
+              "referenced_table": "items",
+              "referenced_columns": [
+                "version_id",
+                "requirement_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.requirement_links.requirement_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "requirement_links",
+          "column_name": "requirement_id",
+          "definition": "Identificador do requisito vinculado.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-55538b5181abbfe667e3",
+            "CST-96cad889a6b9e4628459",
+            "CST-15ea04fcfe122c08cc36"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-96cad889a6b9e4628459",
+              "position": 2,
+              "columns": [
+                "requirement_version_id",
+                "requirement_id",
+                "test_version_id",
+                "test_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-15ea04fcfe122c08cc36",
+              "position": 2,
+              "local_columns": [
+                "requirement_version_id",
+                "requirement_id"
+              ],
+              "referenced_schema": "requirements",
+              "referenced_table": "items",
+              "referenced_columns": [
+                "version_id",
+                "requirement_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.requirement_links.test_version_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "requirement_links",
+          "column_name": "test_version_id",
+          "definition": "Versão do caso de teste vinculado.",
+          "physical_type": "uuid",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-c2ef1b2da2aacab872f6",
+            "CST-96cad889a6b9e4628459",
+            "CST-8aa7f853d9e4fafa0431"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-96cad889a6b9e4628459",
+              "position": 3,
+              "columns": [
+                "requirement_version_id",
+                "requirement_id",
+                "test_version_id",
+                "test_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-8aa7f853d9e4fafa0431",
+              "position": 1,
+              "local_columns": [
+                "test_version_id",
+                "test_id"
+              ],
+              "referenced_schema": "testing",
+              "referenced_table": "cases",
+              "referenced_columns": [
+                "version_id",
+                "test_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      },
+      {
+        "column_ref": "testing.requirement_links.test_id",
+        "projection": {
+          "version": "0.7.0",
+          "schema_name": "testing",
+          "table_name": "requirement_links",
+          "column_name": "test_id",
+          "definition": "Identificador do caso de teste vinculado.",
+          "physical_type": "text",
+          "nullable": false,
+          "cardinality": "1..1",
+          "constraint_ids": [
+            "CST-de8db80925c79edeb45d",
+            "CST-96cad889a6b9e4628459",
+            "CST-8aa7f853d9e4fafa0431"
+          ],
+          "status": "draft",
+          "default_kind": "none",
+          "key_roles": [
+            "foreign",
+            "primary"
+          ],
+          "key_memberships": [
+            {
+              "constraint_id": "CST-96cad889a6b9e4628459",
+              "position": 4,
+              "columns": [
+                "requirement_version_id",
+                "requirement_id",
+                "test_version_id",
+                "test_id"
+              ],
+              "kind": "primary"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "constraint_id": "CST-8aa7f853d9e4fafa0431",
+              "position": 2,
+              "local_columns": [
+                "test_version_id",
+                "test_id"
+              ],
+              "referenced_schema": "testing",
+              "referenced_table": "cases",
+              "referenced_columns": [
+                "version_id",
+                "test_id"
+              ],
+              "on_delete": "NO ACTION",
+              "on_update": "NO ACTION"
+            }
+          ]
+        },
+        "missing_required": [
+          "classification",
+          "concept_id",
+          "derived",
+          "element_id",
+          "logical_type",
+          "mutability",
+          "personal_data",
+          "purpose",
+          "requirement_ids",
+          "retention_rule_id",
+          "source_id",
+          "steward_id",
+          "test_ids",
+          "value_domain_id"
+        ],
+        "other_schema_errors": [],
+        "nullable_unique_constraint_refs": [],
+        "state": "HOLD_INCOMPLETE"
+      }
+    ],
+    "explanation": "As 16 ocorrências const da revisão anterior resultaram do if de PK que usava properties sem required: projeções sem key_roles satisfaziam a condição por vacuidade. Preenchimento de key_roles com evidência de DAT-009 elimina as ocorrências; não foi alterado DAT-002 nem a nulabilidade. O registro continua incompleto."
+  },
+  "current_round": {
+    "release": "0.28.0",
+    "basis": "E5",
+    "changes": "Enriquecimento das projeções com DEFAULT, PK, UQ não nula e FK ordenada; histórico anterior preservado na revisão e resumo.",
+    "approval": "PENDING"
+  },
+  "prior_column_contract_audit_summary": {
+    "records": 104,
+    "complete_shape_pass": 0,
+    "incomplete": 104,
+    "missing_required_counts": {
+      "classification": 104,
+      "concept_id": 104,
+      "default_kind": 104,
+      "derived": 104,
+      "element_id": 104,
+      "key_roles": 104,
+      "logical_type": 104,
+      "mutability": 104,
+      "personal_data": 104,
+      "purpose": 104,
+      "requirement_ids": 104,
+      "retention_rule_id": 104,
+      "source_id": 104,
+      "steward_id": 104,
+      "test_ids": 104,
+      "value_domain_id": 96
+    },
+    "non_required_error_counts": {
+      "const": 16
+    },
+    "scope": "Projeção parcial, somente campos suportados; não instâncias completas; não valida semântica de negócio."
+  }
+}
