@@ -49,7 +49,12 @@ def main():
         e = expected[group]
         require(count == e["direct_files"] + e["nested_readme_files"] + e["external_files"], "incomplete group: " + group)
         require(sum(v == 0 for p,v in observed.items() if p.startswith(group+"/")) == e["zero_byte_files"], "empty count mismatch: " + group)
-    require(len(observed) <= inventory["total_files"], "inventory overflow")
+    require(len(observed) == inventory["total_files"] == 778, "incomplete inventory")
+    require(set(groups) == set(expected) and len(groups) == 43, "incomplete groups")
+    require(set(external) <= set(observed) and len(external) == 4, "external HOLD missing")
+    require(sum(v == 0 for v in observed.values()) == inventory["zero_byte_files"] == 164, "empty count")
+    require(set(migrated) <= set(observed), "migrated path absent from census")
+    require(sum(v > 0 for p,v in observed.items() if p not in external) == 610, "auxiliary count")
     print(f"PASS: {len(observed)}/{inventory['total_files']} metadata records; {len(groups)}/{len(expected)} groups; "
           f"{sum(v == 0 for v in observed.values())} reconciled empty paths; not content approval")
 if __name__ == "__main__":
