@@ -70,3 +70,7 @@ STD-TOGAF: 14 auxiliares recuperados, quatro vazios preservados. Contadores cand
 ## Recuperação B01 — rc.35
 
 Quatro grupos recuperados em macrolote (56 não vazios), 16 vazios anteriormente preservados. Contadores candidatos 409/897 físicos, 290/778 legados, 126/610 não vazios. SHA-256 calculado do conteúdo integral recuperado, sem nova consulta de checksum independente do provedor. Direitos normativos e homologação HOLD; CI pendente.
+
+## Recuperação B01 — rc.36
+
+Seis grupos recuperados (84 não vazios), 24 vazios anteriormente preservados; 493/897 físicos, 374/778 legados, 210/610 não vazios. Direitos normativos HOLD. CI pendente.

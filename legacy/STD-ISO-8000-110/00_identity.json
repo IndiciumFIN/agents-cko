@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-8000-110",
+  "canonical_name": "ISO 8000-110:2021",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Master data",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N014",
+  "checkpoint_anchor": "R113",
+  "checkpoint_anchor_legacy": "R113",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

@@ -1,0 +1,7 @@
+# STD-ISO-8000-110
+
+ISO 8000-110:2021
+
+Owner: F1
+Checkpoint: R113
+Candidate status: CURRENT_EXISTING

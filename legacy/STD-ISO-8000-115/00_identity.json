@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-8000-115",
+  "canonical_name": "ISO 8000-115:2024",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Data identifiers / data quality",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N015",
+  "checkpoint_anchor": "R114",
+  "checkpoint_anchor_legacy": "R114",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

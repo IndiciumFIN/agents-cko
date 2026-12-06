@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-8000-100",
+  "canonical_name": "ISO 8000-100 — Data quality / master data family",
+  "record_class": "STANDARD_FAMILY",
+  "authority": "ISO",
+  "domain": "Data quality",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N013",
+  "checkpoint_anchor": "R112",
+  "checkpoint_anchor_legacy": "R112",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-42010",
+  "canonical_name": "ISO/IEC/IEEE 42010:2022 — Architecture description",
+  "record_class": "STANDARD",
+  "authority": "ISO/IEC/IEEE",
+  "domain": "Architecture",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N012",
+  "checkpoint_anchor": "R111",
+  "checkpoint_anchor_legacy": "R111",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

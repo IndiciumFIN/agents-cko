@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-45001",
+  "canonical_name": "ISO 45001 — Occupational health and safety management",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Occupational health",
+  "priority": "P2",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N030",
+  "checkpoint_anchor": "R129",
+  "checkpoint_anchor_legacy": "R129",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}
