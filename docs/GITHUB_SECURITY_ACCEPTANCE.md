@@ -1,0 +1,22 @@
+# GH-06–GH-10 — Verification checklist
+
+Status: CANDIDATE. Configuration files are not proof that settings are enabled.
+
+| Control | Read-only evidence | Acceptance |
+|---|---|---|
+| Main rules | gh api repos/IndiciumFIN/agents-cko/rulesets | Effective checks, no force-push/delete, approved bypass policy |
+| Branch protection | gh api repos/IndiciumFIN/agents-cko/branches/main/protection | Required reviews and checks; no unauthorized bypass |
+| Dependabot | Settings > Code security; inspect .github/dependabot.yml on main | Scheduled updates enabled, PR reviewed and tested |
+| Secret scanning / push protection | Settings > Code security | Both settings confirmed; no live secrets used in tests |
+| CodeQL | Security > Code scanning | Successful scan at exact commit, reviewed alerts |
+| Vulnerability reporting | Security > Advisories | Private report channel verified |
+| Issues | New issue chooser | Template rendered and acceptance fields required |
+| Release | gh release list -R IndiciumFIN/agents-cko | Immutable approved baseline, tag, release notes and rollback |
+| SBOM and attestation | Workflow evidence at exact commit | Artifact digest, dependency inventory, verified provenance |
+
+For this public repository, do not publish raw legacy contents, source IDs, tokens, or confidential evidence. A 403/404 can indicate missing permission and is not proof a feature is disabled. Do not modify billing, enable paid services or deploy production. Do not use automated review as an independent human approval.
+
+Official reference:
+- https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+- https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/add-security-policy
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets
