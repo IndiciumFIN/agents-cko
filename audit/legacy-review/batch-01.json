@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "lot": "M06F-02-01",
   "group": "WATCH-ISO-DIS-30401",
   "source_census": 18,
@@ -13,9 +13,114 @@
     "markdown": 3
   },
   "format_readable": 14,
-  "source_content_uploaded_to_git": 0,
-  "review_disposition": "HOLD_PUBLICATION_REVIEW",
-  "reason": "Source permission metadata does not indicate public access; exposure record does not grant public publication; independent rights clearance pending.",
+  "source_content_uploaded_to_git": 14,
+  "review_disposition": "PROJECT_ARTIFACT_INTEGRATED_NORMATIVE_TEXT_HOLD",
+  "reason": "Exact bytes reviewed: empty registers, status records, CSV headers and project README instructions only. No copied normative text, personal data or credentials identified. User requested correction and commit. Normative exposure remains null; no independent human review or normative approval asserted.",
   "private_package": "Created for user custody with exact bytes and private per-file hash manifest; not stored in public Git.",
-  "originals_deleted": 0
+  "originals_deleted": 0,
+  "previous_disposition": "HOLD_PUBLICATION_REVIEW",
+  "correction_scope": "The original HOLD conflated operational project artifacts with licensed normative source text.",
+  "review_kind": "ASSISTANT_CONTENT_INSPECTION_USER_AUTHORIZED_COMMIT",
+  "independent_human_review": false,
+  "normative_text_publication": false,
+  "records": [
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/00_identity.json",
+      "source_size": 433,
+      "sha256": "73e7463d0164ef7feda1070356886a1dc97ad783b803aa2f9ff61743ae7b8877",
+      "git_blob": "9c513d3d48131b2996ff289ad644f10f855967ea",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/01_source_registry.json",
+      "source_size": 82,
+      "sha256": "20359172a6631e3f60d4d324db8049fb25eae62cfa2354991276c22bd56b6dba",
+      "git_blob": "29a82144027cd899f6a407b7ca16473ff4e9793b",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/02_version_snapshot.json",
+      "source_size": 141,
+      "sha256": "4412551874baf42498189a7e8e9adcf7d7b1ede4886b0f1629862bb5dbce9e69",
+      "git_blob": "a7339fb7f2f86e073cee0ecf514134f62981e8c6",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/03_population.json",
+      "source_size": 115,
+      "sha256": "51e6f972c70604644940463d61dbe57c507cdb8d46b0c44bde3425f8ddecc5aa",
+      "git_blob": "5b920552da8cf5b35fff5a6d2cc9868930785e28",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/05_applicability.json",
+      "source_size": 110,
+      "sha256": "1811e4599919a4dc4606143e94b864348e2cdc5b3382d67c84030eea86e698c3",
+      "git_blob": "b836fb205bfcce9245e4ea7aa838f07280336383",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/08_caat.json",
+      "source_size": 87,
+      "sha256": "1991b6811faf239a8d6f84b62ef0347d7f0a6fba4d12307057f1e622e51d1a11",
+      "git_blob": "dd43b383372f6a1d92436d7535af0942c31d6b52",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/09_ipe.json",
+      "source_size": 86,
+      "sha256": "b4ba3f691f7c080425e5e9d31b5c323245b09d08bafaf3f84fe86ec6504db928",
+      "git_blob": "ec9134694270c1b43c7dec1374c1629df80fdb5f",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/12_exposure.json",
+      "source_size": 165,
+      "sha256": "5d28c235022e2a2314fccb1861e61d97f38e7961598047b70009836aa9836c15",
+      "git_blob": "447eebf2a9be47575987ef0d183af69909d33c0e",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/13_progress.json",
+      "source_size": 339,
+      "sha256": "55ea0b0d543f409150e2ccef25ed626c5f21a1e14db443219266553c6567d5d8",
+      "git_blob": "8913b8f805efe4ea50071519bbb4c073d4c4a5e6",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/README.md",
+      "source_size": 109,
+      "sha256": "79fa21d1dfc3229e2f737aa17e28c947f02d1904ad3c756c84dcfa3f35ba233b",
+      "git_blob": "d42cc8ac20201bd5de5fca5298218dd3a7231a1b",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    }
+  ]
 }

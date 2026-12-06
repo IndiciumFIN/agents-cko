@@ -223,25 +223,25 @@
       "path": "WATCH-ISO-DIS-30401/00_identity.json",
       "source_size": 433,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/01_source_registry.json",
       "source_size": 82,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/02_version_snapshot.json",
       "source_size": 141,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/03_population.json",
       "source_size": 115,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/04_extraction.jsonl",
@@ -253,13 +253,13 @@
       "path": "WATCH-ISO-DIS-30401/05_applicability.json",
       "source_size": 110,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/06_crosswalks.csv",
       "source_size": 86,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/07_derived_cko_controls.jsonl",
@@ -271,13 +271,13 @@
       "path": "WATCH-ISO-DIS-30401/08_caat.json",
       "source_size": 87,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/09_ipe.json",
       "source_size": 86,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/10_test_plans.jsonl",
@@ -295,37 +295,37 @@
       "path": "WATCH-ISO-DIS-30401/12_exposure.json",
       "source_size": 165,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/13_progress.json",
       "source_size": 339,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/14_local_manifest.csv",
       "source_size": 27,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/evidence/README.md",
       "source_size": 55,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/README.md",
       "source_size": 109,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "WATCH-ISO-DIS-30401/sources/README.md",
       "source_size": 92,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     }
   ]
 }

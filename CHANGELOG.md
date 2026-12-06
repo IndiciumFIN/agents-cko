@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.5 — 2026-12-06 (candidate)
+
+- Corrected pilot classification: 14 reviewed project-only artifacts restored byte-for-byte; normative text remains HOLD and exposure field is unchanged. User-authorized integration, not independent homologation.
+- Legacy migration 178/778; total physical migration 297/897 (33.11%). 596 auxiliary files and four external sources remain.
+- Audit ledger and CI checks reconcile the exact migrated paths and hashes. Original source files untouched.
+
 ## v0.38.0-rc.4 — 2026-12-06 (candidate)
 
 - M06F-02 recovery pilot: 14/14 nonempty records of one normative group recovered privately, matched against provider SHA-256 and inspected for format; 1,927 source bytes. Audit summary commit 48c41fc7.

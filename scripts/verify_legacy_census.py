@@ -38,6 +38,8 @@ def main():
             elif size == 0:
                 require(path in migrated and migrated[path] == 0, "empty file not reconciled")
                 require(row["publication_status"] == "EMPTY_ALREADY_PRESERVED_RECONCILE", "empty state")
+            elif path in migrated:
+                require(row["publication_status"] == "MIGRATED_PROJECT_ARTIFACT", "migrated artifact status")
             else:
                 require(row["publication_status"] == "HOLD_CONTENT_REVIEW", "unreviewed content must remain HOLD")
             if path in migrated:

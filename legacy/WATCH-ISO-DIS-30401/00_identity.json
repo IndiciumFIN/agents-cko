@@ -1,0 +1,15 @@
+{
+  "normative_id": "WATCH-ISO-DIS-30401",
+  "canonical_name": "ISO/DIS 30401 revision",
+  "record_class": "DRAFT_STANDARD",
+  "authority": "ISO",
+  "domain": "Knowledge management",
+  "priority": "P3",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N039",
+  "checkpoint_anchor": "R138",
+  "checkpoint_anchor_legacy": "R138",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

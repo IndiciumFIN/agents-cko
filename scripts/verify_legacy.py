@@ -19,6 +19,10 @@ for x in rows:
     assert len(data)==x["source_size"],p
     assert hashlib.sha256(data).hexdigest()==x["sha256"],p
     assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==x["git_blob"],p
+    if x["source_size"] > 0:
+        assert x["publication_scope"] == "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+        review = json.loads((root/x["review_ref"]).read_text())
+        assert any(r["path"] == x["path"] and r["sha256"] == x["sha256"] and r["git_blob"] == x["git_blob"] and r["classification"] == x["publication_scope"] for r in review["records"]), p
     expected.add(x["path"])
 actual={p.relative_to(root).as_posix() for p in (root/"legacy").rglob("*") if p.is_file() and p.relative_to(root).as_posix()!="legacy/README.md"}
 assert actual==expected
