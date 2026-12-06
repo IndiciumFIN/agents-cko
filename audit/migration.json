@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 38,
-  "pending": 81,
+  "migrated": 45,
+  "pending": 74,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -271,6 +271,55 @@
       "path": "canonical/AGCKO-GOV-006_LETRAMENTO.json",
       "git_blob": "9a683de4a25e86a14da0986d15a1c12dfb0350ea",
       "sha256": "51fa34d5b59281d4791826486b50c5651a21d5215c2c0c40eed05de0bf4176e0",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-CMP-001_MATRIZ_RECONCILIACAO_CICLO_VIDA.csv",
+      "git_blob": "ef08542a4bb4c1dbe1d14d7bbc08d895323e500c",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-CMP-002_DECLARACAO_APLICABILIDADE.json",
+      "git_blob": "79f0ada9376936dc53c912970bbb12822d19da96",
+      "sha256": "d2d2043ecf572b7a98952b568a757a19e72b90e2eb5f7282b17330168e8a35d0",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-REQ-001_REGISTRO_REQUISITOS_PROJETO.json",
+      "git_blob": "0eeb7e3755b7a01a1ae1a4afba374a8a6b727539",
+      "sha256": "078e4f421b68d45fff0c75ee2160589f9bd2a43dcb28aa968d7c8d083aa44675",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv",
+      "git_blob": "53b15e29c653db37291b86b3f3a587727b5e420c",
+      "sha256": "94c70e24f1b1c495ef5967797031feb00c0c21d4370345f4662555d9a4287c7f",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md",
+      "git_blob": "51aa0c56fe03d75956baef094cb43f6778ff0ebe",
+      "sha256": "1c4d2f4e11b4afa41c2adedbdfb2f463fc8ae37abca1870bf8bffc46dbb6deb5",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }

@@ -1,0 +1,560 @@
+﻿matrix_id;matrix_version;source_report_id;source_artifact_id;artifact;purpose_minimum_content;responsible_approver_proposed;phase_review;expected_evidence;source_reference;source_class;applicability_dependencies;pmo_v010_coverage;pmo_v010_basis;existing_related_artifact_or_profile;target_family_provisional;required_remediation;implementation_status;approval_status;pmo_current_reference;planning_reconciled;normative_claim_status;planned_artifact_id;planned_profile;planned_action;planned_dependency;planned_acceptance;planned_scope_note;package_v09_candidate_files;package_v09_candidate_content;package_v09_disposition
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-01;Escopo e charter de governança de IA/AIMS;Escopo, unidades, tipos de IA, fronteiras, interfaces, exclusões justificadas, objetivos, sponsors;CISO/CAIO/GRC → direção;"Concepção; anual ou mudança material";versão aprovada, atas, escopo controlado;"ISO 42001; ISO 38507; COBIT EDM/APO";NORM/FRAME;"Organização; pré-requisito para demais políticas";TEMA;"Governança; mandato e gates";"AGCKO-GOV-003 v0.2.0; PMO-001 (mandato do framework; não charter de sistema)";GOV;Definir charter AIMS e escopo adotado por organização.;DRAFT_CANDIDATE_CREATED_NOT_HOMOLOGATED;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-GOV-003;PLN;VERSIONAR_CANDIDATO_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";completos/AGCKO-GOV-003_CHARTER_AIMS_COMPLETO.md | fases/AGCKO-GOV-003_CHARTER_AIMS.md;"completos/AGCKO-GOV-003_CHARTER_AIMS_COMPLETO.md
+## 1. Identidade e autoridade
+Definir escopo, unidades, fronteiras e objetivos do AIMS. Aprovação humana pendente.
+
+## 2. Escopo e fases
+Fases, dependências, responsáveis (a designar), gates e critérios de saída definidos conforme Plano Diretor.
+
+## 3. Recursos e responsáveis
+Papéis propostos; titulares nominais a designar. SoD preservada.
+
+## 4. Indicadores e monitoramento
+Indicadores com denominador. Revisão por gate ou mudança material.
+
+## 5. Riscos e exceções
+Riscos registrados com tratamento. Exceções com aprovação e prazo.
+
+## 6. Critérios de aceite e evidências
+Aceite exige evidência de testes e aprovação independente. Estado atual: DRAFT.
+
+## 7. Retenção e histórico
+Conforme AGCKO-DAT-015. Histórico no mesmo ID.
+
+fases/AGCKO-GOV-003_CHARTER_AIMS.md
+## Conteúdo
+Escopo, unidades, tipos de IA, fronteiras e sponsors.
+
+**Fase 04**";"PRESERVE_MORE_COMPLETE_CANONICAL; RECEIVED_OUTLINE_INPUT_ONLY"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-02;Política corporativa de IA;princípios, usos permitidos/proibidos, responsabilidade, segurança, privacidade, transparência, supervisão, fornecedores;CAIO/GRC → direção/conselho;"Inicial; anual";política assinada, histórico de revisão;"ISO 42001; COSO princípios 1, 3, 12; NIST GOVERN";NORM/FRAME;Toda IA governada;TEMA;"Políticas; governança";"AGCKO-GOV-002 v0.2.0; NOR-R01 (perfil proposto)";GOV;"Criar política de IA; GOV-001 já pertence ao versionamento.";DRAFT_CANDIDATE_CREATED_NOT_HOMOLOGATED;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-GOV-002;POL;VERSIONAR_CANDIDATO_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";completos/AGCKO-GOV-002_POLITICA_IA_COMPLETA.md;"completos/AGCKO-GOV-002_POLITICA_IA_COMPLETA.md
+## 1. Identidade e controle de documento/versão
+ID estável AGCKO-GOV-002. Versão semântica no conteúdo. Atualizações no mesmo Drive ID. Estado DRAFT até aprovação humana independente. Hash e revision_id registrados no manifesto.
+
+## 2. Autoridade e finalidade
+Estabelecer princípios, usos permitidos/proibidos, responsabilidades e supervisão de sistemas de IA. Autoridade formal a ser designada. Esta política não substitui obrigações legais nem declara conformidade ISO integral.
+
+## 3. Escopo e aplicabilidade
+Aplica-se a sistemas, agentes, processos e registros do Agents-CKO. Exclusões exigem justificativa e aprovação. Não se aplica a terceiros sem adoção expressa.
+
+## 4. Referências, definições e direitos
+Referências internas: AGCKO-PMO-001, AGCKO-GOV-001, AGCKO-DAT-001, AGCKO-NOR-001.  
+Referências temáticas E2 (ISO 42001, NIST AI RMF, etc.): alinhamento temático; texto integral não avaliado (NOT_ASSESSED_FULL_TEXT).  
+Direitos: não reproduzir texto protegido; engenharia própria E5.
+
+## 5. Papéis, alçadas, responsabilidades e SoD
+- Proprietário funcional: designa e aprova alterações.
+- Steward: implementa e monitora.
+- Revisor independente: avalia antes da aprovação.
+- Aprovador: autoridade humana distinta do elaborador.
+- IA não assina como autoridade humana.
+
+## 6. Princípios e regras individualizadas
+
+| ID | Enunciado | Modalidade | Critério de teste |
+|---|---|---|---|
+| IA-R01 | Todo sistema de IA possui finalidade documentada e owner | MUST | Sistema sem finalidade bloqueado |
+| IA-R02 | Usos proibidos são explicitamente listados e enforced | MUST | Uso proibido rejeitado |
+| IA-R03 | Supervisão humana é exigida para ações de alto impacto | MUST | Ação sem supervisão quando exigida negada |
+| IA-R04 | Kill switch e rollback estão disponíveis e testados | MUST | Ausência de kill switch = HOLD |
+
+## 7. Matriz de objetos/campos governados (lógicos)
+Objetos candidatos (PROPOSED até catálogo físico): documentos, versões, agentes, tools, modelos, memória, evidências. Campos conforme metamodelo DAT-001. Mapeamento físico pendente de reconciliação.
+
+## 8. Controles de implementação e dependências
+Contratos JSON Schema, constraints (PK/FK/CHECK), RLS futuro, testes sintéticos e evidências. Dependências listadas no cabeçalho.
+
+## 9. Exceções e precedência
+Exceção exige aprovação humana, escopo, prazo, risco e controle compensatório. Legal hold e obrigações legais prevalecem. Conflito não resolvido = HOLD.
+
+## 10. Comunicação, treinamento/ciência e transição
+Audiência definida antes da vigência. Ciência da versão aprovada. Transição com inventário de artefatos existentes.
+
+## 11. Monitoramento, indicadores, violações, revisão e testes
+Indicadores com denominador definido. Testes positivos/negativos. Revisão anual ou por incidente/mudança legal. Violação: suspender, registrar, corrigir no mesmo ID.
+
+## 12. Aprovação, vigência, suspensão, substituição e desativação
+Vigência somente após aprovação humana. Estado atual: NOT_EFFECTIVE. Suspensão e desativação por evento autorizado.
+
+## 13. Retenção, evidências, anexos e histórico
+Retenção conforme AGCKO-DAT-015. Evidências vinculadas a testes. Histórico preservado no mesmo ID.";"PRESERVE_MORE_COMPLETE_CANONICAL; RECEIVED_OUTLINE_INPUT_ONLY"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-03;Registro legal, regulatório e contratual;jurisdições, papéis legais, leis setoriais, bases contratuais, datas de aplicação, owner;Jurídico/DPO → GC/CRO;"Antes do projeto; trimestral/mudança legislativa";legal register e pareceres;"LGPD; EU AI Act; ISO 42001/27001";LEGAL/NORM;Essencial para classificar obrigações;TEMA;"Compliance; fontes";"SRC-002; NOR-001; LIC-001 (referências, não registro legal)";CMP;Registro legal, regulatório e contratual por jurisdição/papel/vigência.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-CMP-002;CMP;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-04;Inventário corporativo de sistemas de IA;sistema, owner, finalidade, modelos, agentes, fornecedores, risco, jurisdição, status;AI governance → CRO;Contínuo;CMDB/AI registry;"ISO 42001; NIST GOVERN/MAP; ISACA lifecycle";NORM/FRAME;Todos os sistemas;NAO_EXPLICITO;Sem inventário de sistemas de IA;Nenhum dedicado;GOV;Criar catálogo de sistemas e agentes, risco e estado.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-GOV-004;CAT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-GOV-004_INVENTARIO_SISTEMAS.md;"fases/AGCKO-GOV-004_INVENTARIO_SISTEMAS.md
+## Conteúdo
+Sistema, owner, finalidade, risco e status.
+
+**Fase 04**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-05;Metodologia e apetite de risco de IA;taxonomia, escalas, critérios, tolerâncias, tratamento, aceite, escalonamento;Risk → conselho/comitê;"Inicial; anual";metodologia versionada;"ISO 23894; COSO ERM; COBIT EDM03/APO12; NIST AI RMF";NORM/FRAME;Base para PRJ-06;TEMA;Riscos;"AGCKO-RSK-002 v0.2.0; NOR-R05 (perfil proposto)";RSK;Metodologia corporativa, taxonomia, apetite e alçadas.;DRAFT_CANDIDATE_CREATED_NOT_HOMOLOGATED;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-RSK-002;POL;VERSIONAR_CANDIDATO_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";completos/AGCKO-RSK-002_APETITE_RISCO_COMPLETA.md | fases/AGCKO-RSK-002_APETITE_RISCO.md;"completos/AGCKO-RSK-002_APETITE_RISCO_COMPLETA.md
+## 1. Identidade e controle de documento/versão
+ID estável AGCKO-RSK-002. Versão semântica no conteúdo. Atualizações no mesmo Drive ID. Estado DRAFT até aprovação humana independente. Hash e revision_id registrados no manifesto.
+
+## 2. Autoridade e finalidade
+Definir taxonomia, escalas, tolerâncias e alçadas de risco. Autoridade formal a ser designada. Esta política não substitui obrigações legais nem declara conformidade ISO integral.
+
+## 3. Escopo e aplicabilidade
+Aplica-se a sistemas, agentes, processos e registros do Agents-CKO. Exclusões exigem justificativa e aprovação. Não se aplica a terceiros sem adoção expressa.
+
+## 4. Referências, definições e direitos
+Referências internas: AGCKO-PMO-001, AGCKO-GOV-001, AGCKO-DAT-001, AGCKO-NOR-001.  
+Referências temáticas E2 (ISO 42001, NIST AI RMF, etc.): alinhamento temático; texto integral não avaliado (NOT_ASSESSED_FULL_TEXT).  
+Direitos: não reproduzir texto protegido; engenharia própria E5.
+
+## 5. Papéis, alçadas, responsabilidades e SoD
+- Proprietário funcional: designa e aprova alterações.
+- Steward: implementa e monitora.
+- Revisor independente: avalia antes da aprovação.
+- Aprovador: autoridade humana distinta do elaborador.
+- IA não assina como autoridade humana.
+
+## 6. Princípios e regras individualizadas
+
+| ID | Enunciado | Modalidade | Critério de teste |
+|---|---|---|---|
+| RSK-R01 | Todo risco possui likelihood, impact e tratamento | MUST | Risco incompleto rejeitado |
+| RSK-R02 | Apetite é aprovado por autoridade competente | MUST | Apetite sem aprovação = NOT_EFFECTIVE |
+| RSK-R03 | Risco residual acima do apetite exige aceite explícito | MUST | Aceite residual sem decisão bloqueado |
+
+## 7. Matriz de objetos/campos governados (lógicos)
+Objetos candidatos (PROPOSED até catálogo físico): documentos, versões, agentes, tools, modelos, memória, evidências. Campos conforme metamodelo DAT-001. Mapeamento físico pendente de reconciliação.
+
+## 8. Controles de implementação e dependências
+Contratos JSON Schema, constraints (PK/FK/CHECK), RLS futuro, testes sintéticos e evidências. Dependências listadas no cabeçalho.
+
+## 9. Exceções e precedência
+Exceção exige aprovação humana, escopo, prazo, risco e controle compensatório. Legal hold e obrigações legais prevalecem. Conflito não resolvido = HOLD.
+
+## 10. Comunicação, treinamento/ciência e transição
+Audiência definida antes da vigência. Ciência da versão aprovada. Transição com inventário de artefatos existentes.
+
+## 11. Monitoramento, indicadores, violações, revisão e testes
+Indicadores com denominador definido. Testes positivos/negativos. Revisão anual ou por incidente/mudança legal. Violação: suspender, registrar, corrigir no mesmo ID.
+
+## 12. Aprovação, vigência, suspensão, substituição e desativação
+Vigência somente após aprovação humana. Estado atual: NOT_EFFECTIVE. Suspensão e desativação por evento autorizado.
+
+## 13. Retenção, evidências, anexos e histórico
+Retenção conforme AGCKO-DAT-015. Evidências vinculadas a testes. Histórico preservado no mesmo ID.
+
+fases/AGCKO-RSK-002_APETITE_RISCO.md
+## Conteúdo
+Taxonomia, escalas e alçadas.
+
+**Fase 04**";"PRESERVE_MORE_COMPLETE_CANONICAL; RECEIVED_OUTLINE_INPUT_ONLY"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-06;RACI, segregação de funções e delegações;"owners, developers, evaluators, approvers, operadores, red team; conflitos; limites de autoridade";Governance/HR → direção;"Inicial; mudança organizacional";RACI, matriz de alçadas;"COSO princípios 3 e 5; COBIT; ISACA AI governance";FRAME/PROP;Crítico em agentes que agem externamente;NAO_EXPLICITO;Papéis mencionados apenas para aprovação;"GOV-001; PMO-001 (aprovação genérica)";GOV;RACI, SoD, delegações, conflito e alçadas.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-GOV-005;RCM;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-GOV-005_RACI_SOD.md;"fases/AGCKO-GOV-005_RACI_SOD.md
+## Conteúdo
+Papéis, conflitos e limites.
+
+**Fase 04**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-07;Competência e letramento em IA;perfis, competências, treinamento por risco, evidências;HR/AI governance → direção;Admissão/anual;trilhas, presença, avaliações;"ISO 42001; COSO princípio 4; EU AI Act AI literacy quando aplicável";NORM/LEGAL;Papel/jurisdição dependente;NAO_EXPLICITO;Competência/letramento não discriminados;Nenhum dedicado;GOV;Plano de competências, treinamento, avaliação e evidência.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-GOV-006;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-GOV-006_LETRAMENTO.md;"fases/AGCKO-GOV-006_LETRAMENTO.md
+## Conteúdo
+Perfis e evidências de treinamento.
+
+**Fase 04**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-08;Política de terceiros e supply chain de IA;due diligence, requisitos mínimos, subcontratados, atualização de modelos, evidências, saída;Procurement/Sec → CRO;onboarding/anual/mudança;assessment, cláusulas, SLA;"ISO 27001/27002; NIST SSDF; OWASP LLM03/ASI04";NORM/FRAME/TECH;Modelos, APIs, ferramentas, datasets;TEMA;"Fornecedores; segurança";"LIC-001; SRC-001 (parciais)";SUP;Política de terceiros, supply chain e exit.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-SUP-001;POL;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-SUP-001_TERCEIROS.md;"fases/AGCKO-SUP-001_TERCEIROS.md
+## Conteúdo
+Due diligence e requisitos mínimos.
+
+**Fase 04**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-09;Programa de auditoria e controle interno de IA;universo auditável, controles-chave, amostragem, independência, follow-up;Auditoria interna → comitê de auditoria;anual/baseado em risco;plano, papéis de trabalho;"COSO ICIF princípios 16–17; ISACA AI Audit Toolkit; COBIT MEA";FRAME;Enterprise/alto risco;TEMA;"Auditoria; controles";"AUD-001; EVD-001 (auditorias do framework, não programa organizacional)";AUD;"Programa anual e baseado em risco; follow-up e independência.";PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-AUD-002;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-AUD-002_PROGRAMA_AUDITORIA.md;"fases/AGCKO-AUD-002_PROGRAMA_AUDITORIA.md
+## Conteúdo
+Universo, independência e follow-up.
+
+**Fase 04**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;ORG-10;Política de incidentes, continuidade e crise de IA;classificação, comunicação, kill switch, fallback, BCP/DR, responsabilidades;Sec/Ops → CRO/CISO;anual + exercícios;plano, exercícios;"NIST CSF 2.0; ISO 27001/27002; COSO";NORM/FRAME;"Todos; rigor por criticidade";TEMA;"Incidentes; continuidade";Nenhum dedicado;INC/BCP;Política organizacional e responsabilidades de crise.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-INC-001;POL;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-INC-001_INCIDENTES.md;"fases/AGCKO-INC-001_INCIDENTES.md
+## Conteúdo
+Classificação, kill switch e BCP.
+
+**Fase 04**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-01;Business case e decisão de iniciar;problema, benefícios, alternativas não-IA, custos, riscos, métricas de valor;Product → sponsor;"ideação; mudança de finalidade";decisão/ata;"ISO 5338; COBIT; COSO ERM";NORM/FRAME;Todo projeto;NAO_EXPLICITO;Estratégia sem business case por projeto;PMO-001 (plano do framework, não business case de solução);STR;Business case, alternativas, custos, valor e decisão.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-STR-001;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-STR-001_BUSINESS_CASE.md;"fases/AGCKO-STR-001_BUSINESS_CASE.md
+## Conteúdo
+Problema, alternativas e métricas.
+
+**Fase 05**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-02;Intended purpose e usos proibidos;usuários, contexto, inputs/outputs, decisões suportadas/autônomas, exclusões, população afetada;Product/AI lead → risk owner;"requisitos; toda mudança material";especificação aprovada;"ISO 42005; NIST MAP; EU AI Act quando aplicável";NORM/FRAME/LEGAL;Alimenta risco, teste e transparência;TEMA;"Requisitos; agentes";NOR-R09 (perfil proposto);REQ/AGT;Finalidade pretendida, usuários, usos proibidos e limites.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-AGT-001;SPC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-AGT-001_AGENTE.md;"fases/AGCKO-AGT-001_AGENTE.md
+## Conteúdo
+Missão, ferramentas e supervisão.
+
+**Fase 05**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-03;Stakeholders e partes afetadas;titulares, usuários, operadores, terceiros, grupos vulneráveis, canais de contestação;Product/Privacy → risk owner;"discovery; mudanças";mapa de stakeholders;"ISO 42005; NIST MAP";NORM/FRAME;Impacto humano/social;NAO_EXPLICITO;Sem mapa de partes afetadas explícito;"NOR-R06 (impacto; perfil proposto)";IMP;Mapa de stakeholders, afetados, vulnerabilidades e contestação.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-IMP-001;RPT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-04;Especificação e rastreabilidade de requisitos;funcional, qualidade, segurança, privacidade, safety, explicabilidade, interoperabilidade, legal;Systems Eng → product/risk owner;"design; cada release";RTM/requirements repo;"ISO 15288; 12207; 25010; SSDF PO.1.2";NORM;Todo projeto disciplinado;TEMA;"Requisitos; rastreabilidade";"TPL-STD-001; NOR-R03";REQ;RTM e especificações funcional/não funcional.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-REQ-001;SPC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-REQ-001_ESPECIFICACAO.md;"fases/AGCKO-REQ-001_ESPECIFICACAO.md
+## Conteúdo
+ID, critério e teste.
+
+**Fase 05**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-05;Avaliação de impacto de IA;impactos em indivíduos/grupos/sociedade, severidade, probabilidade, mitigação, residual;Risk/Responsible AI → risk owner;"antes do go-live; mudança material";AI impact assessment;"ISO 42005:2025; NIST MAP";NORM/FRAME;Baseline para médio/alto impacto;TEMA;Impacto;"NOR-R06; NOR-001";IMP;Avaliação de impacto de IA separada de RIPD.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-IMP-001;RPT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-PRJ-005_AVALIACAO_IMPACTO_EXCELENCIA.md | gaps/AGCKO-PRJ-005_AVALIACAO_IMPACTO_IA.md;"excelencia/AGCKO-PRJ-005_AVALIACAO_IMPACTO_EXCELENCIA.md
+## 1. Escopo da avaliação
+Identificação do sistema, intended purpose, usuários, população afetada e contexto de uso.
+
+## 2. Benefícios esperados
+Descrição mensurável dos benefícios e métricas de sucesso.
+
+## 3. Impactos potenciais
+- Positivos e negativos
+- Diretos e indiretos
+- Em direitos, segurança, equidade e confiança
+
+## 4. Avaliação de severidade e probabilidade
+Escala definida pela metodologia de risco (AGCKO-RSK-002).
+
+## 5. Mitigações e risco residual
+Controles preventivos, detectivos e corretivos. Aceite formal de risco residual.
+
+## 6. Monitoramento pós-implantação
+Gatilhos de reavaliação (mudança material, incidentes, feedback de stakeholders).
+
+gaps/AGCKO-PRJ-005_AVALIACAO_IMPACTO_IA.md
+## Seções obrigatórias
+1. Intended purpose e contexto de uso
+2. Stakeholders e partes afetadas
+3. Benefícios esperados
+4. Impactos potenciais (positivos e negativos)
+5. Severidade e probabilidade
+6. Mitigações e risco residual
+7. Decisão de aceite
+
+**Status:** template pronto para preenchimento por sistema concreto.";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-06;Registro de riscos do sistema/agente;cenários, causas, ameaças, impactos, controles, risco inerente/residual, owner, aceite;Risk/Security → risk owner;contínuo;risk register;"ISO 23894; COSO ERM; COBIT APO12; NIST AI RMF";NORM/FRAME;Todo projeto;TEMA;Riscos;NOR-R05;RSK;Registro de riscos, residual, resposta e aceite.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-RSK-001;RSK;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-07;RIPD/DPIA e mapa de tratamento;finalidades, dados, bases, fluxos, riscos a titulares, salvaguardas;DPO/Privacy → controlador;"conforme gatilho legal; mudança";RIPD/DPIA, RoPA;"LGPD arts. 37–38; GDPR quando aplicável";LEGAL;"Condicionado a dados/jurisdição; no Brasil RIPD não é universalmente obrigatório em todo projeto";TEMA;Privacidade;AGCKO-PRI-001 (template RIPD em rascunho);PRI;Completar RIPD/DPIA, RoPA e mapa de tratamento quando aplicáveis.;RASCUNHO_TEMPLATE_PARCIAL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-PRI-001;TPL;VERSIONAR_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"RIPD existente; RoPA e DPIA são registros/perfis distintos quando aplicáveis; reservar PRI-002 e PRI-003 após avaliação.";completos/AGCKO-PRI-002_ROPA_COMPLETO.md | fases/AGCKO-PRI-002_ROPA.md;"completos/AGCKO-PRI-002_ROPA_COMPLETO.md
+## Estrutura obrigatória
+- Finalidade e base legal
+- Categorias de dados e titulares
+- Origem e destinatários
+- Prazo de retenção (vinculado a DAT-015)
+- Medidas de segurança
+- Transferências internacionais (se houver)
+
+**Status:** estrutura completa pronta para preenchimento. Não contém dados pessoais reais.
+
+fases/AGCKO-PRI-002_ROPA.md
+## Conteúdo
+Finalidade, categorias e retenção.
+
+**Fase 05**";"PRESERVE_MORE_COMPLETE_CANONICAL; RECEIVED_OUTLINE_INPUT_ONLY"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-08;Arquitetura de sistema e fluxos de confiança;componentes, trust boundaries, agentes, modelos, memória, ferramentas, redes, dados, fornecedores;Architect → design authority;"design; cada alteração estrutural";diagramas C4/DFD, ADRs;"ISO 15288/12207/5338; NIST MAP; ISO 27001";NORM/FRAME;Todo projeto;TEMA;"Arquitetura; ADR";NOR-R04;ARC/ADR;Diagrama, trust boundaries, interfaces e ADR por solução.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-ARC-001;ARC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-ARC-001_ARQUITETURA.md;"fases/AGCKO-ARC-001_ARQUITETURA.md
+## Conteúdo
+Vistas, interfaces e decisões.
+
+**Fase 05**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-09;Especificação/manifesto de cada agente;identidade, papel, objetivo, capacidades, modelo, ferramentas, memória, limites, fallback, owner;Agent engineer → architect/risk;"build; cada release";YAML/JSON assinado e versionado;"ISO 5338; OWASP Agentic; A2A quando usado";PROP/TECH;Um por agente lógico;TEMA;Agentes;NOR-R09;AGT;Especificação humana e manifesto executável vinculado à versão.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-AGT-001;SPC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-AGT-001_AGENTE.md;"fases/AGCKO-AGT-001_AGENTE.md
+## Conteúdo
+Missão, ferramentas e supervisão.
+
+**Fase 05**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-10;Topologia e protocolo multiagente;papéis, roteamento, delegação, negociação, shared context, isolamento, falhas em cascata;Architect → design authority;"design; mudança de topology";sequência/estado/contrato;"OWASP ASI07/ASI08; A2A";TECH/PROP;Multiagente;TEMA;"Multiagentes; orquestração";NOR-001 (escopo temático);MAS/ORC;Topologia, protocolo, delegação, estado, isolamento e falhas em cascata.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-MAS-001;SPC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-PRJ-010_TOPOLOGIA_EXCELENCIA.md | gaps/AGCKO-PRJ-010_TOPOLOGIA_MULTIAGENTE.md;"excelencia/AGCKO-PRJ-010_TOPOLOGIA_EXCELENCIA.md
+## Requisitos
+- Definição clara de papéis e responsabilidades
+- Trust boundaries explícitas
+- Controles contra falhas em cascata
+- Autenticação e autorização de mensagens inter-agente
+- Protocolo versionado (A2A ou equivalente, se adotado)
+
+gaps/AGCKO-PRJ-010_TOPOLOGIA_MULTIAGENTE.md
+## Elementos
+- Papéis e responsabilidades
+- Trust boundaries
+- Isolamento e falhas em cascata
+- Protocolo de comunicação (se A2A ou equivalente)";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-11;Matriz de autonomia e autoridade;"ação × recurso × limite × aprovação × reversibilidade; limites monetários/temporais; ações proibidas";Product/Risk → business owner;"pré-go-live; alteração de capacidade";authority matrix;"OWASP LLM06; ASI02/ASI03/ASI10; COSO princípios 3/10";FRAME/TECH/PROP;Essencial para agentes com efeitos externos;NAO_EXPLICITO;Sem matriz de autonomia/alçadas por ação;"AGCKO-AGT-002 (revisão candidata; não homologada)";AGT/GOV;Matriz ação/recurso/limite/aprovação/reversibilidade.;DRAFT_CANDIDATE_CREATED_NOT_HOMOLOGATED;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-AGT-002;RCM;VERSIONAR_CANDIDATO_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-PRJ-011_MATRIZ_AUTONOMIA_EXCELENCIA.md | gaps/AGCKO-PRJ-011_MATRIZ_AUTONOMIA.md;"excelencia/AGCKO-PRJ-011_MATRIZ_AUTONOMIA_EXCELENCIA.md
+## 1. Propósito
+Definir de forma explícita e auditável quais ações um agente pode executar, sob quais condições, com qual nível de autonomia e quais evidências são exigidas.
+
+## 2. Princípios
+- Default deny para ações de efeito externo ou irreversível.
+- Least privilege e segregação de funções.
+- Toda ação privilegiada deve ser correlacionável (identidade, política, timestamp, trace).
+- Aprovação humana obrigatória para alto impacto.
+
+## 3. Matriz de referência
+
+| Classe de ação | Risco | Autonomia | Aprovação | Reversibilidade | Evidência mínima |
+|---|---|---|---|---|---|
+| Leitura de dados classificados como internos | Baixo | Total | Não | N/A | Log de acesso |
+| Geração de conteúdo interno | Médio | Assistida | Opcional | Total | Versão + hash |
+| Comunicação externa | Alto | Nenhuma | Humana obrigatória | Parcial | Aprovação + log |
+| Modificação de dados sensíveis | Alto | Nenhuma | Humana + SoD | Parcial | Aprovação dual |
+| Ação financeira ou contratual | Crítico | Proibida | N/A | N/A | Bloqueio de policy |
+| Ativação de kill switch | — | Sempre permitida | — | — | Log de acionamento |
+
+## 4. Controles
+- Codificação dos limites em política executável (OPA/Rego ou equivalente).
+- Revisão periódica da matriz por mudança de capacidade ou risco.
+- Testes negativos para ações proibidas.
+
+## 5. Monitoramento
+- Taxa de policy denials.
+- Ações de alto impacto sem aprovação correlacionada.
+- Exceções e seus prazos de validade.
+
+gaps/AGCKO-PRJ-011_MATRIZ_AUTONOMIA.md
+## Estrutura da matriz
+
+| Ação / Capacidade | Risco | Autonomia permitida | Aprovação exigida | Reversibilidade | Evidência |
+|---|---|---|---|---|---|
+| Leitura de dados internos | Baixo | Total | Não | N/A | Log |
+| Geração de rascunho | Médio | Assistida | Opcional | Total | Versão |
+| Envio de comunicação externa | Alto | Nenhuma | Humana obrigatória | Parcial | Aprovação + log |
+| Modificação de dados sensíveis | Alto | Nenhuma | Humana + SoD | Parcial | Aprovação dual |
+| Ação financeira ou contratual | Crítico | Proibida | N/A | N/A | Bloqueio |
+| Kill switch / parada | — | Sempre disponível | — | — | Log de acionamento |
+
+## Regras
+- Default deny para ações de alto impacto.
+- Toda ação externa exige identidade, escopo e correlação.
+- Limites monetários, temporais e de volume devem ser codificados.";NEW_REVISED_DRAFT
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-12;Plano de supervisão e intervenção humana;pontos de aprovação, override, timeout, contestação, competência do supervisor, anti-automation-bias;Product/Risk → business owner;"pré-go-live; testes periódicos";procedimentos, registros HITL;"ISO 42005; COSO AI; EU AI Act para casos abrangidos";NORM/FRAME/LEGAL;Não presumir que “HITL” seja sempre exigido pela LGPD;TEMA;Supervisão humana;NOR-R14;HUM;"HITL/override/contestação/timeout; gatilho por risco e lei.";PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-HUM-001;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-13;Registro e contratos de ferramentas;nome, finalidade, schemas, side effects, dados acessados, escopos, timeout, idempotência, compensação, owner;Platform/Sec → architect;onboarding/change;tool registry/API schema;"OWASP ASI02/05; MCP tools quando adotado";TECH/PROP;Todo agente com tools;TEMA;Ferramentas;NOR-R09 (parcial);TOL;Registro e contrato de tool com efeitos colaterais e compensação.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-TOL-001;CON;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-PRJ-013_REGISTRO_FERRAMENTAS_EXCELENCIA.md | gaps/AGCKO-PRJ-013_REGISTRO_FERRAMENTAS.md;"excelencia/AGCKO-PRJ-013_REGISTRO_FERRAMENTAS_EXCELENCIA.md
+## Campos obrigatórios por ferramenta
+- Identificador e versão
+- Owner e responsável técnico
+- Schema de input/output (JSON Schema)
+- Side effects e recursos modificáveis
+- Classificação de dados tratados
+- Identidade e escopos exigidos
+- Timeout, rate limit e idempotência
+- Compensating action / rollback
+- Nível de risco
+- Testes negativos obrigatórios
+- Política de aprovação associada
+
+## Controles
+- Onboarding formal de ferramenta.
+- Revalidação em mudança de schema ou side effect.
+- Bloqueio de ferramentas não registradas.
+
+gaps/AGCKO-PRJ-013_REGISTRO_FERRAMENTAS.md
+## Campos mínimos por ferramenta
+- ID e versão
+- Owner
+- Schema de input/output
+- Side effects e recursos modificáveis
+- Escopos e identidade exigida
+- Timeout, rate limit, idempotência
+- Compensating action
+- Classificação de risco
+- Testes negativos";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-14;Perfil de integração MCP;versão do protocolo, server/client, tools/resources/prompts expostos, auth, scopes, SSRF controls, session binding;Platform → Security;"integração; atualização MCP";config + testes;"MCP spec 2026-07-28; security best practices";TECH;Somente se MCP for usado;NAO_EXPLICITO;MCP não consta nominalmente no plano;NOR-001 PUB12;TOL;"Perfil MCP apenas se adotado; versão e testes de segurança.";PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-TOL-002;CON;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-15;Agent Card/contrato A2A;identidade, endpoint, skills/capabilities, auth, versões, task semantics, artefatos;Platform → architect;"integração; mudança";Agent Card + conformance;A2A v1.0.0;TECH;Somente se A2A for usado;NAO_EXPLICITO;A2A não consta nominalmente no plano;Nenhum dedicado;MAS/AGT;"Agent Card A2A se adotado; perfil interno distinto.";PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-MAS-002;CON;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-16;Catálogo de prompts e system instructions;ID, propósito, template, variáveis, modelo alvo, guardrails, versão, teste, autor/aprovador;AI Eng → product/security;cada mudança;Git history + hash;"OWASP prompt injection; NIST AI 600-1";FRAME/TECH/PROP;Agentes baseados em LLM;TEMA;Prompts;"SRC-001; LIC-001 (governança de origem)";PMT;Registro de prompts, variáveis, hash, teste e aprovação.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-PMT-001;CAT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-PRJ-016_PROMPTS_EXCELENCIA.md | gaps/AGCKO-PRJ-016_CATALOGO_PROMPTS.md;"excelencia/AGCKO-PRJ-016_PROMPTS_EXCELENCIA.md
+## Campos obrigatórios
+- ID e versão
+- Propósito e modelo alvo
+- Template e variáveis
+- Guardrails associados
+- Autor, aprovador e testes
+- Hash e histórico de alterações
+
+gaps/AGCKO-PRJ-016_CATALOGO_PROMPTS.md
+## Campos mínimos
+- ID, propósito, template, modelo alvo, versão, autor, aprovador, testes";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-17;Registro de modelos e evidência de fornecedor;modelo/versão, origem, licença, região, endpoint, capacidades, limitações, avaliação, mudanças;MLOps → AI owner;onboarding/upgrade;registry/model docs;"NIST AI RMF/600-1; SSDF 218A; EU GPAI quando pertinente";FRAME/LEGAL/PROP;Modelo próprio ou terceiro;TEMA;"Modelos; fornecedores";"SRC-001; LIC-001 (parciais)";MDL/SUP;Registro modelo/versão/licença/limitações e evidência de fornecedor.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-MDL-001;CAT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-PRJ-017_MODELOS_EXCELENCIA.md | gaps/AGCKO-PRJ-017_REGISTRO_MODELOS.md;"excelencia/AGCKO-PRJ-017_MODELOS_EXCELENCIA.md
+## Campos
+- Provedor, modelo, versão pinada
+- Licença e região
+- Capacidades e limitações conhecidas
+- Evidências de avaliação
+- Processo de notificação de mudanças
+
+gaps/AGCKO-PRJ-017_REGISTRO_MODELOS.md
+# AGCKO-PRJ-017 — Registro de modelos e evidência de fornecedor
+
+| Controle documental | Valor |
+|---|---|
+| Identificador canônico | AGCKO-PRJ-017 |
+| Versão | 0.1.0 |
+| Estado | DRAFT_INTERNAL |
+| Objetivo | Catalogar modelos, versões, licenças, limitações e avaliações |";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-18;Inventário, linhagem e governança de dados/memória;fonte, classificação, consentimento/base legal, qualidade, embeddings, memória curta/longa, proveniência, acesso;Data/Privacy → data owner;ingestão/mudança;lineage, catalog, dataset cards;"ISO 23053; ISO 23894; LGPD; OWASP ASI06";NORM/LEGAL/TECH;Dados/memória;TEMA;"Dados; memória; RAG";"SRC-001; LIC-001; DAT-001; DAT-002 (fundação)";DAT/MEM/KNO;Inventário e linhagem de dados/memória, embeddings e acessos.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-DAT-013;META;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-19;Política de retenção, expiração e deleção de memória;TTL, finalidade, legal hold, exclusão, vector stores, caches, backups, revogação;Privacy/Data → DPO/data owner;"design; anual";jobs/logs de deleção;"LGPD; ISO 27701:2025; ISO 27001";LEGAL/NORM;Dados pessoais/confidenciais;NAO_EXPLICITO;Memória mencionada sem política de ciclo de vida;"DAT-001; LIC-001 (retencao geral)";MEM/PRI;TTL, legal hold, deleção, vector stores, caches e backups.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-MEM-001;POL;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-20;Arquitetura de identidade de agentes/workloads;identidade não-humana, emissão/rotação, workload attestation, trust domains, secrets;IAM/Platform → CISO;"design; mudança";IAM config, SVID/certs se SPIFFE;"SPIFFE Workload API/SPIRE; ISO 27001";TECH/NORM;Agentes e serviços;TEMA;IAM;Nenhum dedicado;IAM;"Identidade workload, attestation e rotação; SPIFFE/SPIRE opcionais.";PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-IAM-001;ARC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-PRJ-020_IDENTIDADE_EXCELENCIA.md | gaps/AGCKO-PRJ-020_IDENTIDADE_AUTORIZACAO.md;"excelencia/AGCKO-PRJ-020_IDENTIDADE_EXCELENCIA.md
+## Requisitos
+- Identidade distinta por agente ou workload
+- Emissão, rotação e revogação controladas
+- Deny-by-default
+- Decision logs com correlação (agent_id, policy_version, action, result, trace_id)
+- Suporte a SPIFFE/SPIRE ou equivalente quando aplicável
+
+gaps/AGCKO-PRJ-020_IDENTIDADE_AUTORIZACAO.md
+## Requisitos
+- Identidade distinta por agente/workload
+- Least privilege e deny-by-default
+- Rotação e revogação de credenciais
+- Decision logs correlacionáveis
+- Suporte a SPIFFE/SPIRE ou equivalente (opcional)";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-21;Modelo de autorização e entitlement;sujeito, recurso, ação, contexto, ABAC/RBAC/ReBAC, deny-by-default, delegation;IAM/Sec → CISO;"design; cada mudança privilegiada";policy model/tests;"OPA; OWASP ASI03; NIST CSF";TECH/FRAME;Agentes com acesso externo;TEMA;"IAM; OPA/Rego";"NOR-R11; LIC-001 (controle de direitos parcial)";IAM/OPA;RBAC/ABAC/ReBAC, delegação, deny-by-default e testes.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-IAM-002;SPC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-22;Pacote policy-as-code OPA/Rego;regras, schemas de input, defaults, testes, bundles, assinatura, versão, exceções;Security Platform → control owner;contínuo;.rego, tests, signed bundle;OPA/Rego e bundles assinados;TECH;OPA é opção, não imposição normativa;TEMA;"OPA/Rego; fase controles";"NOR-R11; LIC-001 (proposta)";OPA;Pacote Rego, schemas, signed bundle, testes e exceções.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-OPA-001;CON;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Contrato e pacote Rego são artefatos distintos; não guardar Rego no documento.";fases/AGCKO-OPA-001_OPA.md;"fases/AGCKO-OPA-001_OPA.md
+## Conteúdo
+Esquema, decisão padrão e testes.
+
+**Fase 06**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-23;Esquema de decision log e trilha de decisão;request, actor/agent, policy revision, input minimizado, decision, reason, correlation ID, timestamps;Platform/Sec → audit owner;"runtime; revisão retenção";logs imutáveis;"OPA decision logs; EU AI Act art. 12 para high-risk quando aplicável";TECH/LEGAL;Muito importante para auditoria;NAO_EXPLICITO;Observabilidade sem contrato decision log;NOR-R10/R16 (perfis parciais);OBS/OPA;Esquema de decisão com policy revision, contexto minimizado e IDs.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-OBS-001;CON;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-OBS-001_TELEMETRIA.md;"fases/AGCKO-OBS-001_TELEMETRIA.md
+## Conteúdo
+Eventos e correlação.
+
+**Fase 07**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-24;Especificação do kernel de controle/sandbox;reference monitor, syscall/API boundary, egress, filesystem, compute quota, secrets, tool gate, kill switch;Platform/Security → CISO;"design; teste por release";config/policies/tests;"OWASP ASI02/05; OPA; ISO 27001";**PROP**;“Kernel de segurança” é padrão arquitetural proposto, não norma ISO específica;TEMA;Kernel;NOR-R10;KRN;Kernel de controle/sandbox distinto de framework Semantic Kernel.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-KRN-001;SPC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";completos/AGCKO-KRN-001_KERNEL_COMPLETO.md | fases/AGCKO-KRN-001_KERNEL.md;"completos/AGCKO-KRN-001_KERNEL_COMPLETO.md
+## Requisitos
+- Default deny
+- Tool gate com decisão de direitos
+- Identidade e least privilege
+- Kill switch e rollback
+- Logs minimizados e auditáveis
+- Isolamento de sandbox
+
+## Critérios de aceite
+Testes positivos e negativos de bypass, timeout e SoD. Estado atual: especificação DRAFT.
+
+fases/AGCKO-KRN-001_KERNEL.md
+## Conteúdo
+Default deny, tool gate, kill switch.
+
+**Fase 06**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-25;Threat model de IA/agente;ativos, trust boundaries, adversários, prompt injection, tool abuse, identity, memory, supply chain, inter-agent, RCE;AppSec → CISO;"design; cada mudança material";model STRIDE/ATLAS/abuse cases;"MITRE ATLAS; OWASP LLM/Agentic";TECH/FRAME;Todo agente relevante;NAO_EXPLICITO;Segurança/red team sem threat model explícito;NOR-001 PUB07/10;SEC;Threat model, OWASP/ATLAS versionados e abuse cases.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-SEC-001;RPT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-26;Plano de secure development e supply chain;ambiente seguro, dependencies, SBOM, model/data provenance, assinatura, CI/CD gates, secrets, artefatos;DevSecOps → CISO;contínuo;SBOM, attestations, CI logs;"SSDF PO.5, PS.3.2, PW.1.2; OWASP ASI04";FRAME/TECH;Software/model/tool chain;NAO_EXPLICITO;Segurança/fornecedores sem secure development/supply chain;"SRC-001; LIC-001 (origem e direitos)";SEC/SUP;SSDF, SBOM, assinatura, CI/CD, attestations e secrets.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-SEC-002;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-27;Estratégia e plano de avaliação/testes;objetivos, níveis, ambientes, datasets, métricas, thresholds, independência, critérios de aprovação;QA/AI Eval → product/risk;"antes da validação; release";test plan;"ISO 29119-2/3; ISO 25010; 25059; 42119-2";NORM;Todo projeto;TEMA;"Testes; avaliação";"NOR-R12/R13; TPL-STD-001";EVL/TST;Estratégia de avaliação, métricas, datasets, limiares e independência.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-EVL-001;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-28;Casos, resultados e rastreabilidade de testes;funcional, safety, robustness, privacy, security, bias, hallucination, tool misuse, recovery, regressão;QA/Eval → independent validator;release;test cases/results/RTM;"ISO 29119-3; NIST MEASURE; OWASP";NORM/FRAME/TECH;Escopo por risco;TEMA;Testes e rastreabilidade;"DAT-002 (teste estrutural parcial); NOR-R13";TST;Casos, resultados e RTM, incluindo negativos e regressão.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-TST-001;TST;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-29;Plano e relatório de red teaming;objetivos, threat intel, adversarial prompts, jailbreak, persistence, privilege escalation, chaining, findings, retest;Red Team → CISO/risk owner;pré-go-live + periódico;report/retest;"MITRE ATLAS; OWASP Agentic; NIST AI 600-1";FRAME/TECH;Alto risco ou alta autonomia;TEMA;Red teaming;NOR-001 (referências, não plano);RED;Plano e relatório red team, independência e reteste.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-RED-001;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Plano e relatório de red team são instâncias distintas; relatório não substitui plano.";excelencia/AGCKO-PRJ-029_RED_TEAM_EXCELENCIA.md | gaps/AGCKO-PRJ-029_PLANO_RED_TEAM.md;"excelencia/AGCKO-PRJ-029_RED_TEAM_EXCELENCIA.md
+## Escopo mínimo
+- Prompt injection e goal hijack
+- Tool misuse e privilege escalation
+- Memory poisoning
+- Cascading failures
+- Rogue agent scenarios
+
+## Evidências
+- Plano, execução, findings, retest e aceite residual.
+
+gaps/AGCKO-PRJ-029_PLANO_RED_TEAM.md
+## Escopo mínimo
+- Prompt injection / goal hijack
+- Tool misuse
+- Privilege escalation
+- Memory poisoning
+- Cascading failures";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;PRJ-30;Dossiê de aceite e decisão de go-live;riscos residuais, testes, exceções, requisitos legais, rollback, approvals, condições de operação;Product/Risk → accountable executive;cada release material;signed release decision;"ISO 5338/15288; COBIT BAI; COSO";NORM/FRAME;Todo go-live;TEMA;"Assurance; homologação; releases";"REL-001 (manifesto inicial; não go-live)";REL;Gate de produção com versões pinadas, residual, exceções e rollback.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-REL-002;OPN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-REL-002_GO_LIVE.md;"fases/AGCKO-REL-002_GO_LIVE.md
+## Conteúdo
+Versões, autorização e rollback.
+
+**Fase 09 — Homologação permanece HOLD**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-01;Esquema de observabilidade e telemetria;traces, metrics, logs, agent/task/tool IDs, model/version, policy decision, latency/cost, privacy filtering;SRE/Platform → operations owner;antes do go-live;OTel schema/dashboards;"MCP 2026 prevê propagação de trace context; COSO princípio 13";TECH/FRAME;Produção;TEMA;Observabilidade;NOR-001 PUB11;OBS;Schema de telemetria e correlação request/agente/modelo/tool/policy.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-OBS-001;CON;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-OBS-001_TELEMETRIA.md;"fases/AGCKO-OBS-001_TELEMETRIA.md
+## Conteúdo
+Eventos e correlação.
+
+**Fase 07**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-02;SLO, KRI e thresholds de IA;disponibilidade, erro, unsafe output, policy denial, drift, escalation, cost/loop limits;SRE/Risk → product/risk owner;mensal/trimestral;dashboard e alerts;"NIST MEASURE/MANAGE; COSO monitoring";FRAME/PROP;Produção;NAO_EXPLICITO;Indicadores de projeto sem SLO/KRI operacional;PMO-001 (indicadores de cobertura);OBS;SLO/KRI/thresholds de drift, custo, loops, segurança e escalonamento.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-OBS-002;CAT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-OPS-002_SLO_KRI_EXCELENCIA.md | gaps/AGCKO-OPS-002_SLO_KRI_IA.md;"excelencia/AGCKO-OPS-002_SLO_KRI_EXCELENCIA.md
+## Indicadores mínimos
+- Disponibilidade e latência
+- Taxa de policy denial
+- Taxa de escalonamento humano
+- Detecção de drift e comportamento anômalo
+- Custo e loops
+
+gaps/AGCKO-OPS-002_SLO_KRI_IA.md
+## Exemplos de indicadores
+- Disponibilidade do agente
+- Taxa de policy denial
+- Latência e custo por tarefa
+- Taxa de escalonamento humano
+- Detecção de drift";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-03;Runbook operacional;start/stop, rollback, degraded mode, model outage, tool outage, memory corruption, credential issue;SRE → ops owner;cada release;runbook exercitado;"ISO 27001; NIST CSF; lifecycle standards";NORM/FRAME;Produção;NAO_EXPLICITO;Sem runbook de produção;Nenhum dedicado;PRC/OBS;Runbook start/stop, falhas, rollback e modo degradado.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-PRC-001;PRC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-OPS-001_RUNBOOK.md;"fases/AGCKO-OPS-001_RUNBOOK.md
+## Conteúdo
+Passos e escalonamento.
+
+**Fase 07**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-04;Playbooks de incidente de IA;prompt attack, exfiltration, rogue agent, poisoned memory, unauthorized tool, cascade, provider failure;IR/AppSec → CISO;semestral + incidente;tickets, timeline, lessons;"OWASP ASI; MITRE ATLAS; NIST CSF";FRAME/TECH;Produção;TEMA;Incidentes;Nenhum dedicado;INC;Playbooks específicos de IA e exercícios.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-INC-002;PRC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-05;Change record e plano de revalidação;mudança de modelo/prompt/tool/policy/data/protocolo, impacto, testes, rollback, aprovação;Change/MLOps → owner;toda mudança;PR/change ticket/retest;"ISO 12207/5338; SSDF; COSO princípio 9";NORM/FRAME;Toda mudança material;TEMA;Mudanças;GOV-001 (versão documental, não revalidação operacional);CHG;Change record por modelo/prompt/tool/policy/dados e revalidação.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-CHG-001;REC;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";excelencia/AGCKO-OPS-005_MUDANCAS_EXCELENCIA.md | gaps/AGCKO-OPS-005_GESTAO_MUDANCAS.md;"excelencia/AGCKO-OPS-005_MUDANCAS_EXCELENCIA.md
+## Requisitos
+- Avaliação de impacto
+- Testes de regressão e segurança
+- Aprovação formal
+- Rollback testado
+- Registro de evidência e versão
+
+gaps/AGCKO-OPS-005_GESTAO_MUDANCAS.md
+## Requisitos
+- Avaliação de impacto
+- Testes de regressão
+- Aprovação
+- Rollback
+- Registro de evidência";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-06;Plano de monitoramento pós-implantação;performance, incidentes, drift, reclamações, vieses, mudanças ambientais, revisão de risco;Product/Risk → risk owner;contínuo;periodic review;"ISO 42005; NIST MANAGE; EU AI Act para casos aplicáveis";NORM/FRAME/LEGAL;Especialmente high-impact;NAO_EXPLICITO;Observabilidade sem plano pós-implantação;Nenhum dedicado;OBS/EVL;Monitoramento pós-produção e revisão de risco.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-OBS-003;PLN;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-07;Dossiê de fornecedor contínuo;SLA, incidentes, atualização de termos/modelos, assurance, subprocessor, localização, exit;Vendor Mgmt → owner;anual/change;scorecard e evidências;"ISO 27001/27701; OWASP supply chain";NORM/TECH;Terceiros;TEMA;Fornecedores;"SRC-001; LIC-001 (parciais)";SUP;Dossiê contínuo fornecedor: SLA, mudança, termos, exit.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-SUP-002;RPT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";;;"NO_NEW_OUTLINE; KEEP_PLANNED_SCOPE"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-08;BCP/DR e modo degradado;dependências, RTO/RPO, fallback não-IA/manual, credenciais, dados, restore tests;BCM/SRE → CRO;anual;exercise report;"ISO 27001; NIST CSF; COSO";NORM/FRAME;Serviços críticos;TEMA;Continuidade;"AGCKO-BCP-001 v0.2.0; Nenhum dedicado";BCP;BCP/DR, RTO/RPO, fallback e restore test.;DRAFT_CANDIDATE_CREATED_NOT_HOMOLOGATED;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-BCP-001;PLN;VERSIONAR_CANDIDATO_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";completos/AGCKO-BCP-001_BCP_COMPLETO.md | fases/AGCKO-BCP-001_BCP.md;"completos/AGCKO-BCP-001_BCP_COMPLETO.md
+## 1. Identidade e autoridade
+Definir fallback, restauração e testes de continuidade. Aprovação humana pendente.
+
+## 2. Escopo e fases
+Fases, dependências, responsáveis (a designar), gates e critérios de saída definidos conforme Plano Diretor.
+
+## 3. Recursos e responsáveis
+Papéis propostos; titulares nominais a designar. SoD preservada.
+
+## 4. Indicadores e monitoramento
+Indicadores com denominador. Revisão por gate ou mudança material.
+
+## 5. Riscos e exceções
+Riscos registrados com tratamento. Exceções com aprovação e prazo.
+
+## 6. Critérios de aceite e evidências
+Aceite exige evidência de testes e aprovação independente. Estado atual: DRAFT.
+
+## 7. Retenção e histórico
+Conforme AGCKO-DAT-015. Histórico no mesmo ID.
+
+fases/AGCKO-BCP-001_BCP.md
+## Conteúdo
+Fallback e restauração.
+
+**Fase 07**";"PRESERVE_MORE_COMPLETE_CANONICAL; RECEIVED_OUTLINE_INPUT_ONLY"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;OPS-09;Audit pack / control evidence index;controle → artefato → owner → evidência → período → amostra → exceção;GRC/Audit → control owner;trimestral/auditoria;evidence index;"ISO management systems; COSO; ISACA toolkit";NORM/FRAME;Enterprise;TEMA;"Auditoria; evidências";"AGCKO-EVD-002 (revisão candidata; não homologada)";AUD/EVD;Audit pack e evidence index por controle/período/amostra.;DRAFT_CANDIDATE_CREATED_NOT_HOMOLOGATED;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-EVD-002;CAT;VERSIONAR_CANDIDATO_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Índice de evidências; não substituir programa de auditoria.";excelencia/AGCKO-OPS-009_AUDIT_PACK_EXCELENCIA.md | gaps/AGCKO-OPS-009_AUDIT_PACK.md;"excelencia/AGCKO-OPS-009_AUDIT_PACK_EXCELENCIA.md
+## Estrutura
+Controle → Artefato → Owner → Evidência → Período → Amostra → Exceção
+
+gaps/AGCKO-OPS-009_AUDIT_PACK.md
+# AGCKO-OPS-009 — Audit pack / control evidence index
+
+| Controle documental | Valor |
+|---|---|
+| Identificador canônico | AGCKO-OPS-009 |
+| Versão | 0.1.0 |
+| Estado | DRAFT_INTERNAL |
+| Objetivo | Indexar controles → artefatos → evidências → períodos |";NEW_REVISED_DRAFT
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;RET-01;Plano e aprovação de descomissionamento;motivo, dependências, comunicação, reversão, retenção, transferência, encerramento de endpoints;Product/Ops → owner;retirement;closure decision;"ISO 12207:2026 inclui retirement; 15288/5338";NORM;Todo sistema;TEMA;Desativação;"AGCKO-RET-001 v0.2.0; Nenhum dedicado";RET;Plano e aceite de descomissionamento.;DRAFT_CANDIDATE_CREATED_NOT_HOMOLOGATED;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-RET-001;PLN;VERSIONAR_CANDIDATO_EXISTENTE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";completos/AGCKO-RET-001_PLANO_DESATIVACAO_COMPLETO.md | fases/AGCKO-RET-001_DESATIVACAO.md;"completos/AGCKO-RET-001_PLANO_DESATIVACAO_COMPLETO.md
+## 1. Identidade e autoridade
+Definir revogação, deleção, evidência e lições aprendidas. Aprovação humana pendente.
+
+## 2. Escopo e fases
+Fases, dependências, responsáveis (a designar), gates e critérios de saída definidos conforme Plano Diretor.
+
+## 3. Recursos e responsáveis
+Papéis propostos; titulares nominais a designar. SoD preservada.
+
+## 4. Indicadores e monitoramento
+Indicadores com denominador. Revisão por gate ou mudança material.
+
+## 5. Riscos e exceções
+Riscos registrados com tratamento. Exceções com aprovação e prazo.
+
+## 6. Critérios de aceite e evidências
+Aceite exige evidência de testes e aprovação independente. Estado atual: DRAFT.
+
+## 7. Retenção e histórico
+Conforme AGCKO-DAT-015. Histórico no mesmo ID.
+
+fases/AGCKO-RET-001_DESATIVACAO.md
+## Conteúdo
+Revogação, deleção e lições.
+
+**Fase 08**";"PRESERVE_MORE_COMPLETE_CANONICAL; RECEIVED_OUTLINE_INPUT_ONLY"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;RET-02;Evidência de revogação e eliminação;revogar identidade/tokens/tools, apagar memória/dados conforme política, destruir secrets, arquivar artefatos;IAM/Data/Ops → security/privacy;retirement;deletion/revocation logs;"ISO 27001/27701; LGPD quando aplicável";NORM/LEGAL;Toda desativação;NAO_EXPLICITO;Desativação sem prova de revogação/deleção;"LIC-001; DAT-001 (retenção genérica)";RET/IAM/MEM;Logs de revogação, deleção, secrets, retenção e legal hold.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-RET-002;EVD;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";fases/AGCKO-RET-002_EVIDENCIA.md;"fases/AGCKO-RET-002_EVIDENCIA.md
+## Conteúdo
+Hash e residual.
+
+**Fase 08**";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"
+AGCKO-CMP-001;0.5.0;libfile_864062d072188191890564942278ef61;RET-03;Relatório final e lições aprendidas;riscos residuais, incidentes, obrigações remanescentes, fornecedores, evidências preservadas, lessons;PM/Risk → sponsor;fechamento;closure report;"ISO lifecycle; COSO monitoring";NORM/FRAME;Fechamento;NAO_EXPLICITO;Desativação sem relatório de encerramento;Nenhum dedicado;RET/AUD;Relatório final, riscos restantes e lições aprendidas.;PENDENTE_ENTREGAVEL;PENDENTE;AGCKO-PMO-001 v0.10.0;MAPPED_IN_PLAN_AND_MATRIX;APPLICABILITY_AND_PRIMARY_EVIDENCE_PENDING;AGCKO-RET-003;RPT;CRIAR_SE_APLICAVEL_APOS_GATE;"AGCKO-TPL-STD-001 + AGCKO-TPL-CON-001; G01–G04";"Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente";"Candidato lógico; dividir/combinar somente por decisão rastreável.";gaps/AGCKO-RET-003_RELATORIO_FINAL.md;"gaps/AGCKO-RET-003_RELATORIO_FINAL.md
+# AGCKO-RET-003 — Relatório final e lições aprendidas
+
+| Controle documental | Valor |
+|---|---|
+| Identificador canônico | AGCKO-RET-003 |
+| Versão | 0.1.0 |
+| Estado | DRAFT_INTERNAL |
+| Objetivo | Registrar encerramento, riscos residuais e lições |";"OUTLINE_RECONCILED_NOT_CREATED; SPECIALIZATION_HOLD"

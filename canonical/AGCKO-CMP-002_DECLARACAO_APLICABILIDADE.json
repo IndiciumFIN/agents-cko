@@ -1,0 +1,2650 @@
+{
+  "artifact_id": "AGCKO-CMP-002",
+  "version": "0.8.0",
+  "date": "2026-12-05",
+  "title": "Declaração candidata de aplicabilidade (ORG-03)",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "basis": "PROP/E5, escopo de pesquisa e regras internas; não constitui declaração ISO formal, registro legal exaustivo ou licença de uso.",
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-REQ-002",
+      "version": "0.2.0",
+      "sha256": "94c70e24f1b1c495ef5967797031feb00c0c21d4370345f4662555d9a4287c7f"
+    },
+    {
+      "artifact_id": "AGCKO-LIC-003",
+      "version": "0.2.0",
+      "sha256": "fdab2fbd925890d74dda735774eeeaa79fc24fb823550689fb74ab366b30d334"
+    },
+    {
+      "artifact_id": "AGCKO-REQ-001",
+      "version": "0.1.0",
+      "sha256": "85527ea6b2abd4c57f761e6623867d04f32324669e7f0aea4e05cf660564a06c"
+    },
+    {
+      "artifact_id": "AGCKO-PMO-001",
+      "version": "0.29.0",
+      "sha256": "fcb81fa8a0781e160d051d88989a3d3118317655ecc61a7cf8d4e9d569a407c7"
+    }
+  ],
+  "current_req001": {
+    "version": "0.5.0",
+    "sha256": "078e4f421b68d45fff0c75ee2160589f9bd2a43dcb28aa968d7c8d083aa44675"
+  },
+  "scope_candidates": [
+    {
+      "scope_row_id": "ORG-01",
+      "artifact_title": "Escopo e charter de governança de IA/AIMS",
+      "planned_artifact_id": "AGCKO-GOV-003",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 42001; ISO 38507; COBIT EDM/APO",
+      "applicability_dependencies_as_reported": "Organização; pré-requisito para demais políticas",
+      "expected_evidence_as_reported": "versão aprovada, atas, escopo controlado",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-02",
+      "artifact_title": "Política corporativa de IA",
+      "planned_artifact_id": "AGCKO-GOV-002",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 42001; COSO princípios 1, 3, 12; NIST GOVERN",
+      "applicability_dependencies_as_reported": "Toda IA governada",
+      "expected_evidence_as_reported": "política assinada, histórico de revisão",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-03",
+      "artifact_title": "Registro legal, regulatório e contratual",
+      "planned_artifact_id": "AGCKO-CMP-002",
+      "source_class_as_reported": "LEGAL/NORM",
+      "source_reference_as_reported": "LGPD; EU AI Act; ISO 42001/27001",
+      "applicability_dependencies_as_reported": "Essencial para classificar obrigações",
+      "expected_evidence_as_reported": "legal register e pareceres",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-04",
+      "artifact_title": "Inventário corporativo de sistemas de IA",
+      "planned_artifact_id": "AGCKO-GOV-004",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 42001; NIST GOVERN/MAP; ISACA lifecycle",
+      "applicability_dependencies_as_reported": "Todos os sistemas",
+      "expected_evidence_as_reported": "CMDB/AI registry",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-05",
+      "artifact_title": "Metodologia e apetite de risco de IA",
+      "planned_artifact_id": "AGCKO-RSK-002",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 23894; COSO ERM; COBIT EDM03/APO12; NIST AI RMF",
+      "applicability_dependencies_as_reported": "Base para PRJ-06",
+      "expected_evidence_as_reported": "metodologia versionada",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-06",
+      "artifact_title": "RACI, segregação de funções e delegações",
+      "planned_artifact_id": "AGCKO-GOV-005",
+      "source_class_as_reported": "FRAME/PROP",
+      "source_reference_as_reported": "COSO princípios 3 e 5; COBIT; ISACA AI governance",
+      "applicability_dependencies_as_reported": "Crítico em agentes que agem externamente",
+      "expected_evidence_as_reported": "RACI, matriz de alçadas",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-07",
+      "artifact_title": "Competência e letramento em IA",
+      "planned_artifact_id": "AGCKO-GOV-006",
+      "source_class_as_reported": "NORM/LEGAL",
+      "source_reference_as_reported": "ISO 42001; COSO princípio 4; EU AI Act AI literacy quando aplicável",
+      "applicability_dependencies_as_reported": "Papel/jurisdição dependente",
+      "expected_evidence_as_reported": "trilhas, presença, avaliações",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-08",
+      "artifact_title": "Política de terceiros e supply chain de IA",
+      "planned_artifact_id": "AGCKO-SUP-001",
+      "source_class_as_reported": "NORM/FRAME/TECH",
+      "source_reference_as_reported": "ISO 27001/27002; NIST SSDF; OWASP LLM03/ASI04",
+      "applicability_dependencies_as_reported": "Modelos, APIs, ferramentas, datasets",
+      "expected_evidence_as_reported": "assessment, cláusulas, SLA",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-09",
+      "artifact_title": "Programa de auditoria e controle interno de IA",
+      "planned_artifact_id": "AGCKO-AUD-002",
+      "source_class_as_reported": "FRAME",
+      "source_reference_as_reported": "COSO ICIF princípios 16–17; ISACA AI Audit Toolkit; COBIT MEA",
+      "applicability_dependencies_as_reported": "Enterprise/alto risco",
+      "expected_evidence_as_reported": "plano, papéis de trabalho",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "ORG-10",
+      "artifact_title": "Política de incidentes, continuidade e crise de IA",
+      "planned_artifact_id": "AGCKO-INC-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "NIST CSF 2.0; ISO 27001/27002; COSO",
+      "applicability_dependencies_as_reported": "Todos; rigor por criticidade",
+      "expected_evidence_as_reported": "plano, exercícios",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-01",
+      "artifact_title": "Business case e decisão de iniciar",
+      "planned_artifact_id": "AGCKO-STR-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 5338; COBIT; COSO ERM",
+      "applicability_dependencies_as_reported": "Todo projeto",
+      "expected_evidence_as_reported": "decisão/ata",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-02",
+      "artifact_title": "Intended purpose e usos proibidos",
+      "planned_artifact_id": "AGCKO-AGT-001",
+      "source_class_as_reported": "NORM/FRAME/LEGAL",
+      "source_reference_as_reported": "ISO 42005; NIST MAP; EU AI Act quando aplicável",
+      "applicability_dependencies_as_reported": "Alimenta risco, teste e transparência",
+      "expected_evidence_as_reported": "especificação aprovada",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-03",
+      "artifact_title": "Stakeholders e partes afetadas",
+      "planned_artifact_id": "AGCKO-IMP-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 42005; NIST MAP",
+      "applicability_dependencies_as_reported": "Impacto humano/social",
+      "expected_evidence_as_reported": "mapa de stakeholders",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-04",
+      "artifact_title": "Especificação e rastreabilidade de requisitos",
+      "planned_artifact_id": "AGCKO-REQ-001",
+      "source_class_as_reported": "NORM",
+      "source_reference_as_reported": "ISO 15288; 12207; 25010; SSDF PO.1.2",
+      "applicability_dependencies_as_reported": "Todo projeto disciplinado",
+      "expected_evidence_as_reported": "RTM/requirements repo",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-05",
+      "artifact_title": "Avaliação de impacto de IA",
+      "planned_artifact_id": "AGCKO-IMP-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 42005:2025; NIST MAP",
+      "applicability_dependencies_as_reported": "Baseline para médio/alto impacto",
+      "expected_evidence_as_reported": "AI impact assessment",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-06",
+      "artifact_title": "Registro de riscos do sistema/agente",
+      "planned_artifact_id": "AGCKO-RSK-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 23894; COSO ERM; COBIT APO12; NIST AI RMF",
+      "applicability_dependencies_as_reported": "Todo projeto",
+      "expected_evidence_as_reported": "risk register",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-07",
+      "artifact_title": "RIPD/DPIA e mapa de tratamento",
+      "planned_artifact_id": "AGCKO-PRI-001",
+      "source_class_as_reported": "LEGAL",
+      "source_reference_as_reported": "LGPD arts. 37–38; GDPR quando aplicável",
+      "applicability_dependencies_as_reported": "Condicionado a dados/jurisdição; no Brasil RIPD não é universalmente obrigatório em todo projeto",
+      "expected_evidence_as_reported": "RIPD/DPIA, RoPA",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-08",
+      "artifact_title": "Arquitetura de sistema e fluxos de confiança",
+      "planned_artifact_id": "AGCKO-ARC-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 15288/12207/5338; NIST MAP; ISO 27001",
+      "applicability_dependencies_as_reported": "Todo projeto",
+      "expected_evidence_as_reported": "diagramas C4/DFD, ADRs",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-09",
+      "artifact_title": "Especificação/manifesto de cada agente",
+      "planned_artifact_id": "AGCKO-AGT-001",
+      "source_class_as_reported": "PROP/TECH",
+      "source_reference_as_reported": "ISO 5338; OWASP Agentic; A2A quando usado",
+      "applicability_dependencies_as_reported": "Um por agente lógico",
+      "expected_evidence_as_reported": "YAML/JSON assinado e versionado",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-10",
+      "artifact_title": "Topologia e protocolo multiagente",
+      "planned_artifact_id": "AGCKO-MAS-001",
+      "source_class_as_reported": "TECH/PROP",
+      "source_reference_as_reported": "OWASP ASI07/ASI08; A2A",
+      "applicability_dependencies_as_reported": "Multiagente",
+      "expected_evidence_as_reported": "sequência/estado/contrato",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-11",
+      "artifact_title": "Matriz de autonomia e autoridade",
+      "planned_artifact_id": "AGCKO-AGT-002",
+      "source_class_as_reported": "FRAME/TECH/PROP",
+      "source_reference_as_reported": "OWASP LLM06; ASI02/ASI03/ASI10; COSO princípios 3/10",
+      "applicability_dependencies_as_reported": "Essencial para agentes com efeitos externos",
+      "expected_evidence_as_reported": "authority matrix",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-12",
+      "artifact_title": "Plano de supervisão e intervenção humana",
+      "planned_artifact_id": "AGCKO-HUM-001",
+      "source_class_as_reported": "NORM/FRAME/LEGAL",
+      "source_reference_as_reported": "ISO 42005; COSO AI; EU AI Act para casos abrangidos",
+      "applicability_dependencies_as_reported": "Não presumir que “HITL” seja sempre exigido pela LGPD",
+      "expected_evidence_as_reported": "procedimentos, registros HITL",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-13",
+      "artifact_title": "Registro e contratos de ferramentas",
+      "planned_artifact_id": "AGCKO-TOL-001",
+      "source_class_as_reported": "TECH/PROP",
+      "source_reference_as_reported": "OWASP ASI02/05; MCP tools quando adotado",
+      "applicability_dependencies_as_reported": "Todo agente com tools",
+      "expected_evidence_as_reported": "tool registry/API schema",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-14",
+      "artifact_title": "Perfil de integração MCP",
+      "planned_artifact_id": "AGCKO-TOL-002",
+      "source_class_as_reported": "TECH",
+      "source_reference_as_reported": "MCP spec 2026-07-28; security best practices",
+      "applicability_dependencies_as_reported": "Somente se MCP for usado",
+      "expected_evidence_as_reported": "config + testes",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-15",
+      "artifact_title": "Agent Card/contrato A2A",
+      "planned_artifact_id": "AGCKO-MAS-002",
+      "source_class_as_reported": "TECH",
+      "source_reference_as_reported": "A2A v1.0.0",
+      "applicability_dependencies_as_reported": "Somente se A2A for usado",
+      "expected_evidence_as_reported": "Agent Card + conformance",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-16",
+      "artifact_title": "Catálogo de prompts e system instructions",
+      "planned_artifact_id": "AGCKO-PMT-001",
+      "source_class_as_reported": "FRAME/TECH/PROP",
+      "source_reference_as_reported": "OWASP prompt injection; NIST AI 600-1",
+      "applicability_dependencies_as_reported": "Agentes baseados em LLM",
+      "expected_evidence_as_reported": "Git history + hash",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-17",
+      "artifact_title": "Registro de modelos e evidência de fornecedor",
+      "planned_artifact_id": "AGCKO-MDL-001",
+      "source_class_as_reported": "FRAME/LEGAL/PROP",
+      "source_reference_as_reported": "NIST AI RMF/600-1; SSDF 218A; EU GPAI quando pertinente",
+      "applicability_dependencies_as_reported": "Modelo próprio ou terceiro",
+      "expected_evidence_as_reported": "registry/model docs",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-18",
+      "artifact_title": "Inventário, linhagem e governança de dados/memória",
+      "planned_artifact_id": "AGCKO-DAT-013",
+      "source_class_as_reported": "NORM/LEGAL/TECH",
+      "source_reference_as_reported": "ISO 23053; ISO 23894; LGPD; OWASP ASI06",
+      "applicability_dependencies_as_reported": "Dados/memória",
+      "expected_evidence_as_reported": "lineage, catalog, dataset cards",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-19",
+      "artifact_title": "Política de retenção, expiração e deleção de memória",
+      "planned_artifact_id": "AGCKO-MEM-001",
+      "source_class_as_reported": "LEGAL/NORM",
+      "source_reference_as_reported": "LGPD; ISO 27701:2025; ISO 27001",
+      "applicability_dependencies_as_reported": "Dados pessoais/confidenciais",
+      "expected_evidence_as_reported": "jobs/logs de deleção",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-20",
+      "artifact_title": "Arquitetura de identidade de agentes/workloads",
+      "planned_artifact_id": "AGCKO-IAM-001",
+      "source_class_as_reported": "TECH/NORM",
+      "source_reference_as_reported": "SPIFFE Workload API/SPIRE; ISO 27001",
+      "applicability_dependencies_as_reported": "Agentes e serviços",
+      "expected_evidence_as_reported": "IAM config, SVID/certs se SPIFFE",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-21",
+      "artifact_title": "Modelo de autorização e entitlement",
+      "planned_artifact_id": "AGCKO-IAM-002",
+      "source_class_as_reported": "TECH/FRAME",
+      "source_reference_as_reported": "OPA; OWASP ASI03; NIST CSF",
+      "applicability_dependencies_as_reported": "Agentes com acesso externo",
+      "expected_evidence_as_reported": "policy model/tests",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-22",
+      "artifact_title": "Pacote policy-as-code OPA/Rego",
+      "planned_artifact_id": "AGCKO-OPA-001",
+      "source_class_as_reported": "TECH",
+      "source_reference_as_reported": "OPA/Rego e bundles assinados",
+      "applicability_dependencies_as_reported": "OPA é opção, não imposição normativa",
+      "expected_evidence_as_reported": ".rego, tests, signed bundle",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-23",
+      "artifact_title": "Esquema de decision log e trilha de decisão",
+      "planned_artifact_id": "AGCKO-OBS-001",
+      "source_class_as_reported": "TECH/LEGAL",
+      "source_reference_as_reported": "OPA decision logs; EU AI Act art. 12 para high-risk quando aplicável",
+      "applicability_dependencies_as_reported": "Muito importante para auditoria",
+      "expected_evidence_as_reported": "logs imutáveis",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-24",
+      "artifact_title": "Especificação do kernel de controle/sandbox",
+      "planned_artifact_id": "AGCKO-KRN-001",
+      "source_class_as_reported": "**PROP**",
+      "source_reference_as_reported": "OWASP ASI02/05; OPA; ISO 27001",
+      "applicability_dependencies_as_reported": "“Kernel de segurança” é padrão arquitetural proposto, não norma ISO específica",
+      "expected_evidence_as_reported": "config/policies/tests",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-25",
+      "artifact_title": "Threat model de IA/agente",
+      "planned_artifact_id": "AGCKO-SEC-001",
+      "source_class_as_reported": "TECH/FRAME",
+      "source_reference_as_reported": "MITRE ATLAS; OWASP LLM/Agentic",
+      "applicability_dependencies_as_reported": "Todo agente relevante",
+      "expected_evidence_as_reported": "model STRIDE/ATLAS/abuse cases",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-26",
+      "artifact_title": "Plano de secure development e supply chain",
+      "planned_artifact_id": "AGCKO-SEC-002",
+      "source_class_as_reported": "FRAME/TECH",
+      "source_reference_as_reported": "SSDF PO.5, PS.3.2, PW.1.2; OWASP ASI04",
+      "applicability_dependencies_as_reported": "Software/model/tool chain",
+      "expected_evidence_as_reported": "SBOM, attestations, CI logs",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-27",
+      "artifact_title": "Estratégia e plano de avaliação/testes",
+      "planned_artifact_id": "AGCKO-EVL-001",
+      "source_class_as_reported": "NORM",
+      "source_reference_as_reported": "ISO 29119-2/3; ISO 25010; 25059; 42119-2",
+      "applicability_dependencies_as_reported": "Todo projeto",
+      "expected_evidence_as_reported": "test plan",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-28",
+      "artifact_title": "Casos, resultados e rastreabilidade de testes",
+      "planned_artifact_id": "AGCKO-TST-001",
+      "source_class_as_reported": "NORM/FRAME/TECH",
+      "source_reference_as_reported": "ISO 29119-3; NIST MEASURE; OWASP",
+      "applicability_dependencies_as_reported": "Escopo por risco",
+      "expected_evidence_as_reported": "test cases/results/RTM",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-29",
+      "artifact_title": "Plano e relatório de red teaming",
+      "planned_artifact_id": "AGCKO-RED-001",
+      "source_class_as_reported": "FRAME/TECH",
+      "source_reference_as_reported": "MITRE ATLAS; OWASP Agentic; NIST AI 600-1",
+      "applicability_dependencies_as_reported": "Alto risco ou alta autonomia",
+      "expected_evidence_as_reported": "report/retest",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "PRJ-30",
+      "artifact_title": "Dossiê de aceite e decisão de go-live",
+      "planned_artifact_id": "AGCKO-REL-002",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 5338/15288; COBIT BAI; COSO",
+      "applicability_dependencies_as_reported": "Todo go-live",
+      "expected_evidence_as_reported": "signed release decision",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-01",
+      "artifact_title": "Esquema de observabilidade e telemetria",
+      "planned_artifact_id": "AGCKO-OBS-001",
+      "source_class_as_reported": "TECH/FRAME",
+      "source_reference_as_reported": "MCP 2026 prevê propagação de trace context; COSO princípio 13",
+      "applicability_dependencies_as_reported": "Produção",
+      "expected_evidence_as_reported": "OTel schema/dashboards",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-02",
+      "artifact_title": "SLO, KRI e thresholds de IA",
+      "planned_artifact_id": "AGCKO-OBS-002",
+      "source_class_as_reported": "FRAME/PROP",
+      "source_reference_as_reported": "NIST MEASURE/MANAGE; COSO monitoring",
+      "applicability_dependencies_as_reported": "Produção",
+      "expected_evidence_as_reported": "dashboard e alerts",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-03",
+      "artifact_title": "Runbook operacional",
+      "planned_artifact_id": "AGCKO-PRC-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 27001; NIST CSF; lifecycle standards",
+      "applicability_dependencies_as_reported": "Produção",
+      "expected_evidence_as_reported": "runbook exercitado",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-04",
+      "artifact_title": "Playbooks de incidente de IA",
+      "planned_artifact_id": "AGCKO-INC-002",
+      "source_class_as_reported": "FRAME/TECH",
+      "source_reference_as_reported": "OWASP ASI; MITRE ATLAS; NIST CSF",
+      "applicability_dependencies_as_reported": "Produção",
+      "expected_evidence_as_reported": "tickets, timeline, lessons",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-05",
+      "artifact_title": "Change record e plano de revalidação",
+      "planned_artifact_id": "AGCKO-CHG-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 12207/5338; SSDF; COSO princípio 9",
+      "applicability_dependencies_as_reported": "Toda mudança material",
+      "expected_evidence_as_reported": "PR/change ticket/retest",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-06",
+      "artifact_title": "Plano de monitoramento pós-implantação",
+      "planned_artifact_id": "AGCKO-OBS-003",
+      "source_class_as_reported": "NORM/FRAME/LEGAL",
+      "source_reference_as_reported": "ISO 42005; NIST MANAGE; EU AI Act para casos aplicáveis",
+      "applicability_dependencies_as_reported": "Especialmente high-impact",
+      "expected_evidence_as_reported": "periodic review",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-07",
+      "artifact_title": "Dossiê de fornecedor contínuo",
+      "planned_artifact_id": "AGCKO-SUP-002",
+      "source_class_as_reported": "NORM/TECH",
+      "source_reference_as_reported": "ISO 27001/27701; OWASP supply chain",
+      "applicability_dependencies_as_reported": "Terceiros",
+      "expected_evidence_as_reported": "scorecard e evidências",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-08",
+      "artifact_title": "BCP/DR e modo degradado",
+      "planned_artifact_id": "AGCKO-BCP-001",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO 27001; NIST CSF; COSO",
+      "applicability_dependencies_as_reported": "Serviços críticos",
+      "expected_evidence_as_reported": "exercise report",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "OPS-09",
+      "artifact_title": "Audit pack / control evidence index",
+      "planned_artifact_id": "AGCKO-EVD-002",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO management systems; COSO; ISACA toolkit",
+      "applicability_dependencies_as_reported": "Enterprise",
+      "expected_evidence_as_reported": "evidence index",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "RET-01",
+      "artifact_title": "Plano e aprovação de descomissionamento",
+      "planned_artifact_id": "AGCKO-RET-001",
+      "source_class_as_reported": "NORM",
+      "source_reference_as_reported": "ISO 12207:2026 inclui retirement; 15288/5338",
+      "applicability_dependencies_as_reported": "Todo sistema",
+      "expected_evidence_as_reported": "closure decision",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "RET-02",
+      "artifact_title": "Evidência de revogação e eliminação",
+      "planned_artifact_id": "AGCKO-RET-002",
+      "source_class_as_reported": "NORM/LEGAL",
+      "source_reference_as_reported": "ISO 27001/27701; LGPD quando aplicável",
+      "applicability_dependencies_as_reported": "Toda desativação",
+      "expected_evidence_as_reported": "deletion/revocation logs",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    },
+    {
+      "scope_row_id": "RET-03",
+      "artifact_title": "Relatório final e lições aprendidas",
+      "planned_artifact_id": "AGCKO-RET-003",
+      "source_class_as_reported": "NORM/FRAME",
+      "source_reference_as_reported": "ISO lifecycle; COSO monitoring",
+      "applicability_dependencies_as_reported": "Fechamento",
+      "expected_evidence_as_reported": "closure report",
+      "planned_acceptance_as_reported": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente",
+      "materialization_state": "MATERIALIZED_DRAFT",
+      "applicability_decision": "HOLD_CONTEXT_REVIEW",
+      "exclusion_justification": null,
+      "authority": null,
+      "approval": "PENDING",
+      "normative_conformity": "NOT_ASSESSED",
+      "evidence_state": "NOT_EVALUATED"
+    }
+  ],
+  "documentary_requirements": [
+    {
+      "requirement_id": "REQ-DOC-001",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PASS_STRUCTURE",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-002",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-003",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-004",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-005",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-006",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-007",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-008",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-009",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-010",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-011",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-012",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-013",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-014",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-015",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-016",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-017",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-018",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-019",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-020",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-021",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PASS_STRUCTURE",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-022",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-023",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "requirement_id": "REQ-DOC-024",
+      "source_applicability": "APPLICABLE_INTERNAL",
+      "source_applicability_reason": "Fundação documental do Agents-CKO; escopo específico na regra.",
+      "source_verification": "PARTIAL",
+      "final_decision": "HOLD_INDEPENDENT_REVIEW",
+      "approval": "PENDING"
+    }
+  ],
+  "internal_rule_candidates": [
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-01",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-01",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-01-A01",
+        "REQ-INT-AGT-003-AUT-01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "b057dd1cb70a7caf2a2f906b085f692896bcf87af56f46a636a5a7fc0f5c46f4"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-02",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-02",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-02-A01",
+        "REQ-INT-AGT-003-AUT-02-A02",
+        "REQ-INT-AGT-003-AUT-02-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "2707710176e64ff369856fbdf5bcf7f02035462bb48e28ad020778dd248879c4"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-03",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-03",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-03-A01",
+        "REQ-INT-AGT-003-AUT-03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "46833cd248f6ff171efff58e1a7397ad76ff7a6e6a1df95f310ae4cfe8c357c3"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-04",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-04",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-04-A01",
+        "REQ-INT-AGT-003-AUT-04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "a24b0c35e3ba4f793bc06a423599b77531244d6f9c2cf5c45b677ace7c8a55fe"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-05",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-05",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-05-A01",
+        "REQ-INT-AGT-003-AUT-05-A02",
+        "REQ-INT-AGT-003-AUT-05-A03",
+        "REQ-INT-AGT-003-AUT-05-A04",
+        "REQ-INT-AGT-003-AUT-05-A05"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "cffa22a0b5ff1670ca5448fb1f60d5dec3911884772c9cfc15fb6d511ce25da2"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-06",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-06",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-06-A01",
+        "REQ-INT-AGT-003-AUT-06-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "88d4269592f027726bcb482ea570d0858f9b3957d637662f555411053f93a4e8"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-07",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-07",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-07-A01",
+        "REQ-INT-AGT-003-AUT-07-A02",
+        "REQ-INT-AGT-003-AUT-07-A03",
+        "REQ-INT-AGT-003-AUT-07-A04"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "40aa9f5e38b4a38b2aee17fcb2e3ee8bf8bf6176b79803bf2621931315b755c2"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-08",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-08",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-08-A01",
+        "REQ-INT-AGT-003-AUT-08-A02",
+        "REQ-INT-AGT-003-AUT-08-A03",
+        "REQ-INT-AGT-003-AUT-08-A04",
+        "REQ-INT-AGT-003-AUT-08-A05"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "e00e049c54a447deff7f03882a86c013f4a31df8a811d5c4cadbfd280321b522"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AGT-003-AUT-09",
+      "source_policy_id": "AGCKO-AGT-003",
+      "source_rule_id": "AUT-09",
+      "atom_candidate_refs": [
+        "REQ-INT-AGT-003-AUT-09-A01",
+        "REQ-INT-AGT-003-AUT-09-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "95426c28ddf2b10e6a63dd4bc01420cc6784474008767b0d70fc756fbcfac029"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-015-RET-R01",
+      "source_policy_id": "AGCKO-DAT-015",
+      "source_rule_id": "RET-R01",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-015-RET-R01-A01",
+        "REQ-INT-DAT-015-RET-R01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "562c13a181624aba4f5e39bbede4b4d8908b4afe517b3e191987683b52204249"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-015-RET-R02",
+      "source_policy_id": "AGCKO-DAT-015",
+      "source_rule_id": "RET-R02",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-015-RET-R02-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "f480345803f52f86a9844b6bd2424abe3b9c634728021fa6abe9195934a634a2"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-015-RET-R03",
+      "source_policy_id": "AGCKO-DAT-015",
+      "source_rule_id": "RET-R03",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-015-RET-R03-A01",
+        "REQ-INT-DAT-015-RET-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "aec62cff63f2e530578a84b0458119f82b74b7ff18fde1595b0edee428271372"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-015-RET-R04",
+      "source_policy_id": "AGCKO-DAT-015",
+      "source_rule_id": "RET-R04",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-015-RET-R04-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "6dd005e400776cac24f75f58c5a4517c66f5a8d7dfcf4316883134179a26faa2"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-015-RET-R05",
+      "source_policy_id": "AGCKO-DAT-015",
+      "source_rule_id": "RET-R05",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-015-RET-R05-A01",
+        "REQ-INT-DAT-015-RET-R05-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "eb4846d8acac5d9ac582269776184d88e3b43bebedde2167342da7fb43eb355e"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-015-RET-R06",
+      "source_policy_id": "AGCKO-DAT-015",
+      "source_rule_id": "RET-R06",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-015-RET-R06-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "1c73abacf7e1111239381c9a353be87261d6600a07d398a46ff5506442548907"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-015-RET-R07",
+      "source_policy_id": "AGCKO-DAT-015",
+      "source_rule_id": "RET-R07",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-015-RET-R07-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "459f7607edbbc433e7ddfaa1e2b29410ce4777b71db3a83203daad40228f5d3c"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-01",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-01",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-01-A01",
+        "REQ-INT-DAT-021-DGP-01-A02",
+        "REQ-INT-DAT-021-DGP-01-A03",
+        "REQ-INT-DAT-021-DGP-01-A04"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "e460b0625fee34cfb5483b6f76f16aaf913a6a90dcc0a373ef5994629e4cd90d"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-02",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-02",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-02-A01",
+        "REQ-INT-DAT-021-DGP-02-A02",
+        "REQ-INT-DAT-021-DGP-02-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "761902c753602bc6cf1050b128ef6952f0e85138ac7be485076cdf3f3600a9f2"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-03",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-03",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-03-A01",
+        "REQ-INT-DAT-021-DGP-03-A02",
+        "REQ-INT-DAT-021-DGP-03-A03",
+        "REQ-INT-DAT-021-DGP-03-A04"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "9ea2aeb967725693b6430280f50f66f6fdd91243942429421ef58e957c5de128"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-04",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-04",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-04-A01",
+        "REQ-INT-DAT-021-DGP-04-A02",
+        "REQ-INT-DAT-021-DGP-04-A03",
+        "REQ-INT-DAT-021-DGP-04-A04"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "82d4a3976bbb2dd37653b14a107e01bce713c7ce067a607fb1e9283c2f0b87ea"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-05",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-05",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-05-A01",
+        "REQ-INT-DAT-021-DGP-05-A02",
+        "REQ-INT-DAT-021-DGP-05-A03",
+        "REQ-INT-DAT-021-DGP-05-A04"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "7364830421f56caf5dfbed75f79d868b7417bf3fb5f8a5bc148ec47b3b050d50"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-06",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-06",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-06-A01",
+        "REQ-INT-DAT-021-DGP-06-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "149ccc116e915a69de271839a512e0cffff337975919e83b90afc5d080e2d6a1"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-07",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-07",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-07-A01",
+        "REQ-INT-DAT-021-DGP-07-A02",
+        "REQ-INT-DAT-021-DGP-07-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "b84bc9555c6236f0f889f6516ea3ed098deadbe314792e25dc8bf048b2ab4e77"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-08",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-08",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-08-A01",
+        "REQ-INT-DAT-021-DGP-08-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "0cae68254e23b64eac554f5c74cc620b67812d4168bb20131078b7e70fd96b4d"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-DAT-021-DGP-09",
+      "source_policy_id": "AGCKO-DAT-021",
+      "source_rule_id": "DGP-09",
+      "atom_candidate_refs": [
+        "REQ-INT-DAT-021-DGP-09-A01",
+        "REQ-INT-DAT-021-DGP-09-A02",
+        "REQ-INT-DAT-021-DGP-09-A03",
+        "REQ-INT-DAT-021-DGP-09-A04"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "5925094f8402c7c04ccb161b76a1c64ff284706053a1bc857ace1507903768d1"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-001-GOV-P01",
+      "source_policy_id": "AGCKO-GOV-001",
+      "source_rule_id": "GOV-P01",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-001-GOV-P01-A01",
+        "REQ-INT-GOV-001-GOV-P01-A02",
+        "REQ-INT-GOV-001-GOV-P01-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "fbe764b6baa76d8291fef81d0cac202a2d6d3c733249a94252ac8a50e17297d7"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-001-GOV-P02",
+      "source_policy_id": "AGCKO-GOV-001",
+      "source_rule_id": "GOV-P02",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-001-GOV-P02-A01",
+        "REQ-INT-GOV-001-GOV-P02-A02",
+        "REQ-INT-GOV-001-GOV-P02-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "2bf25aa7a7385de3a2bac411cf8cc07d49c9eea50dc7adf56afb7c68f5fecd56"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-001-GOV-P03",
+      "source_policy_id": "AGCKO-GOV-001",
+      "source_rule_id": "GOV-P03",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-001-GOV-P03-A01",
+        "REQ-INT-GOV-001-GOV-P03-A02",
+        "REQ-INT-GOV-001-GOV-P03-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "24fe5a05d782401eff02751883a033bd069a8d8383caf9498ba0bec14f0096fc"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-001-GOV-P04",
+      "source_policy_id": "AGCKO-GOV-001",
+      "source_rule_id": "GOV-P04",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-001-GOV-P04-A01",
+        "REQ-INT-GOV-001-GOV-P04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "1e24b949fa967ea9f1924756fc3976e879bfa9a2223bba5a8e60564865bcc8e4"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-001-GOV-P05",
+      "source_policy_id": "AGCKO-GOV-001",
+      "source_rule_id": "GOV-P05",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-001-GOV-P05-A01",
+        "REQ-INT-GOV-001-GOV-P05-A02",
+        "REQ-INT-GOV-001-GOV-P05-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "22f8268ec443bbd67c0bb2a7a82995b4f7eedfca683c6c698ba349f6294f083e"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-001-GOV-P06",
+      "source_policy_id": "AGCKO-GOV-001",
+      "source_rule_id": "GOV-P06",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-001-GOV-P06-A01",
+        "REQ-INT-GOV-001-GOV-P06-A02",
+        "REQ-INT-GOV-001-GOV-P06-A03",
+        "REQ-INT-GOV-001-GOV-P06-A04"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "36a1d6ee2baa2af2910b118bfa7691ef5c69551eab47cf416d9db311944550ed"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-001-GOV-P07",
+      "source_policy_id": "AGCKO-GOV-001",
+      "source_rule_id": "GOV-P07",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-001-GOV-P07-A01",
+        "REQ-INT-GOV-001-GOV-P07-A02",
+        "REQ-INT-GOV-001-GOV-P07-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "6d911e0175b3a0e5809c78ffce195a642b3d8656d0acc925bc591478cc140f5c"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R01",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R01",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R01-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "f8f3660b2076219c95e059fdbb93f525b556fbc064cda59e3adffc49ccced33b"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R02",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R02",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R02-A01",
+        "REQ-INT-GOV-002-IA-R02-A02",
+        "REQ-INT-GOV-002-IA-R02-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "c291df17eb7bb77e7ef2f0907d803cd2135946e92fe78758e41e3e5271cbf413"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R03",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R03",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R03-A01",
+        "REQ-INT-GOV-002-IA-R03-A02",
+        "REQ-INT-GOV-002-IA-R03-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "fae1af71e0a9459b2a0a3c5d69e4f2df5639555ff60303b7449d48a39099cd4a"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R04",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R04",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R04-A01",
+        "REQ-INT-GOV-002-IA-R04-A02",
+        "REQ-INT-GOV-002-IA-R04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "68ee4579edce602e61d30136e0dae83527dfcbf44a3f1ad99391ea3bf1bf9692"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R05",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R05",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R05-A01",
+        "REQ-INT-GOV-002-IA-R05-A02",
+        "REQ-INT-GOV-002-IA-R05-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "eb300b0ab93e3ba63c11084f48cfb9906573435bcc772e3bea61874d4ba6b987"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R06",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R06",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R06-A01",
+        "REQ-INT-GOV-002-IA-R06-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "3da6613702a635e62330581095b44d5841b6cdd7a0d33a0265d2c0b15da9effd"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R07",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R07",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R07-A01",
+        "REQ-INT-GOV-002-IA-R07-A02",
+        "REQ-INT-GOV-002-IA-R07-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "03be7e0cad6651c77b798441af7ec19be4a95d717250e303b6be977bb4c70f4a"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-GOV-002-IA-R08",
+      "source_policy_id": "AGCKO-GOV-002",
+      "source_rule_id": "IA-R08",
+      "atom_candidate_refs": [
+        "REQ-INT-GOV-002-IA-R08-A01",
+        "REQ-INT-GOV-002-IA-R08-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "61b8b4da98bbe972cc82d68ef15045db64cdd78f6a100495f3d832bc871ff996"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P01",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P01",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P01-A01",
+        "REQ-INT-LIC-001-LIC-P01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "2f08b9453ecbf04eea961f43c4d8839afae82f714c2756a91bbf80e2f9805b45"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P02",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P02",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P02-A01",
+        "REQ-INT-LIC-001-LIC-P02-A02",
+        "REQ-INT-LIC-001-LIC-P02-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "05a64e321928c2200454012ad1a65c3d45b7fbc809f82f132ada6b8677b97ce6"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P03",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P03",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P03-A01",
+        "REQ-INT-LIC-001-LIC-P03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "9732d8a94cabd77fc68f1c5ee175ec0c5f14dca6f63a7a8a642f2094c500fe2d"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P04",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P04",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P04-A01",
+        "REQ-INT-LIC-001-LIC-P04-A02",
+        "REQ-INT-LIC-001-LIC-P04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "dcc668954921efb106c40c397b5960348805fadd1ff7567c2a778a4dde685c82"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P05",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P05",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P05-A01",
+        "REQ-INT-LIC-001-LIC-P05-A02",
+        "REQ-INT-LIC-001-LIC-P05-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "abcbbb4dac64625ccf41d616a24e04e6764319513ed448c22cd861fb40393044"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P06",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P06",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P06-A01",
+        "REQ-INT-LIC-001-LIC-P06-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "ce6ac1963f9c0bca80b69c69e907b41850a84043d388e9d59a66815e53d5a1a1"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P07",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P07",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P07-A01",
+        "REQ-INT-LIC-001-LIC-P07-A02",
+        "REQ-INT-LIC-001-LIC-P07-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "17a56ba0c402ddcefc8dd6dbfa050bbeb973bd08f15e369321edb346ff4bb7b8"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-LIC-001-LIC-P08",
+      "source_policy_id": "AGCKO-LIC-001",
+      "source_rule_id": "LIC-P08",
+      "atom_candidate_refs": [
+        "REQ-INT-LIC-001-LIC-P08-A01",
+        "REQ-INT-LIC-001-LIC-P08-A02",
+        "REQ-INT-LIC-001-LIC-P08-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "8f6f267b424eee27b2793efa6e44ff9b727f4b234954da003d29bea26d08f533"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RSK-002-RSK-C01",
+      "source_policy_id": "AGCKO-RSK-002",
+      "source_rule_id": "RSK-C01",
+      "atom_candidate_refs": [
+        "REQ-INT-RSK-002-RSK-C01-A01",
+        "REQ-INT-RSK-002-RSK-C01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "497c7951b3ad2ecc7a1bdc098ee18ba3018d1300455015dd4148290386566444"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RSK-002-RSK-C02",
+      "source_policy_id": "AGCKO-RSK-002",
+      "source_rule_id": "RSK-C02",
+      "atom_candidate_refs": [
+        "REQ-INT-RSK-002-RSK-C02-A01",
+        "REQ-INT-RSK-002-RSK-C02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "9a166421225f784753431001f3c5a56b452d66e64e53e4da74b93801ab022c4a"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RSK-002-RSK-C03",
+      "source_policy_id": "AGCKO-RSK-002",
+      "source_rule_id": "RSK-C03",
+      "atom_candidate_refs": [
+        "REQ-INT-RSK-002-RSK-C03-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "a443bfa96714c4b73e8330e6e2039aa1ffafa35507d5485c026607a0cee69e27"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RSK-002-RSK-C04",
+      "source_policy_id": "AGCKO-RSK-002",
+      "source_rule_id": "RSK-C04",
+      "atom_candidate_refs": [
+        "REQ-INT-RSK-002-RSK-C04-A01",
+        "REQ-INT-RSK-002-RSK-C04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "5ac9cd981c6aead876ae8cc8081d3d5f9a7da2a50a3ef316648238d30a130b1e"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RSK-002-RSK-C05",
+      "source_policy_id": "AGCKO-RSK-002",
+      "source_rule_id": "RSK-C05",
+      "atom_candidate_refs": [
+        "REQ-INT-RSK-002-RSK-C05-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "1a2e8e41bff0af27737dc0fbccd15c23cd2a98ff8e0cce977ef26a08b68f420b"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R01",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R01",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R01-A01",
+        "REQ-INT-SRC-001-SRC-R01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "04348612f04bf34397e4574abe168c7f503b6c7d976bc38fa692b2d08209acb1"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R02",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R02",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R02-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "3e583f02ecdbcf9ebb9b2a02a5cb3ebcf79f8ed31a63de46483d18b0329cdc56"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R03",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R03",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R03-A01",
+        "REQ-INT-SRC-001-SRC-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "de40346da9a4572b60c426580077ee6ab5beb33c8a7d7c2411bc5c22b83637ac"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R04",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R04",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R04-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "12869a022b3d2033d47e19edc77b7d1301db0024175ad7236a012b73791a98a6"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R05",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R05",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R05-A01",
+        "REQ-INT-SRC-001-SRC-R05-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "d2875e41c8dc60541fb447f0c00dcc4f8f3ffe19c47db46d46f6281ab3fcbad9"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R06",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R06",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R06-A01",
+        "REQ-INT-SRC-001-SRC-R06-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "ad5aec685ea470739c4b294eda0089578f4e77409b1f73306b986fc34154b10f"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R07",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R07",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R07-A01",
+        "REQ-INT-SRC-001-SRC-R07-A02",
+        "REQ-INT-SRC-001-SRC-R07-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "bae9af7472af641d26d34d361a603056b8a75c8eb0f2872e235af63653078652"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R08",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R08",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R08-A01",
+        "REQ-INT-SRC-001-SRC-R08-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "f4335a73f37d6b871a0b08e4e59c9d0ba4789343fe89b171883df18d7ef54f18"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R09",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R09",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R09-A01",
+        "REQ-INT-SRC-001-SRC-R09-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "e4cde6e9b97660387d8d0eb01038a6e1d1fcb443450586a3243addd91c141a7e"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SRC-001-SRC-R10",
+      "source_policy_id": "AGCKO-SRC-001",
+      "source_rule_id": "SRC-R10",
+      "atom_candidate_refs": [
+        "REQ-INT-SRC-001-SRC-R10-A01",
+        "REQ-INT-SRC-001-SRC-R10-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING",
+      "source_rule_sha256": "911462165442f51c471e2bdbc99b6cb27d72cbeec10c58d18afe9a5534f41079"
+    }
+  ],
+  "rights_summary": {
+    "records": 730,
+    "effective_hold": 730,
+    "active_allow": 0,
+    "source_ref": "AGCKO-LIC-003",
+    "authorization_effect": "NONE"
+  },
+  "decision_protocol": {
+    "required": [
+      "escopo organizacional e sistema",
+      "jurisdição e obrigação efetiva",
+      "edição e evidência primária",
+      "direitos por uso",
+      "justificativa de aplicabilidade ou exclusão",
+      "responsável e revisão independente",
+      "teste e evidência",
+      "decisão formal"
+    ],
+    "defaults": "HOLD; ausência de informação não é N/A, PASS ou ALLOW",
+    "normative_full_text": "NOT_ASSESSED_FULL_TEXT"
+  },
+  "summary": {
+    "research_scope_rows": 52,
+    "internal_parent_rules": 63,
+    "atom_candidates": 156,
+    "documentary_requirements": 24,
+    "rights_records": 730,
+    "approved_applicability_decisions": 0,
+    "formal_exclusions": 0,
+    "approved_normative_claims": 0,
+    "new_specialized_package_candidates": 39,
+    "atom_individual_criteria_planned": 156,
+    "new_specialized_package_candidates_v032": 9,
+    "new_specialized_package_candidates_v033": 8,
+    "new_specialized_package_candidates_v034": 14,
+    "new_specialized_package_candidates_v035": 1,
+    "additional_policy_candidates_v035": 11,
+    "additional_privacy_candidates_v035": 2,
+    "additional_internal_rule_candidates": 56,
+    "internal_rule_candidates_combined": 119,
+    "extension_batch_v037": {
+      "source_rules_reverified": 56,
+      "extension_rules_decomposed_candidate": 56,
+      "extension_atoms": 121,
+      "all_atoms": 277,
+      "all_atoms_with_candidate_acceptance": 277,
+      "extension_rows_triaged": 172,
+      "entity_relevance_candidate": 73,
+      "unresolved_target_grain": 99,
+      "canonical_field_equivalence_approved": 0,
+      "supplementary_test_plans": 88,
+      "planned_field_reference_coverage": 172,
+      "source_field_reference_coverage": 84,
+      "semantic_tests_executed": 0,
+      "canonical_integration": 0,
+      "approved": 0
+    }
+  },
+  "additional_internal_rule_candidates": [
+    {
+      "parent_requirement_id": "REQ-INT-CHG-002-CHG-002-R01",
+      "source_policy_id": "AGCKO-CHG-002",
+      "source_rule_id": "CHG-002-R01",
+      "source_rule_sha256": "b20a32351845fdb0a58a8a8068f72299305ea315fd06fd2557424c5cba546f75",
+      "atom_candidate_refs": [
+        "REQ-INT-CHG-002-CHG-002-R01-A01",
+        "REQ-INT-CHG-002-CHG-002-R01-A02",
+        "REQ-INT-CHG-002-CHG-002-R01-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-CHG-002-CHG-002-R02",
+      "source_policy_id": "AGCKO-CHG-002",
+      "source_rule_id": "CHG-002-R02",
+      "source_rule_sha256": "bfef5cdc8cb57aa815f4e149e27e3f618cd07745fecfbb073321cbb896a90110",
+      "atom_candidate_refs": [
+        "REQ-INT-CHG-002-CHG-002-R02-A01",
+        "REQ-INT-CHG-002-CHG-002-R02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-CHG-002-CHG-002-R03",
+      "source_policy_id": "AGCKO-CHG-002",
+      "source_rule_id": "CHG-002-R03",
+      "source_rule_sha256": "5049b6d164eddb0b1a66fe7ac05e05be75798698270cdca9b6164aed8bb7ba79",
+      "atom_candidate_refs": [
+        "REQ-INT-CHG-002-CHG-002-R03-A01",
+        "REQ-INT-CHG-002-CHG-002-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-CHG-002-CHG-002-R04",
+      "source_policy_id": "AGCKO-CHG-002",
+      "source_rule_id": "CHG-002-R04",
+      "source_rule_sha256": "af7c9b7f094e27696ef763ec7becbdb216ecc2a5504cc0dc3a73cbf3a5a7fab8",
+      "atom_candidate_refs": [
+        "REQ-INT-CHG-002-CHG-002-R04-A01",
+        "REQ-INT-CHG-002-CHG-002-R04-A02",
+        "REQ-INT-CHG-002-CHG-002-R04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PRI-004-PRI-004-R01",
+      "source_policy_id": "AGCKO-PRI-004",
+      "source_rule_id": "PRI-004-R01",
+      "source_rule_sha256": "8868f2af68fbfe44f16255b1d9772142aa2758dc7e1279813c2a09b8a357be3f",
+      "atom_candidate_refs": [
+        "REQ-INT-PRI-004-PRI-004-R01-A01",
+        "REQ-INT-PRI-004-PRI-004-R01-A02",
+        "REQ-INT-PRI-004-PRI-004-R01-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PRI-004-PRI-004-R02",
+      "source_policy_id": "AGCKO-PRI-004",
+      "source_rule_id": "PRI-004-R02",
+      "source_rule_sha256": "942b8d1f45518a771ec1f7e01f5b2f2d56197067e50182afc62750e02a06e2be",
+      "atom_candidate_refs": [
+        "REQ-INT-PRI-004-PRI-004-R02-A01",
+        "REQ-INT-PRI-004-PRI-004-R02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PRI-004-PRI-004-R03",
+      "source_policy_id": "AGCKO-PRI-004",
+      "source_rule_id": "PRI-004-R03",
+      "source_rule_sha256": "826b6b576c893377d4c782a8b33bab3e2b511369c754464fcad14f823f8959d7",
+      "atom_candidate_refs": [
+        "REQ-INT-PRI-004-PRI-004-R03-A01",
+        "REQ-INT-PRI-004-PRI-004-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PRI-004-PRI-004-R04",
+      "source_policy_id": "AGCKO-PRI-004",
+      "source_rule_id": "PRI-004-R04",
+      "source_rule_sha256": "e0a9589e8ddd31218820cbda1319152d6f9c625ecde9a57547b883486fa4e935",
+      "atom_candidate_refs": [
+        "REQ-INT-PRI-004-PRI-004-R04-A01",
+        "REQ-INT-PRI-004-PRI-004-R04-A02",
+        "REQ-INT-PRI-004-PRI-004-R04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SEC-003-SEC-003-R01",
+      "source_policy_id": "AGCKO-SEC-003",
+      "source_rule_id": "SEC-003-R01",
+      "source_rule_sha256": "4eeae16d2354c62c8e3e8722926b0fd5b9a870d9ccc1a40634de52a8885247db",
+      "atom_candidate_refs": [
+        "REQ-INT-SEC-003-SEC-003-R01-A01",
+        "REQ-INT-SEC-003-SEC-003-R01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SEC-003-SEC-003-R02",
+      "source_policy_id": "AGCKO-SEC-003",
+      "source_rule_id": "SEC-003-R02",
+      "source_rule_sha256": "51a3ab169a4ffd4eb2f97bb33143433bf593d245ade38085c09a3da0fc6db937",
+      "atom_candidate_refs": [
+        "REQ-INT-SEC-003-SEC-003-R02-A01",
+        "REQ-INT-SEC-003-SEC-003-R02-A02",
+        "REQ-INT-SEC-003-SEC-003-R02-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SEC-003-SEC-003-R03",
+      "source_policy_id": "AGCKO-SEC-003",
+      "source_rule_id": "SEC-003-R03",
+      "source_rule_sha256": "adb2ba9df6b1fb8345f68632630970e84f9b91012645437e291862d77b474b8a",
+      "atom_candidate_refs": [
+        "REQ-INT-SEC-003-SEC-003-R03-A01",
+        "REQ-INT-SEC-003-SEC-003-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SEC-003-SEC-003-R04",
+      "source_policy_id": "AGCKO-SEC-003",
+      "source_rule_id": "SEC-003-R04",
+      "source_rule_sha256": "f751d6c3922772f7b6df566f734a0bdc9226943d8cdc886dbd862137cadebecc",
+      "atom_candidate_refs": [
+        "REQ-INT-SEC-003-SEC-003-R04-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-IAM-003-IAM-003-R01",
+      "source_policy_id": "AGCKO-IAM-003",
+      "source_rule_id": "IAM-003-R01",
+      "source_rule_sha256": "4254127e89745be36e2df2a09fa0ce703ab0c96e0f30341494548c95bc49c323",
+      "atom_candidate_refs": [
+        "REQ-INT-IAM-003-IAM-003-R01-A01",
+        "REQ-INT-IAM-003-IAM-003-R01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-IAM-003-IAM-003-R02",
+      "source_policy_id": "AGCKO-IAM-003",
+      "source_rule_id": "IAM-003-R02",
+      "source_rule_sha256": "58536e316aa5d52e50b42a4bcb3f65a5c9fd06945dfc7a6fbc93aac9bf090884",
+      "atom_candidate_refs": [
+        "REQ-INT-IAM-003-IAM-003-R02-A01",
+        "REQ-INT-IAM-003-IAM-003-R02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-IAM-003-IAM-003-R03",
+      "source_policy_id": "AGCKO-IAM-003",
+      "source_rule_id": "IAM-003-R03",
+      "source_rule_sha256": "7ffaafb91e5cc815282cbfd9ea10949f4d10c866960d3f78f3ce533176636317",
+      "atom_candidate_refs": [
+        "REQ-INT-IAM-003-IAM-003-R03-A01",
+        "REQ-INT-IAM-003-IAM-003-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-IAM-003-IAM-003-R04",
+      "source_policy_id": "AGCKO-IAM-003",
+      "source_rule_id": "IAM-003-R04",
+      "source_rule_sha256": "e6e24d9eb93e23e4e84a2d24f9a2b4ad08f8a292fc4e1d835beb2b292403b7f4",
+      "atom_candidate_refs": [
+        "REQ-INT-IAM-003-IAM-003-R04-A01",
+        "REQ-INT-IAM-003-IAM-003-R04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-HUM-002-HUM-002-R01",
+      "source_policy_id": "AGCKO-HUM-002",
+      "source_rule_id": "HUM-002-R01",
+      "source_rule_sha256": "ad1e6f87df3a813e1337fab2b92d3d0672ff95140b64659e80a84299c0219187",
+      "atom_candidate_refs": [
+        "REQ-INT-HUM-002-HUM-002-R01-A01",
+        "REQ-INT-HUM-002-HUM-002-R01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-HUM-002-HUM-002-R02",
+      "source_policy_id": "AGCKO-HUM-002",
+      "source_rule_id": "HUM-002-R02",
+      "source_rule_sha256": "c5d3d9a90161886fa2fae1194157a95f0b82aea700b42d728d05c1e59cf61840",
+      "atom_candidate_refs": [
+        "REQ-INT-HUM-002-HUM-002-R02-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-HUM-002-HUM-002-R03",
+      "source_policy_id": "AGCKO-HUM-002",
+      "source_rule_id": "HUM-002-R03",
+      "source_rule_sha256": "4245944766a387691fdb399e669f419b85920646a2af324e614e9c5c360b0c41",
+      "atom_candidate_refs": [
+        "REQ-INT-HUM-002-HUM-002-R03-A01",
+        "REQ-INT-HUM-002-HUM-002-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-HUM-002-HUM-002-R04",
+      "source_policy_id": "AGCKO-HUM-002",
+      "source_rule_id": "HUM-002-R04",
+      "source_rule_sha256": "1e7602d5307a87530291307cf286a1aef2f177b3d3a2bc3bf33f306f8cf3db30",
+      "atom_candidate_refs": [
+        "REQ-INT-HUM-002-HUM-002-R04-A01",
+        "REQ-INT-HUM-002-HUM-002-R04-A02",
+        "REQ-INT-HUM-002-HUM-002-R04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PMT-002-PMT-002-R01",
+      "source_policy_id": "AGCKO-PMT-002",
+      "source_rule_id": "PMT-002-R01",
+      "source_rule_sha256": "6c325067cb95fc737b6d938c6efe7556fc800b34d4256e1e336f43d312d72eb4",
+      "atom_candidate_refs": [
+        "REQ-INT-PMT-002-PMT-002-R01-A01",
+        "REQ-INT-PMT-002-PMT-002-R01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PMT-002-PMT-002-R02",
+      "source_policy_id": "AGCKO-PMT-002",
+      "source_rule_id": "PMT-002-R02",
+      "source_rule_sha256": "fca14c9f2c5850606149f2c9cfac7a164d3a6d53d624fdf342ef87277f30d387",
+      "atom_candidate_refs": [
+        "REQ-INT-PMT-002-PMT-002-R02-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PMT-002-PMT-002-R03",
+      "source_policy_id": "AGCKO-PMT-002",
+      "source_rule_id": "PMT-002-R03",
+      "source_rule_sha256": "9be10f1de6e7ed68610f12afbb892bfe38161260c3e30eec144d6df63392dd80",
+      "atom_candidate_refs": [
+        "REQ-INT-PMT-002-PMT-002-R03-A01",
+        "REQ-INT-PMT-002-PMT-002-R03-A02",
+        "REQ-INT-PMT-002-PMT-002-R03-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-PMT-002-PMT-002-R04",
+      "source_policy_id": "AGCKO-PMT-002",
+      "source_rule_id": "PMT-002-R04",
+      "source_rule_sha256": "8a0c004f5a8197c03b70313f67e0df5f87c83ba43325d9569ad1a11fe69d2abb",
+      "atom_candidate_refs": [
+        "REQ-INT-PMT-002-PMT-002-R04-A01",
+        "REQ-INT-PMT-002-PMT-002-R04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MDL-002-MDL-002-R01",
+      "source_policy_id": "AGCKO-MDL-002",
+      "source_rule_id": "MDL-002-R01",
+      "source_rule_sha256": "968cb36f85918486452524469c4e83958f7e0ac2ce16015ae6b6e5e37de2bcea",
+      "atom_candidate_refs": [
+        "REQ-INT-MDL-002-MDL-002-R01-A01",
+        "REQ-INT-MDL-002-MDL-002-R01-A02",
+        "REQ-INT-MDL-002-MDL-002-R01-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MDL-002-MDL-002-R02",
+      "source_policy_id": "AGCKO-MDL-002",
+      "source_rule_id": "MDL-002-R02",
+      "source_rule_sha256": "cd1564083ed15e1e5c1aa5731a75804b1ba3e7ae2ad63057efd30d5894e4cb81",
+      "atom_candidate_refs": [
+        "REQ-INT-MDL-002-MDL-002-R02-A01",
+        "REQ-INT-MDL-002-MDL-002-R02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MDL-002-MDL-002-R03",
+      "source_policy_id": "AGCKO-MDL-002",
+      "source_rule_id": "MDL-002-R03",
+      "source_rule_sha256": "dd49e74d7303d8e5318c30a4aed25e399734b9d1bbc77d8492e0189d999bdc91",
+      "atom_candidate_refs": [
+        "REQ-INT-MDL-002-MDL-002-R03-A01",
+        "REQ-INT-MDL-002-MDL-002-R03-A02",
+        "REQ-INT-MDL-002-MDL-002-R03-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MDL-002-MDL-002-R04",
+      "source_policy_id": "AGCKO-MDL-002",
+      "source_rule_id": "MDL-002-R04",
+      "source_rule_sha256": "40ac662334d4429b1e0845887ab6cb629374ebb0517620a0b697a26548e004b8",
+      "atom_candidate_refs": [
+        "REQ-INT-MDL-002-MDL-002-R04-A01",
+        "REQ-INT-MDL-002-MDL-002-R04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MEM-001-MEM-01",
+      "source_policy_id": "AGCKO-MEM-001",
+      "source_rule_id": "MEM-01",
+      "source_rule_sha256": "e8dc34c015861f98d93b55788349bc13eef82d22a56d5f0dbaf45616766b4ef2",
+      "atom_candidate_refs": [
+        "REQ-INT-MEM-001-MEM-01-A01",
+        "REQ-INT-MEM-001-MEM-01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MEM-001-MEM-02",
+      "source_policy_id": "AGCKO-MEM-001",
+      "source_rule_id": "MEM-02",
+      "source_rule_sha256": "6aabe434dcacb5c22d6eadd39fad1f0ee0d1d22949ab667a1b9c78ef1720810e",
+      "atom_candidate_refs": [
+        "REQ-INT-MEM-001-MEM-02-A01",
+        "REQ-INT-MEM-001-MEM-02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MEM-001-MEM-03",
+      "source_policy_id": "AGCKO-MEM-001",
+      "source_rule_id": "MEM-03",
+      "source_rule_sha256": "a4f3196b1598fa31d26070051cca6090eb7e9413c30d422cb6a6e3977ad8c1df",
+      "atom_candidate_refs": [
+        "REQ-INT-MEM-001-MEM-03-A01",
+        "REQ-INT-MEM-001-MEM-03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-MEM-001-MEM-04",
+      "source_policy_id": "AGCKO-MEM-001",
+      "source_rule_id": "MEM-04",
+      "source_rule_sha256": "59a73ae574f8d92dec2c7db6e09938d07a5ea29565590c0b79bd72163ae7a30d",
+      "atom_candidate_refs": [
+        "REQ-INT-MEM-001-MEM-04-A01",
+        "REQ-INT-MEM-001-MEM-04-A02",
+        "REQ-INT-MEM-001-MEM-04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SUP-001-SUP-01",
+      "source_policy_id": "AGCKO-SUP-001",
+      "source_rule_id": "SUP-01",
+      "source_rule_sha256": "b17d26e609214b6ab5181390f36dfde1269b55ae5c013981656ae95a2b8c8024",
+      "atom_candidate_refs": [
+        "REQ-INT-SUP-001-SUP-01-A01",
+        "REQ-INT-SUP-001-SUP-01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SUP-001-SUP-02",
+      "source_policy_id": "AGCKO-SUP-001",
+      "source_rule_id": "SUP-02",
+      "source_rule_sha256": "be064584ac219dc4ac83d7c9c5f54231d0b5e1bba053c0436f1cf6ef86a66134",
+      "atom_candidate_refs": [
+        "REQ-INT-SUP-001-SUP-02-A01",
+        "REQ-INT-SUP-001-SUP-02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SUP-001-SUP-03",
+      "source_policy_id": "AGCKO-SUP-001",
+      "source_rule_id": "SUP-03",
+      "source_rule_sha256": "3ea6e7b2d9707a273b9a5cd2879ff2bdeed1c8c3592c3a9a058f467b0a956c26",
+      "atom_candidate_refs": [
+        "REQ-INT-SUP-001-SUP-03-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-SUP-001-SUP-04",
+      "source_policy_id": "AGCKO-SUP-001",
+      "source_rule_id": "SUP-04",
+      "source_rule_sha256": "f92a9f56d86523d0548030805da6f00a29ecdffda624711a62583b3860d28016",
+      "atom_candidate_refs": [
+        "REQ-INT-SUP-001-SUP-04-A01",
+        "REQ-INT-SUP-001-SUP-04-A02",
+        "REQ-INT-SUP-001-SUP-04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-INC-001-INC-01",
+      "source_policy_id": "AGCKO-INC-001",
+      "source_rule_id": "INC-01",
+      "source_rule_sha256": "4097f82cf499a1369f972b133e0510dfa0440cfc908c436c947122a93a109636",
+      "atom_candidate_refs": [
+        "REQ-INT-INC-001-INC-01-A01",
+        "REQ-INT-INC-001-INC-01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-INC-001-INC-02",
+      "source_policy_id": "AGCKO-INC-001",
+      "source_rule_id": "INC-02",
+      "source_rule_sha256": "3a884ad77d15e939cb23080063002e344d460a8d572aa1a32d86b50dadfe05c1",
+      "atom_candidate_refs": [
+        "REQ-INT-INC-001-INC-02-A01",
+        "REQ-INT-INC-001-INC-02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-INC-001-INC-03",
+      "source_policy_id": "AGCKO-INC-001",
+      "source_rule_id": "INC-03",
+      "source_rule_sha256": "9961c1397be2bc3fe7237d2fd365f4804d0b9df38657021989ed2a2788e4c15a",
+      "atom_candidate_refs": [
+        "REQ-INT-INC-001-INC-03-A01",
+        "REQ-INT-INC-001-INC-03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-INC-001-INC-04",
+      "source_policy_id": "AGCKO-INC-001",
+      "source_rule_id": "INC-04",
+      "source_rule_sha256": "0e6dd360f6e07190f01a2ee6b317c29010fc2f50ac7ecc64c1c1c7b673c74e93",
+      "atom_candidate_refs": [
+        "REQ-INT-INC-001-INC-04-A01",
+        "REQ-INT-INC-001-INC-04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-OBS-004-OBS-004-R01",
+      "source_policy_id": "AGCKO-OBS-004",
+      "source_rule_id": "OBS-004-R01",
+      "source_rule_sha256": "7864f06e13cda2e1ae12f3065b7c23bac4916a0373e790efc32422dcc952c5fd",
+      "atom_candidate_refs": [
+        "REQ-INT-OBS-004-OBS-004-R01-A01",
+        "REQ-INT-OBS-004-OBS-004-R01-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-OBS-004-OBS-004-R02",
+      "source_policy_id": "AGCKO-OBS-004",
+      "source_rule_id": "OBS-004-R02",
+      "source_rule_sha256": "b589da50373fc6413be8ce24783115969f63d5eb92364d59c74b0cecdee79cd2",
+      "atom_candidate_refs": [
+        "REQ-INT-OBS-004-OBS-004-R02-A01",
+        "REQ-INT-OBS-004-OBS-004-R02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-OBS-004-OBS-004-R03",
+      "source_policy_id": "AGCKO-OBS-004",
+      "source_rule_id": "OBS-004-R03",
+      "source_rule_sha256": "c5518da028a2ca108344750da472c63dc1b997e4c7f97780ebed7f8c2e895a09",
+      "atom_candidate_refs": [
+        "REQ-INT-OBS-004-OBS-004-R03-A01",
+        "REQ-INT-OBS-004-OBS-004-R03-A02",
+        "REQ-INT-OBS-004-OBS-004-R03-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-OBS-004-OBS-004-R04",
+      "source_policy_id": "AGCKO-OBS-004",
+      "source_rule_id": "OBS-004-R04",
+      "source_rule_sha256": "d84f857a814d3ccb4a86b4855d3fdad3931b676fba1bd19ce87990b353096748",
+      "atom_candidate_refs": [
+        "REQ-INT-OBS-004-OBS-004-R04-A01",
+        "REQ-INT-OBS-004-OBS-004-R04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-EVL-002-EVL-002-R01",
+      "source_policy_id": "AGCKO-EVL-002",
+      "source_rule_id": "EVL-002-R01",
+      "source_rule_sha256": "fd60a7640505f72e90cf8e2f640594f6ca7fb0f03b7fa0916bd0d9b76a2fc390",
+      "atom_candidate_refs": [
+        "REQ-INT-EVL-002-EVL-002-R01-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-EVL-002-EVL-002-R02",
+      "source_policy_id": "AGCKO-EVL-002",
+      "source_rule_id": "EVL-002-R02",
+      "source_rule_sha256": "25b233528fe90f61f90de92035e0f9134dc5b78f4d0aaa6cdcd03eb3c82d961b",
+      "atom_candidate_refs": [
+        "REQ-INT-EVL-002-EVL-002-R02-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-EVL-002-EVL-002-R03",
+      "source_policy_id": "AGCKO-EVL-002",
+      "source_rule_id": "EVL-002-R03",
+      "source_rule_sha256": "afda6aa5bb06fddc1b1d14741b1d1e825c1c23d51e4c286192ab2986cb9f7e41",
+      "atom_candidate_refs": [
+        "REQ-INT-EVL-002-EVL-002-R03-A01",
+        "REQ-INT-EVL-002-EVL-002-R03-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-EVL-002-EVL-002-R04",
+      "source_policy_id": "AGCKO-EVL-002",
+      "source_rule_id": "EVL-002-R04",
+      "source_rule_sha256": "aa7b11317dbef89dcaef7a8ba651865005cb8acb785b39e9e22f77bbd264963e",
+      "atom_candidate_refs": [
+        "REQ-INT-EVL-002-EVL-002-R04-A01",
+        "REQ-INT-EVL-002-EVL-002-R04-A02",
+        "REQ-INT-EVL-002-EVL-002-R04-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AUD-003-AUD-003-R01",
+      "source_policy_id": "AGCKO-AUD-003",
+      "source_rule_id": "AUD-003-R01",
+      "source_rule_sha256": "a15bc6be5ad40ca3972faf5944bb997eab30d97612dc98d7c38018754ddebc00",
+      "atom_candidate_refs": [
+        "REQ-INT-AUD-003-AUD-003-R01-A01",
+        "REQ-INT-AUD-003-AUD-003-R01-A02",
+        "REQ-INT-AUD-003-AUD-003-R01-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AUD-003-AUD-003-R02",
+      "source_policy_id": "AGCKO-AUD-003",
+      "source_rule_id": "AUD-003-R02",
+      "source_rule_sha256": "0729b0e9cfe4c3ad898c5d223e963592ba374a540dbd0363ba03cc74b9e2cecb",
+      "atom_candidate_refs": [
+        "REQ-INT-AUD-003-AUD-003-R02-A01",
+        "REQ-INT-AUD-003-AUD-003-R02-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AUD-003-AUD-003-R03",
+      "source_policy_id": "AGCKO-AUD-003",
+      "source_rule_id": "AUD-003-R03",
+      "source_rule_sha256": "b8e1731caeca6bc519f53901ccf883831657c5d5cfa134c4646306f678304324",
+      "atom_candidate_refs": [
+        "REQ-INT-AUD-003-AUD-003-R03-A01",
+        "REQ-INT-AUD-003-AUD-003-R03-A02",
+        "REQ-INT-AUD-003-AUD-003-R03-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-AUD-003-AUD-003-R04",
+      "source_policy_id": "AGCKO-AUD-003",
+      "source_rule_id": "AUD-003-R04",
+      "source_rule_sha256": "5585d28563a6989bcca363225d4991c8f388cb50e4eae013a1845edb8ee1f06e",
+      "atom_candidate_refs": [
+        "REQ-INT-AUD-003-AUD-003-R04-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RET-004-RET-004-R01",
+      "source_policy_id": "AGCKO-RET-004",
+      "source_rule_id": "RET-004-R01",
+      "source_rule_sha256": "888daadbb1131402683c578adf9429d5bfa31508a12bac67a173790c9c801766",
+      "atom_candidate_refs": [
+        "REQ-INT-RET-004-RET-004-R01-A01",
+        "REQ-INT-RET-004-RET-004-R01-A02",
+        "REQ-INT-RET-004-RET-004-R01-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RET-004-RET-004-R02",
+      "source_policy_id": "AGCKO-RET-004",
+      "source_rule_id": "RET-004-R02",
+      "source_rule_sha256": "d5f22bd6f2cb756bcd280502675f128041998454964ab1b7ea86ce7339fb0f13",
+      "atom_candidate_refs": [
+        "REQ-INT-RET-004-RET-004-R02-A01",
+        "REQ-INT-RET-004-RET-004-R02-A02",
+        "REQ-INT-RET-004-RET-004-R02-A03"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RET-004-RET-004-R03",
+      "source_policy_id": "AGCKO-RET-004",
+      "source_rule_id": "RET-004-R03",
+      "source_rule_sha256": "26939cbd9834163a0658cc600c984392de476213e74616b3a692cf08e4400d14",
+      "atom_candidate_refs": [
+        "REQ-INT-RET-004-RET-004-R03-A01"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    },
+    {
+      "parent_requirement_id": "REQ-INT-RET-004-RET-004-R04",
+      "source_policy_id": "AGCKO-RET-004",
+      "source_rule_id": "RET-004-R04",
+      "source_rule_sha256": "8a834f63dd22e6bca21ca4183fb6c60ec11efaa37f3897b86f393e008d0962e9",
+      "atom_candidate_refs": [
+        "REQ-INT-RET-004-RET-004-R04-A01",
+        "REQ-INT-RET-004-RET-004-R04-A02"
+      ],
+      "decision": "HOLD_CONTEXT_REVIEW",
+      "approval": "PENDING"
+    }
+  ]
+}
