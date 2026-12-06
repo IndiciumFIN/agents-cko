@@ -57,5 +57,24 @@ class ReleaseCandidateTests(unittest.TestCase):
         build(self.source,a,SHA,"123","1")
         with self.assertRaises(FileExistsError): build(self.source,a,SHA,"123","1")
 
+    def test_v2_requires_codeql(self):
+        f=fixture()
+        e=json.loads(f["engineering-evidence.json"])
+        e["schema_version"]=2
+        f["engineering-evidence.json"]=json.dumps(e).encode()
+        with self.assertRaises(ValueError): inspect(f,SHA,"123","1")
+        e["jobs"]["codeql-python"]="success"
+        f["engineering-evidence.json"]=json.dumps(e).encode()
+        self.assertEqual(inspect(f,SHA,"123","1")["commit"],SHA)
+        e["jobs"]["codeql-python"]="failure"
+        f["engineering-evidence.json"]=json.dumps(e).encode()
+        with self.assertRaises(ValueError): inspect(f,SHA,"123","1")
+    def test_unknown_evidence_schema(self):
+        f=fixture()
+        e=json.loads(f["engineering-evidence.json"])
+        e["schema_version"]=99
+        f["engineering-evidence.json"]=json.dumps(e).encode()
+        with self.assertRaises(ValueError): inspect(f,SHA,"123","1")
+
 if __name__=="__main__":
     unittest.main()

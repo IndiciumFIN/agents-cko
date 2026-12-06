@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_NOT_HOMOLOGATION",
+  "commit": "d0e47adf2b9bcc2789fde22054d23116e2cbbeec",
+  "run_id": 47616528975,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success",
+    "provenance": "success",
+    "candidate-package": "success"
+  },
+  "development_image": "DIGEST_PIN_CI_VALIDATED",
+  "main_protected": false,
+  "rulesets": [],
+  "artifacts": [
+    {
+      "id": 15973842154,
+      "name": "engineering-candidate-47616528975-1",
+      "digest": "sha256:cc808055ad52f645cc0288aad860893771a06b2c05e976b3dc21a908e30d994a"
+    },
+    {
+      "id": 15973816938,
+      "name": "engineering-evidence-47616528975-1",
+      "digest": "sha256:25bdbc6fa9afbb45d30fd5e5d71ddafcce8349af2748182bd736194a2d308d5b"
+    },
+    {
+      "id": 15972989082,
+      "name": "macrolot-report-47616528975-1",
+      "digest": "sha256:306b47f28e6ef2cfcb6b455809b40819346eac093fcd378ebcbc65837ae5bb9b"
+    }
+  ],
+  "archive_contents": "NOT_DOWNLOADED"
+}

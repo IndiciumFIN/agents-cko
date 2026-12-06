@@ -30,10 +30,15 @@ def inspect(files, commit, run, attempt):
     e, m, s, b = (json.loads(files[n]) for n in (
         "engineering-evidence.json", "macrolot-report.json",
         "python-security-report.json", "python-sbom.json"))
+    expected_jobs = {"integrity":"success","ddl-smoke":"success","opa-native":"success"}
+    schema_version = e.get("schema_version",1)
+    require(type(schema_version) is int and schema_version in {1,2}, "unknown evidence schema")
+    if schema_version == 2:
+        expected_jobs["codeql-python"] = "success"
     require(e["repository"] == "IndiciumFIN/agents-cko" and e["commit"] == commit
             and e["run_id"] == run and e["run_attempt"] == attempt
             and e["event"] == "push" and e["all_required_jobs_passed"] is True
-            and e["jobs"] == {"integrity":"success","ddl-smoke":"success","opa-native":"success"},
+            and e["jobs"] == expected_jobs,
             "aggregate evidence mismatch")
     require(m["check_status"] == "PASS" and m["completion_status"] == "HOLD"
             and len(m["lots"]) == 8

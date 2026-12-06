@@ -77,9 +77,33 @@ jobs:
       - name: Execute candidate Rego tests in isolated container
         run: docker run --rm --network none -v "$PWD/canonical:/work:ro" openpolicyagent/opa:1.0.0@sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3 test -v /work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego /work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego
 
+  codeql-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Initialize Python security analysis
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          languages: python
+          build-mode: none
+          tools: linked
+      - name: Analyze Python and upload results to code scanning
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          category: /language:python
+          upload-database: false
+          wait-for-processing: true
+
   evidence:
     if: ${{ always() }}
-    needs: [integrity, ddl-smoke, opa-native]
+    needs: [integrity, ddl-smoke, opa-native, codeql-python]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -90,6 +114,7 @@ jobs:
           RESULT_INTEGRITY: ${{ needs.integrity.result }}
           RESULT_DDL: ${{ needs.ddl-smoke.result }}
           RESULT_OPA: ${{ needs.opa-native.result }}
+          RESULT_CODEQL: ${{ needs.codeql-python.result }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -98,9 +123,10 @@ jobs:
               "integrity": os.environ["RESULT_INTEGRITY"],
               "ddl-smoke": os.environ["RESULT_DDL"],
               "opa-native": os.environ["RESULT_OPA"],
+              "codeql-python": os.environ["RESULT_CODEQL"],
           }
           report = {
-              "schema_version": 1,
+              "schema_version": 2,
               "repository": os.environ["GITHUB_REPOSITORY"],
               "commit": os.environ["GITHUB_SHA"],
               "run_id": os.environ["GITHUB_RUN_ID"],
@@ -168,6 +194,9 @@ jobs:
           b = json.loads((root/"python-sbom.json").read_text())
           if not (e["commit"] == os.environ["GITHUB_SHA"] and e["run_id"] == os.environ["GITHUB_RUN_ID"]
                   and e["run_attempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+                  and e["schema_version"] == 2
+                  and e["jobs"] == {"integrity":"success","ddl-smoke":"success",
+                                    "opa-native":"success","codeql-python":"success"}
                   and e["all_required_jobs_passed"] is True
                   and m["check_status"] == "PASS" and m["completion_status"] == "HOLD"
                   and {r["lot"] for r in m["lots"]} == {f"L{i:02d}" for i in range(1,9)}

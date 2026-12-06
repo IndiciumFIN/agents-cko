@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.26 — 2026-12-06 (candidate)
+
+- rc.25 CI 47616528975 passed six jobs, including digest-pinned development image bootstrap. Recorded metadata.
+- GH-07: add Python CodeQL advanced scanning with verified immutable upstream action pins and job-scoped security-events permission. Require successful scan in aggregate evidence schema v2, provenance and candidate package; retain v1 historical package verification. Two new regression methods. Alert triage, container CVEs and administrative security settings remain HOLD. CI pending.
+- Main protection still disabled and rulesets empty; connector does not expose administrative write. No provisioning, release or deployment.
+
 ## v0.38.0-rc.25 — 2026-12-06 (candidate)
 
 - rc.24 CI 47616226652 passed six jobs and the actual development base image bootstrap. Captured the image digest from the successful pull log.

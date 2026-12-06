@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "ENGINEERING_ACCEPTANCE_CANDIDATE_NOT_HOMOLOGATION",
-  "observed_commit": "4dd78579b19724a19fd397d992852a2a8a82e9d6",
-  "validated_run": 47616226652,
+  "observed_commit": "d0e47adf2b9bcc2789fde22054d23116e2cbbeec",
+  "validated_run": 47616528975,
   "main_protected": false,
   "rows": [
     {
@@ -16,7 +16,7 @@
       "id": "GH-02",
       "area": "CI",
       "status": "PASS_SCOPE",
-      "evidence": "Seis jobs PASS CI 47616226652",
+      "evidence": "Seis jobs PASS CI 47616528975; CodeQL candidato",
       "remaining": "Manter gate e revalidação a cada commit"
     },
     {
@@ -30,8 +30,8 @@
       "id": "GH-04",
       "area": "Dev Containers",
       "status": "PARTIAL",
-      "evidence": "Bootstrap real na imagem-base CI 47616226652; pin candidato",
-      "remaining": "Lifecycle, feature CLI e reexecução por digest"
+      "evidence": "Bootstrap real por digest CI 47616528975",
+      "remaining": "Lifecycle e feature CLI"
     },
     {
       "id": "GH-05",
@@ -51,8 +51,8 @@
       "id": "GH-07",
       "area": "Segurança",
       "status": "PARTIAL",
-      "evidence": "OSV seis pacotes PyPI aprovado CI 47615154241",
-      "remaining": "CodeQL, CVEs de imagens, secret scanning e revisão de alertas"
+      "evidence": "OSV aprovado; CodeQL Python candidato rc.26",
+      "remaining": "Execução CodeQL, triagem de alertas, CVEs de imagens e secret scanning"
     },
     {
       "id": "GH-08",
@@ -100,7 +100,7 @@
       "id": "GH-14",
       "area": "Codespaces",
       "status": "PARTIAL",
-      "evidence": "Bootstrap base CI 47616226652",
+      "evidence": "Bootstrap por digest CI 47616528975",
       "remaining": "Cota, provisionamento e teste lifecycle autorizado"
     }
   ],
