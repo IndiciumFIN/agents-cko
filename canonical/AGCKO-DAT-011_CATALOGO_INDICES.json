@@ -1,0 +1,845 @@
+{
+  "artifact_id": "AGCKO-DAT-011",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Catálogo de índices",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "basis": "E5; engenharia interna; não homologado",
+  "source_refs": [
+    "AGCKO-DAT-005@0.2.0",
+    "AGCKO-DAT-009@0.1.0",
+    "AGCKO-DAT-001@0.12.0"
+  ],
+  "ddl_sha256": "21caf00432d63535347d8434bd6d424bb66b980b4818aa2db7e712b0a2050298",
+  "physical_validation": "NOT_RUN",
+  "indexes": [
+    {
+      "index_ref": "CST-6888f8870b0bf868ce53",
+      "table": "metadata.concepts",
+      "columns": [
+        "concept_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-6888f8870b0bf868ce53"
+    },
+    {
+      "index_ref": "CST-4dd66d0d4cecc761c23a",
+      "table": "metadata.concepts",
+      "columns": [
+        "code"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-4dd66d0d4cecc761c23a"
+    },
+    {
+      "index_ref": "CST-f2dbd857b48829599bac",
+      "table": "metadata.concept_versions",
+      "columns": [
+        "concept_version_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-f2dbd857b48829599bac"
+    },
+    {
+      "index_ref": "CST-3c5715794b3b7b888ff6",
+      "table": "metadata.concept_versions",
+      "columns": [
+        "concept_id",
+        "version"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-3c5715794b3b7b888ff6"
+    },
+    {
+      "index_ref": "CST-1f397dfe99bf1989e734",
+      "table": "metadata.value_domains",
+      "columns": [
+        "domain_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-1f397dfe99bf1989e734"
+    },
+    {
+      "index_ref": "CST-6dc3fd9ddd95396d949d",
+      "table": "metadata.value_domains",
+      "columns": [
+        "code",
+        "version"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-6dc3fd9ddd95396d949d"
+    },
+    {
+      "index_ref": "CST-ce919c49794fb62efe62",
+      "table": "metadata.permitted_values",
+      "columns": [
+        "domain_id",
+        "code"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-ce919c49794fb62efe62"
+    },
+    {
+      "index_ref": "CST-6985dd64b42e85d21b37",
+      "table": "metadata.data_elements",
+      "columns": [
+        "element_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-6985dd64b42e85d21b37"
+    },
+    {
+      "index_ref": "CST-348d58106d7dd21719cb",
+      "table": "metadata.model_versions",
+      "columns": [
+        "model_version_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-348d58106d7dd21719cb"
+    },
+    {
+      "index_ref": "CST-b994435968b743f3034a",
+      "table": "metadata.model_versions",
+      "columns": [
+        "model_id",
+        "version"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-b994435968b743f3034a"
+    },
+    {
+      "index_ref": "CST-90a432f59fb039397233",
+      "table": "metadata.schema_registry",
+      "columns": [
+        "schema_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-90a432f59fb039397233"
+    },
+    {
+      "index_ref": "CST-270039fbfa243a63fdc8",
+      "table": "metadata.schema_registry",
+      "columns": [
+        "model_version_id",
+        "physical_name"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-270039fbfa243a63fdc8"
+    },
+    {
+      "index_ref": "CST-27cd52ac034f913726e8",
+      "table": "metadata.table_registry",
+      "columns": [
+        "table_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-27cd52ac034f913726e8"
+    },
+    {
+      "index_ref": "CST-5e87501879fbbc079121",
+      "table": "metadata.table_registry",
+      "columns": [
+        "schema_id",
+        "physical_name"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-5e87501879fbbc079121"
+    },
+    {
+      "index_ref": "CST-d33906cbd57266e5a3ca",
+      "table": "metadata.column_registry",
+      "columns": [
+        "column_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-d33906cbd57266e5a3ca"
+    },
+    {
+      "index_ref": "CST-2c9dc075da3fd7b2626b",
+      "table": "metadata.column_registry",
+      "columns": [
+        "table_id",
+        "physical_name"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-2c9dc075da3fd7b2626b"
+    },
+    {
+      "index_ref": "CST-f9af68b3f8a824315850",
+      "table": "metadata.column_registry",
+      "columns": [
+        "table_id",
+        "position"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-f9af68b3f8a824315850"
+    },
+    {
+      "index_ref": "CST-815c09551382ed9d1ad6",
+      "table": "documents.artifacts",
+      "columns": [
+        "artifact_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-815c09551382ed9d1ad6"
+    },
+    {
+      "index_ref": "CST-8566a67d6ba66e8dd67f",
+      "table": "documents.artifacts",
+      "columns": [
+        "canonical_name"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-8566a67d6ba66e8dd67f"
+    },
+    {
+      "index_ref": "CST-a072b9e33e5dc6dd2c34",
+      "table": "documents.artifacts",
+      "columns": [
+        "drive_id"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-a072b9e33e5dc6dd2c34"
+    },
+    {
+      "index_ref": "CST-9b7cac5a0d9cd8742423",
+      "table": "documents.artifacts",
+      "columns": [
+        "artifact_id"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-9b7cac5a0d9cd8742423"
+    },
+    {
+      "index_ref": "CST-a6c8817a424cc77ed225",
+      "table": "documents.versions",
+      "columns": [
+        "version_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-a6c8817a424cc77ed225"
+    },
+    {
+      "index_ref": "CST-04fea25c37a3337b4385",
+      "table": "documents.versions",
+      "columns": [
+        "drive_revision_id"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-04fea25c37a3337b4385"
+    },
+    {
+      "index_ref": "CST-e69b6b5659afc67b005f",
+      "table": "documents.versions",
+      "columns": [
+        "artifact_id",
+        "semantic_version"
+      ],
+      "kind": "EXPECTED_UQ_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-e69b6b5659afc67b005f"
+    },
+    {
+      "index_ref": "CST-8a14ae7cca6479b19c51",
+      "table": "documents.lifecycle_events",
+      "columns": [
+        "event_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-8a14ae7cca6479b19c51"
+    },
+    {
+      "index_ref": "CST-491c6073d0bc040b839c",
+      "table": "documents.approvals",
+      "columns": [
+        "decision_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-491c6073d0bc040b839c"
+    },
+    {
+      "index_ref": "CST-35b9d016a1786b3b0cbe",
+      "table": "policy.rules",
+      "columns": [
+        "version_id",
+        "rule_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-35b9d016a1786b3b0cbe"
+    },
+    {
+      "index_ref": "CST-5b41f0ce4f40ebd3d847",
+      "table": "policy.targets",
+      "columns": [
+        "version_id",
+        "target_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-5b41f0ce4f40ebd3d847"
+    },
+    {
+      "index_ref": "CST-65ba19869ac4dc8ca1a7",
+      "table": "policy.rule_targets",
+      "columns": [
+        "version_id",
+        "rule_id",
+        "target_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-65ba19869ac4dc8ca1a7"
+    },
+    {
+      "index_ref": "CST-4c884b808231b39b4760",
+      "table": "requirements.items",
+      "columns": [
+        "version_id",
+        "requirement_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-4c884b808231b39b4760"
+    },
+    {
+      "index_ref": "CST-a77416426e282d52e3fc",
+      "table": "testing.cases",
+      "columns": [
+        "version_id",
+        "test_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-a77416426e282d52e3fc"
+    },
+    {
+      "index_ref": "CST-96cad889a6b9e4628459",
+      "table": "testing.requirement_links",
+      "columns": [
+        "requirement_version_id",
+        "requirement_id",
+        "test_version_id",
+        "test_id"
+      ],
+      "kind": "EXPECTED_PK_BACKING_INDEX",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "CST-96cad889a6b9e4628459"
+    },
+    {
+      "index_ref": "idx_versions_artifact",
+      "table": "documents.versions",
+      "columns": [
+        "artifact_id"
+      ],
+      "kind": "EXPLICIT",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "AGCKO-DAT-005"
+    },
+    {
+      "index_ref": "idx_lifecycle_version",
+      "table": "documents.lifecycle_events",
+      "columns": [
+        "version_id"
+      ],
+      "kind": "EXPLICIT",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "AGCKO-DAT-005"
+    },
+    {
+      "index_ref": "idx_approvals_version",
+      "table": "documents.approvals",
+      "columns": [
+        "version_id"
+      ],
+      "kind": "EXPLICIT",
+      "state": "STATIC_DECLARATION_NOT_DEPLOYED",
+      "source_ref": "AGCKO-DAT-005"
+    },
+    {
+      "index_ref": "idx_data_elements_concept_version_id",
+      "table": "metadata.data_elements",
+      "columns": [
+        "concept_version_id"
+      ],
+      "kind": "FK_CANDIDATE",
+      "state": "HOLD_WORKLOAD_AND_DATABASE_TEST",
+      "source_ref": "CST-08d2625afb3214623cb0",
+      "candidate_sql": "CREATE INDEX idx_data_elements_concept_version_id ON metadata.data_elements (concept_version_id);",
+      "rollback_candidate_sql": "DROP INDEX metadata.idx_data_elements_concept_version_id;"
+    },
+    {
+      "index_ref": "idx_data_elements_domain_id",
+      "table": "metadata.data_elements",
+      "columns": [
+        "domain_id"
+      ],
+      "kind": "FK_CANDIDATE",
+      "state": "HOLD_WORKLOAD_AND_DATABASE_TEST",
+      "source_ref": "CST-a2920b60406cf09ce624",
+      "candidate_sql": "CREATE INDEX idx_data_elements_domain_id ON metadata.data_elements (domain_id);",
+      "rollback_candidate_sql": "DROP INDEX metadata.idx_data_elements_domain_id;"
+    },
+    {
+      "index_ref": "idx_column_registry_element_id",
+      "table": "metadata.column_registry",
+      "columns": [
+        "element_id"
+      ],
+      "kind": "FK_CANDIDATE",
+      "state": "HOLD_WORKLOAD_AND_DATABASE_TEST",
+      "source_ref": "CST-3d12a4753df2bed3452c",
+      "candidate_sql": "CREATE INDEX idx_column_registry_element_id ON metadata.column_registry (element_id);",
+      "rollback_candidate_sql": "DROP INDEX metadata.idx_column_registry_element_id;"
+    },
+    {
+      "index_ref": "idx_rule_targets_version_id_target_id",
+      "table": "policy.rule_targets",
+      "columns": [
+        "version_id",
+        "target_id"
+      ],
+      "kind": "FK_CANDIDATE",
+      "state": "HOLD_WORKLOAD_AND_DATABASE_TEST",
+      "source_ref": "CST-ee1748f95f2554ce7c5e",
+      "candidate_sql": "CREATE INDEX idx_rule_targets_version_id_target_id ON policy.rule_targets (version_id, target_id);",
+      "rollback_candidate_sql": "DROP INDEX policy.idx_rule_targets_version_id_target_id;"
+    },
+    {
+      "index_ref": "idx_cases_target_version",
+      "table": "testing.cases",
+      "columns": [
+        "target_version"
+      ],
+      "kind": "FK_CANDIDATE",
+      "state": "HOLD_WORKLOAD_AND_DATABASE_TEST",
+      "source_ref": "CST-99474bb342b6723321c3",
+      "candidate_sql": "CREATE INDEX idx_cases_target_version ON testing.cases (target_version);",
+      "rollback_candidate_sql": "DROP INDEX testing.idx_cases_target_version;"
+    },
+    {
+      "index_ref": "idx_requirement_links_test_version_id_test_id",
+      "table": "testing.requirement_links",
+      "columns": [
+        "test_version_id",
+        "test_id"
+      ],
+      "kind": "FK_CANDIDATE",
+      "state": "HOLD_WORKLOAD_AND_DATABASE_TEST",
+      "source_ref": "CST-8aa7f853d9e4fafa0431",
+      "candidate_sql": "CREATE INDEX idx_requirement_links_test_version_id_test_id ON testing.requirement_links (test_version_id, test_id);",
+      "rollback_candidate_sql": "DROP INDEX testing.idx_requirement_links_test_version_id_test_id;"
+    }
+  ],
+  "fk_coverage": [
+    {
+      "fk_id": "CST-7dc75ba2b8e286f54317",
+      "table": "metadata.concept_versions",
+      "columns": [
+        "concept_id"
+      ],
+      "ref_table": "metadata.concepts",
+      "ref_columns": [
+        "concept_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-3c5715794b3b7b888ff6"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-d3db3d74037bc06386d2",
+      "table": "metadata.permitted_values",
+      "columns": [
+        "domain_id"
+      ],
+      "ref_table": "metadata.value_domains",
+      "ref_columns": [
+        "domain_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-ce919c49794fb62efe62"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-08d2625afb3214623cb0",
+      "table": "metadata.data_elements",
+      "columns": [
+        "concept_version_id"
+      ],
+      "ref_table": "metadata.concept_versions",
+      "ref_columns": [
+        "concept_version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [],
+      "recommendation": "REVIEW_INDEX_CANDIDATE",
+      "candidate_sql": "CREATE INDEX ON metadata.data_elements (concept_version_id);"
+    },
+    {
+      "fk_id": "CST-a2920b60406cf09ce624",
+      "table": "metadata.data_elements",
+      "columns": [
+        "domain_id"
+      ],
+      "ref_table": "metadata.value_domains",
+      "ref_columns": [
+        "domain_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [],
+      "recommendation": "REVIEW_INDEX_CANDIDATE",
+      "candidate_sql": "CREATE INDEX ON metadata.data_elements (domain_id);"
+    },
+    {
+      "fk_id": "CST-cd421b34ec85c23bd73a",
+      "table": "metadata.schema_registry",
+      "columns": [
+        "model_version_id"
+      ],
+      "ref_table": "metadata.model_versions",
+      "ref_columns": [
+        "model_version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-270039fbfa243a63fdc8"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-570d64b0311db2a6c52b",
+      "table": "metadata.table_registry",
+      "columns": [
+        "schema_id"
+      ],
+      "ref_table": "metadata.schema_registry",
+      "ref_columns": [
+        "schema_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-5e87501879fbbc079121"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-b907d721c043c2584484",
+      "table": "metadata.column_registry",
+      "columns": [
+        "table_id"
+      ],
+      "ref_table": "metadata.table_registry",
+      "ref_columns": [
+        "table_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-2c9dc075da3fd7b2626b",
+        "CST-f9af68b3f8a824315850"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-3d12a4753df2bed3452c",
+      "table": "metadata.column_registry",
+      "columns": [
+        "element_id"
+      ],
+      "ref_table": "metadata.data_elements",
+      "ref_columns": [
+        "element_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [],
+      "recommendation": "REVIEW_INDEX_CANDIDATE",
+      "candidate_sql": "CREATE INDEX ON metadata.column_registry (element_id);"
+    },
+    {
+      "fk_id": "CST-b2e8716ec5f36cc7d651",
+      "table": "documents.versions",
+      "columns": [
+        "artifact_id"
+      ],
+      "ref_table": "documents.artifacts",
+      "ref_columns": [
+        "artifact_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-e69b6b5659afc67b005f",
+        "idx_versions_artifact"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-1824d2beee8eb99d16ed",
+      "table": "documents.lifecycle_events",
+      "columns": [
+        "version_id"
+      ],
+      "ref_table": "documents.versions",
+      "ref_columns": [
+        "version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "idx_lifecycle_version"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-cf54a19b80a2f9ffb70f",
+      "table": "documents.approvals",
+      "columns": [
+        "version_id"
+      ],
+      "ref_table": "documents.versions",
+      "ref_columns": [
+        "version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "idx_approvals_version"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-d4b0e13b672b59686ab0",
+      "table": "policy.rules",
+      "columns": [
+        "version_id"
+      ],
+      "ref_table": "documents.versions",
+      "ref_columns": [
+        "version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-35b9d016a1786b3b0cbe"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-8b5b482e2809f2967e92",
+      "table": "policy.targets",
+      "columns": [
+        "version_id"
+      ],
+      "ref_table": "documents.versions",
+      "ref_columns": [
+        "version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-5b41f0ce4f40ebd3d847"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-b090c5675dbcea07937d",
+      "table": "policy.rule_targets",
+      "columns": [
+        "version_id",
+        "rule_id"
+      ],
+      "ref_table": "policy.rules",
+      "ref_columns": [
+        "version_id",
+        "rule_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-65ba19869ac4dc8ca1a7"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-ee1748f95f2554ce7c5e",
+      "table": "policy.rule_targets",
+      "columns": [
+        "version_id",
+        "target_id"
+      ],
+      "ref_table": "policy.targets",
+      "ref_columns": [
+        "version_id",
+        "target_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [],
+      "recommendation": "REVIEW_INDEX_CANDIDATE",
+      "candidate_sql": "CREATE INDEX ON policy.rule_targets (version_id, target_id);"
+    },
+    {
+      "fk_id": "CST-582e06a378690839e798",
+      "table": "requirements.items",
+      "columns": [
+        "version_id"
+      ],
+      "ref_table": "documents.versions",
+      "ref_columns": [
+        "version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-4c884b808231b39b4760"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-eead36140cbbe9e09fef",
+      "table": "testing.cases",
+      "columns": [
+        "version_id"
+      ],
+      "ref_table": "documents.versions",
+      "ref_columns": [
+        "version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-a77416426e282d52e3fc"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-99474bb342b6723321c3",
+      "table": "testing.cases",
+      "columns": [
+        "target_version"
+      ],
+      "ref_table": "documents.versions",
+      "ref_columns": [
+        "version_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [],
+      "recommendation": "REVIEW_INDEX_CANDIDATE",
+      "candidate_sql": "CREATE INDEX ON testing.cases (target_version);"
+    },
+    {
+      "fk_id": "CST-15ea04fcfe122c08cc36",
+      "table": "testing.requirement_links",
+      "columns": [
+        "requirement_version_id",
+        "requirement_id"
+      ],
+      "ref_table": "requirements.items",
+      "ref_columns": [
+        "version_id",
+        "requirement_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [
+        "CST-96cad889a6b9e4628459"
+      ],
+      "recommendation": "COVERED_STATIC",
+      "candidate_sql": null
+    },
+    {
+      "fk_id": "CST-8aa7f853d9e4fafa0431",
+      "table": "testing.requirement_links",
+      "columns": [
+        "test_version_id",
+        "test_id"
+      ],
+      "ref_table": "testing.cases",
+      "ref_columns": [
+        "version_id",
+        "test_id"
+      ],
+      "target_key_declared": true,
+      "type_match": true,
+      "leading_index_candidates": [],
+      "recommendation": "REVIEW_INDEX_CANDIDATE",
+      "candidate_sql": "CREATE INDEX ON testing.requirement_links (test_version_id, test_id);"
+    }
+  ],
+  "redundancy_candidates": [
+    {
+      "table": "documents.artifacts",
+      "columns": [
+        "artifact_id"
+      ],
+      "constraint": "CST-9b7cac5a0d9cd8742423",
+      "finding": "UNIQUE duplicates primary key"
+    },
+    {
+      "table": "documents.versions",
+      "columns": [
+        "artifact_id"
+      ],
+      "constraint": "idx_versions_artifact",
+      "finding": "explicit index duplicates leading PK/UQ prefix; confirm workload before removal"
+    }
+  ],
+  "gate": [
+    "Verificar pg_catalog e constraints realmente criados",
+    "EXPLAIN (ANALYZE, BUFFERS) em carga sintética representativa",
+    "Avaliar custo de escrita, locks, cardinalidade e migração/rollback",
+    "Nenhum DROP automático; aprovação independente"
+  ]
+}

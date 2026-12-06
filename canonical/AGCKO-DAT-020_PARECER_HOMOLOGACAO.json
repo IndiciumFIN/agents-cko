@@ -1,0 +1,283 @@
+{
+  "artifact_id": "AGCKO-DAT-020",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Parecer técnico candidato de homologação estrutural",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Arquitetura de dados / assurance",
+  "reviewer_status": "PENDING_DESIGNATION_AND_REVIEW",
+  "approver_status": "PENDING",
+  "basis": "E5; evidências internas; sem conformidade ISO integral",
+  "scope": "Baseline de design DAT-001 a DAT-020, sem atestado físico ou autorização operacional",
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-002",
+      "version": "0.3.0",
+      "sha256": "0d2692f29492cda49716165adeddb3affd74a39e7523fc3f8915c4407c541776"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-004",
+      "version": "0.3.0",
+      "sha256": "828f8cf476069b866c7672fabfc4f1340393b6eb2447a4e832be99e73193e0a7"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-005",
+      "version": "0.2.0",
+      "sha256": "21caf00432d63535347d8434bd6d424bb66b980b4818aa2db7e712b0a2050298"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-007",
+      "version": "0.7.0",
+      "sha256": "4a63b9d84a918b4935ab868168de082f53b777d59a34ab06eb69e63c4087e057"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-008",
+      "version": "0.4.0",
+      "sha256": "a35850fd7b4f2e280305023855c69b5f2583c3fd07040d52e16d3e0784a36b9d"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-009",
+      "version": "0.1.0",
+      "sha256": "c553cf4a418b836d33381a1ed41c49ef642cb2d4eee978f9f236649a304865f2"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-011",
+      "version": "0.1.0",
+      "sha256": "4712c177fe438c0a64a84369219b65b274443b8ad76d2be31a120de0e6b8e1a1"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-012",
+      "version": "0.2.0",
+      "sha256": "cd7e7f5a9ea5fffbbfae6b99323190da397851adfceffe6122887207d4c0f80b"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-013",
+      "version": "0.1.0",
+      "sha256": "46b8d28646d366f3bb4de94e53b1cfbe78b3a74586c8c318285a71b1cadc7acc"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-014",
+      "version": "0.1.0",
+      "sha256": "656e9dd3817e8e498786e187a0cd98a376d6ed890a3d9593e7907b719722d725"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-015",
+      "version": "0.4.0",
+      "sha256": "bd2805924adf390cb86da7d079b884ecd9f5198fc1424fac37e5708040884e0d"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-016",
+      "version": "0.1.0",
+      "sha256": "74de4c66aba97ac1356ef4ddc29c54e09ee4939db1faf6fcfd87e03031667a89"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-017",
+      "version": "0.4.0",
+      "sha256": "084b3d098c3a46a61b92682ceb1da146697b27bc69b9a09d9c6c19f3eb78e541"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-018",
+      "version": "0.3.0",
+      "sha256": "cc03bf09bbbbe0154268f69c1c1a6b002df72e7ce32776910a16e23e0e884a86"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-019",
+      "version": "0.1.0",
+      "sha256": "272e35bc6212e7b65fe188db2932e619bd9936e572bc8b7727a80875b8915829"
+    },
+    {
+      "artifact_id": "AGCKO-PMO-001",
+      "version": "0.27.0",
+      "sha256": "d2c4434ecbc621f7a651b0b59e2d17851ea94db55ec19ad48011e1169743b4b1"
+    },
+    {
+      "artifact_id": "AGCKO-AUD-004",
+      "version": "0.13.0",
+      "sha256": "d0f4b5667d11221e7a4c4c23b18b28498efe9d5fe847c63e870e239279ac40b6"
+    },
+    {
+      "artifact_id": "AGCKO-TST-DAT-001",
+      "version": "0.1.0",
+      "sha256": "2a14171d80d66da16b48f9b10c38218a8e6b5597bc5d2c3dc0df1e6a2aa13dcc"
+    }
+  ],
+  "current_dat019": {
+    "version": "0.2.0",
+    "sha256": "a149cfc38cccc1fdc62cf1085470b2667234f92e232148d01b96cf240caac532"
+  },
+  "checks": [
+    {
+      "id": "H01",
+      "criterion": "Identidade dos 20 tipos DAT",
+      "state": "PASS_DESIGN_MATERIALIZATION",
+      "evidence": "20/20 após inclusão deste parecer; manifesto deverá conferir gravação",
+      "refs": [
+        "DAT-001",
+        "REL-001"
+      ]
+    },
+    {
+      "id": "H02",
+      "criterion": "Projeções contrato coluna",
+      "state": "HOLD",
+      "evidence": "0/104 completas; 16 falsos sinais de nulabilidade eliminados",
+      "refs": [
+        "DAT-002",
+        "007",
+        "009",
+        "019"
+      ]
+    },
+    {
+      "id": "H03",
+      "criterion": "Normalização 3FN",
+      "state": "HOLD",
+      "evidence": "0/77 comprovadas",
+      "refs": [
+        "DAT-018"
+      ]
+    },
+    {
+      "id": "H04",
+      "criterion": "Execução PostgreSQL",
+      "state": "HOLD",
+      "evidence": "0/19 tabelas; 0/16 grupos STR; executáveis postgres/psql ausentes no ambiente",
+      "refs": [
+        "DAT-005",
+        "016",
+        "AUD-004"
+      ]
+    },
+    {
+      "id": "H05",
+      "criterion": "RLS, GRANTS e isolamento",
+      "state": "HOLD",
+      "evidence": "0 implantação; 1848 hipóteses sem autorização; 20 FKs aguardam escopo",
+      "refs": [
+        "DAT-012"
+      ]
+    },
+    {
+      "id": "H06",
+      "criterion": "Semântica, direitos e autorização",
+      "state": "HOLD",
+      "evidence": "96 domínios pendentes; 0 conceitos aprovados; 730 decisões em HOLD conforme manifesto",
+      "refs": [
+        "DAT-007",
+        "008",
+        "LIC-003"
+      ]
+    },
+    {
+      "id": "H07",
+      "criterion": "Proveniência operacional",
+      "state": "HOLD",
+      "evidence": "503 incidências design; 0 evidências operacionais; 0 requisitos atomizados vinculados",
+      "refs": [
+        "DAT-013",
+        "014"
+      ]
+    },
+    {
+      "id": "H08",
+      "criterion": "Qualidade de metadados",
+      "state": "HOLD",
+      "evidence": "12 PASS / 8 HOLD / 0 FAIL; acurácia e vigência reais não avaliadas",
+      "refs": [
+        "DAT-014"
+      ]
+    },
+    {
+      "id": "H09",
+      "criterion": "Testes sintéticos",
+      "state": "PASS_REFERENCE_ONLY",
+      "evidence": "44/44 contrato; 24/24 predicados E5, reexecutados",
+      "refs": [
+        "TST-DAT-001",
+        "DAT-016"
+      ]
+    },
+    {
+      "id": "H10",
+      "criterion": "OPA nativo",
+      "state": "HOLD",
+      "evidence": "0/35; executável opa ausente",
+      "refs": [
+        "TST-OPA-001"
+      ]
+    },
+    {
+      "id": "H11",
+      "criterion": "Recuperação e retenção de revisões",
+      "state": "HOLD",
+      "evidence": "histórico comparado; keepForever e restauração não comprovados",
+      "refs": [
+        "DAT-015",
+        "019",
+        "GOV-001"
+      ]
+    },
+    {
+      "id": "H12",
+      "criterion": "Autoridade e revisão independente",
+      "state": "HOLD",
+      "evidence": "titulares não designados; 0 homologações; não aprovar por IA",
+      "refs": [
+        "PMO-001",
+        "GOV-001"
+      ]
+    }
+  ],
+  "test_evidence": {
+    "regression_column": {
+      "pass": 44,
+      "total": 44,
+      "sha256": "3d8587396ff7e0b97ad9cf5abd4bcaffcf694824efa391fd3bbcce4ebc2d1d83"
+    },
+    "reference_predicates": {
+      "pass": 24,
+      "total": 24,
+      "sha256": "a20bacd42e3fc53a499b8f8fb34c47618f2d7eda4afc5bbc6d2423ea7f09c239"
+    },
+    "quality": {
+      "summary": {
+        "PASS": 12,
+        "HOLD": 8
+      },
+      "sha256": "64eb6b2b7062b9f326ccbfd0463b07a94c14197d6d1b4db289fe52eac8585e70"
+    }
+  },
+  "summary": {
+    "documentary_dat_types_planned": 20,
+    "dat_types_materialized_after_inclusion": 20,
+    "technical_checks": 12,
+    "pass_limited": 2,
+    "hold": 10,
+    "formal_approval_count": 0,
+    "recommendation": "HOLD_NOT_HOMOLOGATED",
+    "release_to_production": "DENIED_PENDING_GATES"
+  },
+  "release_conditions": [
+    "Designar proprietário, revisor e aprovador independentes; preservar segregação.",
+    "Resolver semântica e escopos, preencher campos com origem verificável; validar DAT-002 e dependências de negócio.",
+    "Executar DDL e controles STR em PostgreSQL isolado; evidenciar RLS/GRANTS, negativos, transações e rollback.",
+    "Executar OPA nativo, validar integração e autoridade; avaliar direitos, requisitos e aplicabilidade.",
+    "Comprovar integridade, recuperação, retenção, evidências operacionais e aprovação formal."
+  ],
+  "decision": {
+    "technical_recommendation": "HOLD",
+    "human_decision": null,
+    "decision_at": null,
+    "approval_ref": null,
+    "reason": "Ausência de evidências de validação física, semântica e autoridade independente."
+  },
+  "limitations": "Não atribuir PASS normativo, de produção, homologação, autorização ou certificação. Percentual de materialização não mede esforço nem prontidão operacional."
+}

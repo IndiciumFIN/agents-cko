@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 15,
-  "pending": 104,
+  "migrated": 23,
+  "pending": 96,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -110,6 +110,62 @@
       "path": "canonical/AGCKO-DAT-010_MATRIZ_RELACIONAMENTOS.csv",
       "git_blob": "fbd2f3a060729f9a3dbb6a0c6186635e202368fe",
       "sha256": "a49bfd4e24e908f4ce22355406fb226f653bcf41a0540e2d4d51fef95e036c27",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-015_POLITICA_RETENCAO.md",
+      "git_blob": "26251ac52184aacb5a90ee2476ddee459c3964e4",
+      "sha256": "bd2805924adf390cb86da7d079b884ecd9f5198fc1424fac37e5708040884e0d",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-012_MATRIZ_RBAC_RLS.json",
+      "git_blob": "55693eb3db236768061947c399dc8bb555ef39ab",
+      "sha256": "cd7e7f5a9ea5fffbbfae6b99323190da397851adfceffe6122887207d4c0f80b",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-011_CATALOGO_INDICES.json",
+      "git_blob": "6fccd47d7016c619211f63ecc5a7a8e4bfe073a7",
+      "sha256": "4712c177fe438c0a64a84369219b65b274443b8ad76d2be31a120de0e6b8e1a1",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-022_METRICAS_QUALIDADE_DADOS.md",
+      "git_blob": "69897ec0c800ca5a7c9a3076fe4bb3e6a5bf8ad7",
+      "sha256": "bda19d506e0c47811b938b031cd941627fa89213121812cc7b02a119b271b607",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-021_POLITICA_GOVERNANCA_DADOS.md",
+      "git_blob": "9dd312c47011be12cf221937143030c55fc57c26",
+      "sha256": "77f038dc472b1905bb0e29293771a3d5b6b3a6642a3c1e54d8f07e7bee25cb95",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-017_MATRIZ_INCIDENCIA_POLITICAS_CAMPOS.csv",
+      "git_blob": "c398d0cc4cd81ae2824f45df99b5c5f3e17787ba",
+      "sha256": "084b3d098c3a46a61b92682ceb1da146697b27bc69b9a09d9c6c19f3eb78e541",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-013_MATRIZ_LINEAGE_PROVENIENCIA.json",
+      "git_blob": "22aad9f97428707728097d85f85f6ae9d3efb0f1",
+      "sha256": "61db2a9ca85aeb45267735e659268a175968fa0cd7ef18b055f7dce554030a7b",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-DAT-020_PARECER_HOMOLOGACAO.json",
+      "git_blob": "9ed1a3f9ad99c4b82f399541db0b2c7207d9f372",
+      "sha256": "74e358fe6d8dd17efec16a293fb9afdb71dd233c332f28cb89a0c824728ad0af",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
