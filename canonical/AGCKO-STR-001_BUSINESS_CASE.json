@@ -1,0 +1,655 @@
+{
+  "artifact_id": "AGCKO-STR-001",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Business case e decisão de investimento",
+  "document_profile": "PLN",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Product / Estratégia",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approver_role_candidate": "Patrocinador",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; fontes reportadas como referência temática; PROP/E5.",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-01",
+      "artifact": "Business case e decisão de iniciar",
+      "purpose_minimum_content": "problema, benefícios, alternativas não-IA, custos, riscos, métricas de valor",
+      "responsible_approver_proposed": "Product → sponsor",
+      "phase_review": "ideação; mudança de finalidade",
+      "expected_evidence": "decisão/ata",
+      "source_reference": "ISO 5338; COBIT; COSO ERM",
+      "source_class": "NORM/FRAME",
+      "applicability_dependencies": "Todo projeto",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.1.0",
+      "sha256": "a9b1020afa2b670994bb130be882e4e1209db4194defb6ed45e54055ebaf03b0"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-003",
+      "version": "0.3.0",
+      "sha256": "7dccb09d5b57c0867c512a614743e6472a1891122f94172561df4abcc9ed63aa"
+    },
+    {
+      "artifact_id": "AGCKO-RSK-002",
+      "version": "0.4.0",
+      "sha256": "1c4d2f4e11b4afa41c2adedbdfb2f463fc8ae37abca1870bf8bffc46dbb6deb5"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-GOV-003",
+    "AGCKO-RSK-002"
+  ],
+  "identity_rule": {
+    "grain": "Cada versão representa uma decisão proposta para um problema delimitado; não presume que IA seja a melhor alternativa.",
+    "candidate_unique_key": [
+      "case_id",
+      "case_version"
+    ],
+    "uniqueness_scope": "within authorized repository; database constraint not implemented"
+  },
+  "instructions": [
+    "Instanciar somente com contexto e titular designado; não reutilizar os valores sintéticos.",
+    "Referências devem resolver identidade e versão; aplicar classificação, retenção, direitos e escopo antes do uso.",
+    "Campos adicionais e alterações exigem revisão versionada; exceções justificadas e independentes.",
+    "Para cada requisito aplicável anexar evidência, teste e decisão; não inferir conformidade normativa ou autorização."
+  ],
+  "profile_content": {
+    "work_packages": [
+      {
+        "id": "BC-01",
+        "activity": "Alternativa não IA analisada",
+        "owner_role": "Product / Estratégia",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-003",
+          "AGCKO-RSK-002"
+        ],
+        "acceptance": "HOLD decisão"
+      },
+      {
+        "id": "BC-02",
+        "activity": "Benefício comparável ao baseline",
+        "owner_role": "Product / Estratégia",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-003",
+          "AGCKO-RSK-002"
+        ],
+        "acceptance": "HOLD valor"
+      },
+      {
+        "id": "BC-03",
+        "activity": "Custo e riscos identificados",
+        "owner_role": "Product / Estratégia",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-003",
+          "AGCKO-RSK-002"
+        ],
+        "acceptance": "HOLD investimento"
+      },
+      {
+        "id": "BC-04",
+        "activity": "Autoridade e evidência de decisão",
+        "owner_role": "Product / Estratégia",
+        "dependency_ids": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-GOV-003",
+          "AGCKO-RSK-002"
+        ],
+        "acceptance": "NOT_EFFECTIVE"
+      }
+    ],
+    "dependencies": [
+      "AGCKO-TPL-STD-001",
+      "AGCKO-TPL-CON-001",
+      "AGCKO-CMP-001",
+      "AGCKO-CMP-002",
+      "AGCKO-GOV-001",
+      "AGCKO-DAT-001",
+      "AGCKO-GOV-003",
+      "AGCKO-RSK-002"
+    ],
+    "milestones": [
+      "contexto definido",
+      "design revisado",
+      "validação independente",
+      "decisão humana"
+    ],
+    "resources": "PENDING_PROJECT_RESOURCES",
+    "acceptance": "todos critérios aplicáveis comprovados; HOLD até avaliação independente"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-STR-001.case_id",
+      "name": "case_id",
+      "definition": "Identidade da proposta",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.case_version",
+      "name": "case_version",
+      "definition": "Versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.problem",
+      "name": "problem",
+      "definition": "Problema e população afetada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.baseline",
+      "name": "baseline",
+      "definition": "Resultado atual mensurável",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.alternatives",
+      "name": "alternatives",
+      "definition": "Alternativas incluindo não IA e não executar",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.benefits",
+      "name": "benefits",
+      "definition": "Benefícios e métricas com fonte e denominador",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.cost_estimates",
+      "name": "cost_estimates",
+      "definition": "Custos de implantação, operação e retirada; moeda e período",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.risk_refs",
+      "name": "risk_refs",
+      "definition": "Riscos e restrições",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.dependencies",
+      "name": "dependencies",
+      "definition": "Dependências e premissas",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.milestones",
+      "name": "milestones",
+      "definition": "Marcos e critérios de saída",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.resources",
+      "name": "resources",
+      "definition": "Responsáveis e recursos",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.acceptance",
+      "name": "acceptance",
+      "definition": "Critério de decisão baseado em valor, risco e viabilidade",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-STR-001.decision_ref",
+      "name": "decision_ref",
+      "definition": "Ata ou decisão autorizada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-01"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Business case e decisão de investimento — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "description": "Identidade da proposta",
+        "minLength": 1
+      },
+      "case_version": {
+        "type": "string",
+        "description": "Versão",
+        "minLength": 1
+      },
+      "problem": {
+        "type": "string",
+        "description": "Problema e população afetada",
+        "minLength": 1
+      },
+      "baseline": {
+        "type": "string",
+        "description": "Resultado atual mensurável",
+        "minLength": 1
+      },
+      "alternatives": {
+        "type": "array",
+        "description": "Alternativas incluindo não IA e não executar",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "benefits": {
+        "type": "array",
+        "description": "Benefícios e métricas com fonte e denominador",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "cost_estimates": {
+        "type": "array",
+        "description": "Custos de implantação, operação e retirada; moeda e período",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "risk_refs": {
+        "type": "array",
+        "description": "Riscos e restrições",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "dependencies": {
+        "type": "array",
+        "description": "Dependências e premissas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "milestones": {
+        "type": "array",
+        "description": "Marcos e critérios de saída",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "resources": {
+        "type": "array",
+        "description": "Responsáveis e recursos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "acceptance": {
+        "type": "string",
+        "description": "Critério de decisão baseado em valor, risco e viabilidade",
+        "minLength": 1
+      },
+      "decision_ref": {
+        "type": "string",
+        "description": "Ata ou decisão autorizada",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "case_id",
+      "case_version",
+      "problem",
+      "baseline",
+      "alternatives",
+      "benefits",
+      "cost_estimates",
+      "risk_refs",
+      "dependencies",
+      "milestones",
+      "resources",
+      "acceptance",
+      "decision_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "case_id": "SYN-CASE_ID-01",
+      "case_version": "0.1.0",
+      "problem": "SYN-PROBLEM-01",
+      "baseline": "SYN-BASELINE-01",
+      "alternatives": [
+        "SYN-ALTERNATIVES-01"
+      ],
+      "benefits": [
+        "SYN-BENEFITS-01"
+      ],
+      "cost_estimates": [
+        "SYN-COST_ESTIMATES-01"
+      ],
+      "risk_refs": [
+        "SYN-RISK_REFS-01"
+      ],
+      "dependencies": [
+        "SYN-DEPENDENCIES-01"
+      ],
+      "milestones": [
+        "SYN-MILESTONES-01"
+      ],
+      "resources": [
+        "SYN-RESOURCES-01"
+      ],
+      "acceptance": "SYN-ACCEPTANCE-01",
+      "decision_ref": "SYN-DECISION_REF-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-BC-01",
+      "criterion": "Alternativa não IA analisada",
+      "negative_fixture": "Remover alternativas não IA",
+      "expected_negative": "HOLD decisão",
+      "positive_fixture": "Instância contextual que satisfaz: Alternativa não IA analisada",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-BC-02",
+      "criterion": "Benefício comparável ao baseline",
+      "negative_fixture": "Métrica sem unidade ou denominador",
+      "expected_negative": "HOLD valor",
+      "positive_fixture": "Instância contextual que satisfaz: Benefício comparável ao baseline",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-BC-03",
+      "criterion": "Custo e riscos identificados",
+      "negative_fixture": "Excluir custo operacional ou retirada",
+      "expected_negative": "HOLD investimento",
+      "positive_fixture": "Instância contextual que satisfaz: Custo e riscos identificados",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-BC-04",
+      "criterion": "Autoridade e evidência de decisão",
+      "negative_fixture": "Proposta sem ata de aceite",
+      "expected_negative": "NOT_EFFECTIVE",
+      "positive_fixture": "Instância contextual que satisfaz: Autoridade e evidência de decisão",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 28,
+    "schema_shape_total": 28,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema local: synthetic valid, missing/null each field, unexpected property. Not complete TPL-CON-001 instance validation."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; field-specific normative mapping HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; specific mapping HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; specialization HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; no permission",
+    "tests": "semantic_test_plan and shape tests",
+    "opinion": "DAT-020; specialized homologation HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "No formal normative claim, no decision of applicability, no real instance, no database/OPA implementation.",
+    "Template shape tests do not establish business correctness, rights or full profile conformance."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata em lote",
+      "approval": "PENDING"
+    }
+  ]
+}

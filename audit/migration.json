@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 45,
-  "pending": 74,
+  "migrated": 52,
+  "pending": 67,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -320,6 +320,55 @@
       "path": "canonical/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md",
       "git_blob": "51aa0c56fe03d75956baef094cb43f6778ff0ebe",
       "sha256": "1c4d2f4e11b4afa41c2adedbdfb2f463fc8ae37abca1870bf8bffc46dbb6deb5",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-AGT-001_ESPECIFICACAO_AGENTE.json",
+      "git_blob": "7cf34888fab1a7f431eaa9a113c626834c20df9e",
+      "sha256": "f136c1288af770232bef9538ef2c2daab7fab44b8e5bda8d4b0906506c96271a",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-ARC-001_ARQUITETURA.json",
+      "git_blob": "45fa3a051d55dfbff1da0c20ec6509db016e2524",
+      "sha256": "d3307c9d6fea39f8989e358755893bdec23b6e7ee05309c4e32d0b73616368a7",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-AUD-002_PROGRAMA_AUDITORIA_IA.json",
+      "git_blob": "6833a4ddd2c9d224dd6d02e89427c186b8ed2008",
+      "sha256": "48691b77430de06c9938f3a9270f1e6e48b16547f187c8853b4be1cb2f827e90",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-INC-001_POLITICA_INCIDENTES_CRISE.json",
+      "git_blob": "c2c988515e7b671a399c173459e1762074912794",
+      "sha256": "3f168415e0e211f7af0b49d90a4dfe924c3839eabcf3d54e96442b62da8558d0",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RSK-001_REGISTRO_RISCOS.json",
+      "git_blob": "acbd233b222179cc9a11590ce7cd88646e4404d6",
+      "sha256": "fa7790ac65db1207e935fe87271c8fdfb811684d7c63aa434b235eb90462acbe",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-STR-001_BUSINESS_CASE.json",
+      "git_blob": "ee74f1055ecd071b6b4d02ea29c14c57adbb64ad",
+      "sha256": "15138eaff1ef72f74d38c94abc7f7e5458611dba4c5ef45ebdb6de4384affef2",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
+      "git_blob": "524648eda32244da50c7b91728653b0438498fe6",
+      "sha256": "d8ad372076ed0a25355a77903c07833587bfbe893f2e7c10c0237252b4932972",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }

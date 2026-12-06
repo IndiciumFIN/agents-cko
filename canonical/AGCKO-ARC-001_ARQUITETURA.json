@@ -1,0 +1,638 @@
+{
+  "artifact_id": "AGCKO-ARC-001",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Arquitetura de sistema e fluxos de confiança",
+  "document_profile": "ARC",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Arquitetura",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approver_role_candidate": "Design authority",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; fontes reportadas como referência temática; PROP/E5.",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-08",
+      "artifact": "Arquitetura de sistema e fluxos de confiança",
+      "purpose_minimum_content": "componentes, trust boundaries, agentes, modelos, memória, ferramentas, redes, dados, fornecedores",
+      "responsible_approver_proposed": "Architect → design authority",
+      "phase_review": "design; cada alteração estrutural",
+      "expected_evidence": "diagramas C4/DFD, ADRs",
+      "source_reference": "ISO 15288/12207/5338; NIST MAP; ISO 27001",
+      "source_class": "NORM/FRAME",
+      "applicability_dependencies": "Todo projeto",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.1.0",
+      "sha256": "a9b1020afa2b670994bb130be882e4e1209db4194defb6ed45e54055ebaf03b0"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-003",
+      "version": "0.3.0",
+      "sha256": "7dccb09d5b57c0867c512a614743e6472a1891122f94172561df4abcc9ed63aa"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-003",
+      "version": "0.4.0",
+      "sha256": "aaa5425444faa0f3565860cd23d93e390cc287042233cf7be61e263c95b0ffa5"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-004",
+      "version": "0.3.0",
+      "sha256": "828f8cf476069b866c7672fabfc4f1340393b6eb2447a4e832be99e73193e0a7"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-012",
+      "version": "0.2.0",
+      "sha256": "cd7e7f5a9ea5fffbbfae6b99323190da397851adfceffe6122887207d4c0f80b"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-GOV-003",
+    "AGCKO-AGT-003",
+    "AGCKO-DAT-004",
+    "AGCKO-DAT-012"
+  ],
+  "identity_rule": {
+    "grain": "Uma descrição arquitetural versionada por sistema; vistas referenciam componentes e fronteiras, não equivalem à implantação.",
+    "candidate_unique_key": [
+      "architecture_id",
+      "architecture_version"
+    ],
+    "uniqueness_scope": "within authorized repository; database constraint not implemented"
+  },
+  "instructions": [
+    "Instanciar somente com contexto e titular designado; não reutilizar os valores sintéticos.",
+    "Referências devem resolver identidade e versão; aplicar classificação, retenção, direitos e escopo antes do uso.",
+    "Campos adicionais e alterações exigem revisão versionada; exceções justificadas e independentes.",
+    "Para cada requisito aplicável anexar evidência, teste e decisão; não inferir conformidade normativa ou autorização."
+  ],
+  "profile_content": {
+    "stakeholders": "papéis candidatos; instâncias nominais pendentes",
+    "concerns": "riscos e necessidades contextuais a registrar",
+    "viewpoints": "contexto, componentes, dados e execução quando aplicável",
+    "views": "a instanciar por sistema",
+    "interfaces": "referências versionadas; interfaces concretas por instância",
+    "decisions": "ADRs por alteração; sem decisão real"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-ARC-001.architecture_id",
+      "name": "architecture_id",
+      "definition": "Identidade da arquitetura",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.architecture_version",
+      "name": "architecture_version",
+      "definition": "Versão da descrição",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.system_ref",
+      "name": "system_ref",
+      "definition": "Sistema e versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.stakeholders",
+      "name": "stakeholders",
+      "definition": "Stakeholders e papéis",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.concerns",
+      "name": "concerns",
+      "definition": "Preocupações rastreáveis aos stakeholders",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.viewpoints",
+      "name": "viewpoints",
+      "definition": "Convenções, perguntas e critérios das vistas",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.views",
+      "name": "views",
+      "definition": "Vistas de contexto, componentes, dados e execução",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.components",
+      "name": "components",
+      "definition": "Agentes, modelos, memória, ferramentas, redes, dados e fornecedores",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.trust_boundaries",
+      "name": "trust_boundaries",
+      "definition": "Fronteiras com identidade, confiança e controles",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.interfaces",
+      "name": "interfaces",
+      "definition": "Origem/destino, protocolo, contrato e autenticação",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.data_flows",
+      "name": "data_flows",
+      "definition": "Fluxos com classificação, finalidade, armazenamento e direitos",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.decisions",
+      "name": "decisions",
+      "definition": "ADRs com contexto, opções, decisão e consequência",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.risk_refs",
+      "name": "risk_refs",
+      "definition": "Riscos e ameaças",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    },
+    {
+      "field_id": "AGCKO-ARC-001.verification_refs",
+      "name": "verification_refs",
+      "definition": "Testes de fronteiras, fluxos e interfaces",
+      "type": "array",
+      "cardinality": "0..n elements; list required",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-08"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": "JSON type/nonempty string; semantics and references HOLD"
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Arquitetura de sistema e fluxos de confiança — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "architecture_id": {
+        "type": "string",
+        "description": "Identidade da arquitetura",
+        "minLength": 1
+      },
+      "architecture_version": {
+        "type": "string",
+        "description": "Versão da descrição",
+        "minLength": 1
+      },
+      "system_ref": {
+        "type": "string",
+        "description": "Sistema e versão",
+        "minLength": 1
+      },
+      "stakeholders": {
+        "type": "array",
+        "description": "Stakeholders e papéis",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "concerns": {
+        "type": "array",
+        "description": "Preocupações rastreáveis aos stakeholders",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "viewpoints": {
+        "type": "array",
+        "description": "Convenções, perguntas e critérios das vistas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "views": {
+        "type": "array",
+        "description": "Vistas de contexto, componentes, dados e execução",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "components": {
+        "type": "array",
+        "description": "Agentes, modelos, memória, ferramentas, redes, dados e fornecedores",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "trust_boundaries": {
+        "type": "array",
+        "description": "Fronteiras com identidade, confiança e controles",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "interfaces": {
+        "type": "array",
+        "description": "Origem/destino, protocolo, contrato e autenticação",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "data_flows": {
+        "type": "array",
+        "description": "Fluxos com classificação, finalidade, armazenamento e direitos",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "decisions": {
+        "type": "array",
+        "description": "ADRs com contexto, opções, decisão e consequência",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "risk_refs": {
+        "type": "array",
+        "description": "Riscos e ameaças",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "verification_refs": {
+        "type": "array",
+        "description": "Testes de fronteiras, fluxos e interfaces",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "architecture_id",
+      "architecture_version",
+      "system_ref",
+      "stakeholders",
+      "concerns",
+      "viewpoints",
+      "views",
+      "components",
+      "trust_boundaries",
+      "interfaces",
+      "data_flows",
+      "decisions",
+      "risk_refs",
+      "verification_refs"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "architecture_id": "SYN-ARCHITECTURE_ID-01",
+      "architecture_version": "0.1.0",
+      "system_ref": "SYN-SYSTEM_REF-01",
+      "stakeholders": [
+        "SYN-STAKEHOLDERS-01"
+      ],
+      "concerns": [
+        "SYN-CONCERNS-01"
+      ],
+      "viewpoints": [
+        "SYN-VIEWPOINTS-01"
+      ],
+      "views": [
+        "SYN-VIEWS-01"
+      ],
+      "components": [
+        "SYN-COMPONENTS-01"
+      ],
+      "trust_boundaries": [
+        "SYN-TRUST_BOUNDARIES-01"
+      ],
+      "interfaces": [
+        "SYN-INTERFACES-01"
+      ],
+      "data_flows": [
+        "SYN-DATA_FLOWS-01"
+      ],
+      "decisions": [
+        "SYN-DECISIONS-01"
+      ],
+      "risk_refs": [
+        "SYN-RISK_REFS-01"
+      ],
+      "verification_refs": [
+        "SYN-VERIFICATION_REFS-01"
+      ]
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-AR-01",
+      "criterion": "Componentes e interfaces resolvem identidades",
+      "negative_fixture": "Interface com destino inexistente",
+      "expected_negative": "Rejeitar vista",
+      "positive_fixture": "Instância contextual que satisfaz: Componentes e interfaces resolvem identidades",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-AR-02",
+      "criterion": "Cruzamento de fronteira requer identidade e controle",
+      "negative_fixture": "Fluxo externo sem autenticação",
+      "expected_negative": "HOLD arquitetura",
+      "positive_fixture": "Instância contextual que satisfaz: Cruzamento de fronteira requer identidade e controle",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-AR-03",
+      "criterion": "Dados e memória com escopo e finalidade",
+      "negative_fixture": "Fluxo de tenant sem isolamento",
+      "expected_negative": "HOLD release",
+      "positive_fixture": "Instância contextual que satisfaz: Dados e memória com escopo e finalidade",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-AR-04",
+      "criterion": "Mudança estrutural vinculada a ADR e teste",
+      "negative_fixture": "Alteração sem ADR",
+      "expected_negative": "HOLD mudança",
+      "positive_fixture": "Instância contextual que satisfaz: Mudança estrutural vinculada a ADR e teste",
+      "expected_positive": "Critério específico satisfeito; não implica autorização ou homologação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 30,
+    "schema_shape_total": 30,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema local: synthetic valid, missing/null each field, unexpected property. Not complete TPL-CON-001 instance validation."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; field-specific normative mapping HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; specific mapping HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; specialization HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; no permission",
+    "tests": "semantic_test_plan and shape tests",
+    "opinion": "DAT-020; specialized homologation HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "No formal normative claim, no decision of applicability, no real instance, no database/OPA implementation.",
+    "Template shape tests do not establish business correctness, rights or full profile conformance."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata em lote",
+      "approval": "PENDING"
+    }
+  ]
+}
