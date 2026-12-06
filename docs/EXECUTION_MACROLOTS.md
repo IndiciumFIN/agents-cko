@@ -34,3 +34,15 @@ Decisão de 2026-12-06: GitHub e engenharia são P0 transversal. Oito frentes de
 ## Baseline conhecida
 
 Migração física 325/897 (36,23%); legados 206/778; auxiliares 42/610; 568 auxiliares pendentes, quatro fontes externas HOLD. Revisões históricas 8/252, indicadores de banco, políticas e homologação exigem revalidação integral. Nenhuma exclusão no Drive antes da reconciliação e aprovação de cutover.
+
+## Executor unificado — v1.1.0
+
+Com Python 3.12, Git, dependências Python (`python -m pip install jsonschema==4.23.0`) e Docker disponíveis, execute uma vez a partir do checkout:
+
+```sh
+python scripts/run_macrolots.py --all --report macrolot-report.json
+```
+
+Seleção: `--lots L01 L04 L05` (L07 é incluído automaticamente). Use um nome de relatório novo a cada execução. `--static-only` destina-se ao CI, que executa PostgreSQL e OPA nos jobs nativos separados; o relatório registra DELEGATED nesses casos, não PASS nativo.
+
+O executor roda os controles candidatos disponíveis das oito frentes, coleta resultados mesmo após falhas de uma frente, bloqueia as demais quando L07 falha e não altera a baseline. O runtime local usa containers descartáveis, sem portas publicadas e sem credenciais de produção; Docker pode precisar baixar as imagens. Sem Docker, a execução completa retorna HOLD. Exit codes: 0 checks PASS; 1 FAIL; 2 HOLD. Todos os lotes permanecem HOLD quanto à conclusão até evidência e homologação. Nenhuma migração de novos bytes, obtenção de direitos, implementação de agentes ou deploy é realizada pelo executor. Não confundir o comando com fechamento do backlog.

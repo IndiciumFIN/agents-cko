@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.13 — 2026-12-06 (candidate)
+
+- rc.12 CI 47613080909 passed. Added single-command executor for eight macrolots with engineering first, selected-lot mode, fail-closed reporting, disposable local runtime checks, source/rights and agent contract baseline checks, and eight synthetic executor tests.
+- CI integrity job now invokes the unified static executor, retaining per-lot report; existing separate PostgreSQL and OPA jobs remain required. Full execution and artifact generation pending CI. No migration, formal approval or production deployment.
+
 ## v0.38.0-rc.12 — 2026-12-06 (candidate)
 
 - rc.11 CI 47612750935: four jobs PASS, first evidence artifact confirmed with provider digest and expiry; sanitized metadata preserved in Git.

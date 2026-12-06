@@ -1,0 +1,191 @@
+"""One-command execution of available Agents-CKO macrolot checks.
+
+Read-only against tracked sources. Runtime checks use disposable containers.
+PASS is a test result, never a claim of full completion or homologation.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+PY = sys.executable
+C = "canonical/"
+STD = C + "AGCKO-TST-STD-001_VALIDAR_CONTRATO_DOCUMENTAL.py"
+
+# GitHub engineering is a transversal prerequisite, irrespective of selection.
+ORDER = ("L07", "L01", "L02", "L03", "L04", "L05", "L06", "L08")
+CHECKS = {
+    "L07": [
+        ("action_pins", [PY, "scripts/verify_action_pins.py"]),
+        ("action_pin_tests", [PY, "scripts/test_action_pins.py"]),
+        ("macrolot_runner_tests", [PY, "scripts/test_macrolots.py"]),
+    ],
+    "L01": [
+        ("migration", [PY, "scripts/verify_migration.py"]),
+        ("legacy_bytes", [PY, "scripts/verify_legacy.py"]),
+        ("census", [PY, "scripts/verify_legacy_census.py"]),
+        ("preflight_tests", [PY, "scripts/test_preflight_legacy.py"]),
+    ],
+    "L02": [("source_rights_register", [PY, "scripts/verify_macro_baseline.py", "sources"])],
+    "L03": [
+        ("document_contract", [PY, STD, C + "AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json"]),
+    ],
+    "L04": [
+        ("column_contract", [PY, C + "AGCKO-TST-DAT-001_VALIDAR_CONTRATO_COLUNA.py", C + "AGCKO-DAT-002_CONTRATO_COLUNA.json"]),
+        ("database_reference_cases", [PY, C + "AGCKO-DAT-016_PLANO_TESTES_BANCO.py", C + "AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
+        ("data_quality", [PY, C + "AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "canonical"]),
+    ],
+    "L05": [("authorization_input", [PY, C + "AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py"])],
+    "L06": [("agent_contracts", [PY, "scripts/verify_macro_baseline.py", "agents"])],
+    "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"])],
+}
+PENDING = {
+    "L01": ["remaining auxiliary files, external rights and historical revisions"],
+    "L02": ["primary source, edition, rights and requirement verification"],
+    "L03": ["semantic review and independent document approval"],
+    "L04": ["full physical model, business data and RLS validation"],
+    "L05": ["remaining policies, operational CAAT/IPE evidence"],
+    "L06": ["real agent execution, orchestration and integration"],
+    "L07": ["administrative branch protection, supply-chain completion"],
+    "L08": ["independent acceptance, E2E and authorized release"],
+}
+
+def select(all_lots, lots):
+    chosen = set(ORDER if all_lots else lots)
+    if not chosen or not chosen.issubset(ORDER):
+        raise ValueError("select --all or valid --lots")
+    chosen.add("L07")
+    return [lot for lot in ORDER if lot in chosen]
+
+def execute(name, argv, **kwargs):
+    print(f"\n=== {name} ===", flush=True)
+    start = time.monotonic()
+    env = os.environ.copy()
+    env.pop("PYTHONOPTIMIZE", None)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        proc = subprocess.run(argv, cwd=ROOT, env=env, timeout=300, **kwargs)
+        return {"check": name, "status": "PASS" if proc.returncode == 0 else "FAIL",
+                "returncode": proc.returncode, "seconds": round(time.monotonic()-start, 3)}
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"check": name, "status": "FAIL", "error_type": type(exc).__name__}
+
+def docker_ready():
+    if not shutil.which("docker"):
+        return False
+    try:
+        return subprocess.run(["docker", "info"], stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL, timeout=20).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+def runtime(lot):
+    if not docker_ready():
+        return [{"check": "container_runtime", "status": "HOLD", "reason": "Docker unavailable"}]
+    if lot == "L05":
+        return [execute("opa_native", ["docker", "run", "--rm", "--network", "none",
+                "-v", str(ROOT/"canonical")+":/work:ro", "openpolicyagent/opa:1.0.0",
+                "test", "-v", "/work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+                "/work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego"])]
+    # No exposed ports, no production credentials, unique container and guaranteed cleanup attempt.
+    name = "agcko-macrolot-" + uuid.uuid4().hex
+    results = []
+    try:
+        started = execute("postgres_start", ["docker", "run", "-d", "--name", name,
+                          "--network", "none", "-e", "POSTGRES_PASSWORD=synthetic-ci-only",
+                          "-e", "POSTGRES_DB=agcko_test", "postgres:17"])
+        results.append(started)
+        if started["status"] != "PASS":
+            return results
+        ready = False
+        for _ in range(30):
+            probe = subprocess.run(["docker", "exec", name, "pg_isready", "-U", "postgres",
+                                    "-d", "agcko_test"], stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL, timeout=10)
+            if probe.returncode == 0:
+                ready = True
+                break
+            time.sleep(1)
+        if not ready:
+            results.append({"check": "postgres_ready", "status": "FAIL"})
+            return results
+        with (ROOT/C/"AGCKO-DAT-005_DDL_INICIAL.sql").open("rb") as ddl:
+            results.append(execute("postgres_ddl", ["docker", "exec", "-i", name, "psql",
+                           "-U", "postgres", "-d", "agcko_test", "-v", "ON_ERROR_STOP=1"], stdin=ddl))
+        if results[-1]["status"] == "PASS":
+            sql = ("SELECT count(*) FROM information_schema.tables WHERE table_schema IN "
+                   "('metadata','documents','policy','requirements','testing') AND table_type='BASE TABLE'")
+            p = subprocess.run(["docker", "exec", name, "psql", "-U", "postgres",
+                               "-d", "agcko_test", "-Atc", sql], capture_output=True,
+                               text=True, timeout=30)
+            results.append({"check": "postgres_table_count",
+                            "status": "PASS" if p.returncode == 0 and p.stdout.strip() == "19" else "FAIL"})
+        return results
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        results.append({"check": "postgres_runtime", "status": "FAIL", "error_type": type(exc).__name__})
+        return results
+    finally:
+        try:
+            cleanup = subprocess.run(["docker", "rm", "-f", "-v", name],
+                                     capture_output=True, timeout=30)
+            if cleanup.returncode and results and results[0]["status"] == "PASS":
+                results.append({"check": "postgres_cleanup", "status": "FAIL"})
+        except (OSError, subprocess.TimeoutExpired):
+            results.append({"check": "postgres_cleanup", "status": "FAIL"})
+
+def summarize(rows):
+    statuses = {x["status"] for x in rows}
+    if "FAIL" in statuses:
+        return "FAIL"
+    if "HOLD" in statuses:
+        return "HOLD"
+    return "PASS" if rows else "HOLD"
+
+def run(lots, static_only=False):
+    results = []
+    for lot in lots:
+        if lot != "L07" and results[0]["check_status"] != "PASS":
+            checks = [{"check": "engineering_prerequisite", "status": "HOLD"}]
+        else:
+            checks = [execute(name, cmd) for name, cmd in CHECKS[lot]]
+            if lot in {"L04", "L05"}:
+                if static_only:
+                    checks.append({"check": "native_runtime", "status": "DELEGATED",
+                                   "reason": "Separate native CI job; not executed by static runner"})
+                elif summarize(checks) == "PASS":
+                    checks.extend(runtime(lot))
+        results.append({"lot": lot, "check_status": summarize(checks),
+                        "completion_status": "HOLD", "pending": PENDING[lot], "checks": checks})
+    status = summarize([{"status": row["check_status"]} for row in results])
+    return {"schema_version": 1, "scope": "AVAILABLE_CHECKS_NOT_FORMAL_HOMOLOGATION",
+            "mode": "STATIC_ONLY" if static_only else "LOCAL_WITH_DISPOSABLE_RUNTIME",
+            "check_status": status, "completion_status": "HOLD", "lots": results}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--all", action="store_true")
+    mode.add_argument("--lots", nargs="+", choices=ORDER)
+    parser.add_argument("--static-only", action="store_true")
+    parser.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args()
+    target = args.report.resolve()
+    if target.exists() or target.is_relative_to(ROOT/"canonical") or target.is_relative_to(ROOT/"legacy"):
+        parser.error("report must be a new file outside frozen source trees")
+    report = run(select(args.all, args.lots or []), args.static_only)
+    with target.open("x", encoding="utf-8") as out:
+        json.dump(report, out, ensure_ascii=False, indent=2)
+        out.write("\n")
+    for row in report["lots"]:
+        print(f"{row['lot']}: {row['check_status']} | completion {row['completion_status']}")
+    print(f"Report: {target}")
+    return {"PASS": 0, "FAIL": 1, "HOLD": 2}[report["check_status"]]
+
+if __name__ == "__main__":
+    raise SystemExit(main())
