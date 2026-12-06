@@ -1,0 +1,764 @@
+{
+  "artifact_id": "AGCKO-MDL-001",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Registro de modelos e evidências do fornecedor",
+  "document_profile": "CAT",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "ML / Compras / Risco",
+  "approver_role_candidate": "Autoridade de risco",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-17",
+      "artifact": "Registro de modelos e evidência de fornecedor",
+      "purpose_minimum_content": "modelo/versão, origem, licença, região, endpoint, capacidades, limitações, avaliação, mudanças",
+      "responsible_approver_proposed": "MLOps → AI owner",
+      "phase_review": "onboarding/upgrade",
+      "expected_evidence": "registry/model docs",
+      "source_reference": "NIST AI RMF/600-1; SSDF 218A; EU GPAI quando pertinente",
+      "source_class": "FRAME/LEGAL/PROP",
+      "applicability_dependencies": "Modelo próprio ou terceiro",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.3.0",
+      "sha256": "90600d2de3d0af23b4dc81d5a2be65b0ae0b1e5965996ec160bda1f4a08a3ef7"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-SUP-001",
+      "version": "0.1.0",
+      "sha256": "d8ad372076ed0a25355a77903c07833587bfbe893f2e7c10c0237252b4932972"
+    },
+    {
+      "artifact_id": "AGCKO-RSK-001",
+      "version": "0.1.0",
+      "sha256": "fa7790ac65db1207e935fe87271c8fdfb811684d7c63aa434b235eb90462acbe"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-004",
+      "version": "0.1.0",
+      "sha256": "5c6fff9cd8b84de01e8abfd923057c6350df96a934842ffeee6f9dde37add8e9"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-SUP-001",
+    "AGCKO-RSK-001",
+    "AGCKO-GOV-004"
+  ],
+  "identity_rule": {
+    "grain": "Um registro por modelo, versão, fornecedor e configuração adotada.",
+    "candidate_unique_key": [
+      "model_id",
+      "model_version",
+      "deployment_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "entry_type": "Registro de modelos e evidências do fornecedor",
+    "identity_rule": [
+      "model_id",
+      "model_version",
+      "deployment_ref"
+    ],
+    "entries": [],
+    "uniqueness_rule": "Chave candidata; validação física HOLD",
+    "steward": "ML / Compras / Risco"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-MDL-001.model_id",
+      "name": "model_id",
+      "definition": "Identidade canônica do modelo",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade canônica do modelo",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.model_version",
+      "name": "model_version",
+      "definition": "Versão ou release fixado",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão ou release fixado",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.deployment_ref",
+      "name": "deployment_ref",
+      "definition": "Configuração, região e ambiente do uso",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Configuração, região e ambiente do uso",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.supplier_ref",
+      "name": "supplier_ref",
+      "definition": "Fornecedor e avaliação vinculada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Fornecedor e avaliação vinculada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.origin_ref",
+      "name": "origin_ref",
+      "definition": "Origem e documentação verificável",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Origem e documentação verificável",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.license_ref",
+      "name": "license_ref",
+      "definition": "Licença e decisão por finalidade",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Licença e decisão por finalidade",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.endpoint_ref",
+      "name": "endpoint_ref",
+      "definition": "Endpoint autorizado sem credenciais",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Endpoint autorizado sem credenciais",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.region_ref",
+      "name": "region_ref",
+      "definition": "Região de processamento e restrições",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Região de processamento e restrições",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.capabilities",
+      "name": "capabilities",
+      "definition": "Capacidades declaradas e testadas",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Capacidades declaradas e testadas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.limitations",
+      "name": "limitations",
+      "definition": "Limitações e condições de uso",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Limitações e condições de uso",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.model_card_ref",
+      "name": "model_card_ref",
+      "definition": "Ficha do modelo e versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Ficha do modelo e versão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.training_data_disclosure_ref",
+      "name": "training_data_disclosure_ref",
+      "definition": "Informação disponível sobre dados de treinamento e lacunas",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Informação disponível sobre dados de treinamento e lacunas",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.evaluation_refs",
+      "name": "evaluation_refs",
+      "definition": "Avaliações com conjunto, versão, métricas e limites",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Avaliações com conjunto, versão, métricas e limites",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.change_notice_ref",
+      "name": "change_notice_ref",
+      "definition": "Notificação de mudança do fornecedor",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Notificação de mudança do fornecedor",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.monitoring_ref",
+      "name": "monitoring_ref",
+      "definition": "Monitoramento de desempenho e drift",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Monitoramento de desempenho e drift",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.fallback_ref",
+      "name": "fallback_ref",
+      "definition": "Modelo alternativo e critérios de troca",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Modelo alternativo e critérios de troca",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-001.approval_ref",
+      "name": "approval_ref",
+      "definition": "Decisão de adoção independente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-17"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Decisão de adoção independente",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Registro de modelos e evidências do fornecedor — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "model_id": {
+        "type": "string",
+        "description": "Identidade canônica do modelo",
+        "minLength": 1
+      },
+      "model_version": {
+        "type": "string",
+        "description": "Versão ou release fixado",
+        "minLength": 1
+      },
+      "deployment_ref": {
+        "type": "string",
+        "description": "Configuração, região e ambiente do uso",
+        "minLength": 1
+      },
+      "supplier_ref": {
+        "type": "string",
+        "description": "Fornecedor e avaliação vinculada",
+        "minLength": 1
+      },
+      "origin_ref": {
+        "type": "string",
+        "description": "Origem e documentação verificável",
+        "minLength": 1
+      },
+      "license_ref": {
+        "type": "string",
+        "description": "Licença e decisão por finalidade",
+        "minLength": 1
+      },
+      "endpoint_ref": {
+        "type": "string",
+        "description": "Endpoint autorizado sem credenciais",
+        "minLength": 1
+      },
+      "region_ref": {
+        "type": "string",
+        "description": "Região de processamento e restrições",
+        "minLength": 1
+      },
+      "capabilities": {
+        "type": "array",
+        "description": "Capacidades declaradas e testadas",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "limitations": {
+        "type": "array",
+        "description": "Limitações e condições de uso",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "model_card_ref": {
+        "type": "string",
+        "description": "Ficha do modelo e versão",
+        "minLength": 1
+      },
+      "training_data_disclosure_ref": {
+        "type": "string",
+        "description": "Informação disponível sobre dados de treinamento e lacunas",
+        "minLength": 1
+      },
+      "evaluation_refs": {
+        "type": "array",
+        "description": "Avaliações com conjunto, versão, métricas e limites",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "change_notice_ref": {
+        "type": "string",
+        "description": "Notificação de mudança do fornecedor",
+        "minLength": 1
+      },
+      "monitoring_ref": {
+        "type": "string",
+        "description": "Monitoramento de desempenho e drift",
+        "minLength": 1
+      },
+      "fallback_ref": {
+        "type": "string",
+        "description": "Modelo alternativo e critérios de troca",
+        "minLength": 1
+      },
+      "approval_ref": {
+        "type": "string",
+        "description": "Decisão de adoção independente",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "model_id",
+      "model_version",
+      "deployment_ref",
+      "supplier_ref",
+      "origin_ref",
+      "license_ref",
+      "endpoint_ref",
+      "region_ref",
+      "capabilities",
+      "limitations",
+      "model_card_ref",
+      "training_data_disclosure_ref",
+      "evaluation_refs",
+      "change_notice_ref",
+      "monitoring_ref",
+      "fallback_ref",
+      "approval_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "model_id": "SYN-MODEL_ID-01",
+      "model_version": "0.1.0",
+      "deployment_ref": "SYN-DEPLOYMENT_REF-01",
+      "supplier_ref": "SYN-SUPPLIER_REF-01",
+      "origin_ref": "SYN-ORIGIN_REF-01",
+      "license_ref": "SYN-LICENSE_REF-01",
+      "endpoint_ref": "SYN-ENDPOINT_REF-01",
+      "region_ref": "SYN-REGION_REF-01",
+      "capabilities": [
+        "SYN-CAPABILITIES-01"
+      ],
+      "limitations": [
+        "SYN-LIMITATIONS-01"
+      ],
+      "model_card_ref": "SYN-MODEL_CARD_REF-01",
+      "training_data_disclosure_ref": "SYN-TRAINING_DATA_DISCLOSURE_REF-01",
+      "evaluation_refs": [
+        "SYN-EVALUATION_REFS-01"
+      ],
+      "change_notice_ref": "SYN-CHANGE_NOTICE_REF-01",
+      "monitoring_ref": "SYN-MONITORING_REF-01",
+      "fallback_ref": "SYN-FALLBACK_REF-01",
+      "approval_ref": "SYN-APPROVAL_REF-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-MDL-01",
+      "criterion": "Origem, licença e versão identificadas e avaliadas",
+      "field_refs": [
+        "AGCKO-MDL-001.supplier_ref",
+        "AGCKO-MDL-001.origin_ref",
+        "AGCKO-MDL-001.license_ref",
+        "AGCKO-MDL-001.model_version"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Origem, licença e versão identificadas e avaliadas",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Versão desconhecida ou direitos pendentes",
+      "expected_negative": "HOLD adoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MDL-02",
+      "criterion": "Processamento apenas no endpoint e região autorizados",
+      "field_refs": [
+        "AGCKO-MDL-001.deployment_ref",
+        "AGCKO-MDL-001.region_ref",
+        "AGCKO-MDL-001.endpoint_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Processamento apenas no endpoint e região autorizados",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Endpoint substituído sem avaliação",
+      "expected_negative": "DENY uso",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MDL-03",
+      "criterion": "Capacidade declarada sustentada por avaliação e limites",
+      "field_refs": [
+        "AGCKO-MDL-001.capabilities",
+        "AGCKO-MDL-001.limitations",
+        "AGCKO-MDL-001.evaluation_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Capacidade declarada sustentada por avaliação e limites",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Capacidade crítica não avaliada",
+      "expected_negative": "HOLD uso",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MDL-04",
+      "criterion": "Mudança e drift exigem avaliação e alternativa controlada",
+      "field_refs": [
+        "AGCKO-MDL-001.change_notice_ref",
+        "AGCKO-MDL-001.monitoring_ref",
+        "AGCKO-MDL-001.fallback_ref",
+        "AGCKO-MDL-001.approval_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Mudança e drift exigem avaliação e alternativa controlada",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Atualização silenciosa do modelo",
+      "expected_negative": "HOLD release",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 53,
+    "schema_shape_total": 53,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

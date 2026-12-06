@@ -1,0 +1,872 @@
+{
+  "artifact_id": "AGCKO-MEM-001",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Política de retenção, expiração e deleção de memória",
+  "document_profile": "POL",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Privacidade / Dados",
+  "approver_role_candidate": "Data owner",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-19",
+      "artifact": "Política de retenção, expiração e deleção de memória",
+      "purpose_minimum_content": "TTL, finalidade, legal hold, exclusão, vector stores, caches, backups, revogação",
+      "responsible_approver_proposed": "Privacy/Data → DPO/data owner",
+      "phase_review": "design; anual",
+      "expected_evidence": "jobs/logs de deleção",
+      "source_reference": "LGPD; ISO 27701:2025; ISO 27001",
+      "source_class": "LEGAL/NORM",
+      "applicability_dependencies": "Dados pessoais/confidenciais",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.3.0",
+      "sha256": "90600d2de3d0af23b4dc81d5a2be65b0ae0b1e5965996ec160bda1f4a08a3ef7"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-015",
+      "version": "0.4.0",
+      "sha256": "bd2805924adf390cb86da7d079b884ecd9f5198fc1424fac37e5708040884e0d"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-013",
+      "version": "0.4.0",
+      "sha256": "f905ec6da1bfdfbe9bc4a666db7f9e0a8b74a3f94951a534d584700b72d73dc8"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-021",
+      "version": "0.4.0",
+      "sha256": "77f038dc472b1905bb0e29293771a3d5b6b3a6642a3c1e54d8f07e7bee25cb95"
+    },
+    {
+      "artifact_id": "AGCKO-LIC-001",
+      "version": "0.6.0",
+      "sha256": "eafae2379cc09351bc721059efe3186fb626a527619417cce7604cec69741224"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-DAT-015",
+    "AGCKO-DAT-013",
+    "AGCKO-DAT-021",
+    "AGCKO-LIC-001"
+  ],
+  "identity_rule": {
+    "grain": "Uma política por finalidade, classe, tenant e versão; legal hold prevalece sobre descarte.",
+    "candidate_unique_key": [
+      "memory_policy_id",
+      "policy_version",
+      "scope_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "authority_ref": null,
+    "rules": [
+      {
+        "rule_id": "MEM-01",
+        "modality": "MUST",
+        "statement": "Registrar memória somente com finalidade e direitos validados",
+        "operation": "CREATE",
+        "target_fields": [
+          "purpose_ref",
+          "classification_ref",
+          "lawful_basis_ref",
+          "source_rights_refs"
+        ],
+        "target_ref": "AGCKO-MEM-001.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MEM-01",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "MEM-02",
+        "modality": "MUST",
+        "statement": "Isolar memória e contexto por escopo autorizado",
+        "operation": "READ",
+        "target_fields": [
+          "scope_ref",
+          "access_rule_ref",
+          "storage_layer_refs"
+        ],
+        "target_ref": "AGCKO-MEM-001.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MEM-02",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "MEM-03",
+        "modality": "MUST",
+        "statement": "Expirar segundo regra aprovada sem apagar itens sob legal hold",
+        "operation": "DELETE",
+        "target_fields": [
+          "retention_rule_ref",
+          "ttl_seconds",
+          "legal_hold_rule_ref"
+        ],
+        "target_ref": "AGCKO-MEM-001.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MEM-03",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "MEM-04",
+        "modality": "MUST",
+        "statement": "Propagar revogação e descarte às camadas e registrar evidência",
+        "operation": "DELETE",
+        "target_fields": [
+          "deletion_plan_ref",
+          "backup_disposition_ref",
+          "revocation_ref",
+          "lineage_ref",
+          "deletion_evidence_refs"
+        ],
+        "target_ref": "AGCKO-MEM-001.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MEM-04",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      }
+    ],
+    "scope_targets": [
+      "AGCKO-MEM-001.candidate_instance"
+    ],
+    "exception_process": "Escopo específico, prazo, justificativa, risco e autoridade independente; não afastar vedação legal ou de segurança",
+    "enforcement_plan": "Controles candidatos; integração DAT-017, REQ-001 e OPA em HOLD",
+    "communication_plan": "Comunicação, treinamento e ciência antes da vigência; responsáveis a designar",
+    "monitoring_plan": "Revisão por mudança material, incidente e cadência aprovada; violações registradas; sem vigência"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-MEM-001.memory_policy_id",
+      "name": "memory_policy_id",
+      "definition": "Identidade da política de memória",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade da política de memória",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.policy_version",
+      "name": "policy_version",
+      "definition": "Versão da política",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão da política",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.scope_ref",
+      "name": "scope_ref",
+      "definition": "Tenant, agente, sistema e ambiente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Tenant, agente, sistema e ambiente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.purpose_ref",
+      "name": "purpose_ref",
+      "definition": "Finalidade autorizada da memória",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Finalidade autorizada da memória",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.classification_ref",
+      "name": "classification_ref",
+      "definition": "Classificação de informação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Classificação de informação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.lawful_basis_ref",
+      "name": "lawful_basis_ref",
+      "definition": "Decisão de aplicabilidade e fundamento quando pertinente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Decisão de aplicabilidade e fundamento quando pertinente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.source_rights_refs",
+      "name": "source_rights_refs",
+      "definition": "Direitos de ingestão e derivação",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Direitos de ingestão e derivação",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.storage_layer_refs",
+      "name": "storage_layer_refs",
+      "definition": "Memória curta, longa, vector stores, caches e backups",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Memória curta, longa, vector stores, caches e backups",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.access_rule_ref",
+      "name": "access_rule_ref",
+      "definition": "Controle de acesso e isolamento",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Controle de acesso e isolamento",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.retention_rule_ref",
+      "name": "retention_rule_ref",
+      "definition": "Regra aprovada de retenção",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Regra aprovada de retenção",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.ttl_seconds",
+      "name": "ttl_seconds",
+      "definition": "TTL candidato em segundos, sujeito a aprovação",
+      "type": "integer",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "integer",
+        "description": "TTL candidato em segundos, sujeito a aprovação",
+        "minimum": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.legal_hold_rule_ref",
+      "name": "legal_hold_rule_ref",
+      "definition": "Suspensão de descarte por obrigação aplicável",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Suspensão de descarte por obrigação aplicável",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.deletion_plan_ref",
+      "name": "deletion_plan_ref",
+      "definition": "Propagação de deleção e verificação por camada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Propagação de deleção e verificação por camada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.backup_disposition_ref",
+      "name": "backup_disposition_ref",
+      "definition": "Tratamento de backups e restauração sem reintrodução indevida",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Tratamento de backups e restauração sem reintrodução indevida",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.revocation_ref",
+      "name": "revocation_ref",
+      "definition": "Revogação de acesso e direitos",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Revogação de acesso e direitos",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.lineage_ref",
+      "name": "lineage_ref",
+      "definition": "Rastreio da origem, versões e derivados",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Rastreio da origem, versões e derivados",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.deletion_evidence_refs",
+      "name": "deletion_evidence_refs",
+      "definition": "Logs minimizados e evidência de descarte",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Logs minimizados e evidência de descarte",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-MEM-001.approval_ref",
+      "name": "approval_ref",
+      "definition": "Autoridade de vigência da regra",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-19"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Autoridade de vigência da regra",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Política de retenção, expiração e deleção de memória — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "memory_policy_id": {
+        "type": "string",
+        "description": "Identidade da política de memória",
+        "minLength": 1
+      },
+      "policy_version": {
+        "type": "string",
+        "description": "Versão da política",
+        "minLength": 1
+      },
+      "scope_ref": {
+        "type": "string",
+        "description": "Tenant, agente, sistema e ambiente",
+        "minLength": 1
+      },
+      "purpose_ref": {
+        "type": "string",
+        "description": "Finalidade autorizada da memória",
+        "minLength": 1
+      },
+      "classification_ref": {
+        "type": "string",
+        "description": "Classificação de informação",
+        "minLength": 1
+      },
+      "lawful_basis_ref": {
+        "type": "string",
+        "description": "Decisão de aplicabilidade e fundamento quando pertinente",
+        "minLength": 1
+      },
+      "source_rights_refs": {
+        "type": "array",
+        "description": "Direitos de ingestão e derivação",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "storage_layer_refs": {
+        "type": "array",
+        "description": "Memória curta, longa, vector stores, caches e backups",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "access_rule_ref": {
+        "type": "string",
+        "description": "Controle de acesso e isolamento",
+        "minLength": 1
+      },
+      "retention_rule_ref": {
+        "type": "string",
+        "description": "Regra aprovada de retenção",
+        "minLength": 1
+      },
+      "ttl_seconds": {
+        "type": "integer",
+        "description": "TTL candidato em segundos, sujeito a aprovação",
+        "minimum": 1
+      },
+      "legal_hold_rule_ref": {
+        "type": "string",
+        "description": "Suspensão de descarte por obrigação aplicável",
+        "minLength": 1
+      },
+      "deletion_plan_ref": {
+        "type": "string",
+        "description": "Propagação de deleção e verificação por camada",
+        "minLength": 1
+      },
+      "backup_disposition_ref": {
+        "type": "string",
+        "description": "Tratamento de backups e restauração sem reintrodução indevida",
+        "minLength": 1
+      },
+      "revocation_ref": {
+        "type": "string",
+        "description": "Revogação de acesso e direitos",
+        "minLength": 1
+      },
+      "lineage_ref": {
+        "type": "string",
+        "description": "Rastreio da origem, versões e derivados",
+        "minLength": 1
+      },
+      "deletion_evidence_refs": {
+        "type": "array",
+        "description": "Logs minimizados e evidência de descarte",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "approval_ref": {
+        "type": "string",
+        "description": "Autoridade de vigência da regra",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "memory_policy_id",
+      "policy_version",
+      "scope_ref",
+      "purpose_ref",
+      "classification_ref",
+      "lawful_basis_ref",
+      "source_rights_refs",
+      "storage_layer_refs",
+      "access_rule_ref",
+      "retention_rule_ref",
+      "ttl_seconds",
+      "legal_hold_rule_ref",
+      "deletion_plan_ref",
+      "backup_disposition_ref",
+      "revocation_ref",
+      "lineage_ref",
+      "deletion_evidence_refs",
+      "approval_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "memory_policy_id": "SYN-MEMORY_POLICY_ID-01",
+      "policy_version": "0.1.0",
+      "scope_ref": "SYN-SCOPE_REF-01",
+      "purpose_ref": "SYN-PURPOSE_REF-01",
+      "classification_ref": "SYN-CLASSIFICATION_REF-01",
+      "lawful_basis_ref": "SYN-LAWFUL_BASIS_REF-01",
+      "source_rights_refs": [
+        "SYN-SOURCE_RIGHTS_REFS-01"
+      ],
+      "storage_layer_refs": [
+        "SYN-STORAGE_LAYER_REFS-01"
+      ],
+      "access_rule_ref": "SYN-ACCESS_RULE_REF-01",
+      "retention_rule_ref": "SYN-RETENTION_RULE_REF-01",
+      "ttl_seconds": 60,
+      "legal_hold_rule_ref": "SYN-LEGAL_HOLD_RULE_REF-01",
+      "deletion_plan_ref": "SYN-DELETION_PLAN_REF-01",
+      "backup_disposition_ref": "SYN-BACKUP_DISPOSITION_REF-01",
+      "revocation_ref": "SYN-REVOCATION_REF-01",
+      "lineage_ref": "SYN-LINEAGE_REF-01",
+      "deletion_evidence_refs": [
+        "SYN-DELETION_EVIDENCE_REFS-01"
+      ],
+      "approval_ref": "SYN-APPROVAL_REF-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-MEM-01",
+      "criterion": "Registrar memória somente com finalidade e direitos validados",
+      "field_refs": [
+        "AGCKO-MEM-001.purpose_ref",
+        "AGCKO-MEM-001.classification_ref",
+        "AGCKO-MEM-001.lawful_basis_ref",
+        "AGCKO-MEM-001.source_rights_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Registrar memória somente com finalidade e direitos validados",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Origem sem direito de derivação",
+      "expected_negative": "DENY ingestão",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MEM-02",
+      "criterion": "Isolar memória e contexto por escopo autorizado",
+      "field_refs": [
+        "AGCKO-MEM-001.scope_ref",
+        "AGCKO-MEM-001.access_rule_ref",
+        "AGCKO-MEM-001.storage_layer_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Isolar memória e contexto por escopo autorizado",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Recuperação cruzada entre tenants",
+      "expected_negative": "DENY leitura",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MEM-03",
+      "criterion": "Expirar segundo regra aprovada sem apagar itens sob legal hold",
+      "field_refs": [
+        "AGCKO-MEM-001.retention_rule_ref",
+        "AGCKO-MEM-001.ttl_seconds",
+        "AGCKO-MEM-001.legal_hold_rule_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Expirar segundo regra aprovada sem apagar itens sob legal hold",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Job tenta excluir item sob hold",
+      "expected_negative": "DENY descarte",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MEM-04",
+      "criterion": "Propagar revogação e descarte às camadas e registrar evidência",
+      "field_refs": [
+        "AGCKO-MEM-001.deletion_plan_ref",
+        "AGCKO-MEM-001.backup_disposition_ref",
+        "AGCKO-MEM-001.revocation_ref",
+        "AGCKO-MEM-001.lineage_ref",
+        "AGCKO-MEM-001.deletion_evidence_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Propagar revogação e descarte às camadas e registrar evidência",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Cache ou backup restaura memória revogada",
+      "expected_negative": "HOLD encerramento",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 56,
+    "schema_shape_total": 56,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

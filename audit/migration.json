@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 59,
-  "pending": 60,
+  "migrated": 66,
+  "pending": 53,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -418,6 +418,55 @@
       "path": "canonical/AGCKO-TOL-002_PERFIL_MCP.json",
       "git_blob": "9b28564d313c6c6756aab72a13e991a2f6f8333b",
       "sha256": "b94109b28a6af5cfd047b8ab3b46121006bbb0f934248a01cce2b6fa473ab80f",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-IAM-002_MODELO_AUTORIZACAO.json",
+      "git_blob": "167cc29f503de799c818bd8f6d49ee52e9482b9c",
+      "sha256": "fb05b7523ec354d2138a6668da4fa7e87ee006aa83f7621479b2a5b74194e611",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-KRN-001_ESPECIFICACAO_KERNEL.json",
+      "git_blob": "9e22d8c9c7c97539901a1e9bfa019db05ab06f6c",
+      "sha256": "be8faa8f69a116f52a8cbae345abd52d7c88354b8c146c73fdad452b15a425ab",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-MDL-001_REGISTRO_MODELOS.json",
+      "git_blob": "45a81857ebff920a558cdba474b552b8d33e453e",
+      "sha256": "f9bc92da4487733649764e30ceef04af45bc24ac4311748ae03b1a06bda1a350",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-MEM-001_POLITICA_MEMORIA.json",
+      "git_blob": "4572c6e39a605307d7e1642c64c39a164b2d98e9",
+      "sha256": "7e87304825f851b2aa8d37be7aa4f7012d69d16f0aeb2fec25b2293df9a59f9c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json",
+      "git_blob": "24a2b29050eb8a35a2fb631a56c20840858d9dac",
+      "sha256": "2661672ded713fe6fc91003d4751ab2e6e23f4c0949c3423ef3d1887c8a0d472",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-PMT-001_CATALOGO_PROMPTS.json",
+      "git_blob": "845dc550a5199ffb689267779e4bff8ca7d4b6a9",
+      "sha256": "da88a2fc8c60ae2d313bce6239f244753716778a5feb92bed2fd11b9505eccb7",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-SEC-001_THREAT_MODEL.json",
+      "git_blob": "b6db506fdf32af3c9820e395b729730b0d44bfa2",
+      "sha256": "8d838364acb25b338ec5333efd901d7859beb59d4eeb5f6e0a500f95495fa552",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
