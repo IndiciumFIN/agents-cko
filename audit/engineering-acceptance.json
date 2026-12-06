@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "ENGINEERING_ACCEPTANCE_CANDIDATE_NOT_HOMOLOGATION",
-  "observed_commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
+  "observed_commit": "25eb965d3162079e192eb740c4d9341289367f3d",
   "validated_run": 47616807562,
   "main_protected": false,
   "rows": [
@@ -51,8 +51,8 @@
       "id": "GH-07",
       "area": "Segurança",
       "status": "PARTIAL",
-      "evidence": "Grype candidatos: OPA zero ocorrências e 35/35 Rego; PostgreSQL/Python ainda FAIL (CI 47618511112)",
-      "remaining": "Revalidar novo pin OPA; remediar PostgreSQL/Python; triagem e secret scanning"
+      "evidence": "OPA 35/35 e zero ocorrências revalidados rc.30; rc.31 rebuilds sem identidade reconciliada",
+      "remaining": "Corrigir identidade Grype, prontidão PostgreSQL, remediar duas imagens, triagem e secret scanning"
     },
     {
       "id": "GH-08",
@@ -65,8 +65,8 @@
       "id": "GH-09",
       "area": "Supply chain",
       "status": "PARTIAL",
-      "evidence": "OPA 1.23.0-static candidato aprovado, novo pin de teste integrado",
-      "remaining": "CI do novo pin, CVEs das outras imagens, SBOM global e feature CLI"
+      "evidence": "OPA 1.23.0-static validado CI 47618845916",
+      "remaining": "CVEs das outras imagens, SBOM global e feature CLI"
     },
     {
       "id": "GH-10",
@@ -106,6 +106,6 @@
   ],
   "formal_approval": false,
   "production_authorized": false,
-  "observed_run": 47618511112,
+  "observed_run": 47619265556,
   "observed_run_conclusion": "failure"
 }

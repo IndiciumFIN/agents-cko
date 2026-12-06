@@ -1,3 +1,5 @@
 # Indicadores
 
-119/119 canônicos na main anterior. Candidato de migração: 164/164 arquivos vazios, 164/778 legados, 283/897 físicos após integração e CI. 610 auxiliares não vazios e 4 fontes externas pendentes. 8/252 revisões recuperadas em texto, 0 com hash histórico original comprovado. Nenhuma exclusão Drive. Configuração de engenharia em revisão; Codespaces não provisionado.
+Fonte de contadores: `audit/migration.json`, `audit/legacy-migration.json` e `audit/cutover.json`. Matriz de pendências: `audit/execution-backlog.json`.
+
+Na revisão rc.31: 119/119 canônicos, 206/778 legados, 325/897 físicos; 164 vazios preservados, 42/610 auxiliares não vazios, 568 pendentes e quatro fontes externas HOLD. 8/252 revisões em texto, zero hashes originais comprovados. Nenhuma exclusão Drive ou homologação independente. O validador `scripts/verify_execution_backlog.py` reconcilia os contadores.

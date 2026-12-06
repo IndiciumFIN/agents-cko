@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
+  "observed_commit": "25eb965d3162079e192eb740c4d9341289367f3d",
+  "observed_run": 47619265556,
+  "formal_approval": false,
+  "production_authorized": false,
+  "rows": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "title": "Identidade Grype",
+      "status": "CANDIDATE",
+      "evidence": "Validar Docker ID ou SHA-256 da configuração retornada; fonte docker explícita.",
+      "remaining": "CI dos rebuilds"
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "title": "Disponibilidade PostgreSQL",
+      "status": "CANDIDATE",
+      "evidence": "Esperar SELECT 1 real via TCP no banco agcko_test.",
+      "remaining": "CI dos rebuilds"
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "title": "Reconciliação documental",
+      "status": "CANDIDATE",
+      "evidence": "Derivar contadores dos manifestos e atualizar sete projeções.",
+      "remaining": "Validação cruzada"
+    },
+    {
+      "id": "A04",
+      "priority": "P0",
+      "title": "Matriz única",
+      "status": "CANDIDATE",
+      "evidence": "14 IDs e dependências explícitas; relatório por execução.",
+      "remaining": "CI"
+    },
+    {
+      "id": "A05",
+      "priority": "P0",
+      "title": "Remediação containers",
+      "status": "FAIL",
+      "evidence": "OPA 1/3 aprovado; PostgreSQL e desenvolvimento pendentes.",
+      "remaining": "Scan vinculado, smoke e revalidação"
+    },
+    {
+      "id": "A06",
+      "priority": "P0",
+      "title": "Proteção e segurança administrativa",
+      "status": "HOLD_ADMIN",
+      "evidence": "main sem proteção; rights de escrita administrativa indisponíveis.",
+      "remaining": "Admin e revisão de alertas"
+    },
+    {
+      "id": "B01",
+      "priority": "P1",
+      "title": "Recuperação de auxiliares",
+      "status": "PARTIAL",
+      "evidence": "42/610 não vazios; 568 pendentes; quatro externos separados.",
+      "remaining": "Conteúdo, direitos, privacidade, hashes"
+    },
+    {
+      "id": "B02",
+      "priority": "P1",
+      "title": "Revisões históricas",
+      "status": "PARTIAL",
+      "evidence": "8/252 recuperadas em texto; 244 restantes; hash original 0.",
+      "remaining": "Acesso a revisões e hash original"
+    },
+    {
+      "id": "B03",
+      "priority": "P1",
+      "title": "Alocações semânticas",
+      "status": "HOLD",
+      "evidence": "73/172 relevâncias candidatas; 99 pendentes.",
+      "remaining": "Revisão de grão e equivalência de campos"
+    },
+    {
+      "id": "B04",
+      "priority": "P1",
+      "title": "DDL restante",
+      "status": "PARTIAL",
+      "evidence": "19/77 tabelas; 58 restantes.",
+      "remaining": "B03, tenant, chaves, RLS, SQL real"
+    },
+    {
+      "id": "B05",
+      "priority": "P1",
+      "title": "Políticas restantes",
+      "status": "PARTIAL",
+      "evidence": "7/21 integradas à matriz; 14 restantes.",
+      "remaining": "B03, contratos, testes de autorização"
+    },
+    {
+      "id": "B06",
+      "priority": "P1",
+      "title": "Agentes",
+      "status": "HOLD",
+      "evidence": "Contratos candidatos; sem execução operacional demonstrada.",
+      "remaining": "B04, B05, integração, testes E2E"
+    },
+    {
+      "id": "C01",
+      "priority": "P2",
+      "title": "Homologação",
+      "status": "HOLD",
+      "evidence": "0/119 aprovações independentes.",
+      "remaining": "A01–B06 e revisão humana"
+    },
+    {
+      "id": "C02",
+      "priority": "P2",
+      "title": "Release e encerramento",
+      "status": "HOLD",
+      "evidence": "Sem release oficial; Drive preservado.",
+      "remaining": "C01, autorização e retenção"
+    }
+  ]
+}

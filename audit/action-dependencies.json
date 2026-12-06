@@ -337,11 +337,12 @@
       "full_reexecution_pending": true
     },
     "second_wave": {
-      "state": "PENDING_CI",
+      "state": "IDENTITY_AND_POSTGRES_READINESS_FIX_PENDING_CI",
       "postgres": "upgrade packages on pinned Alpine candidate",
       "development": "slim-trixie plus minimal Git",
       "auto_promotion": false,
-      "publication": false
+      "publication": false,
+      "failed_run": 47619265556
     }
   }
 }

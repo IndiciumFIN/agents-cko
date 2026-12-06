@@ -1,5 +1,7 @@
 """Second-wave isolated builds. No push, registry publication or automatic adoption."""
 import argparse
+import base64
+import binascii
 import hashlib
 import json
 import os
@@ -53,7 +55,7 @@ def build(key, meta_path):
     with meta_path.open("x",encoding="utf-8") as f:
         json.dump(meta,f,indent=2)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
-        f.write("tag="+tag+"\n")
+        f.write("tag=docker:"+meta["local_image_id"]+"\n")
     print("Candidate base and local ID:",base,meta["local_image_id"])
 
 def checked_meta(key,path):
@@ -66,15 +68,34 @@ def checked_meta(key,path):
         raise ValueError("local candidate identity mismatch")
     return meta
 
+def verify_scan_identity(raw, expected):
+    source=raw.get("source",{})
+    if source.get("type")!="image" or not isinstance(source.get("target"),dict):
+        raise ValueError("expected image source")
+    target=source["target"]
+    actual=target.get("imageID")
+    encoded=target.get("config")
+    if encoded:
+        try:
+            config=base64.b64decode(encoded,validate=True)
+        except (ValueError,TypeError,binascii.Error) as exc:
+            raise ValueError("invalid scanner image config") from exc
+        if "sha256:"+hashlib.sha256(config).hexdigest()!=expected:
+            raise ValueError("scanner image config digest mismatch")
+        return "CONFIG_SHA256"
+    if actual!=expected:
+        raise ValueError("scanner did not bind to exact local image ID")
+    return "EXACT_IMAGE_ID"
+
 def report(key,path,scan_path,smoke_status,output):
     meta=checked_meta(key,path)
     raw=json.loads(scan_path.read_text())
-    if raw.get("source",{}).get("target",{}).get("imageID")!=meta["local_image_id"]:
-        raise ValueError("scanner did not bind to exact local image ID")
+    identity_method=verify_scan_identity(raw,meta["local_image_id"])
     row=summarize_scan(raw,key,meta["local_image_id"],meta["commit"])
     if row["scanner_version"].lstrip("v")!="0.110.0":
         raise ValueError("unexpected scanner version")
     row.update(meta)
+    row["scan_identity_method"]=identity_method
     row.update(smoke_status=smoke_status,
                disposition="REVIEW_LOCAL_BUILD" if row["result"]=="PASS" and smoke_status=="success" else "HOLD",
                promotion_authorized=False,scope="LOCAL_BUILD_ONLY_NOT_REGISTRY_DIGEST")
@@ -96,7 +117,7 @@ def main():
         build(a.key,a.meta)
     elif a.mode=="smoke":
         meta=checked_meta(a.key,a.meta)
-        smoke(a.key,meta["local_tag"])
+        smoke(a.key,meta["local_image_id"])
     else:
         report(a.key,a.meta,a.scan,a.smoke_status,a.output)
 if __name__=="__main__":

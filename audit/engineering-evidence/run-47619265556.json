@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_LOGS_NOT_HOMOLOGATION",
+  "commit": "25eb965d3162079e192eb740c4d9341289367f3d",
+  "run_id": 47619265556,
+  "conclusion": "failure",
+  "jobs_passed": 13,
+  "jobs_total": 16,
+  "failures": [
+    "remediation-rebuilds (postgres)",
+    "remediation-rebuilds (development)",
+    "engineering-closure"
+  ],
+  "root_causes": [
+    "scanner identity mismatch",
+    "PostgreSQL temporary initialization server readiness before agcko_test exists"
+  ],
+  "formal_homologation": false
+}

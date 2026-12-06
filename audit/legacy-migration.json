@@ -1534,6 +1534,6 @@
       "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
     }
   ],
-  "source_verification": "Drive listing metadata reports exactly 0 bytes; empty content has deterministic hashes. Source IDs not duplicated in public migration registry.",
-  "status": "CANDIDATE_PENDING_CI_AND_MERGE"
+  "source_verification": "164 empty files verified by source metadata; 42 nonempty project artifacts with source SHA-256 and review records; four external sources excluded.",
+  "status": "INTEGRATED_MAIN_SUBSET_VERIFIED_CI_RIGHTS_AND_HOMOLOGATION_HOLD"
 }

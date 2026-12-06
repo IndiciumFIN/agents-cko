@@ -35,6 +35,7 @@ CHECKS = {
         ("closure_tests", [PY, "scripts/test_close_engineering.py"]),
         ("remediation_candidate_tests", [PY, "scripts/test_candidate_images.py"]),
         ("rebuild_candidate_tests", [PY, "scripts/test_rebuild_candidate_images.py"]),
+        ("execution_backlog", [PY, "scripts/verify_execution_backlog.py"]),
     ],
     "L01": [
         ("migration", [PY, "scripts/verify_migration.py"]),

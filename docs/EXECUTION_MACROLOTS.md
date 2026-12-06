@@ -37,7 +37,7 @@ Migração física 325/897 (36,23%); legados 206/778; auxiliares 42/610; 568 aux
 
 ## Executor unificado — v1.1.0
 
-Com Python 3.12, Git, dependências Python (`python -m pip install jsonschema==4.23.0`) e Docker disponíveis, execute uma vez a partir do checkout:
+Com Python 3.12, Git, dependências Python (usar o lock `requirements/ci-python312-linux-x86_64.txt` com `--require-hashes` ou `python scripts/bootstrap_dev.py`) e Docker disponíveis, execute uma vez a partir do checkout:
 
 ```sh
 python scripts/run_macrolots.py --all --report macrolot-report.json
@@ -54,3 +54,7 @@ O mesmo comando executa também a projeção dos requisitos documentais, incidê
 ## Onda v1.2.1 — correção de população POL/SPC
 
 A CI 47613670241 confirmou 20 casos físicos de PostgreSQL e 24 requisitos documentais; L05 falhou porque o filtro por nome incluiu AGCKO-OPA-002 (perfil SPC). O wrapper de escopo confere manifesto, identidade, perfil e bloco de incidência, projeta temporariamente os oito POL e delega ao validador original congelado. A especificação SPC permanece na população canônica e no escopo dos controles de autorização, sem aprovação inferida. Desvios de população, arquivos ausentes ou blocos faltantes falham. Seis testes de regressão cobrem a seleção. A execução continua pelo mesmo comando único; nenhuma fonte congelada é alterada.
+
+## Plano A/B/C — execução consolidada
+
+Consultar `audit/execution-backlog.json`. O comando `gh workflow run engineering.yml -R IndiciumFIN/agents-cko --ref main` valida os oito macrolotes, remediação e reconciliação dos 14 IDs. Ele não recupera automaticamente fontes privadas nem implementa requisitos sem revisão. Os itens B/C exigem entregas concretas, conforme as dependências registradas. O push também dispara a CI.

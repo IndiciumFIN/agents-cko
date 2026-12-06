@@ -60,17 +60,19 @@ def smoke(key,ref):
             run("docker","run","-d","--name",name,"--network","none",
                 "-e","POSTGRES_PASSWORD=synthetic-ci-only","-e","POSTGRES_DB=agcko_test",ref)
             for i in range(60):
-                p=subprocess.run(["docker","exec",name,"pg_isready","-U","postgres","-d","agcko_test"],
-                                 capture_output=True,timeout=10)
-                if p.returncode==0:
+                p=subprocess.run(["docker","exec","-e","PGPASSWORD=synthetic-ci-only",name,"psql","-h","127.0.0.1","-U","postgres",
+                                  "-d","agcko_test","-Atqc","SELECT 1"],
+                                 capture_output=True,text=True,timeout=10,
+                                 env=os.environ.copy())
+                if p.returncode==0 and p.stdout.strip()=="1":
                     break
                 time.sleep(1)
             else:
                 raise RuntimeError("PostgreSQL unavailable")
             for path in ("canonical/AGCKO-DAT-005_DDL_INICIAL.sql","tests/physical/ddl_constraints.sql"):
                 with (ROOT/path).open("rb") as f:
-                    run("docker","exec","-i",name,"psql","-U","postgres","-d","agcko_test","-v","ON_ERROR_STOP=1",stdin=f)
-            x=run("docker","exec",name,"psql","-U","postgres","-d","agcko_test","-Atc",
+                    run("docker","exec","-i","-e","PGPASSWORD=synthetic-ci-only",name,"psql","-h","127.0.0.1","-U","postgres","-d","agcko_test","-v","ON_ERROR_STOP=1",stdin=f)
+            x=run("docker","exec","-e","PGPASSWORD=synthetic-ci-only",name,"psql","-h","127.0.0.1","-U","postgres","-d","agcko_test","-Atc",
                 "SELECT count(*) FROM information_schema.tables WHERE table_schema IN ('metadata','documents','policy','requirements','testing') AND table_type='BASE TABLE'",
                 capture_output=True,text=True)
             if x.stdout.strip()!="19":

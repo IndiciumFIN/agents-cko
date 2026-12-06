@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.32 — 2026-12-06 (candidate)
+
+- Fix local image scan binding via explicit Docker source and verified config SHA-256 or exact image ID; enforce config mismatch failure. PostgreSQL readiness now requires actual TCP SQL in agcko_test, avoiding temporary initialization server. Four identity regressions.
+- Reconcile migration and cutover counters, seven stale projections; add 14-lot execution backlog and cross-register guard. All existing macrolots remain active; B/C completion requires actual source recovery, implementation and review. CI pending. No production, tag, release or administrative changes.
+
 ## v0.38.0-rc.31 — 2026-12-06 (candidate)
 
 - rc.30 OPA revalidated with 35/35 Rego tests and zero reported matches; closure FAIL for remaining images. PostgreSQL Alpine candidate 115 fixed high/critical occurrences; Python full trixie candidate 435 high/critical with no reported fixes available (104 not-fixed, 331 wont-fix).
