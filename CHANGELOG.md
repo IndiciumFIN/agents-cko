@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.35 — 2026-12-06 (candidate)
+
+- B01: batch recovery of 56 nonempty project artifacts across STD-ISO-9001, STD-ISO-80000-1, STD-ISO-8000-61 and STD-ISO-8000-140. Complete raw-response UTF-8 and byte counts, candidate Git blob reconciliation; no separate provider checksum in this batch. 16 existing empty files preserved; 409/897 physical files. Normative rights and homologation HOLD. CI pending.
+
 ## v0.38.0-rc.34 — 2026-12-06 (candidate)
 
 - B01: recover 14 nonempty STD-TOGAF project-control files, verify source SHA-256 and candidate Git blob identity; preserve four existing empty files and normative exposure HOLD. Reconcile migration, census, cutover, backlog and indicators (353/897 physical files). No original deletion or formal approval. CI pending.

@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-8000-61",
+  "canonical_name": "ISO 8000-61:2016 — Data quality management process reference model",
+  "record_class": "FORMAL_STANDARD_LICENSED",
+  "authority": "",
+  "domain": "DATA_QUALITY",
+  "priority": "UNASSESSED",
+  "candidate_status": "HISTORICAL_CANDIDATE_NOT_PROMOTED",
+  "front_id": "F1",
+  "front_item_id": "F1-N043",
+  "checkpoint_anchor": "R142",
+  "checkpoint_anchor_legacy": "",
+  "origin": "HISTORICAL_REFERENCE_UNIVERSE",
+  "rebase_lineage": "ANALYSIS_1_REFERENCE_UNIVERSE"
+}

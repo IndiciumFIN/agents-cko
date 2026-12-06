@@ -66,3 +66,7 @@ STD-ZACHMAN: 14 arquivos auxiliares recuperados e quatro vazios já preservados.
 ## Recuperação B01 — rc.34
 
 STD-TOGAF: 14 auxiliares recuperados, quatro vazios preservados. Contadores candidatos 353/897 físicos, 234/778 legados, 70/610 não vazios. Direitos normativos e homologação HOLD; CI pendente.
+
+## Recuperação B01 — rc.35
+
+Quatro grupos recuperados em macrolote (56 não vazios), 16 vazios anteriormente preservados. Contadores candidatos 409/897 físicos, 290/778 legados, 126/610 não vazios. SHA-256 calculado do conteúdo integral recuperado, sem nova consulta de checksum independente do provedor. Direitos normativos e homologação HOLD; CI pendente.

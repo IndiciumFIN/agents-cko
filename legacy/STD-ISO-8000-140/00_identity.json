@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-8000-140",
+  "canonical_name": "ISO 8000-140:2016 — Completeness",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Data quality",
+  "priority": "P1",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N024",
+  "checkpoint_anchor": "R123",
+  "checkpoint_anchor_legacy": "R123",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

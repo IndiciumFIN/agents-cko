@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-80000-1",
+  "canonical_name": "ISO 80000-1:2022 — Quantities and units — Part 1: General",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "QUANTITIES_UNITS_NUMERIC_REPRESENTATION",
+  "priority": "P1",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N025",
+  "checkpoint_anchor": "R124",
+  "checkpoint_anchor_legacy": "R124",
+  "origin": "ADDITIVE_CANDIDATE",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

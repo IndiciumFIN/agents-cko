@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-9001",
+  "canonical_name": "ISO 9001:2015 + Amd 1:2024 — QMS current published baseline",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Quality management",
+  "priority": "P1",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N026",
+  "checkpoint_anchor": "R125",
+  "checkpoint_anchor_legacy": "R125",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}
