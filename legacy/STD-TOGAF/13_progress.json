@@ -1,0 +1,14 @@
+{
+  "normative_id": "STD-TOGAF",
+  "checkpoint_anchor": "R134",
+  "stages": {
+    "source": "NOT_STARTED",
+    "version": "NOT_STARTED",
+    "population": "NOT_STARTED",
+    "extraction": "NOT_STARTED",
+    "applicability": "NOT_STARTED",
+    "CAAT": "NOT_STARTED",
+    "IPE": "NOT_STARTED",
+    "downstream": "NOT_STARTED"
+  }
+}

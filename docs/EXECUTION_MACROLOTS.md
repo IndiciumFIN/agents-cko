@@ -62,3 +62,7 @@ Consultar `audit/execution-backlog.json`. O comando `gh workflow run engineering
 ## Recuperação B01 — rc.33
 
 STD-ZACHMAN: 14 arquivos auxiliares recuperados e quatro vazios já preservados. Contadores vigentes em audit/legacy-migration.json e audit/cutover.json; a baseline histórica 325/897 acima não representa o estado candidato atual (339/897). Direitos normativos e homologação permanecem HOLD. CI pendente.
+
+## Recuperação B01 — rc.34
+
+STD-TOGAF: 14 auxiliares recuperados, quatro vazios preservados. Contadores candidatos 353/897 físicos, 234/778 legados, 70/610 não vazios. Direitos normativos e homologação HOLD; CI pendente.

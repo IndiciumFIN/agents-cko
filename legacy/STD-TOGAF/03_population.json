@@ -1,0 +1,5 @@
+{
+  "normative_id": "STD-TOGAF",
+  "populations": [],
+  "rule": "Never merge overlapping denominators."
+}

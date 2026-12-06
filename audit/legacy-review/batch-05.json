@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "lot": "M06F-02-05",
+  "group": "STD-TOGAF",
+  "source_census": 18,
+  "already_preserved_empty": 4,
+  "nonempty_recovered": 14,
+  "source_sha256_matches": 14,
+  "nonempty_bytes": 1784,
+  "format_counts": {
+    "json": 9,
+    "csv": 2,
+    "markdown": 3
+  },
+  "format_readable": 14,
+  "source_content_uploaded_to_git": 14,
+  "review_disposition": "PROJECT_ARTIFACT_INTEGRATED_NORMATIVE_TEXT_HOLD",
+  "reason": "Twelve original files inspected and local SHA-256 verified against provider metadata; two generic README files matched exact source sizes and SHA-256 to reviewed content. Git blob identities computed locally and compared to candidate tree. Project metadata and empty controls only; no normative text, personal data or credentials identified. Historical claims not revalidated.",
+  "review_kind": "ASSISTANT_CONTENT_INSPECTION_USER_AUTHORIZED_COMMIT",
+  "independent_human_review": false,
+  "normative_text_publication": false,
+  "originals_deleted": 0,
+  "records": [
+    {
+      "path": "legacy/STD-TOGAF/README.md",
+      "source_size": 82,
+      "sha256": "ab1fc8a2f7637d4d4bf79356c87b1eba16e155efad003c0ae960c66268e724f9",
+      "git_blob": "bc7757e24878a1e7e4c832f3fcb861eb1b328c1b",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/13_progress.json",
+      "source_size": 329,
+      "sha256": "47cf0ce69ccd47483888951a63661a14e688b7ffad2a9d44af4b45a0db5ef67a",
+      "git_blob": "694e159c4ab7d429b5975801ededbe44eba06963",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/12_exposure.json",
+      "source_size": 155,
+      "sha256": "9b81571df8e038fbe708f737e6073565c6ecbba7e41b25a8d8e2dd31afe41889",
+      "git_blob": "e230b02d538c1f0c24d4dc5dc7221b38968d05ca",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/09_ipe.json",
+      "source_size": 76,
+      "sha256": "276795a05fed70409eb80b3f335e7f72bedc1381ea6c66126818f41c5a12491d",
+      "git_blob": "d363c4143f523f21dba555c1518211b7870da906",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/08_caat.json",
+      "source_size": 77,
+      "sha256": "ce5f40a7131b5dd4275657dd505eb55c57d4d17b117a7e15488a356d358493ba",
+      "git_blob": "38e0ad066edeed1fe8bf5159c511d6994e5927a6",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/05_applicability.json",
+      "source_size": 100,
+      "sha256": "19fd6c2a1fed63f13c110d256cd784046dcf393dc6f11c731403612878949ca0",
+      "git_blob": "f17c90ac803c97018243b12659e1629e4fbb225a",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/00_identity.json",
+      "source_size": 415,
+      "sha256": "899ab8a3a9e88d8c2c81125dfb62a0571aa23c11d43577a545cff9cd2a770486",
+      "git_blob": "4fa1c7ed0d08663a018bb087e90432fac0879cfb",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/02_version_snapshot.json",
+      "source_size": 113,
+      "sha256": "94dba89f0b36549ae38bb1f61adffd71b245c26b2c32e7fd820544703dfa6a86",
+      "git_blob": "98502fefb32fa6d12c57b3ebe6a55747c0ed63d8",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/01_source_registry.json",
+      "source_size": 72,
+      "sha256": "593cb045cebe7f0234392ddd6a79af7900c1ccc991859b95bcad45844b3a1712",
+      "git_blob": "8ed8ad419ff1db8c19ae9e3a891a8c1d32ac411f",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/03_population.json",
+      "source_size": 105,
+      "sha256": "6c649feb2bba3aa3d6e23a28df5b17086655c863c9a6068003b32c012d3aac0e",
+      "git_blob": "c5ea0dadf3e35529b75466237c92e0e4c1d7736c",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-TOGAF/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    }
+  ]
+}
