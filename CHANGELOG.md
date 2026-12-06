@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.15 — 2026-12-06 (candidate)
+
+- rc.14 CI failed only at the policy-incidence selection: 8 POL documents passed (63 rules, 503 targets), but AGCKO-OPA-002 is SPC, not POL. All 20 physical PostgreSQL cases, 24 documentary requirements, 268 document contract cases and 8 mutation cases passed. Aggregate gate correctly failed.
+- Added manifest/profile/identity-based POL scope wrapper and six regression tests, preserving the frozen validator and all canonical bytes. SPC remains in authorization scope. Re-execute all eight macrolots in CI; no bypass of missing POL incidence blocks or population drift.
+- No source migration, administrative protection change or homologation. New CI pending.
+
 ## v0.38.0-rc.14 — 2026-12-06 (candidate)
 
 - rc.13 CI 47613366694 passed all four jobs; eight available static lot checks PASS and completion HOLD. Retained two artifacts and recorded observed evidence metadata in Git.

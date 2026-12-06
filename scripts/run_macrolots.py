@@ -44,8 +44,9 @@ CHECKS = {
     ],
     "L05": [
         ("authorization_input", [PY, C + "AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py"]),
-        ("policy_incidence", [PY, STD, "--policies", "canonical"]),
-        ("policy_mutations", [PY, STD, "--policy-mutations", "canonical"]),
+        ("policy_scope_tests", [PY, "scripts/test_policy_scope.py"]),
+        ("policy_incidence", [PY, "scripts/verify_policy_scope.py", "--policies"]),
+        ("policy_mutations", [PY, "scripts/verify_policy_scope.py", "--policy-mutations"]),
     ],
     "L06": [("agent_contracts", [PY, "scripts/verify_macro_baseline.py", "agents"])],
     "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"])],

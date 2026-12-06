@@ -50,3 +50,7 @@ O executor roda os controles candidatos disponíveis das oito frentes, coleta re
 ## Onda v1.2.0 — execução ampliada
 
 O mesmo comando executa também a projeção dos requisitos documentais, incidência das políticas e testes de mutação existentes. L04 aplica nove inserções sintéticas positivas e onze rejeições negativas por SQLSTATE e constraint nomeada, na mesma base PostgreSQL descartável, com rollback. O runner rejeita estados desconhecidos e impede execução direta fora da ordem L07. Estes testes não demonstram RLS, autoridade humana, concorrência, todos os relacionamentos ou homologação física das 77 entidades.
+
+## Onda v1.2.1 — correção de população POL/SPC
+
+A CI 47613670241 confirmou 20 casos físicos de PostgreSQL e 24 requisitos documentais; L05 falhou porque o filtro por nome incluiu AGCKO-OPA-002 (perfil SPC). O wrapper de escopo confere manifesto, identidade, perfil e bloco de incidência, projeta temporariamente os oito POL e delega ao validador original congelado. A especificação SPC permanece na população canônica e no escopo dos controles de autorização, sem aprovação inferida. Desvios de população, arquivos ausentes ou blocos faltantes falham. Seis testes de regressão cobrem a seleção. A execução continua pelo mesmo comando único; nenhuma fonte congelada é alterada.

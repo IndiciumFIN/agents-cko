@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_LOG_SUMMARY_NOT_HOMOLOGATION",
+  "commit": "c3e96767a1c21f6fd66c1e7dc173bf127ff1b9f7",
+  "run_id": 47613670241,
+  "conclusion": "failure",
+  "jobs": {
+    "integrity": "failure",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "failure"
+  },
+  "lots": [
+    {
+      "lot": "L07",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L01",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L02",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L03",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L04",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L05",
+      "check_status": "FAIL",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L06",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    },
+    {
+      "lot": "L08",
+      "check_status": "PASS",
+      "completion_status": "HOLD"
+    }
+  ],
+  "physical_sql": {
+    "positive": 9,
+    "negative": 11,
+    "rollback": true
+  },
+  "document_contract": {
+    "passed": 268,
+    "total": 268
+  },
+  "document_requirements": {
+    "passed": 24,
+    "total": 24
+  },
+  "policy_incidence": {
+    "passed": 8,
+    "total_selected": 9,
+    "rules": 63,
+    "targets": 503,
+    "failed_artifact": "AGCKO-OPA-002",
+    "reported_error": "one incidence block required",
+    "actual_profile": "SPC",
+    "expected_profile": "POL"
+  },
+  "policy_mutations": {
+    "passed": 8,
+    "total": 8
+  },
+  "source": "CI jobs and logs, plus original release manifest and document profile inspected; no formal approval."
+}
