@@ -132,9 +132,15 @@
     "attestation_id": 77015732
   },
   "candidate_package": {
-    "state": "PENDING_CI",
+    "state": "CI_VALIDATED_ARTIFACT_RECOVERED",
     "scope": "evidence-only reproducible ZIP, four attested inputs and manifest",
     "publication": "NONE",
-    "retention_days": 30
+    "retention_days": 30,
+    "validated_run": 47615670496,
+    "artifact_id": 15973835294
+  },
+  "rollback_drill": {
+    "state": "LOCAL_SYNTHETIC_REVERT_PASS_VERSIONED_TESTS_PENDING_CI",
+    "scope": "disposable synthetic clone without remote; no database or live project rollback"
   }
 }

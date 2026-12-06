@@ -30,6 +30,7 @@ CHECKS = {
         ("container_pin_tests", [PY, "scripts/test_container_pins.py"]),
         ("supply_chain_audit_tests", [PY, "scripts/test_python_supply_chain.py"]),
         ("candidate_package_tests", [PY, "scripts/test_release_candidate.py"]),
+        ("rollback_drill", [PY, "scripts/test_git_rollback.py"]),
     ],
     "L01": [
         ("migration", [PY, "scripts/verify_migration.py"]),

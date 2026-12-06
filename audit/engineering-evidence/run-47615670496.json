@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_AND_LOCAL_ARCHIVE_VERIFICATION_NOT_HOMOLOGATION",
+  "commit": "68c6fa5f1eced04b6b1a717756ea0ee462d81686",
+  "run_id": 47615670496,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success",
+    "provenance": "success",
+    "candidate-package": "success"
+  },
+  "artifact": {
+    "id": 15973835294,
+    "outer_sha256": "6557a44d9bfa13535b27516f1a68ebc486cedbba912a1a893f3c2ef7b38910b8",
+    "inner_sha256": "65f2bb82f35dfb0dfb329f41d4b5035782821a063a7ccc090b9413349f21dbe1",
+    "outer_digest_match": true,
+    "inner_checksum_match": true,
+    "outer_crc": true,
+    "inner_crc": true,
+    "manifest_hashes_verified": 4,
+    "manifest_entries": 4
+  },
+  "local_rollback": {
+    "scope": "synthetic disposable clone",
+    "git_revert": "PASS",
+    "source_unchanged": true,
+    "subsequent_evidence_preserved": true,
+    "conflict_test": "PENDING_CI"
+  },
+  "formal_homologation": false
+}

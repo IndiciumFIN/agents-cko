@@ -20,3 +20,9 @@ Baixar o artefato engineering-candidate da execução desejada. Conferir sha256s
 - Ensaio de rollback em clone descartável; sem efeitos na main.
 - Definição de retenção, política de tags/releases e autorização independente.
 - Proteção da main e regras administrativas confirmadas.
+
+## Evidência rc.22 e ensaio rc.23
+
+CI 47615670496: seis jobs aprovados. Artefato 15973835294 recuperado, SHA-256 externo igual ao digest informado pelo GitHub, CRC externo/interno válidos, SHA-256 do ZIP interno igual ao checksum e quatro arquivos iguais ao manifesto. Evidência persistida em audit/engineering-evidence/run-47615670496.json. A verificação criptográfica das attestations foi feita no job da CI, não repetida localmente.
+
+Ensaio local: git revert real em clone sintético sem remoto, com alteração posterior de evidência preservada, commit de origem intacto, histórico preservado e árvore limpa. O script versionado testa esse cenário e também conflito seguido de git revert --abort. A CI ainda precisa executar ambos. Não houve reversão de commits reais do projeto, recuperação de banco, teste de deploy ou autorização de release. Retenção, proteção e aprovação formal continuam HOLD.

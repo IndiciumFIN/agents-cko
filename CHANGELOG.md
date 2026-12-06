@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.23 — 2026-12-06 (candidate)
+
+- rc.22 CI 47615670496 passed all six jobs. Retrieved candidate artifact 15973835294 and verified outer digest, both ZIP CRCs, inner SHA-256 and all four manifest hashes locally.
+- GH-11: actual local Git revert rehearsal on synthetic disposable clone passed, preserving subsequent evidence and source history. Version two regression scenarios (successful revert and conflicting revert abort) in the unified engineering gate; CI pending. No live rollback, tag, release, administrative settings change or production deployment.
+
 ## v0.38.0-rc.22 — 2026-12-06 (candidate)
 
 - rc.21 CI 47615402806 passed five jobs including provenance of four evidence subjects; attestation 77015732 published.
