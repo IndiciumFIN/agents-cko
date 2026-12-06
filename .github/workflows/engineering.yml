@@ -122,3 +122,67 @@ jobs:
       - name: Enforce aggregate engineering gate
         run: |
           python3 -c 'import json; raise SystemExit(0 if json.load(open("engineering-evidence.json"))["all_required_jobs_passed"] else 1)'
+
+  provenance:
+    # Sign only successful main pushes, never PRs or untrusted fork code.
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: [integrity, evidence]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Retrieve scoped macrolot evidence from this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: macrolot-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: signed-evidence
+      - name: Retrieve aggregate evidence from this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: signed-evidence
+      - name: Check exact evidence population and commit
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path("signed-evidence")
+          expected = {"macrolot-report.json", "python-sbom.json",
+                      "python-security-report.json", "engineering-evidence.json"}
+          actual = {p.name for p in root.iterdir()}
+          if actual != expected or any(not (root/n).is_file() or (root/n).is_symlink() for n in expected):
+              raise SystemExit("Unexpected evidence population")
+          e = json.loads((root/"engineering-evidence.json").read_text())
+          m = json.loads((root/"macrolot-report.json").read_text())
+          s = json.loads((root/"python-security-report.json").read_text())
+          b = json.loads((root/"python-sbom.json").read_text())
+          if not (e["commit"] == os.environ["GITHUB_SHA"] and e["run_id"] == os.environ["GITHUB_RUN_ID"]
+                  and e["run_attempt"] == os.environ["GITHUB_RUN_ATTEMPT"]
+                  and e["all_required_jobs_passed"] is True
+                  and m["check_status"] == "PASS" and m["completion_status"] == "HOLD"
+                  and {r["lot"] for r in m["lots"]} == {f"L{i:02d}" for i in range(1,9)}
+                  and len(m["lots"]) == 8 and all(r["check_status"] == "PASS" for r in m["lots"])
+                  and s["result"] == "PASS" and s["cyclonedx_schema"] == "PASS"
+                  and b["bomFormat"] == "CycloneDX" and b["specVersion"] == "1.6"):
+              raise SystemExit("Evidence does not match successful current run")
+          print("PASS: exact four evidence files, current run and scoped results")
+          PY
+      - name: Generate provenance attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: 'signed-evidence/*.json'
+      - name: Verify published provenance for each evidence file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh --version
+          for file in signed-evidence/*.json; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" \
+              --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
+          done

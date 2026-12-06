@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_AND_LOG_SUMMARY_NOT_ATTESTATION",
+  "commit": "f28558dcde57e9ad139926526648b9d6b356ccc8",
+  "run_id": 47615154241,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success"
+  },
+  "macrolots": 8,
+  "completion": "HOLD",
+  "python_distributions": 6,
+  "cyclonedx_schema": "PASS",
+  "osv_gate": "PASS",
+  "artifacts": [
+    {
+      "id": 15973011978,
+      "name": "macrolot-report-47615154241-1",
+      "digest": "sha256:b869f34decd1a6ce2ad4b1bc455564132c274b88eeeed0cfa326f51d917e267f",
+      "size_bytes": 2951
+    },
+    {
+      "id": 15972539489,
+      "name": "engineering-evidence-47615154241-1",
+      "digest": "sha256:b36821a159cbafe42efb58297f3353211194262b524e6af407fe014cd6b99c1c",
+      "size_bytes": 422
+    }
+  ],
+  "archive_contents": "NOT_DOWNLOADED"
+}

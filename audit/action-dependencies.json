@@ -23,6 +23,20 @@
       "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
       "upstream_signature_verified": true,
       "source": "https://api.github.com/repos/actions/upload-artifact/commits/v7"
+    },
+    {
+      "action": "actions/attest",
+      "observed_tag": "v4",
+      "commit": "1e69f48acb82d1966a394da916b4c1698aa569d6",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/attest/commits/v4"
+    },
+    {
+      "action": "actions/download-artifact",
+      "observed_tag": "v7",
+      "commit": "37930b1c2abaa49bbe596cd826c3c89aef350131",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/download-artifact/commits/v7"
     }
   ],
   "other_dependencies": [
@@ -105,7 +119,14 @@
   "python_vulnerability_audit": {
     "source": "https://api.osv.dev/v1/querybatch",
     "scope": "reviewed PyPI lock only",
-    "state": "CANDIDATE_PENDING_CI",
+    "state": "CI_VALIDATED_SCOPE_ONLY",
     "failure_policy": "BLOCK_ON_FINDINGS_OR_INCOMPLETE_RESPONSE"
+  },
+  "attestation": {
+    "state": "CANDIDATE_PENDING_CI",
+    "scope": "four CI JSON evidence subjects",
+    "trigger": "push refs/heads/main",
+    "verification": "gh attestation verify repository signer workflow source ref and source digest",
+    "no_release_or_production": true
   }
 }

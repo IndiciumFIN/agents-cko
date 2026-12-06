@@ -25,3 +25,13 @@ gh run view --log-failed
 ```
 
 Codespaces: `gh codespace create -R IndiciumFIN/agents-cko` (gera consumo de cota); `gh codespace list`; `gh codespace stop`. Não provisionar sem conhecer orçamento. Tags e releases somente após aprovação do marco: `git tag -a <versao> -m <mensagem>`, `git push origin <versao>`, `gh release create <versao> --draft`. Não publicar release candidato como homologado.
+
+## Verificar proveniência de evidências (rc.21)
+
+Após baixar os quatro JSON de uma execução aprovada, com GitHub CLI autenticada, use:
+
+```sh
+gh attestation verify engineering-evidence.json --repo IndiciumFIN/agents-cko --signer-workflow IndiciumFIN/agents-cko/.github/workflows/engineering.yml --source-ref refs/heads/main --source-digest COMMIT_SHA
+```
+
+Substitua COMMIT_SHA pelo SHA completo da execução consultada; repita para macrolot-report.json, python-sbom.json e python-security-report.json. O workflow candidato executa essa verificação em runner hospedado; a validação de CLI no computador do usuário permanece pendente.
