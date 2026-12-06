@@ -28,6 +28,7 @@ CHECKS = {
         ("sbom_generator_tests", [PY, "scripts/test_python_sbom.py"]),
         ("container_pins", [PY, "scripts/verify_container_pins.py"]),
         ("container_pin_tests", [PY, "scripts/test_container_pins.py"]),
+        ("supply_chain_audit_tests", [PY, "scripts/test_python_supply_chain.py"]),
     ],
     "L01": [
         ("migration", [PY, "scripts/verify_migration.py"]),
@@ -171,6 +172,11 @@ def run(lots, static_only=False, sbom_args=None):
             checks = [execute(name, cmd) for name, cmd in CHECKS[lot]]
             if lot == "L07" and sbom_args and summarize(checks) == "PASS":
                 checks.append(execute("python_sbom", [PY, "scripts/generate_python_sbom.py", *sbom_args]))
+                if checks[-1]["status"] == "PASS":
+                    sbom_path = Path(sbom_args[-1])
+                    checks.append(execute("python_supply_chain", [PY, "scripts/audit_python_supply_chain.py",
+                                          "--sbom", str(sbom_path), "--output",
+                                          str(sbom_path.with_name("python-security-report.json"))]))
             if lot in {"L04", "L05"}:
                 if static_only:
                     checks.append({"check": "native_runtime", "status": "DELEGATED",

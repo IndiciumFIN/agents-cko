@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.20 — 2026-12-06 (candidate)
+
+- rc.19 CI 47614870733 passed all four jobs with digest-pinned PostgreSQL and OPA.
+- GH-09/GH-07: add pinned CycloneDX 1.6 schema validation and fail-closed OSV batch query for exact locked public PyPI package names/versions. Retain scoped security report, eight synthetic regression tests. Real execution pending CI; upstream schema commit unsigned, no container CVE, source scan or attestation claims.
+- No source migration, administrative settings change, formal approval or deployment.
+
 ## v0.38.0-rc.19 — 2026-12-06 (candidate)
 
 - rc.18 CI 47614633725 passed all four jobs with hash-locked Python installation. Captured exact PostgreSQL and OPA image digests directly from successful pull logs.

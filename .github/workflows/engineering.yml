@@ -30,6 +30,7 @@ jobs:
           path: |
             macrolot-report.json
             python-sbom.json
+            python-security-report.json
           retention-days: 30
           if-no-files-found: error
   ddl-smoke:

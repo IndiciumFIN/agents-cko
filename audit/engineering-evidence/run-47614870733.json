@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_NOT_ATTESTATION",
+  "commit": "7eaa61697e56b730beeee15e38482d37355d3c54",
+  "run_id": 47614870733,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success"
+  },
+  "container_pins": "CI_VALIDATED",
+  "formal_homologation": false
+}

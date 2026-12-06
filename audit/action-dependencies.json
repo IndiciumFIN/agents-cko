@@ -34,13 +34,13 @@
     {
       "name": "postgres",
       "version": "17",
-      "state": "DIGEST_PIN_CANDIDATE_PENDING_REEXECUTION",
+      "state": "CI_DIGEST_PIN_VALIDATED",
       "digest": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
     },
     {
       "name": "openpolicyagent/opa",
       "version": "1.0.0",
-      "state": "DIGEST_PIN_CANDIDATE_PENDING_REEXECUTION",
+      "state": "CI_DIGEST_PIN_VALIDATED",
       "digest": "sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3"
     },
     {
@@ -79,5 +79,33 @@
       "source_run": 47614633725,
       "source_job": 145971856069
     }
-  ]
+  ],
+  "cyclonedx_schema_source": {
+    "repository": "CycloneDX/specification",
+    "commit": "55343ba19dee1785acf1ce9191540d5fd7b590db",
+    "upstream_commit_signature_verified": false,
+    "files": [
+      {
+        "name": "bom-1.6.schema.json",
+        "git_blob": "d52d4631b42c3c6370bc545e369611327ff6e1c8",
+        "id": "http://cyclonedx.org/schema/bom-1.6.schema.json"
+      },
+      {
+        "name": "spdx.schema.json",
+        "git_blob": "d081ef979232166476cb25eb4e33edb1f6ba83da",
+        "id": "http://cyclonedx.org/schema/spdx.schema.json"
+      },
+      {
+        "name": "jsf-0.82.schema.json",
+        "git_blob": "f46bfb1e52731ad1280123ff3e2bd29bd18d4bc2",
+        "id": "http://cyclonedx.org/schema/jsf-0.82.schema.json"
+      }
+    ]
+  },
+  "python_vulnerability_audit": {
+    "source": "https://api.osv.dev/v1/querybatch",
+    "scope": "reviewed PyPI lock only",
+    "state": "CANDIDATE_PENDING_CI",
+    "failure_policy": "BLOCK_ON_FINDINGS_OR_INCOMPLETE_RESPONSE"
+  }
 }
