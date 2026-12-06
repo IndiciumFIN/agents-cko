@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_LOGS_NOT_HOMOLOGATION",
+  "commit": "65be4baed2c3a69f1ae0f11f30c32060989fb2db",
+  "run_id": 47618845916,
+  "conclusion": "failure",
+  "opa": {
+    "native": "PASS",
+    "tests": 35,
+    "reported_matches": 0,
+    "baseline_scan": "PASS"
+  },
+  "candidates": [
+    {
+      "image_key": "postgres",
+      "image": "postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "commit": "65be4baed2c3a69f1ae0f11f30c32060989fb2db",
+      "scanner": "Grype",
+      "scanner_version": "0.110.0",
+      "counts": {
+        "Critical": 6,
+        "High": 109,
+        "Medium": 64,
+        "Low": 6,
+        "Negligible": 0,
+        "Unknown": 2
+      },
+      "high_critical_fix_states": {
+        "fixed": 115,
+        "not-fixed": 0,
+        "wont-fix": 0,
+        "unknown": 0
+      },
+      "result": "FAIL",
+      "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+      "smoke_status": "success",
+      "run_id": "47618845916",
+      "run_attempt": "1",
+      "disposition": "HOLD",
+      "promotion_authorized": false
+    },
+    {
+      "image_key": "development",
+      "image": "python:3.12.16-trixie@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab",
+      "commit": "65be4baed2c3a69f1ae0f11f30c32060989fb2db",
+      "scanner": "Grype",
+      "scanner_version": "0.110.0",
+      "counts": {
+        "Critical": 42,
+        "High": 393,
+        "Medium": 830,
+        "Low": 227,
+        "Negligible": 1047,
+        "Unknown": 7
+      },
+      "high_critical_fix_states": {
+        "fixed": 0,
+        "not-fixed": 104,
+        "wont-fix": 331,
+        "unknown": 0
+      },
+      "result": "FAIL",
+      "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+      "smoke_status": "success",
+      "run_id": "47618845916",
+      "run_attempt": "1",
+      "disposition": "HOLD",
+      "promotion_authorized": false
+    }
+  ],
+  "closure": "FAIL",
+  "formal_homologation": false
+}

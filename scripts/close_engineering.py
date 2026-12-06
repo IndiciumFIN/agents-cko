@@ -92,7 +92,32 @@ def candidate_results(directory, commit, status):
             rows.append({"image_key":key,"image":ref,"disposition":"HOLD","reason":"missing or invalid candidate evidence"})
     return {"job_status":status,"rows":rows,"automatic_promotion":False}
 
-def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown"):
+def rebuilt_results(directory,commit,status):
+    rows=[]
+    for key in ("postgres","development"):
+        try:
+            run=os.environ["GITHUB_RUN_ID"]
+            attempt=os.environ["GITHUB_RUN_ATTEMPT"]
+            row=json.loads((directory/f"rebuilt-{key}-{run}-{attempt}"/"rebuild-result.json").read_text())
+            c=row["counts"]
+            expected="FAIL" if c["Critical"]+c["High"] else "PASS"
+            if (row["image_key"]!=key or row["commit"]!=commit or row["run_id"]!=run
+                or row["run_attempt"]!=attempt or row["promotion_authorized"] is not False
+                or row["scope"]!="LOCAL_BUILD_ONLY_NOT_REGISTRY_DIGEST"
+                or row["scanner_version"].lstrip("v")!="0.110.0"
+                or not re.fullmatch(r"sha256:[a-f0-9]{64}",row["local_image_id"])
+                or row["image"]!=row["local_image_id"]
+                or not re.fullmatch(r"[a-f0-9]{64}",row["recipe_sha256"])
+                or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
+                or row["result"]!=expected
+                or row["disposition"]!=("REVIEW_LOCAL_BUILD" if expected=="PASS" and row["smoke_status"]=="success" else "HOLD")):
+                raise ValueError("invalid rebuilt evidence")
+            rows.append(row)
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            rows.append({"image_key":key,"disposition":"HOLD","reason":"missing or invalid rebuild evidence"})
+    return {"job_status":status,"rows":rows,"automatic_promotion":False}
+
+def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown"):
     prefix="repos/"+REPO
     repo=get(prefix)
     branch=get(prefix+"/branches/main")
@@ -130,6 +155,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
        "scan_and_package_status":core_status,"open_alerts":alerts,"remaining":"independent alert triage"},
       {"id":"P0-02","area":"Container vulnerabilities","status":scan_result,"images":scan,
        "remediation":candidate_results(remediation_dir,commit,remediation_status) if remediation_dir is not None else None,
+       "second_wave":rebuilt_results(rebuild_dir,commit,rebuild_status) if rebuild_dir is not None else None,
        "remaining":"review findings, freshness and residual vulnerabilities"},
       {"id":"P0-03","area":"Secret scanning","status":"HOLD","secret_scanning":setting("secret_scanning"),
        "push_protection":setting("secret_scanning_push_protection"),"remaining":"admin confirmation and private alert review"},
@@ -160,6 +186,8 @@ def main():
     p.add_argument("--scan-dir",type=Path,default=Path("closure-scans"))
     p.add_argument("--remediation-dir",type=Path)
     p.add_argument("--remediation-status",default="unknown")
+    p.add_argument("--rebuild-dir",type=Path)
+    p.add_argument("--rebuild-status",default="unknown")
     p.add_argument("--report",type=Path)
     p.add_argument("--commit",default=os.environ.get("GITHUB_SHA",""))
     p.add_argument("--core-status",default="unknown")
@@ -181,7 +209,8 @@ def main():
         result=summarize_scan(json.loads(a.summarize.read_text()),a.image_key,images()[a.image_key],a.commit)
     else:
         result=audit(a.scan_dir,a.commit,a.core_status,a.scan_status,
-                     remediation_dir=a.remediation_dir,remediation_status=a.remediation_status)
+                     remediation_dir=a.remediation_dir,remediation_status=a.remediation_status,
+                     rebuild_dir=a.rebuild_dir,rebuild_status=a.rebuild_status)
     with target.open("x",encoding="utf-8") as f:
         json.dump(result,f,indent=2)
         f.write("\n")

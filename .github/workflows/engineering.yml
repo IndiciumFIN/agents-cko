@@ -316,7 +316,7 @@ jobs:
 
   engineering-closure:
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
-    needs: [candidate-package, container-vulnerabilities, remediation-candidates]
+    needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -341,13 +341,21 @@ jobs:
           pattern: remediation-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: remediation-results
           merge-multiple: false
+      - name: Retrieve second-wave build summaries
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: rebuilt-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rebuilt-results
+          merge-multiple: false
       - name: Run all nine closure assessments
         env:
           GH_TOKEN: ${{ github.token }}
           CORE_STATUS: ${{ needs.candidate-package.result }}
           SCAN_STATUS: ${{ needs.container-vulnerabilities.result }}
           REMEDIATION_STATUS: ${{ needs.remediation-candidates.result }}
-        run: python3 scripts/close_engineering.py --scan-dir closure-scans --remediation-dir remediation-results --remediation-status "$REMEDIATION_STATUS" --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
+          REBUILD_STATUS: ${{ needs.remediation-rebuilds.result }}
+        run: python3 scripts/close_engineering.py --rebuild-dir rebuilt-results --rebuild-status "$REBUILD_STATUS" --scan-dir closure-scans --remediation-dir remediation-results --remediation-status "$REMEDIATION_STATUS" --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
       - name: Retain closure report even when findings block acceptance
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -404,5 +412,53 @@ jobs:
         with:
           name: remediation-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: remediation-result.json
+          retention-days: 30
+          if-no-files-found: error
+
+  remediation-rebuilds:
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image-key: [postgres, development]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build isolated remediation candidate
+        id: rebuild
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+        run: python3 scripts/rebuild_candidate_images.py build --key "$IMAGE_KEY" --meta rebuild-meta.json
+      - name: Scan exact local image
+        id: scan
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        with:
+          image: ${{ steps.rebuild.outputs.tag }}
+          output-format: json
+          fail-build: false
+          only-fixed: false
+          cache-db: false
+          grype-version: 'v0.110.0'
+      - name: Execute compatibility smoke
+        id: smoke
+        continue-on-error: true
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+        run: python3 scripts/rebuild_candidate_images.py smoke --key "$IMAGE_KEY" --meta rebuild-meta.json
+      - name: Record second-wave results
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+          SCAN_JSON: ${{ steps.scan.outputs.json }}
+          SMOKE_STATUS: ${{ steps.smoke.outcome }}
+        run: python3 scripts/rebuild_candidate_images.py report --key "$IMAGE_KEY" --meta rebuild-meta.json --scan "$SCAN_JSON" --smoke-status "$SMOKE_STATUS" --output rebuild-result.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rebuilt-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rebuild-result.json
           retention-days: 30
           if-no-files-found: error

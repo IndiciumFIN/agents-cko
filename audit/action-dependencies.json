@@ -75,7 +75,7 @@
     {
       "name": "openpolicyagent/opa",
       "version": "1.23.0-static",
-      "state": "REMEDIATION_CANDIDATE_PASS_INTEGRATED_TEST_PIN_REVALIDATION_PENDING",
+      "state": "CI_VALIDATED_ZERO_REPORTED_MATCHES_AND_35_REGO_TESTS",
       "digest": "sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d"
     },
     {
@@ -201,7 +201,7 @@
     "validated_run": 47617409271
   },
   "remediation": {
-    "state": "OPA_TEST_PIN_UPDATED_OTHER_TWO_HOLD",
+    "state": "OPA_REVALIDATED_OTHER_TWO_FAIL_SECOND_WAVE_PENDING",
     "auto_promotion": false,
     "config": "audit/container-remediation.json",
     "baseline_scan": [
@@ -335,6 +335,13 @@
       "current": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
       "scope": "CI and local disposable OPA test only",
       "full_reexecution_pending": true
+    },
+    "second_wave": {
+      "state": "PENDING_CI",
+      "postgres": "upgrade packages on pinned Alpine candidate",
+      "development": "slim-trixie plus minimal Git",
+      "auto_promotion": false,
+      "publication": false
     }
   }
 }

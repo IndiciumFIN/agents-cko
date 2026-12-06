@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.31 — 2026-12-06 (candidate)
+
+- rc.30 OPA revalidated with 35/35 Rego tests and zero reported matches; closure FAIL for remaining images. PostgreSQL Alpine candidate 115 fixed high/critical occurrences; Python full trixie candidate 435 high/critical with no reported fixes available (104 not-fixed, 331 wont-fix).
+- Add two isolated local build experiments: apk upgrade from pinned Alpine and slim-trixie base resolved to digest before build with minimal Git. Scan exact local image ID and run smoke; consolidate second-wave evidence in same closure job. Four regression methods. Package repositories mutable; no reproducible build claim or registry digest for local builds. No promotion or publication. CI pending.
+
 ## v0.38.0-rc.30 — 2026-12-06 (candidate)
 
 - rc.29 candidate scans and compatibility smokes completed. OPA 1.23.0-static had zero reported matches and 35/35 Rego tests passed; PostgreSQL Alpine and Python trixie still have high/critical findings. Overall closure remains FAIL.

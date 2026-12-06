@@ -13,3 +13,7 @@ Corrigida a tag do instalador Grype para `v0.110.0`, confirmada no release upstr
 ## Remediação observada — rc.30
 
 CI 47618511112: três candidatos passaram em compatibilidade; somente OPA passou no critério de segurança. OPA estático 1.23.0, zero ocorrências e 35/35 Rego, integrado por digest ao executor de testes e workflow. Não é release nem produção. PostgreSQL e desenvolvimento permanecem com referências anteriores até alternativa aprovada. Contagens agregadas por estado de correção das ocorrências altas/críticas serão produzidas na próxima execução para orientar remediação, sem divulgar advisory bruto ou alterar limiar de bloqueio. Zero matches não comprova inexistência de vulnerabilidades. Reexecução integral ainda pendente.
+
+## Segunda onda — rc.31
+
+OPA revalidado na CI 47618845916 (35/35 Rego e zero ocorrências). Dois builds experimentais em paralelo: PostgreSQL Alpine fixado com apk upgrade, e Python slim-trixie (base resolvida por digest) com git e certificados mínimos. O build usa repositórios de pacotes correntes, portanto não é reproduzível por si só. O scan deve corresponder ao ID local exato e o smoke usa a mesma imagem; os resultados são consolidados no relatório único. ID local não é digest de manifesto publicado. Nenhum push de imagem, aprovação formal ou troca de pin automática. O fechamento permanece bloqueado pelas imagens baseline até remediação demonstrada e nova avaliação.
