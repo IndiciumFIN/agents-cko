@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "source_total": 778,
+  "source_external_hold": 4,
+  "source_empty_total": 164,
+  "migrated": 56,
+  "empty_migrated": 56,
+  "nonempty_migrated": 0,
+  "records": [
+    {
+      "path": "legacy/STD-ISO-45001/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-45001/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-45001/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-45001/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-100/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-100/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-100/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-100/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-110/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-110/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-110/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-110/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-115/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-115/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-115/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-115/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-130/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-130/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-130/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-130/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-140/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-140/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-140/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-140/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-61/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-61/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-61/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-8000-61/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-80000-1/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-80000-1/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-80000-1/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-80000-1/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-9001/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-9001/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-9001/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ISO-9001/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-TOGAF/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-TOGAF/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-TOGAF/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-TOGAF/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ZACHMAN/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ZACHMAN/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ZACHMAN/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/STD-ZACHMAN/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-31000-ED3/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-9001-ED6/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-9001-ED6/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-9001-ED6/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-9001-ED6/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/04_extraction.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/07_derived_cko_controls.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/10_test_plans.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    },
+    {
+      "path": "legacy/WATCH-ISO-DIS-30401/11_test_execution.jsonl",
+      "source_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verification": "SOURCE_METADATA_ZERO_LENGTH"
+    }
+  ],
+  "source_verification": "Drive listing metadata reports exactly 0 bytes; empty content has deterministic hashes. Source IDs not duplicated in public migration registry.",
+  "status": "CANDIDATE_PENDING_CI_AND_MERGE"
+}
