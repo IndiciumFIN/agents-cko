@@ -186,3 +186,50 @@ jobs:
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" \
               --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
           done
+
+  candidate-package:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: [provenance]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: macrolot-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: release-evidence
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: release-evidence
+      - name: Verify provenance of downloaded inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for file in release-evidence/*.json; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" \
+              --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
+          done
+      - name: Build and independently recheck candidate evidence archive
+        run: |
+          python3 scripts/release_candidate.py build --source release-evidence --archive engineering-candidate.zip --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+          python3 scripts/release_candidate.py verify --archive engineering-candidate.zip --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+          sha256sum engineering-candidate.zip > engineering-candidate.zip.sha256
+          sha256sum -c engineering-candidate.zip.sha256
+      - name: Retain candidate package without publishing a release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: engineering-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            engineering-candidate.zip
+            engineering-candidate.zip.sha256
+          retention-days: 30
+          if-no-files-found: error

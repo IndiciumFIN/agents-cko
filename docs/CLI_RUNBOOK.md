@@ -35,3 +35,7 @@ gh attestation verify engineering-evidence.json --repo IndiciumFIN/agents-cko --
 ```
 
 Substitua COMMIT_SHA pelo SHA completo da execução consultada; repita para macrolot-report.json, python-sbom.json e python-security-report.json. O workflow candidato executa essa verificação em runner hospedado; a validação de CLI no computador do usuário permanece pendente.
+
+## Pacote candidato e rollback
+
+Consultar [runbook de release candidata](RELEASE_CANDIDATE.md). O job candidate-package cria somente artefato de CI; não publica release nem tag. Usar git revert revisado, nunca force-push, para corrigir a main.

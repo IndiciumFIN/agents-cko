@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_AND_LOG_SUMMARY",
+  "commit": "9f8c4e730def0f5533953a6f700d7be326011c50",
+  "run_id": 47615402806,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "evidence": "success",
+    "provenance": "success"
+  },
+  "attestation": {
+    "id": 77015732,
+    "subject_count": 4,
+    "verification_job": "success",
+    "scope": "CI JSON evidence"
+  },
+  "formal_homologation": false
+}

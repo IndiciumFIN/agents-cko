@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.22 — 2026-12-06 (candidate)
+
+- rc.21 CI 47615402806 passed five jobs including provenance of four evidence subjects; attestation 77015732 published.
+- GH-11: add evidence-only candidate packaging job after provenance, repeat per-file verification, deterministic ZIP, exact manifest and checksums; eight regression tests in unified macrolot command. Document controlled Git revert rollback (no live rollback performed). New CI pending; no GitHub Release, tag, deployment or formal homologation.
+
 ## v0.38.0-rc.21 — 2026-12-06 (candidate)
 
 - rc.20 CI 47615154241 passed all four jobs and all eight available macrolot checks; official CycloneDX schema and scoped OSV gate PASS for six Python distributions. Recorded observed artifact metadata.

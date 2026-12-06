@@ -123,10 +123,18 @@
     "failure_policy": "BLOCK_ON_FINDINGS_OR_INCOMPLETE_RESPONSE"
   },
   "attestation": {
-    "state": "CANDIDATE_PENDING_CI",
+    "state": "CI_VERIFIED_FOUR_SUBJECTS",
     "scope": "four CI JSON evidence subjects",
     "trigger": "push refs/heads/main",
     "verification": "gh attestation verify repository signer workflow source ref and source digest",
-    "no_release_or_production": true
+    "no_release_or_production": true,
+    "validated_run": 47615402806,
+    "attestation_id": 77015732
+  },
+  "candidate_package": {
+    "state": "PENDING_CI",
+    "scope": "evidence-only reproducible ZIP, four attested inputs and manifest",
+    "publication": "NONE",
+    "retention_days": 30
   }
 }
