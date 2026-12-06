@@ -1,0 +1,486 @@
+{
+  "artifact_id": "AGCKO-HUM-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Supervisão humana",
+  "document_profile": "POL",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Governança / Operações",
+  "approver_role_candidate": "Autoridade independente a designar",
+  "author_role": "Assistência técnica; responsável humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Proposta interna PROP/E5, sem instância real, sem alegação normativa.",
+  "source_scope": {
+    "artifact_id": "AGCKO-HUM-002",
+    "themes": "Supervisão humana",
+    "action": "CRIAR",
+    "state": "CANDIDATE_NOT_CREATED"
+  },
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d",
+      "verification": "PRIOR_MANIFEST_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.5.0",
+      "sha256": "710c8210a7fa10e6cb0af3e201bc7095401ccb8a448a7ed7833d798ce922ddac",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-HUM-001",
+      "version": "0.1.0",
+      "sha256": "4f82c58ab2fa6bf25891ecf0ba178e3348fa333e9cfa05840804ffa9999d56fe",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-002",
+      "version": "0.4.0",
+      "sha256": "3e18f1129de99509aa344ecb0f1045c2e4a04ddf4bfc8e97798ea89d2805e8f3",
+      "verification": "PRIOR_MANIFEST_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-003",
+      "version": "0.4.0",
+      "sha256": "aaa5425444faa0f3565860cd23d93e390cc287042233cf7be61e263c95b0ffa5",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-005",
+      "version": "0.1.0",
+      "sha256": "07a5fc861c5679a0167b862f2ed4e955a9efd3b5f1a39d88fcdfc639a062b1e0",
+      "verification": "LOCAL_HASH_MATCH"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-GOV-001",
+    "AGCKO-CMP-002",
+    "AGCKO-DAT-001",
+    "AGCKO-HUM-001",
+    "AGCKO-AGT-002",
+    "AGCKO-AGT-003",
+    "AGCKO-GOV-005"
+  ],
+  "identity_rule": {
+    "grain": "Uma avaliação de controle por escopo, objeto e versão de política.",
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar somente para contexto autorizado.",
+    "Referências sintéticas não são evidências.",
+    "Definir responsáveis, direitos, classificação, retenção e critérios aplicáveis; revisão independente antes da vigência."
+  ],
+  "profile_content": {
+    "authority_ref": null,
+    "rules": [
+      {
+        "rule_id": "HUM-002-R01",
+        "modality": "MUST",
+        "statement": "Definir pontos de intervenção humana por risco e autoridade",
+        "operation": "APPROVE",
+        "target_fields": [
+          "oversight_plan_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-HUM-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-HUM-002-R01",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "HUM-002-R02",
+        "modality": "MUST",
+        "statement": "Impedir execução sujeita a aprovação quando decisão válida estiver ausente",
+        "operation": "EXECUTE",
+        "target_fields": [
+          "human_decision_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-HUM-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-HUM-002-R02",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "HUM-002-R03",
+        "modality": "MUST",
+        "statement": "Possibilitar parada e escalonamento com estado seguro",
+        "operation": "EXECUTE",
+        "target_fields": [
+          "stop_evidence_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-HUM-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-HUM-002-R03",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "HUM-002-R04",
+        "modality": "MUST",
+        "statement": "Registrar contestação e decisão humana com justificativa e competência",
+        "operation": "UPDATE",
+        "target_fields": [
+          "appeal_record_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-HUM-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-HUM-002-R04",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      }
+    ],
+    "scope_targets": [
+      "AGCKO-HUM-002.candidate_instance"
+    ],
+    "exception_process": "Exigir escopo, prazo, justificativa, controle compensatório e aprovação independente; sem afastar proibições aplicáveis.",
+    "enforcement_plan": "Negação por padrão; integração DAT-017/REQ-001/OPA pendente; ausência de evidência leva a HOLD.",
+    "communication_plan": "Treinamento, ciência e comunicação antes de vigência.",
+    "monitoring_plan": "Revisão por mudança material, incidente e cadência aprovada; evidência de violação preservada."
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-HUM-002.scope_ref",
+      "name": "scope_ref",
+      "definition": "Escopo autorizado e versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Escopo autorizado e versão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-002.subject_ref",
+      "name": "subject_ref",
+      "definition": "Identidade do objeto controlado",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do objeto controlado",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-002.actor_ref",
+      "name": "actor_ref",
+      "definition": "Ator responsável pela decisão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Ator responsável pela decisão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-002.observed_at",
+      "name": "observed_at",
+      "definition": "Instante da avaliação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Instante da avaliação",
+        "format": "date-time"
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-002.oversight_plan_ref",
+      "name": "oversight_plan_ref",
+      "definition": "Referência verificável de evidência: Definir pontos de intervenção humana por risco e autoridade",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Definir pontos de intervenção humana por risco e autoridade",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-002.human_decision_ref",
+      "name": "human_decision_ref",
+      "definition": "Referência verificável de evidência: Impedir execução sujeita a aprovação quando decisão válida estiver ausente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Impedir execução sujeita a aprovação quando decisão válida estiver ausente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-002.stop_evidence_ref",
+      "name": "stop_evidence_ref",
+      "definition": "Referência verificável de evidência: Possibilitar parada e escalonamento com estado seguro",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Possibilitar parada e escalonamento com estado seguro",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-HUM-002.appeal_record_ref",
+      "name": "appeal_record_ref",
+      "definition": "Referência verificável de evidência: Registrar contestação e decisão humana com justificativa e competência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Registrar contestação e decisão humana com justificativa e competência",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "scope_ref": {
+        "type": "string",
+        "description": "Escopo autorizado e versão",
+        "minLength": 1
+      },
+      "subject_ref": {
+        "type": "string",
+        "description": "Identidade do objeto controlado",
+        "minLength": 1
+      },
+      "actor_ref": {
+        "type": "string",
+        "description": "Ator responsável pela decisão",
+        "minLength": 1
+      },
+      "observed_at": {
+        "type": "string",
+        "description": "Instante da avaliação",
+        "format": "date-time"
+      },
+      "oversight_plan_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Definir pontos de intervenção humana por risco e autoridade",
+        "minLength": 1
+      },
+      "human_decision_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Impedir execução sujeita a aprovação quando decisão válida estiver ausente",
+        "minLength": 1
+      },
+      "stop_evidence_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Possibilitar parada e escalonamento com estado seguro",
+        "minLength": 1
+      },
+      "appeal_record_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Registrar contestação e decisão humana com justificativa e competência",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "scope_ref",
+      "subject_ref",
+      "actor_ref",
+      "observed_at",
+      "oversight_plan_ref",
+      "human_decision_ref",
+      "stop_evidence_ref",
+      "appeal_record_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "scope_ref": "SYN-SCOPE_REF",
+      "subject_ref": "SYN-SUBJECT_REF",
+      "actor_ref": "SYN-ACTOR_REF",
+      "observed_at": "2027-01-01T00:00:00Z",
+      "oversight_plan_ref": "SYN-OVERSIGHT_PLAN_REF",
+      "human_decision_ref": "SYN-HUMAN_DECISION_REF",
+      "stop_evidence_ref": "SYN-STOP_EVIDENCE_REF",
+      "appeal_record_ref": "SYN-APPEAL_RECORD_REF"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-HUM-002-R01",
+      "criterion": "Definir pontos de intervenção humana por risco e autoridade",
+      "field_refs": [
+        "AGCKO-HUM-002.oversight_plan_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Definir pontos de intervenção humana por risco e autoridade",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Ação crítica sem ponto de controle",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-HUM-002-R02",
+      "criterion": "Impedir execução sujeita a aprovação quando decisão válida estiver ausente",
+      "field_refs": [
+        "AGCKO-HUM-002.human_decision_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Impedir execução sujeita a aprovação quando decisão válida estiver ausente",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Timeout interpretado como aprovação",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-HUM-002-R03",
+      "criterion": "Possibilitar parada e escalonamento com estado seguro",
+      "field_refs": [
+        "AGCKO-HUM-002.stop_evidence_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Possibilitar parada e escalonamento com estado seguro",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Parada não impede efeito externo",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-HUM-002-R04",
+      "criterion": "Registrar contestação e decisão humana com justificativa e competência",
+      "field_refs": [
+        "AGCKO-HUM-002.appeal_record_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Registrar contestação e decisão humana com justificativa e competência",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Contestação encerrada sem decisão",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 26,
+    "schema_shape_total": 26,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo, inválido por campo e propriedade extra."
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem aprovação, vigência, implementação ou conformidade normativa.",
+    "Regras e referências não integradas à incidência canônica; verificar existência e validade de referências em execução."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata lote 13A",
+      "approval": "PENDING"
+    }
+  ]
+}

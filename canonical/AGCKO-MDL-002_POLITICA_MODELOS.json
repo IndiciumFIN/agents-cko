@@ -1,0 +1,486 @@
+{
+  "artifact_id": "AGCKO-MDL-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Gestão de modelos",
+  "document_profile": "POL",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "ML / Risco",
+  "approver_role_candidate": "Autoridade independente a designar",
+  "author_role": "Assistência técnica; responsável humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Proposta interna PROP/E5, sem instância real, sem alegação normativa.",
+  "source_scope": {
+    "artifact_id": "AGCKO-MDL-002",
+    "themes": "Gestão de modelos",
+    "action": "CRIAR",
+    "state": "CANDIDATE_NOT_CREATED"
+  },
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d",
+      "verification": "PRIOR_MANIFEST_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.5.0",
+      "sha256": "710c8210a7fa10e6cb0af3e201bc7095401ccb8a448a7ed7833d798ce922ddac",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-MDL-001",
+      "version": "0.1.0",
+      "sha256": "f9bc92da4487733649764e30ceef04af45bc24ac4311748ae03b1a06bda1a350",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-SUP-001",
+      "version": "0.1.0",
+      "sha256": "d8ad372076ed0a25355a77903c07833587bfbe893f2e7c10c0237252b4932972",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-EVL-001",
+      "version": "0.1.0",
+      "sha256": "0fa29b018fba0d232e2e142c98bcebae9150d0647969ce8507f5174dddb2432b",
+      "verification": "LOCAL_HASH_MATCH"
+    },
+    {
+      "artifact_id": "AGCKO-RSK-001",
+      "version": "0.1.0",
+      "sha256": "fa7790ac65db1207e935fe87271c8fdfb811684d7c63aa434b235eb90462acbe",
+      "verification": "LOCAL_HASH_MATCH"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-GOV-001",
+    "AGCKO-CMP-002",
+    "AGCKO-DAT-001",
+    "AGCKO-MDL-001",
+    "AGCKO-SUP-001",
+    "AGCKO-EVL-001",
+    "AGCKO-RSK-001"
+  ],
+  "identity_rule": {
+    "grain": "Uma avaliação de controle por escopo, objeto e versão de política.",
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar somente para contexto autorizado.",
+    "Referências sintéticas não são evidências.",
+    "Definir responsáveis, direitos, classificação, retenção e critérios aplicáveis; revisão independente antes da vigência."
+  ],
+  "profile_content": {
+    "authority_ref": null,
+    "rules": [
+      {
+        "rule_id": "MDL-002-R01",
+        "modality": "MUST",
+        "statement": "Registrar fornecedor, versão, finalidade, limitações e direitos",
+        "operation": "CREATE",
+        "target_fields": [
+          "model_registry_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-MDL-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MDL-002-R01",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "MDL-002-R02",
+        "modality": "MUST",
+        "statement": "Avaliar desempenho e segurança na finalidade e população previstas",
+        "operation": "APPROVE",
+        "target_fields": [
+          "model_eval_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-MDL-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MDL-002-R02",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "MDL-002-R03",
+        "modality": "MUST",
+        "statement": "Reavaliar mudança de versão, configuração ou fornecedor",
+        "operation": "UPDATE",
+        "target_fields": [
+          "model_change_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-MDL-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MDL-002-R03",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      },
+      {
+        "rule_id": "MDL-002-R04",
+        "modality": "MUST",
+        "statement": "Manter fallback aprovado e bloquear modelo suspenso",
+        "operation": "EXECUTE",
+        "target_fields": [
+          "model_state_ref",
+          "scope_ref",
+          "subject_ref"
+        ],
+        "target_ref": "AGCKO-MDL-002.candidate_instance",
+        "target_type": "CONTRACT_CANDIDATE",
+        "physical_mapping_state": "HOLD",
+        "test_ref": "T-MDL-002-R04",
+        "implementation_state": "NOT_DEMONSTRATED",
+        "approval": "PENDING"
+      }
+    ],
+    "scope_targets": [
+      "AGCKO-MDL-002.candidate_instance"
+    ],
+    "exception_process": "Exigir escopo, prazo, justificativa, controle compensatório e aprovação independente; sem afastar proibições aplicáveis.",
+    "enforcement_plan": "Negação por padrão; integração DAT-017/REQ-001/OPA pendente; ausência de evidência leva a HOLD.",
+    "communication_plan": "Treinamento, ciência e comunicação antes de vigência.",
+    "monitoring_plan": "Revisão por mudança material, incidente e cadência aprovada; evidência de violação preservada."
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-MDL-002.scope_ref",
+      "name": "scope_ref",
+      "definition": "Escopo autorizado e versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Escopo autorizado e versão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-002.subject_ref",
+      "name": "subject_ref",
+      "definition": "Identidade do objeto controlado",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do objeto controlado",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-002.actor_ref",
+      "name": "actor_ref",
+      "definition": "Ator responsável pela decisão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Ator responsável pela decisão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-002.observed_at",
+      "name": "observed_at",
+      "definition": "Instante da avaliação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Instante da avaliação",
+        "format": "date-time"
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-002.model_registry_ref",
+      "name": "model_registry_ref",
+      "definition": "Referência verificável de evidência: Registrar fornecedor, versão, finalidade, limitações e direitos",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Registrar fornecedor, versão, finalidade, limitações e direitos",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-002.model_eval_ref",
+      "name": "model_eval_ref",
+      "definition": "Referência verificável de evidência: Avaliar desempenho e segurança na finalidade e população previstas",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Avaliar desempenho e segurança na finalidade e população previstas",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-002.model_change_ref",
+      "name": "model_change_ref",
+      "definition": "Referência verificável de evidência: Reavaliar mudança de versão, configuração ou fornecedor",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Reavaliar mudança de versão, configuração ou fornecedor",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-MDL-002.model_state_ref",
+      "name": "model_state_ref",
+      "definition": "Referência verificável de evidência: Manter fallback aprovado e bloquear modelo suspenso",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Manter fallback aprovado e bloquear modelo suspenso",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "scope_ref": {
+        "type": "string",
+        "description": "Escopo autorizado e versão",
+        "minLength": 1
+      },
+      "subject_ref": {
+        "type": "string",
+        "description": "Identidade do objeto controlado",
+        "minLength": 1
+      },
+      "actor_ref": {
+        "type": "string",
+        "description": "Ator responsável pela decisão",
+        "minLength": 1
+      },
+      "observed_at": {
+        "type": "string",
+        "description": "Instante da avaliação",
+        "format": "date-time"
+      },
+      "model_registry_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Registrar fornecedor, versão, finalidade, limitações e direitos",
+        "minLength": 1
+      },
+      "model_eval_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Avaliar desempenho e segurança na finalidade e população previstas",
+        "minLength": 1
+      },
+      "model_change_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Reavaliar mudança de versão, configuração ou fornecedor",
+        "minLength": 1
+      },
+      "model_state_ref": {
+        "type": "string",
+        "description": "Referência verificável de evidência: Manter fallback aprovado e bloquear modelo suspenso",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "scope_ref",
+      "subject_ref",
+      "actor_ref",
+      "observed_at",
+      "model_registry_ref",
+      "model_eval_ref",
+      "model_change_ref",
+      "model_state_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "scope_ref": "SYN-SCOPE_REF",
+      "subject_ref": "SYN-SUBJECT_REF",
+      "actor_ref": "SYN-ACTOR_REF",
+      "observed_at": "2027-01-01T00:00:00Z",
+      "model_registry_ref": "SYN-MODEL_REGISTRY_REF",
+      "model_eval_ref": "SYN-MODEL_EVAL_REF",
+      "model_change_ref": "SYN-MODEL_CHANGE_REF",
+      "model_state_ref": "SYN-MODEL_STATE_REF"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-MDL-002-R01",
+      "criterion": "Registrar fornecedor, versão, finalidade, limitações e direitos",
+      "field_refs": [
+        "AGCKO-MDL-002.model_registry_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Registrar fornecedor, versão, finalidade, limitações e direitos",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Modelo sem versão rastreável",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MDL-002-R02",
+      "criterion": "Avaliar desempenho e segurança na finalidade e população previstas",
+      "field_refs": [
+        "AGCKO-MDL-002.model_eval_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Avaliar desempenho e segurança na finalidade e população previstas",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Avaliação em domínio incompatível",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MDL-002-R03",
+      "criterion": "Reavaliar mudança de versão, configuração ou fornecedor",
+      "field_refs": [
+        "AGCKO-MDL-002.model_change_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Reavaliar mudança de versão, configuração ou fornecedor",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Upgrade silencioso",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-MDL-002-R04",
+      "criterion": "Manter fallback aprovado e bloquear modelo suspenso",
+      "field_refs": [
+        "AGCKO-MDL-002.model_state_ref"
+      ],
+      "positive_fixture": "Evidência válida, contextual e verificada para Manter fallback aprovado e bloquear modelo suspenso",
+      "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
+      "negative_fixture": "Modelo revogado ainda selecionável",
+      "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 26,
+    "schema_shape_total": 26,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo, inválido por campo e propriedade extra."
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem aprovação, vigência, implementação ou conformidade normativa.",
+    "Regras e referências não integradas à incidência canônica; verificar existência e validade de referências em execução."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata lote 13A",
+      "approval": "PENDING"
+    }
+  ]
+}

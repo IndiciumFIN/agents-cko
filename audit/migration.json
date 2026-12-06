@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 80,
-  "pending": 39,
+  "migrated": 87,
+  "pending": 32,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -565,6 +565,55 @@
       "path": "canonical/AGCKO-SUP-002_DOSSIÊ_FORNECEDOR.json",
       "git_blob": "3150550ee94865ce770ff99a8cf40f66febb9d2d",
       "sha256": "f6e7a4ddad979a085416a6e7fcffd6788095306db67590442a8f4afc552f6546",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-HUM-002_POLITICA_SUPERVISAO_HUMANA.json",
+      "git_blob": "9578ca297307cbc4c7cd224453860ff19175b867",
+      "sha256": "afde2287531caa5a8fc9348117071e33f7fa8f4795eb2dd4592bcef460835851",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-IAM-003_POLITICA_IDENTIDADES_ACESSO.json",
+      "git_blob": "e91fadb53f40cc4e08e55485d6dfca3caec71410",
+      "sha256": "1164733bd32642fbe542726bd5dd276fd7717665963773b90799bb36be83f4ac",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-MDL-002_POLITICA_MODELOS.json",
+      "git_blob": "b4bf3d17fd900cc07779dcf68c340b71d249c6a4",
+      "sha256": "67fa630a0f340bbf11904f5966c4f24463e16b1c95e5496c73b15d92a917670d",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OBS-004_POLITICA_OBSERVABILIDADE.json",
+      "git_blob": "d707bfa4540053ae0ab802d469272c9f022884ce",
+      "sha256": "c6e2cd4dff524730d65b4aacde00cf4400300106c74f2313345ddbe671e17300",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-PMT-002_POLITICA_PROMPTS.json",
+      "git_blob": "64431f92d48b6cce2db06de52f51ef6356582284",
+      "sha256": "5184d35de296734241a883889590c8e73636dbe6d73654e8ad7bd229fe54a7b1",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-PRI-004_POLITICA_PROTECAO_DADOS.json",
+      "git_blob": "e1cf77c203d1101a26c24c618007c40cc10d34c1",
+      "sha256": "aeb109da1f586059936fb880bd28a3ed80393719eaeb1e700ef63c3ca88a121c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-SEC-003_POLITICA_SEGURANCA.json",
+      "git_blob": "ea152db2432608db1e13d9094fb2c1596378b81b",
+      "sha256": "fe58cb7e9900263dc6589b00cec2976d8f379afcaa6227aebedbf23bcf76f98b",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
