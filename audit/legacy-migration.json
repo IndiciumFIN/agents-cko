@@ -1401,7 +1401,7 @@
     {
       "path": "legacy/WATCH-ISO-9001-ED6/evidence/README.md",
       "source_size": 55,
-      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc2cfbf36ca7",
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
       "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
       "verification": "SOURCE_SHA256_MATCH_PROJECT_ARTIFACT",
       "review_ref": "audit/legacy-review/batch-02.json",

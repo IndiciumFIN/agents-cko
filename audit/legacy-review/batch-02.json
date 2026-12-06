@@ -115,9 +115,16 @@
     {
       "path": "legacy/WATCH-ISO-9001-ED6/evidence/README.md",
       "source_size": 55,
-      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc2cfbf36ca7",
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
       "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
       "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
     }
-  ]
+  ],
+  "correction": {
+    "type": "MANIFEST_DIGEST_TRANSCRIPTION",
+    "original_recorded_sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc2cfbf36ca7",
+    "corrected_sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+    "evidence": "Drive provider checksum and identical previously validated Git blob; CI run 47610920938 reported matching computed digest.",
+    "source_bytes_changed": false
+  }
 }

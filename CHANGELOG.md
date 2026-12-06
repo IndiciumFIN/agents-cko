@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.9 — 2026-12-06 (candidate)
+
+- Root cause of failed CI 47610920938: a truncated SHA-256 in the second migration batch manifest and review ledger. Corrected from the original Drive provider checksum, matching the previously validated identical Git blob and CI-computed digest. No source content changed.
+- Added digest format checks (64 lowercase hex for SHA-256, 40 for Git SHA-1) and consistent size/digest checks for shared Git blobs. All 192 manifest records passed these structural checks before commit. Full CI pending.
+- Physical migration remains 311/897, subject to CI. No additional migration or source deletion.
+
 ## v0.38.0-rc.8 — 2026-12-06 (candidate)
 
 - CI run 47610637002 reported a SHA-256 mismatch in WATCH-ISO-9001-ED6/evidence/README.md. Original Drive bytes were fetched again: 55 bytes, source SHA-256 and Git blob verified. Remote base64 read also matched; exact cause of CI discrepancy remains unconfirmed.

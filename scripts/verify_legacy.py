@@ -1,6 +1,6 @@
 """Verify the migrated legacy subset, never imply normative approval."""
 from pathlib import Path
-import hashlib,json,subprocess
+import hashlib,json,subprocess,re
 root=Path(__file__).resolve().parents[1]
 m=json.loads((root/"audit/legacy-migration.json").read_text())
 i=json.loads((root/"audit/legacy-inventory.json").read_text())
@@ -11,7 +11,12 @@ assert m["empty_migrated"]==sum(x["source_size"]==0 for x in rows)==164
 assert m["nonempty_migrated"]==len(rows)-m["empty_migrated"]
 external={x["path"] for x in i["external_source_files"]}
 expected=set()
+blob_digests={}
 for x in rows:
+    assert re.fullmatch(r"[0-9a-f]{64}", x["sha256"]), ("invalid SHA-256", x["path"])
+    assert re.fullmatch(r"[0-9a-f]{40}", x["git_blob"]), ("invalid Git blob SHA-1", x["path"])
+    signature=(x["source_size"], x["sha256"])
+    assert blob_digests.setdefault(x["git_blob"],signature)==signature, ("inconsistent shared blob", x["path"])
     p=root/x["path"]
     assert p.resolve().is_relative_to(root/"legacy")
     assert x["path"].removeprefix("legacy/") not in external
