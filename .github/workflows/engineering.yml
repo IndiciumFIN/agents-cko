@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/verify_migration.py
+      - run: python scripts/verify_cutover.py
       - run: python -m pip install jsonschema==4.23.0
+      - run: python canonical/AGCKO-TST-STD-001_VALIDAR_CONTRATO_DOCUMENTAL.py canonical/AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json
       - run: python canonical/AGCKO-TST-DAT-001_VALIDAR_CONTRATO_COLUNA.py canonical/AGCKO-DAT-002_CONTRATO_COLUNA.json
       - run: python canonical/AGCKO-DAT-016_PLANO_TESTES_BANCO.py canonical/AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json
       - run: python canonical/AGCKO-DAT-014_CONTROLES_QUALIDADE.py canonical

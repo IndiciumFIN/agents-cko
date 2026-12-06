@@ -1,0 +1,801 @@
+{
+  "project": "Agents-CKO",
+  "baseline": "0.37.0",
+  "snapshot_commit": "836ec62cf2920752f6321aa227384a78dac813e4",
+  "source_manifest_blob": "2b8dea2fecad30fda2866308eff3473a1ce8806c",
+  "ci": {
+    "run_id": 47604699775,
+    "integrity": "PASS",
+    "ddl_smoke": "PASS",
+    "opa_native": "PASS",
+    "scope": "Current snapshot; no independent homologation"
+  },
+  "current": {
+    "source_manifest_artifacts": 119,
+    "migrated": 119,
+    "hash_check": "PASS_CI",
+    "manifest_reconciliation": "PASS",
+    "drive_inventory": {
+      "root_children_folders": 13,
+      "nested_folders": 8,
+      "folders_listed": 21,
+      "files_matched": 119,
+      "extra_files": 0,
+      "scope": "Current project root; excludes trash and separate legacy library",
+      "transient_listing_error": "resolved"
+    }
+  },
+  "revisions": {
+    "files_censused": 119,
+    "revision_total": 371,
+    "current_count": 119,
+    "historical_count": 252,
+    "keep_forever_count": 0,
+    "baseline_revision_id_matches": 118,
+    "self_revision_id_not_recorded_in_origin": 1,
+    "source_manifest_historical_count_excludes_self": 218,
+    "source_manifest_file_revisions": 35,
+    "rows": [
+      {
+        "artifact_id": "AGCKO-AGT-002",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-AGT-003",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-AUD-001",
+        "live_revision_count": 8,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-AUD-004",
+        "live_revision_count": 23,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-AUD-006",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-BCP-001",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-CMP-001",
+        "live_revision_count": 5,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-CMP-003",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-001",
+        "live_revision_count": 12,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-002",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-003",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-004",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-005",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-006",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-007",
+        "live_revision_count": 6,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-008",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-009",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-010",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-011",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-012",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-015",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-017",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-018",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-021",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-022",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-023",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-EVD-001",
+        "live_revision_count": 5,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-EVD-002",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-GOV-001",
+        "live_revision_count": 7,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-GOV-002",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-GOV-003",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-LIC-001",
+        "live_revision_count": 6,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-LIC-003",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-001",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-002",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-003",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-004",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-005",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-006",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-007",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-NOR-008",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OPA-002",
+        "live_revision_count": 4,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OPA-003",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OPA-004",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OPA-005",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PMO-001",
+        "live_revision_count": 34,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PRI-001",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-REL-001",
+        "live_revision_count": 35,
+        "current_revision_matches_manifest": null,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-REQ-002",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RET-001",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RSK-002",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RSK-003",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RSK-004",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-SRC-001",
+        "live_revision_count": 6,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-SRC-002",
+        "live_revision_count": 7,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TPL-CON-001",
+        "live_revision_count": 5,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TPL-STD-001",
+        "live_revision_count": 9,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TST-DAT-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TST-OPA-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TST-OPA-002",
+        "live_revision_count": 3,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TST-STD-001",
+        "live_revision_count": 6,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-016",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-013",
+        "live_revision_count": 7,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-014",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-019",
+        "live_revision_count": 2,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-DAT-020",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-REQ-001",
+        "live_revision_count": 5,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-CMP-002",
+        "live_revision_count": 8,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-GOV-004",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-GOV-005",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-GOV-006",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-STR-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-AGT-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RSK-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-ARC-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-SUP-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-AUD-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-INC-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-IMP-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-MAS-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-HUM-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TOL-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TOL-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-MAS-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-IAM-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-IAM-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PMT-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-MDL-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-MEM-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OPA-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-KRN-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OBS-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-SEC-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-SEC-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-EVL-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-TST-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RED-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OBS-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PRC-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-INC-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OBS-003",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-SUP-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-CHG-001",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-REL-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RET-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RET-003",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-CHG-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PRI-004",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-SEC-003",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-IAM-003",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-HUM-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PMT-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-MDL-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-OBS-004",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-EVL-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-AUD-003",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-RET-004",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PRI-002",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      },
+      {
+        "artifact_id": "AGCKO-PRI-003",
+        "live_revision_count": 1,
+        "current_revision_matches_manifest": true,
+        "keep_forever_count": 0
+      }
+    ],
+    "text_recoveries": [
+      {
+        "artifact_id": "AGCKO-PMO-001",
+        "revision_id": "0B1NnC8Uinv0BM1BRbXFUTy9Ya1ZqWjYwaDhYM1FaVi9UejJjPQ",
+        "path": "history/drive-text/AGCKO-PMO-001/previous-v037.md",
+        "git_blob": "d0c6a59a9b8cfff6a9b708b0877ccfeca2562706",
+        "reported_source_size": 67391,
+        "utf8_size": 67391,
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-004",
+        "revision_id": "0B1NnC8Uinv0BUm5xc0EwUm1hSStZVlRnRFVhdXo4Vmt4U1RVPQ",
+        "path": "history/drive-text/AGCKO-AUD-004/previous-v037.md",
+        "git_blob": "51d8002cc97e1eb4353b2c33ecfb93e402bfc0a7",
+        "reported_source_size": 29207,
+        "utf8_size": 29207,
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      }
+    ],
+    "exact_historical_hash_verified": 0,
+    "blocked_read": [
+      {
+        "artifact_id": "AGCKO-REL-001",
+        "revision": "previous",
+        "reason": "Connector rejects revision MIME type (including application/json)"
+      }
+    ]
+  },
+  "legacy_library": {
+    "direct_subfolders": 43,
+    "recursive_contents": "NOT_CENSUSED",
+    "publication_rights": "HOLD",
+    "deletion": "HOLD"
+  },
+  "decommission": {
+    "drive_removed": 0,
+    "state": "HOLD",
+    "reasons": [
+      "Historical original bytes not verified",
+      "Legacy normative library not inventoried recursively",
+      "Rights/retention disposition pending",
+      "No deletion until verified recovery and explicit scope"
+    ]
+  },
+  "engineering_authority": "Git main for all new development; Drive retained read-only in migration workflow, not as a competing canonical source",
+  "approval": "PENDING_INDEPENDENT_REVIEW"
+}

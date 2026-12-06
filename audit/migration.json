@@ -5,8 +5,8 @@
   "migrated": 119,
   "pending": 0,
   "drive_removal": 0,
-  "status": "CURRENT_SNAPSHOT_MIGRATED_PENDING_FINAL_AUDIT",
-  "source_authority": "Git main for current snapshots; Drive retained as historical source evidence pending final audit, revision recovery and decommissioning.",
+  "status": "CURRENT_SNAPSHOT_MIGRATED_CI_PASS_HISTORY_HOLD",
+  "source_authority": "Git main exclusively for new engineering; Drive retained as historical evidence until safe decommission.",
   "records": [
     {
       "path": "canonical/AGCKO-DAT-002_CONTRATO_COLUNA.json",
