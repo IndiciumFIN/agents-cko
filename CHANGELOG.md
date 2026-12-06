@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.27 — 2026-12-06 (candidate)
+
+- rc.26 CI 47616807562 passed seven jobs including CodeQL Python 2.27.6 SARIF upload. Independent alert triage pending.
+- Run all nine engineering closure assessments in a single main workflow. Scan all three pinned images with SHA-pinned Anchore action, retain sanitized counts and fail closure on high/critical findings or failed scans; read-only governance inventory and explicit HOLD for unverified criteria. Six new closure tests plus v2 dispatch package regression. Main-only manual dispatch permitted for evidence jobs. CI pending.
+- No tag/release, administrative writes, registry publication, Codespace provisioning or deployment. Scanner version observed at runtime; not independently pinned. HOLD is not acceptance.
+
 ## v0.38.0-rc.26 — 2026-12-06 (candidate)
 
 - rc.25 CI 47616528975 passed six jobs, including digest-pinned development image bootstrap. Recorded metadata.

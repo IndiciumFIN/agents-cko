@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "OBSERVED_CI_METADATA_AND_LOG_SUMMARY_NOT_HOMOLOGATION",
+  "commit": "83f98502118371bcd3bca244ac02e035e35c07a8",
+  "run_id": 47616807562,
+  "conclusion": "success",
+  "jobs": {
+    "integrity": "success",
+    "ddl-smoke": "success",
+    "opa-native": "success",
+    "codeql-python": "success",
+    "evidence": "success",
+    "provenance": "success",
+    "candidate-package": "success"
+  },
+  "codeql": {
+    "version": "2.27.6",
+    "upload": "success",
+    "alert_triage": "PENDING"
+  },
+  "formal_homologation": false
+}

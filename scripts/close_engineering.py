@@ -1,0 +1,158 @@
+"""Single-command engineering closure report. Read-only remote queries.
+
+Never publishes releases, provisions resources, changes settings, or reports raw alerts.
+HOLD is not approval. Container observations are produced by the CI scan jobs.
+"""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[1]
+REPO="IndiciumFIN/agents-cko"
+KEYS=("postgres","opa","development")
+SEVERITIES=("Critical","High","Medium","Low","Negligible","Unknown")
+
+def images():
+    inv=json.loads((ROOT/"audit/action-dependencies.json").read_text())
+    rows=inv["ci_container_images"]+[inv["development_image"]]
+    out=dict(zip(KEYS,rows))
+    for row in out.values():
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}",row["digest"]):
+            raise ValueError("invalid image digest")
+    return {key:row["name"]+":"+row["tag"]+"@"+row["digest"] for key,row in out.items()}
+
+def summarize_scan(raw, key, ref, commit):
+    matches=raw["matches"]
+    if not isinstance(matches,list):
+        raise ValueError("invalid Grype results")
+    counts={s:0 for s in SEVERITIES}
+    for match in matches:
+        sev=match["vulnerability"]["severity"]
+        if sev not in counts:
+            raise ValueError("unexpected severity")
+        counts[sev]+=1
+    version=raw["descriptor"]["version"]
+    if not isinstance(version,str) or not re.fullmatch(r"[A-Za-z0-9.+-]{1,80}",version):
+        raise ValueError("invalid scanner version")
+    # The image identity is supplied by the immutable CI scan input, not inferred
+    # from Grype's platform-specific image IDs.
+    return {"image_key":key,"image":ref,"commit":commit,"scanner":"Grype",
+            "scanner_version":version,"counts":counts,
+            "result":"FAIL" if counts["Critical"]+counts["High"] else "PASS",
+            "scope":"reported_matches_not_unique_CVEs"}
+
+def query(endpoint, pages=False):
+    args=["gh","api","--method","GET",endpoint]
+    if pages:
+        args+=["--paginate","--slurp"]
+    try:
+        p=subprocess.run(args,capture_output=True,text=True,timeout=60,check=False)
+        if p.returncode:
+            return None
+        return json.loads(p.stdout)
+    except (OSError,ValueError,subprocess.TimeoutExpired):
+        return None
+
+def array_count(value):
+    if not isinstance(value,list) or any(not isinstance(x,list) for x in value):
+        return None
+    return sum(len(x) for x in value)
+
+def audit(scan_dir, commit, core_status, scan_status, get=query):
+    prefix="repos/"+REPO
+    repo=get(prefix)
+    branch=get(prefix+"/branches/main")
+    rules=array_count(get(prefix+"/rulesets?per_page=100",True))
+    alerts=array_count(get(prefix+"/code-scanning/alerts?state=open&per_page=100",True))
+    env=get(prefix+"/environments?per_page=100")
+    tags=array_count(get(prefix+"/tags?per_page=100",True))
+    releases=array_count(get(prefix+"/releases?per_page=100",True))
+    protected=branch.get("protected") if isinstance(branch,dict) else None
+    settings=repo.get("security_and_analysis",{}) if isinstance(repo,dict) else {}
+    if not isinstance(settings,dict):
+        settings={}
+    def setting(name):
+        x=settings.get(name)
+        return x.get("status") if isinstance(x,dict) else None
+    scan=[]
+    for key,ref in images().items():
+        try:
+            x=json.loads((scan_dir/(key+".json")).read_text())
+            c=x["counts"]
+            if (x["image_key"]!=key or x["image"]!=ref or x["commit"]!=commit
+                    or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
+                    or x["result"]!=("FAIL" if c["Critical"]+c["High"] else "PASS")):
+                raise ValueError("scan identity or counts mismatch")
+            scan.append(x)
+        except (OSError,ValueError,KeyError,TypeError):
+            scan.append({"image_key":key,"image":ref,"result":"HOLD","reason":"missing or invalid observation"})
+    scan_result=("FAIL" if scan_status=="failure" or any(x["result"]=="FAIL" for x in scan)
+                 else "PASS_SCOPE" if scan_status=="success" and all(x["result"]=="PASS" for x in scan)
+                 else "HOLD")
+    rows=[
+      {"id":"P0-01","area":"CodeQL","status":"FAIL" if core_status=="failure" else "HOLD",
+       "scan_and_package_status":core_status,"open_alerts":alerts,"remaining":"independent alert triage"},
+      {"id":"P0-02","area":"Container vulnerabilities","status":scan_result,"images":scan,
+       "remaining":"review findings, freshness and residual vulnerabilities"},
+      {"id":"P0-03","area":"Secret scanning","status":"HOLD","secret_scanning":setting("secret_scanning"),
+       "push_protection":setting("secret_scanning_push_protection"),"remaining":"admin confirmation and private alert review"},
+      {"id":"P0-04","area":"Main protection","status":"HOLD_ADMIN","protected":protected,"ruleset_count":rules,
+       "remaining":"effective required checks, review and bypass policy"},
+      {"id":"P1-01","area":"Projects and Packages","status":"HOLD","remaining":"authorized owner-level project/registry inventory, cost and scope"},
+      {"id":"P1-02","area":"CD and environments","status":"HOLD","environment_count":env.get("total_count") if isinstance(env,dict) else None,
+       "remaining":"authorized environment protections and promotion rehearsal"},
+      {"id":"P1-03","area":"Dev Container lifecycle","status":"HOLD","remaining":"base image validated; full feature and lifecycle runtime not tested"},
+      {"id":"P1-04","area":"Codespaces","status":"HOLD","remaining":"quota approval and actual hosted lifecycle"},
+      {"id":"P2-01","area":"Tags and releases","status":"HOLD","tag_count":tags,"release_count":releases,
+       "remaining":"authorized signed tag, release and permanent retention"},
+    ]
+    return {"schema_version":1,"scope":"ENGINEERING_CLOSURE_NOT_HOMOLOGATION",
+            "repository":REPO,"commit":commit,"run_id":os.environ.get("GITHUB_RUN_ID"),
+            "checked_at":datetime.now(timezone.utc).isoformat(),
+            "status":"FAIL" if any(r["status"]=="FAIL" for r in rows) else "HOLD",
+            "formal_approval":False,"production_authorized":False,"rows":rows}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--image",choices=KEYS)
+    p.add_argument("--summarize",type=Path)
+    p.add_argument("--image-key",choices=KEYS)
+    p.add_argument("--scan-dir",type=Path,default=Path("closure-scans"))
+    p.add_argument("--report",type=Path)
+    p.add_argument("--commit",default=os.environ.get("GITHUB_SHA",""))
+    p.add_argument("--core-status",default="unknown")
+    p.add_argument("--scan-status",default="unknown")
+    a=p.parse_args()
+    if a.image:
+        print(images()[a.image])
+        return 0
+    if not re.fullmatch(r"[0-9a-f]{40}",a.commit):
+        p.error("exact commit SHA required")
+    if not a.report:
+        p.error("new report path required")
+    target=a.report.resolve()
+    if target.exists() or any(target.is_relative_to(ROOT/d) for d in ("canonical","legacy",".git")):
+        p.error("unsafe or existing output")
+    if a.summarize:
+        if not a.image_key:
+            p.error("--image-key required")
+        result=summarize_scan(json.loads(a.summarize.read_text()),a.image_key,images()[a.image_key],a.commit)
+    else:
+        result=audit(a.scan_dir,a.commit,a.core_status,a.scan_status)
+    with target.open("x",encoding="utf-8") as f:
+        json.dump(result,f,indent=2)
+        f.write("\n")
+    if "rows" in result:
+        for row in result["rows"]:
+            print(row["id"],row["area"],row["status"])
+        print("Closure:",result["status"])
+        return 1 if result["status"]=="FAIL" else 0
+    print(a.image_key,result["result"],json.dumps(result["counts"]))
+    return 0
+
+if __name__=="__main__":
+    raise SystemExit(main())

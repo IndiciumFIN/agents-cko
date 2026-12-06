@@ -156,8 +156,8 @@ jobs:
           python3 -c 'import json; raise SystemExit(0 if json.load(open("engineering-evidence.json"))["all_required_jobs_passed"] else 1)'
 
   provenance:
-    # Sign only successful main pushes, never PRs or untrusted fork code.
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    # Sign only successful main pushes or explicit main dispatches; never PRs.
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     needs: [integrity, evidence]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -223,7 +223,7 @@ jobs:
           done
 
   candidate-package:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     needs: [provenance]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -266,5 +266,84 @@ jobs:
           path: |
             engineering-candidate.zip
             engineering-candidate.zip.sha256
+          retention-days: 30
+          if-no-files-found: error
+
+  container-vulnerabilities:
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image-key: [postgres, opa, development]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Resolve exact reviewed image reference
+        id: image
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+        run: |
+          ref=$(python3 scripts/close_engineering.py --image "$IMAGE_KEY")
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - name: Scan reviewed image
+        id: scan
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        with:
+          image: ${{ steps.image.outputs.ref }}
+          output-format: json
+          fail-build: false
+          only-fixed: false
+          cache-db: false
+      - name: Retain sanitized severity counts only
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+          SCAN_JSON: ${{ steps.scan.outputs.json }}
+        run: |
+          mkdir -p closure-scans
+          python3 scripts/close_engineering.py --summarize "$SCAN_JSON" --image-key "$IMAGE_KEY" --report "closure-scans/$IMAGE_KEY.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: closure-scan-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: closure-scans/*.json
+          retention-days: 30
+          if-no-files-found: error
+
+  engineering-closure:
+    if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    needs: [candidate-package, container-vulnerabilities]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      security-events: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Retrieve container scan summaries
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: closure-scan-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: closure-scans
+          merge-multiple: true
+      - name: Run all nine closure assessments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CORE_STATUS: ${{ needs.candidate-package.result }}
+          SCAN_STATUS: ${{ needs.container-vulnerabilities.result }}
+        run: python3 scripts/close_engineering.py --scan-dir closure-scans --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
+      - name: Retain closure report even when findings block acceptance
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: engineering-closure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: engineering-closure.json
           retention-days: 30
           if-no-files-found: error

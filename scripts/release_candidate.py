@@ -37,7 +37,8 @@ def inspect(files, commit, run, attempt):
         expected_jobs["codeql-python"] = "success"
     require(e["repository"] == "IndiciumFIN/agents-cko" and e["commit"] == commit
             and e["run_id"] == run and e["run_attempt"] == attempt
-            and e["event"] == "push" and e["all_required_jobs_passed"] is True
+            and (e["event"] == "push" or (schema_version == 2 and e["event"] == "workflow_dispatch"))
+            and e["all_required_jobs_passed"] is True
             and e["jobs"] == expected_jobs,
             "aggregate evidence mismatch")
     require(m["check_status"] == "PASS" and m["completion_status"] == "HOLD"

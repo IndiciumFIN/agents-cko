@@ -51,6 +51,13 @@
       "commit": "915412ff23e8b7659517e607487dbeae018f2934",
       "upstream_signature_verified": true,
       "source": "https://api.github.com/repos/github/codeql-action/commits/v4"
+    },
+    {
+      "action": "anchore/scan-action",
+      "observed_tag": "v7",
+      "commit": "e1165082ffb1fe366ebaf02d8526e7c4989ea9d2",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/anchore/scan-action/commits/v7"
     }
   ],
   "other_dependencies": [
@@ -175,12 +182,21 @@
     "source_job": 145976846029
   },
   "codeql": {
-    "state": "CANDIDATE_PENDING_CI",
+    "state": "CI_SCAN_UPLOAD_VALIDATED_TRIAGE_PENDING",
     "language": "python",
     "build_mode": "none",
     "tools": "linked",
     "upload": "github_code_scanning",
     "alert_disposition": "INDEPENDENT_TRIAGE_PENDING",
-    "gate": "scan_execution_and_upload_not_zero_alerts"
+    "gate": "scan_execution_and_upload_not_zero_alerts",
+    "validated_run": 47616807562
+  },
+  "closure": {
+    "state": "CANDIDATE_PENDING_CI",
+    "fronts": 9,
+    "scanner": "Anchore/Grype",
+    "scanner_version": "OBSERVED_PER_RUN_NOT_INDEPENDENTLY_PINNED",
+    "scope": "three pinned images and read-only closure assessment",
+    "gate": "FAIL on high or critical findings, scanner or core failure; HOLD not approval"
   }
 }

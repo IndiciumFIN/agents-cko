@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "ENGINEERING_ACCEPTANCE_CANDIDATE_NOT_HOMOLOGATION",
-  "observed_commit": "d0e47adf2b9bcc2789fde22054d23116e2cbbeec",
-  "validated_run": 47616528975,
+  "observed_commit": "83f98502118371bcd3bca244ac02e035e35c07a8",
+  "validated_run": 47616807562,
   "main_protected": false,
   "rows": [
     {
@@ -16,7 +16,7 @@
       "id": "GH-02",
       "area": "CI",
       "status": "PASS_SCOPE",
-      "evidence": "Seis jobs PASS CI 47616528975; CodeQL candidato",
+      "evidence": "Sete jobs PASS CI 47616807562; fechamento candidato rc.27",
       "remaining": "Manter gate e revalidação a cada commit"
     },
     {
@@ -51,8 +51,8 @@
       "id": "GH-07",
       "area": "Segurança",
       "status": "PARTIAL",
-      "evidence": "OSV aprovado; CodeQL Python candidato rc.26",
-      "remaining": "Execução CodeQL, triagem de alertas, CVEs de imagens e secret scanning"
+      "evidence": "CodeQL Python e OSV executados; scan de imagens candidato",
+      "remaining": "Triagem de alertas, resultado Grype e secret scanning"
     },
     {
       "id": "GH-08",

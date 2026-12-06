@@ -76,5 +76,14 @@ class ReleaseCandidateTests(unittest.TestCase):
         f["engineering-evidence.json"]=json.dumps(e).encode()
         with self.assertRaises(ValueError): inspect(f,SHA,"123","1")
 
+    def test_v2_main_dispatch_package(self):
+        f=fixture()
+        e=json.loads(f["engineering-evidence.json"])
+        e["schema_version"]=2
+        e["event"]="workflow_dispatch"
+        e["jobs"]["codeql-python"]="success"
+        f["engineering-evidence.json"]=json.dumps(e).encode()
+        self.assertEqual(inspect(f,SHA,"123","1")["commit"],SHA)
+
 if __name__=="__main__":
     unittest.main()
