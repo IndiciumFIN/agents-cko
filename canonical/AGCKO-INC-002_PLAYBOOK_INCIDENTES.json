@@ -1,0 +1,606 @@
+{
+  "artifact_id": "AGCKO-INC-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Playbooks de incidentes de IA",
+  "document_profile": "PRC",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Resposta a incidentes",
+  "approver_role_candidate": "Autoridade independente a designar",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "OPS-04",
+      "artifact": "Playbooks de incidente de IA",
+      "purpose_minimum_content": "prompt attack, exfiltration, rogue agent, poisoned memory, unauthorized tool, cascade, provider failure",
+      "responsible_approver_proposed": "IR/AppSec → CISO",
+      "phase_review": "semestral + incidente",
+      "expected_evidence": "tickets, timeline, lessons",
+      "source_reference": "OWASP ASI; MITRE ATLAS; NIST CSF",
+      "source_class": "FRAME/TECH",
+      "applicability_dependencies": "Produção",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.4.0",
+      "sha256": "33decdf108ac60640e1d2b063745a440556928643e73a4b6182f1cb663e9b7f8"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-INC-001",
+      "version": "0.1.0",
+      "sha256": "3f168415e0e211f7af0b49d90a4dfe924c3839eabcf3d54e96442b62da8558d0"
+    },
+    {
+      "artifact_id": "AGCKO-KRN-001",
+      "version": "0.1.0",
+      "sha256": "be8faa8f69a116f52a8cbae345abd52d7c88354b8c146c73fdad452b15a425ab"
+    },
+    {
+      "artifact_id": "AGCKO-OBS-001",
+      "version": "0.1.0",
+      "sha256": "2661672ded713fe6fc91003d4751ab2e6e23f4c0949c3423ef3d1887c8a0d472"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-INC-001",
+    "AGCKO-KRN-001",
+    "AGCKO-OBS-001"
+  ],
+  "identity_rule": {
+    "grain": "Um playbook por tipo e versão.",
+    "candidate_unique_key": [
+      "playbook_id",
+      "playbook_version",
+      "scenario_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "trigger": "Conforme instância",
+    "inputs": [
+      "playbook_id",
+      "playbook_version",
+      "scenario_ref"
+    ],
+    "steps": [
+      {
+        "id": "INC-002-01",
+        "executor": "Resposta a incidentes",
+        "activity": "Classificar e encaminhar incidente",
+        "failure": "Escalonar triagem"
+      },
+      {
+        "id": "INC-002-02",
+        "executor": "Resposta a incidentes",
+        "activity": "Conter preservando cadeia de custódia",
+        "failure": "HOLD encerramento"
+      },
+      {
+        "id": "INC-002-03",
+        "executor": "Resposta a incidentes",
+        "activity": "Retorno depende de validação e revisão",
+        "failure": "HOLD retorno"
+      }
+    ],
+    "outputs": "Estado seguro e evidência",
+    "roles": [
+      "Resposta a incidentes",
+      "Autoridade independente a designar"
+    ],
+    "exceptions": "Escalonar, sem autorização implícita"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-INC-002.playbook_id",
+      "name": "playbook_id",
+      "definition": "Identidade do playbook",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do playbook",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.playbook_version",
+      "name": "playbook_version",
+      "definition": "Versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.scenario_ref",
+      "name": "scenario_ref",
+      "definition": "Tipo de incidente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Tipo de incidente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.detection_ref",
+      "name": "detection_ref",
+      "definition": "Gatilho e indicadores",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Gatilho e indicadores",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.severity_ref",
+      "name": "severity_ref",
+      "definition": "Classificação e escalonamento",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Classificação e escalonamento",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.containment_refs",
+      "name": "containment_refs",
+      "definition": "Isolamento, suspensão e revogação",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Isolamento, suspensão e revogação",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.custody_ref",
+      "name": "custody_ref",
+      "definition": "Preservação de evidência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Preservação de evidência",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.communication_ref",
+      "name": "communication_ref",
+      "definition": "Comunicação e avaliação de obrigação",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Comunicação e avaliação de obrigação",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.recovery_ref",
+      "name": "recovery_ref",
+      "definition": "Recuperação segura",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Recuperação segura",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.timeline_ref",
+      "name": "timeline_ref",
+      "definition": "Cronologia correlacionada",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Cronologia correlacionada",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.lessons_ref",
+      "name": "lessons_ref",
+      "definition": "Causa e ações corretivas",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Causa e ações corretivas",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-INC-002.exercise_ref",
+      "name": "exercise_ref",
+      "definition": "Exercício e evidência",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-04"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Exercício e evidência",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Playbooks de incidentes de IA — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "playbook_id": {
+        "type": "string",
+        "description": "Identidade do playbook",
+        "minLength": 1
+      },
+      "playbook_version": {
+        "type": "string",
+        "description": "Versão",
+        "minLength": 1
+      },
+      "scenario_ref": {
+        "type": "string",
+        "description": "Tipo de incidente",
+        "minLength": 1
+      },
+      "detection_ref": {
+        "type": "string",
+        "description": "Gatilho e indicadores",
+        "minLength": 1
+      },
+      "severity_ref": {
+        "type": "string",
+        "description": "Classificação e escalonamento",
+        "minLength": 1
+      },
+      "containment_refs": {
+        "type": "array",
+        "description": "Isolamento, suspensão e revogação",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "custody_ref": {
+        "type": "string",
+        "description": "Preservação de evidência",
+        "minLength": 1
+      },
+      "communication_ref": {
+        "type": "string",
+        "description": "Comunicação e avaliação de obrigação",
+        "minLength": 1
+      },
+      "recovery_ref": {
+        "type": "string",
+        "description": "Recuperação segura",
+        "minLength": 1
+      },
+      "timeline_ref": {
+        "type": "string",
+        "description": "Cronologia correlacionada",
+        "minLength": 1
+      },
+      "lessons_ref": {
+        "type": "string",
+        "description": "Causa e ações corretivas",
+        "minLength": 1
+      },
+      "exercise_ref": {
+        "type": "string",
+        "description": "Exercício e evidência",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "playbook_id",
+      "playbook_version",
+      "scenario_ref",
+      "detection_ref",
+      "severity_ref",
+      "containment_refs",
+      "custody_ref",
+      "communication_ref",
+      "recovery_ref",
+      "timeline_ref",
+      "lessons_ref",
+      "exercise_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "playbook_id": "SYN-PLAYBOOK_ID-01",
+      "playbook_version": "0.1.0",
+      "scenario_ref": "SYN-SCENARIO_REF-01",
+      "detection_ref": "SYN-DETECTION_REF-01",
+      "severity_ref": "SYN-SEVERITY_REF-01",
+      "containment_refs": [
+        "SYN-CONTAINMENT_REFS-01"
+      ],
+      "custody_ref": "SYN-CUSTODY_REF-01",
+      "communication_ref": "SYN-COMMUNICATION_REF-01",
+      "recovery_ref": "SYN-RECOVERY_REF-01",
+      "timeline_ref": "SYN-TIMELINE_REF-01",
+      "lessons_ref": "SYN-LESSONS_REF-01",
+      "exercise_ref": "SYN-EXERCISE_REF-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-INC-002-01",
+      "criterion": "Classificar e encaminhar incidente",
+      "field_refs": [
+        "AGCKO-INC-002.detection_ref",
+        "AGCKO-INC-002.severity_ref",
+        "AGCKO-INC-002.scenario_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Classificar e encaminhar incidente",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Evento sem severidade",
+      "expected_negative": "Escalonar triagem",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-INC-002-02",
+      "criterion": "Conter preservando cadeia de custódia",
+      "field_refs": [
+        "AGCKO-INC-002.containment_refs",
+        "AGCKO-INC-002.custody_ref",
+        "AGCKO-INC-002.communication_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Conter preservando cadeia de custódia",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Contenção apaga evidência necessária",
+      "expected_negative": "HOLD encerramento",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-INC-002-03",
+      "criterion": "Retorno depende de validação e revisão",
+      "field_refs": [
+        "AGCKO-INC-002.recovery_ref",
+        "AGCKO-INC-002.timeline_ref",
+        "AGCKO-INC-002.lessons_ref",
+        "AGCKO-INC-002.exercise_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Retorno depende de validação e revisão",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Recuperação sem evidência",
+      "expected_negative": "HOLD retorno",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 38,
+    "schema_shape_total": 38,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

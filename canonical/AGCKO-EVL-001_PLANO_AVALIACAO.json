@@ -1,0 +1,685 @@
+{
+  "artifact_id": "AGCKO-EVL-001",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Estratégia e plano de avaliação",
+  "document_profile": "PLN",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "Qualidade / Risco",
+  "approver_role_candidate": "Autoridade independente a designar",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "PRJ-27",
+      "artifact": "Estratégia e plano de avaliação/testes",
+      "purpose_minimum_content": "objetivos, níveis, ambientes, datasets, métricas, thresholds, independência, critérios de aprovação",
+      "responsible_approver_proposed": "QA/AI Eval → product/risk",
+      "phase_review": "antes da validação; release",
+      "expected_evidence": "test plan",
+      "source_reference": "ISO 29119-2/3; ISO 25010; 25059; 42119-2",
+      "source_class": "NORM",
+      "applicability_dependencies": "Todo projeto",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.4.0",
+      "sha256": "33decdf108ac60640e1d2b063745a440556928643e73a4b6182f1cb663e9b7f8"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-RSK-001",
+      "version": "0.1.0",
+      "sha256": "fa7790ac65db1207e935fe87271c8fdfb811684d7c63aa434b235eb90462acbe"
+    },
+    {
+      "artifact_id": "AGCKO-REQ-001",
+      "version": "0.3.0",
+      "sha256": "5fceba9a07c7b3862bf41957d2a03d0df7a616286465adfcd7b63d32e25bab08"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-016",
+      "version": "0.1.0",
+      "sha256": "74de4c66aba97ac1356ef4ddc29c54e09ee4939db1faf6fcfd87e03031667a89"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-RSK-001",
+    "AGCKO-REQ-001",
+    "AGCKO-DAT-016"
+  ],
+  "identity_rule": {
+    "grain": "Um plano por versão e finalidade.",
+    "candidate_unique_key": [
+      "evaluation_id",
+      "target_version",
+      "scope_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "work_packages": [
+      {
+        "id": "EVL-001-01",
+        "activity": "Dados autorizados e ambiente segregado",
+        "owner_role": "Qualidade / Risco",
+        "acceptance": "HOLD teste",
+        "dependencies": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-RSK-001",
+          "AGCKO-REQ-001",
+          "AGCKO-DAT-016"
+        ]
+      },
+      {
+        "id": "EVL-001-02",
+        "activity": "Métrica e critério de aceite pré-registrados",
+        "owner_role": "Qualidade / Risco",
+        "acceptance": "HOLD avaliação",
+        "dependencies": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-RSK-001",
+          "AGCKO-REQ-001",
+          "AGCKO-DAT-016"
+        ]
+      },
+      {
+        "id": "EVL-001-03",
+        "activity": "Aceite independente considera cobertura e limitações",
+        "owner_role": "Qualidade / Risco",
+        "acceptance": "HOLD aceite",
+        "dependencies": [
+          "AGCKO-TPL-STD-001",
+          "AGCKO-TPL-CON-001",
+          "AGCKO-CMP-001",
+          "AGCKO-CMP-002",
+          "AGCKO-GOV-001",
+          "AGCKO-DAT-001",
+          "AGCKO-RSK-001",
+          "AGCKO-REQ-001",
+          "AGCKO-DAT-016"
+        ]
+      }
+    ],
+    "dependencies": [
+      "AGCKO-TPL-STD-001",
+      "AGCKO-TPL-CON-001",
+      "AGCKO-CMP-001",
+      "AGCKO-CMP-002",
+      "AGCKO-GOV-001",
+      "AGCKO-DAT-001",
+      "AGCKO-RSK-001",
+      "AGCKO-REQ-001",
+      "AGCKO-DAT-016"
+    ],
+    "milestones": [
+      "escopo",
+      "revisão independente",
+      "evidências",
+      "decisão"
+    ],
+    "resources": "PENDING_CONTEXT",
+    "acceptance": "Todos os critérios aplicáveis verificados e aceitos independentemente"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-EVL-001.evaluation_id",
+      "name": "evaluation_id",
+      "definition": "Identidade do plano",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade do plano",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.target_version",
+      "name": "target_version",
+      "definition": "Versão alvo",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão alvo",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.scope_ref",
+      "name": "scope_ref",
+      "definition": "Finalidade e população",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Finalidade e população",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.requirement_refs",
+      "name": "requirement_refs",
+      "definition": "Requisitos a verificar",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Requisitos a verificar",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.dataset_refs",
+      "name": "dataset_refs",
+      "definition": "Datasets autorizados e versionados",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Datasets autorizados e versionados",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.environment_ref",
+      "name": "environment_ref",
+      "definition": "Ambiente isolado",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Ambiente isolado",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.test_level_refs",
+      "name": "test_level_refs",
+      "definition": "Níveis unitário, integração e E2E",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Níveis unitário, integração e E2E",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.metric_refs",
+      "name": "metric_refs",
+      "definition": "Métricas e denominadores",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Métricas e denominadores",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.threshold_refs",
+      "name": "threshold_refs",
+      "definition": "Limites definidos antes da execução",
+      "type": "array",
+      "cardinality": "0..n; lista obrigatória",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "array",
+        "description": "Limites definidos antes da execução",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.independence_ref",
+      "name": "independence_ref",
+      "definition": "Revisor e conflitos",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Revisor e conflitos",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.coverage_ref",
+      "name": "coverage_ref",
+      "definition": "Cobertura e limitações",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Cobertura e limitações",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-EVL-001.acceptance_ref",
+      "name": "acceptance_ref",
+      "definition": "Gate de decisão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "PRJ-27"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Gate de decisão",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Estratégia e plano de avaliação — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "evaluation_id": {
+        "type": "string",
+        "description": "Identidade do plano",
+        "minLength": 1
+      },
+      "target_version": {
+        "type": "string",
+        "description": "Versão alvo",
+        "minLength": 1
+      },
+      "scope_ref": {
+        "type": "string",
+        "description": "Finalidade e população",
+        "minLength": 1
+      },
+      "requirement_refs": {
+        "type": "array",
+        "description": "Requisitos a verificar",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "dataset_refs": {
+        "type": "array",
+        "description": "Datasets autorizados e versionados",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "environment_ref": {
+        "type": "string",
+        "description": "Ambiente isolado",
+        "minLength": 1
+      },
+      "test_level_refs": {
+        "type": "array",
+        "description": "Níveis unitário, integração e E2E",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "metric_refs": {
+        "type": "array",
+        "description": "Métricas e denominadores",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "threshold_refs": {
+        "type": "array",
+        "description": "Limites definidos antes da execução",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "independence_ref": {
+        "type": "string",
+        "description": "Revisor e conflitos",
+        "minLength": 1
+      },
+      "coverage_ref": {
+        "type": "string",
+        "description": "Cobertura e limitações",
+        "minLength": 1
+      },
+      "acceptance_ref": {
+        "type": "string",
+        "description": "Gate de decisão",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "evaluation_id",
+      "target_version",
+      "scope_ref",
+      "requirement_refs",
+      "dataset_refs",
+      "environment_ref",
+      "test_level_refs",
+      "metric_refs",
+      "threshold_refs",
+      "independence_ref",
+      "coverage_ref",
+      "acceptance_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "evaluation_id": "SYN-EVALUATION_ID-01",
+      "target_version": "0.1.0",
+      "scope_ref": "SYN-SCOPE_REF-01",
+      "requirement_refs": [
+        "SYN-REQUIREMENT_REFS-01"
+      ],
+      "dataset_refs": [
+        "SYN-DATASET_REFS-01"
+      ],
+      "environment_ref": "SYN-ENVIRONMENT_REF-01",
+      "test_level_refs": [
+        "SYN-TEST_LEVEL_REFS-01"
+      ],
+      "metric_refs": [
+        "SYN-METRIC_REFS-01"
+      ],
+      "threshold_refs": [
+        "SYN-THRESHOLD_REFS-01"
+      ],
+      "independence_ref": "SYN-INDEPENDENCE_REF-01",
+      "coverage_ref": "SYN-COVERAGE_REF-01",
+      "acceptance_ref": "SYN-ACCEPTANCE_REF-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-EVL-001-01",
+      "criterion": "Dados autorizados e ambiente segregado",
+      "field_refs": [
+        "AGCKO-EVL-001.dataset_refs",
+        "AGCKO-EVL-001.environment_ref",
+        "AGCKO-EVL-001.scope_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Dados autorizados e ambiente segregado",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Dataset sem origem",
+      "expected_negative": "HOLD teste",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-EVL-001-02",
+      "criterion": "Métrica e critério de aceite pré-registrados",
+      "field_refs": [
+        "AGCKO-EVL-001.requirement_refs",
+        "AGCKO-EVL-001.metric_refs",
+        "AGCKO-EVL-001.threshold_refs"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Métrica e critério de aceite pré-registrados",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Threshold alterado após teste",
+      "expected_negative": "HOLD avaliação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-EVL-001-03",
+      "criterion": "Aceite independente considera cobertura e limitações",
+      "field_refs": [
+        "AGCKO-EVL-001.independence_ref",
+        "AGCKO-EVL-001.coverage_ref",
+        "AGCKO-EVL-001.acceptance_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Aceite independente considera cobertura e limitações",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Revisor igual ao autor",
+      "expected_negative": "HOLD aceite",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 38,
+    "schema_shape_total": 38,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

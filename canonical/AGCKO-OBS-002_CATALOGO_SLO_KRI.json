@@ -1,0 +1,572 @@
+{
+  "artifact_id": "AGCKO-OBS-002",
+  "version": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Catálogo de SLO, KRI e limites",
+  "document_profile": "CAT",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "owner_role": "SRE / Risco",
+  "approver_role_candidate": "Autoridade independente a designar",
+  "author_role": "Assistência técnica; titular humano a designar",
+  "reviewer_status": "PENDING_INDEPENDENT_REVIEW",
+  "approval_ref": null,
+  "scope": "Template reutilizável; sem instância real; referências temáticas da matriz de pesquisa; PROP/E5",
+  "source_rows": [
+    {
+      "source_artifact_id": "OPS-02",
+      "artifact": "SLO, KRI e thresholds de IA",
+      "purpose_minimum_content": "disponibilidade, erro, unsafe output, policy denial, drift, escalation, cost/loop limits",
+      "responsible_approver_proposed": "SRE/Risk → product/risk owner",
+      "phase_review": "mensal/trimestral",
+      "expected_evidence": "dashboard e alerts",
+      "source_reference": "NIST MEASURE/MANAGE; COSO monitoring",
+      "source_class": "FRAME/PROP",
+      "applicability_dependencies": "Produção",
+      "planned_acceptance": "Conteúdo mínimo da linha + perfil + requisitos/campos/controles/testes; aprovação independente"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "version": "0.9.0",
+      "sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab"
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "version": "0.6.0",
+      "sha256": "e4714e1ae08a2108286bfeded7dfa7b3e89f379ff48730a2694f07e33b175c6d"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-001",
+      "version": "0.5.0",
+      "sha256": "5e9462acbaa873c12966697108adab7a38b91ce6921c1154be1a90c23f912bc9"
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "version": "0.4.0",
+      "sha256": "33decdf108ac60640e1d2b063745a440556928643e73a4b6182f1cb663e9b7f8"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "version": "0.6.0",
+      "sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-001",
+      "version": "0.12.0",
+      "sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907"
+    },
+    {
+      "artifact_id": "AGCKO-OBS-001",
+      "version": "0.1.0",
+      "sha256": "2661672ded713fe6fc91003d4751ab2e6e23f4c0949c3423ef3d1887c8a0d472"
+    },
+    {
+      "artifact_id": "AGCKO-KRN-001",
+      "version": "0.1.0",
+      "sha256": "be8faa8f69a116f52a8cbae345abd52d7c88354b8c146c73fdad452b15a425ab"
+    },
+    {
+      "artifact_id": "AGCKO-RSK-002",
+      "version": "0.4.0",
+      "sha256": "1c4d2f4e11b4afa41c2adedbdfb2f463fc8ae37abca1870bf8bffc46dbb6deb5"
+    }
+  ],
+  "dependencies": [
+    "AGCKO-TPL-STD-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-CMP-001",
+    "AGCKO-CMP-002",
+    "AGCKO-GOV-001",
+    "AGCKO-DAT-001",
+    "AGCKO-OBS-001",
+    "AGCKO-KRN-001",
+    "AGCKO-RSK-002"
+  ],
+  "identity_rule": {
+    "grain": "Uma métrica por serviço, versão e janela.",
+    "candidate_unique_key": [
+      "metric_id",
+      "metric_version",
+      "scope_ref"
+    ],
+    "uniqueness_scope": "HOLD implementação física"
+  },
+  "instructions": [
+    "Instanciar por escopo autorizado e responsável designado; dados sintéticos não representam evidência real.",
+    "Resolver referências, direitos, classificação e retenção antes de uso.",
+    "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
+  ],
+  "profile_content": {
+    "entry_type": "Catálogo de SLO, KRI e limites",
+    "identity_rule": [
+      "metric_id",
+      "metric_version",
+      "scope_ref"
+    ],
+    "entries": [],
+    "uniqueness_rule": "Chave candidata; validação física HOLD",
+    "steward": "SRE / Risco"
+  },
+  "field_dictionary": [
+    {
+      "field_id": "AGCKO-OBS-002.metric_id",
+      "name": "metric_id",
+      "definition": "Identidade da métrica",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Identidade da métrica",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.metric_version",
+      "name": "metric_version",
+      "definition": "Versão",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Versão",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.scope_ref",
+      "name": "scope_ref",
+      "definition": "Serviço, tenant e ambiente",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Serviço, tenant e ambiente",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.definition_ref",
+      "name": "definition_ref",
+      "definition": "Fórmula, unidade e denominador",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Fórmula, unidade e denominador",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.window_ref",
+      "name": "window_ref",
+      "definition": "Janela de medição",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Janela de medição",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.source_ref",
+      "name": "source_ref",
+      "definition": "Fonte de telemetria",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Fonte de telemetria",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.threshold_ref",
+      "name": "threshold_ref",
+      "definition": "Limite e direção do desvio",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Limite e direção do desvio",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.metric_kind",
+      "name": "metric_kind",
+      "definition": "Disponibilidade, erro, saída insegura, negação, drift, escalonamento, custo ou loop",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Disponibilidade, erro, saída insegura, negação, drift, escalonamento, custo ou loop",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.alert_route_ref",
+      "name": "alert_route_ref",
+      "definition": "Rota e responsável pelo alerta",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Rota e responsável pelo alerta",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.action_ref",
+      "name": "action_ref",
+      "definition": "Ação de contenção e escalonamento",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Ação de contenção e escalonamento",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.missing_data_ref",
+      "name": "missing_data_ref",
+      "definition": "Tratamento de ausência de medição",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Tratamento de ausência de medição",
+        "minLength": 1
+      }
+    },
+    {
+      "field_id": "AGCKO-OBS-002.review_ref",
+      "name": "review_ref",
+      "definition": "Revisão de limite",
+      "type": "string",
+      "cardinality": "1",
+      "nullable": false,
+      "required_for_candidate_instance": true,
+      "source_scope_ids": [
+        "OPS-02"
+      ],
+      "requirement_class": "PROP",
+      "evidence_class": "E5",
+      "classification": "PENDING_CONTEXT_CLASSIFICATION",
+      "retention": "HOLD_RULE_APPROVAL",
+      "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
+      "validation": {
+        "type": "string",
+        "description": "Revisão de limite",
+        "minLength": 1
+      }
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Catálogo de SLO, KRI e limites — contrato candidato de instância",
+    "type": "object",
+    "properties": {
+      "metric_id": {
+        "type": "string",
+        "description": "Identidade da métrica",
+        "minLength": 1
+      },
+      "metric_version": {
+        "type": "string",
+        "description": "Versão",
+        "minLength": 1
+      },
+      "scope_ref": {
+        "type": "string",
+        "description": "Serviço, tenant e ambiente",
+        "minLength": 1
+      },
+      "definition_ref": {
+        "type": "string",
+        "description": "Fórmula, unidade e denominador",
+        "minLength": 1
+      },
+      "window_ref": {
+        "type": "string",
+        "description": "Janela de medição",
+        "minLength": 1
+      },
+      "source_ref": {
+        "type": "string",
+        "description": "Fonte de telemetria",
+        "minLength": 1
+      },
+      "threshold_ref": {
+        "type": "string",
+        "description": "Limite e direção do desvio",
+        "minLength": 1
+      },
+      "metric_kind": {
+        "type": "string",
+        "description": "Disponibilidade, erro, saída insegura, negação, drift, escalonamento, custo ou loop",
+        "minLength": 1
+      },
+      "alert_route_ref": {
+        "type": "string",
+        "description": "Rota e responsável pelo alerta",
+        "minLength": 1
+      },
+      "action_ref": {
+        "type": "string",
+        "description": "Ação de contenção e escalonamento",
+        "minLength": 1
+      },
+      "missing_data_ref": {
+        "type": "string",
+        "description": "Tratamento de ausência de medição",
+        "minLength": 1
+      },
+      "review_ref": {
+        "type": "string",
+        "description": "Revisão de limite",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "metric_id",
+      "metric_version",
+      "scope_ref",
+      "definition_ref",
+      "window_ref",
+      "source_ref",
+      "threshold_ref",
+      "metric_kind",
+      "alert_route_ref",
+      "action_ref",
+      "missing_data_ref",
+      "review_ref"
+    ],
+    "additionalProperties": false
+  },
+  "synthetic_example": {
+    "kind": "SYNTHETIC_NOT_OPERATIONAL",
+    "instance": {
+      "metric_id": "SYN-METRIC_ID-01",
+      "metric_version": "0.1.0",
+      "scope_ref": "SYN-SCOPE_REF-01",
+      "definition_ref": "SYN-DEFINITION_REF-01",
+      "window_ref": "SYN-WINDOW_REF-01",
+      "source_ref": "SYN-SOURCE_REF-01",
+      "threshold_ref": "SYN-THRESHOLD_REF-01",
+      "metric_kind": "SYN-METRIC_KIND-01",
+      "alert_route_ref": "SYN-ALERT_ROUTE_REF-01",
+      "action_ref": "SYN-ACTION_REF-01",
+      "missing_data_ref": "SYN-MISSING_DATA_REF-01",
+      "review_ref": "SYN-REVIEW_REF-01"
+    }
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-OBS-002-01",
+      "criterion": "Métrica reproduzível com unidade e janela",
+      "field_refs": [
+        "AGCKO-OBS-002.definition_ref",
+        "AGCKO-OBS-002.window_ref",
+        "AGCKO-OBS-002.source_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Métrica reproduzível com unidade e janela",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Denominador ausente",
+      "expected_negative": "HOLD métrica",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-OBS-002-02",
+      "criterion": "Violação encaminhada para resposta definida",
+      "field_refs": [
+        "AGCKO-OBS-002.threshold_ref",
+        "AGCKO-OBS-002.alert_route_ref",
+        "AGCKO-OBS-002.action_ref"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Violação encaminhada para resposta definida",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Alerta sem responsável",
+      "expected_negative": "HOLD operação",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    },
+    {
+      "test_id": "T-OBS-002-03",
+      "criterion": "Dado ausente não conta como sucesso",
+      "field_refs": [
+        "AGCKO-OBS-002.missing_data_ref",
+        "AGCKO-OBS-002.review_ref",
+        "AGCKO-OBS-002.metric_kind"
+      ],
+      "positive_fixture": "Instância contextual que satisfaz: Dado ausente não conta como sucesso",
+      "expected_positive": "Controle isolado satisfeito; demais gates exigidos",
+      "negative_fixture": "Sem telemetria declarado saudável",
+      "expected_negative": "HOLD estado",
+      "status": "NOT_RUN",
+      "evidence_ref": null
+    }
+  ],
+  "test_evidence": {
+    "schema_shape_pass": 38,
+    "schema_shape_total": 38,
+    "semantic_tests_executed": 0,
+    "scope": "JSON Schema: exemplo válido, omissão, nulo e tipo/domínio inválido por campo, propriedade adicional. Não valida perfil documental integral."
+  },
+  "delivery_elements": {
+    "canonical": "this JSON",
+    "pdf": "ON_DEMAND",
+    "markdown": "ON_DEMAND",
+    "html": "ON_DEMAND_IF_APPLICABLE",
+    "example": "synthetic_example",
+    "manual": "instructions",
+    "adherence_matrix": "CMP-001/002; mapeamento normativo individual HOLD",
+    "field_contract": "instance_schema",
+    "physical_model": "DAT-004/005; HOLD",
+    "dictionary": "field_dictionary",
+    "erd": "DAT-003/004; HOLD",
+    "validation": "test_evidence",
+    "access_policy": "DAT-012; sem permissão",
+    "tests": "semantic_test_plan",
+    "opinion": "DAT-020; HOLD"
+  },
+  "gates": {
+    "G01": "HOLD",
+    "G02": "HOLD",
+    "G03": "HOLD",
+    "G04": "HOLD",
+    "G05": "HOLD",
+    "G06": "HOLD",
+    "G07": "HOLD",
+    "G08": "HOLD",
+    "G09": "HOLD",
+    "G10": "HOLD"
+  },
+  "limits": [
+    "Sem avaliação normativa integral, aplicabilidade formal, implantação ou autorização.",
+    "Testes semânticos planejados; perfis POL ainda requerem integração à incidência canônica."
+  ],
+  "history": [
+    {
+      "version": "0.1.0",
+      "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    }
+  ]
+}

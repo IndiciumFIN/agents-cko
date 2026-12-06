@@ -2,8 +2,8 @@
   "project": "Agents-CKO",
   "source_baseline": "0.37.0",
   "source_total": 119,
-  "migrated": 66,
-  "pending": 53,
+  "migrated": 73,
+  "pending": 46,
   "drive_removal": 0,
   "status": "MIGRATION_IN_PROGRESS",
   "source_authority": "Git main for migrated artifacts; Drive retained as source evidence until verified cutover",
@@ -467,6 +467,55 @@
       "path": "canonical/AGCKO-SEC-001_THREAT_MODEL.json",
       "git_blob": "b6db506fdf32af3c9820e395b729730b0d44bfa2",
       "sha256": "8d838364acb25b338ec5333efd901d7859beb59d4eeb5f6e0a500f95495fa552",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-EVL-001_PLANO_AVALIACAO.json",
+      "git_blob": "00675f7d787717ec667d0b54b754dbbcdc355fa7",
+      "sha256": "0fa29b018fba0d232e2e142c98bcebae9150d0647969ce8507f5174dddb2432b",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-INC-002_PLAYBOOK_INCIDENTES.json",
+      "git_blob": "b25bd81c55a1776ed6d3905d11a5af44e82a52ac",
+      "sha256": "20ae596532322326c0ae5c0d9d23aa3e9cedd8acf9d1b3209c1fda9eeec170cd",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-OBS-002_CATALOGO_SLO_KRI.json",
+      "git_blob": "61fd6976e5b9303f83216fcafc47fd60dd7c575b",
+      "sha256": "ba532ef5cb75fccc42a58160381f723f0ecb1b02d81879360ad66568de959f1c",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-PRC-001_RUNBOOK_OPERACIONAL.json",
+      "git_blob": "8f4e40a0c4fbc3e0f3f41271686d8e0d7f34f179",
+      "sha256": "e826ec84102f34163ae368bffe6eec726f8ec6f072f8beb17f782d27af339608",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-RED-001_PLANO_RED_TEAM.json",
+      "git_blob": "22c3324497c069dfb5d7de5b71101f32161c750a",
+      "sha256": "0ff7abf2acd2ab73ddd331566452287f0f6c7dcd1cbc268da6f8e38cf772f7ea",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-SEC-002_DESENVOLVIMENTO_SEGURO.json",
+      "git_blob": "7702800d666da8e8a160a866306fcd85c561a8e4",
+      "sha256": "8aa9a3004f1e2c452a231f7819e219ae1a8faa9eff31459cc119599b075ce8d1",
+      "source_byte_match": "PASS",
+      "approval": "PENDING"
+    },
+    {
+      "path": "canonical/AGCKO-TST-001_CASOS_RESULTADOS.json",
+      "git_blob": "396942548a3e892e70601c55b9ce7b29cd74c121",
+      "sha256": "c0c4339b359017692b9cb21d7925acdfc134ba899b3874a1c016506441947562",
       "source_byte_match": "PASS",
       "approval": "PENDING"
     }
