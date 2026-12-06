@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.33 — 2026-12-06 (candidate)
+
+- B01: recover all 14 nonempty STD-ZACHMAN project-control files, verify source SHA-256 and Git blob identity; preserve four existing empty files and normative exposure HOLD. Reconcile migration, census, cutover, backlog and indicators (339/897 physical files). No original deletion or formal approval. CI pending.
+
 ## v0.38.0-rc.32 — 2026-12-06 (candidate)
 
 - Fix local image scan binding via explicit Docker source and verified config SHA-256 or exact image ID; enforce config mismatch failure. PostgreSQL readiness now requires actual TCP SQL in agcko_test, avoiding temporary initialization server. Four identity regressions.

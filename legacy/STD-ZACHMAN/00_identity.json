@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ZACHMAN",
+  "canonical_name": "Zachman Framework",
+  "record_class": "FRAMEWORK",
+  "authority": "Zachman International",
+  "domain": "Enterprise architecture",
+  "priority": "P3",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N036",
+  "checkpoint_anchor": "R135",
+  "checkpoint_anchor_legacy": "R135",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

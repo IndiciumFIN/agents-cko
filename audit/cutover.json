@@ -849,7 +849,7 @@
     "total_files": 778,
     "zero_byte_files": 164,
     "external_source_files": 4,
-    "migrated_files": 206,
+    "migrated_files": 220,
     "inventory_path": "audit/legacy-inventory.json"
   },
   "decommission": {
@@ -857,7 +857,7 @@
     "state": "HOLD",
     "reasons": [
       "Historical original bytes not verified",
-      "572 legacy files remain unmigrated; four external source files require rights review",
+      "558 legacy files remain unmigrated; four external source files require rights review",
       "Rights/retention disposition pending",
       "No deletion until verified recovery and scope reconciliation"
     ]
@@ -869,9 +869,9 @@
     "legacy_files": 778,
     "total_files": 897,
     "migrated_current_files": 119,
-    "migrated_legacy_files": 206,
+    "migrated_legacy_files": 220,
     "scope": "Physical current file copies, distinct from 119 canonical artifact identities and historical revisions",
-    "migrated_total_files": 325
+    "migrated_total_files": 339
   },
   "post_cutover_ci": {
     "run_id": 47605459696,

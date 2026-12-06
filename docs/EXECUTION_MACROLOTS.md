@@ -58,3 +58,7 @@ A CI 47613670241 confirmou 20 casos físicos de PostgreSQL e 24 requisitos docum
 ## Plano A/B/C — execução consolidada
 
 Consultar `audit/execution-backlog.json`. O comando `gh workflow run engineering.yml -R IndiciumFIN/agents-cko --ref main` valida os oito macrolotes, remediação e reconciliação dos 14 IDs. Ele não recupera automaticamente fontes privadas nem implementa requisitos sem revisão. Os itens B/C exigem entregas concretas, conforme as dependências registradas. O push também dispara a CI.
+
+## Recuperação B01 — rc.33
+
+STD-ZACHMAN: 14 arquivos auxiliares recuperados e quatro vazios já preservados. Contadores vigentes em audit/legacy-migration.json e audit/cutover.json; a baseline histórica 325/897 acima não representa o estado candidato atual (339/897). Direitos normativos e homologação permanecem HOLD. CI pendente.
