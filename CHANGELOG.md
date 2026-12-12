@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.39 — 2026-12-12 (candidate)
+
+- B01: recover 14 reviewed ISO 25964-1 operational artifacts; 591/897 physical files. Raw download SHA-256 and Git blob reconciliation; external rights, historical revisions and independent approval HOLD. CI pending.
+
 ## v0.38.0-rc.38 — 2026-12-06 (candidate)
 
 - B01: recover 42 reviewed project artifacts from ISO 31000, ISO 30401 and ISO 25964-2. Raw source SHA-256 compared with candidate bytes and Git blobs; 577/897 physical files. External sources and formal approval HOLD; CI pending.

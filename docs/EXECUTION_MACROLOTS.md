@@ -82,3 +82,7 @@ Três grupos recuperados (42 não vazios), 12 vazios anteriormente preservados; 
 ## Recuperação B01 — rc.38
 
 42 auxiliares recuperados, 577/897 físicos. Hashes calculados dos bytes originais e confrontados com candidatos. Direitos normativos HOLD.
+
+## Recuperação B01 — rc.39
+
+14 auxiliares ISO 25964-1 recuperados; 591/897 físicos, 472/778 legados, 308/610 não vazios. Direitos normativos e homologação HOLD; CI pendente.
