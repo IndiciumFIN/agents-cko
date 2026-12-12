@@ -42,6 +42,7 @@ CHECKS = {
         ("legacy_bytes", [PY, "scripts/verify_legacy.py"]),
         ("census", [PY, "scripts/verify_legacy_census.py"]),
         ("preflight_tests", [PY, "scripts/test_preflight_legacy.py"]),
+        ("bulk_migration_tests", [PY, "scripts/test_orchestrate_legacy.py"]),
     ],
     "L02": [("source_rights_register", [PY, "scripts/verify_macro_baseline.py", "sources"])],
     "L03": [

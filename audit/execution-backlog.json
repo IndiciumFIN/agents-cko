@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "36f43470aef112405c2d19e2ffc682cddb9295a9",
-  "observed_run": 47623982931,
+  "observed_commit": "c2f2cc1227dd836692d36de1cfb510948fa3c0e5",
+  "observed_run": 49031183913,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -60,7 +60,7 @@
       "title": "Recuperação de auxiliares",
       "status": "PARTIAL",
       "evidence": "308/610 não vazios; 302 pendentes; quatro externos separados.",
-      "remaining": "Conteúdo, direitos, privacidade, hashes e CI dos novos grupos"
+      "remaining": "Orquestrador candidato integrado; exportação privada completa, revisão independente dos 302 candidatos, hashes e CI pendentes."
     },
     {
       "id": "B02",

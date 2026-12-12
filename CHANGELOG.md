@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.40 — 2026-12-12 (candidate)
+
+- B01: add one-command private offline candidate orchestration, with staged-byte verification, synchronized migration registers, detached local commit and fail-closed tests. No additional legacy files recovered; 591/897 physical files. CI pending; external rights and independent review HOLD.
+
 ## v0.38.0-rc.39 — 2026-12-12 (candidate)
 
 - B01: recover 14 reviewed ISO 25964-1 operational artifacts; 591/897 physical files. Raw download SHA-256 and Git blob reconciliation; external rights, historical revisions and independent approval HOLD. CI pending.

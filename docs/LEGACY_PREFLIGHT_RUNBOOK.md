@@ -31,3 +31,13 @@ Use authenticated local GitHub CLI and an account authorized for IndiciumFIN/age
 | Projects, Packages, attestations, CD | Inspect account/repo entitlement and settings | Confirm permissions, costs, evidence requirements, environment separation before activation |
 
 Never treat an API error, missing scope, or disabled setting as a successful check. Do not bypass main protection, fabricate approvals, create paid resources, publish third-party sources, or perform production deployments.
+
+## One-command isolated bulk candidate (rc.40)
+
+On an authenticated local machine, export the entire 778-file source into a private directory and independently review exact bytes. In addition to the preflight ledger fields, each approved row requires `publication_scope=PROJECT_OPERATIONAL_ARTIFACT_ONLY`, `source_id`, `source_sha256` and `source_hash_basis` (PROVIDER_SHA256 or COMPLETE_RAW_DOWNLOAD). The script validates declarations, not reviewer identity or rights themselves. Never put the private ledger in Git.
+
+```sh
+python scripts/orchestrate_legacy.py --source /private/legacy-export --ledger /private/review.json --worktree /private/agcko-candidate --expected-head "$(git rev-parse HEAD)"
+```
+
+This creates a detached local candidate commit only after preflight, verifies exact staged bytes, updates the four migration registers and affected census batches, and runs five reconciliation checks. No push, branch update, Drive deletion or release. The output worktree must not exist; after a failure inspect the detached worktree and choose a fresh directory for a new run. Independently validate the ledger and inspect the candidate before any promotion. Full hosted CI and release/version approval remain separate. No private export is allowed in a public runner.
