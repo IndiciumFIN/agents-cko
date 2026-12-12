@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.53 — 2026-12-12 (candidate)
+
+- B01: recover 14 original STD-ISO-19011 operational files; reconcile exact Git blobs, census and manifests. 661/897 physical, 542/778 legacy, 378/610 nonempty, 232 eligible pending plus four rights HOLD. M01 physical recovery 70/70. No independent approval or deletion. CI pending.
+
 ## v0.38.0-rc.52 — 2026-12-12 (candidate)
 
 - B01: recover 14 original STD-IEC-31010 operational files; reconcile exact Git blobs, census and manifests. 647/897 physical, 528/778 legacy, 364/610 nonempty, 246 eligible pending plus four rights HOLD. No independent approval or deletion. CI pending.

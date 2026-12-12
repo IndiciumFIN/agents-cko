@@ -94,3 +94,5 @@ rc.50: FRAME-COSO-ERM 14/14 nonempty operational artifacts recovered; 619/897 ph
 rc.51: FRAME-ITIL 14/14 nonempty operational artifacts recovered; 633/897 physical, 260 eligible pending, four external HOLD. Independent review and CI pending.
 
 rc.52: STD-IEC-31010 14/14 nonempty operational artifacts recovered; 647/897 physical, 246 eligible pending, four external HOLD. Independent review and CI pending.
+
+rc.53: STD-ISO-19011 14/14 nonempty operational artifacts recovered; 661/897 physical, 232 eligible pending, four external HOLD. M01 physical recovery 70/70, independent review and CI pending.
