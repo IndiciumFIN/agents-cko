@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "358175d23ed9e191ccd8ce0c7e4f48fbaf3a6a9a",
-  "observed_run": 49032298733,
+  "observed_commit": "95ed7f480abd92658b27bc3f36becfde92fa2896",
+  "observed_run": 49032616828,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -10,9 +10,9 @@
       "id": "A01",
       "priority": "P0",
       "title": "Identidade Grype",
-      "status": "CANDIDATE",
-      "evidence": "Development rc.41 export config SHA-256 PASS; smoke PASS. PostgreSQL confirmation pending at observation.",
-      "remaining": "CI rc.41 e validação runtime nos dois rebuilds"
+      "status": "PASS",
+      "evidence": "rc.41 e rc.42: ambos rebuilds EXPORTED_CONFIG_SHA256 e smoke success.",
+      "remaining": "Preservar validação nas próximas imagens; não implica segurança aprovada."
     },
     {
       "id": "A02",
@@ -43,8 +43,8 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "Development rebuild: 8 Critical + 107 High; fix states 13 not-fixed, 102 wont-fix, 0 fixed. Package-level triage added; no waiver or image adoption.",
-      "remaining": "Reconcile CVE/package/version with vendor advisories and KEV; evaluate alternative base and repeat scan."
+      "evidence": "rc.42: PostgreSQL 87/87 ocorrências stdlib go1.24.6 (52 NVD,35 Go DB); Development 115 em 34 pacotes binários Debian; su-exec candidato, sem promoção.",
+      "remaining": "CI novo rebuild e triagem vendor/KEV; avaliar Development sem waivers."
     },
     {
       "id": "A06",

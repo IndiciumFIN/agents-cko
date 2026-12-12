@@ -69,6 +69,13 @@ def smoke(key,ref):
                 time.sleep(1)
             else:
                 raise RuntimeError("PostgreSQL unavailable")
+            # Verify the actual server is PID 1 and is running under the
+            # non-root postgres account, not merely that psql can connect.
+            run("docker","exec",name,"sh","-ec",
+                'u=$(id -u postgres); g=$(id -g postgres); test "$u" != 0; '
+                'test "$(cat /proc/1/comm)" = postgres; '
+                'awk -v u="$u" -v g="$g" \'$1=="Uid:" {a=($2==u && $3==u && $4==u && $5==u)} '
+                '$1=="Gid:" {b=($2==g && $3==g && $4==g && $5==g)} END {exit !(a && b)}\' /proc/1/status')
             for path in ("canonical/AGCKO-DAT-005_DDL_INICIAL.sql","tests/physical/ddl_constraints.sql"):
                 with (ROOT/path).open("rb") as f:
                     run("docker","exec","-i","-e","PGPASSWORD=synthetic-ci-only",name,"psql","-h","127.0.0.1","-U","postgres","-d","agcko_test","-v","ON_ERROR_STOP=1",stdin=f)

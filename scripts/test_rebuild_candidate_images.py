@@ -11,7 +11,15 @@ class RebuildTests(unittest.TestCase):
     def setUp(self):
         self.base="example:1@sha256:"+"a"*64
     def test_postgres_upgrade(self):
-        self.assertEqual(recipe("postgres",self.base),"FROM "+self.base+"\nUSER root\nRUN apk upgrade --no-cache\n")
+        text=recipe("postgres",self.base)
+        self.assertTrue(text.startswith("FROM "+self.base+"\nUSER root\n"))
+        for expected in ("apk upgrade --no-cache", "apk add --no-cache su-exec",
+                         "docker-entrypoint.sh", "docker-ensure-initdb.sh",
+                         "exec /sbin/su-exec postgres ", "rm /usr/local/bin/gosu",
+                         "/sbin/su-exec postgres id -u", "/sbin/su-exec postgres id -g",
+                         "!= 0", "bash -n", "apk info -e su-exec"):
+            self.assertIn(expected,text)
+        self.assertIn("grep -c 'exec gosu postgres '",text)
     def test_slim_git(self):
         self.assertIn("--no-install-recommends git ca-certificates",recipe("development",self.base))
     def test_mutable_base_blocked(self):

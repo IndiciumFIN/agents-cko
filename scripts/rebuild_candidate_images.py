@@ -20,7 +20,22 @@ def recipe(key, base):
     if not re.fullmatch(r"[a-z0-9._/-]+:[A-Za-z0-9._-]+@sha256:[a-f0-9]{64}",base):
         raise ValueError("base must be immutable")
     if key=="postgres":
-        command="RUN apk upgrade --no-cache\n"
+        # Candidate only: replace the Go-built privilege helper, never bypass privilege drop.
+        # Both official entrypoints must match the reviewed call site.
+        command=("RUN set -eux; apk upgrade --no-cache; apk add --no-cache su-exec; "
+                 "test -x /usr/local/bin/gosu; /usr/local/bin/gosu --version; "
+                 "test -x /sbin/su-exec; "
+                 "for f in /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh; do "
+                 "test -f \"$f\"; test \"$(grep -c 'exec gosu postgres ' \"$f\")\" = 1; "
+                 "sed -i 's|exec gosu postgres |exec /sbin/su-exec postgres |' \"$f\"; "
+                 "! grep -q 'exec gosu ' \"$f\"; bash -n \"$f\"; done; "
+                 "rm /usr/local/bin/gosu; "
+                 "if [ -L /usr/local/bin/su-exec ]; then rm /usr/local/bin/su-exec; fi; "
+                 "test ! -e /usr/local/bin/gosu; "
+                 "test \"$(/sbin/su-exec postgres id -u)\" = \"$(id -u postgres)\"; "
+                 "test \"$(/sbin/su-exec postgres id -g)\" = \"$(id -g postgres)\"; "
+                 "test \"$(/sbin/su-exec postgres id -u)\" != 0; "
+                 "apk info -e su-exec; apk info -v su-exec\n")
     elif key=="development":
         command=("RUN apt-get update && apt-get upgrade -y && "
                  "apt-get install -y --no-install-recommends git ca-certificates && "
