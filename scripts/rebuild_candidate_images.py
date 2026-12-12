@@ -164,7 +164,7 @@ def report(key,path,scan_path,smoke_status,output):
     with output.open("x",encoding="utf-8") as f:
         json.dump(row,f,indent=2)
         f.write("\n")
-    print(json.dumps(row))
+    print(json.dumps({k:v for k,v in row.items() if k!='vulnerability_triage'}))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

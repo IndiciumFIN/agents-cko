@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "08655cf75d0ae557799aba000b9e9494ba7e26e3",
-  "observed_run": 49031638860,
+  "observed_commit": "358175d23ed9e191ccd8ce0c7e4f48fbaf3a6a9a",
+  "observed_run": 49032298733,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -11,7 +11,7 @@
       "priority": "P0",
       "title": "Identidade Grype",
       "status": "CANDIDATE",
-      "evidence": "OCI issue #1333 / PR #1336: daemon ID separado de SHA-256 da configuração exportada e DiffIDs; Grype ligado ao ID exato.",
+      "evidence": "Development rc.41 export config SHA-256 PASS; smoke PASS. PostgreSQL confirmation pending at observation.",
       "remaining": "CI rc.41 e validação runtime nos dois rebuilds"
     },
     {
@@ -43,8 +43,8 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "OPA 1/3 aprovado; PostgreSQL e desenvolvimento pendentes.",
-      "remaining": "Scan vinculado, smoke e revalidação"
+      "evidence": "Development rebuild: 8 Critical + 107 High; fix states 13 not-fixed, 102 wont-fix, 0 fixed. Package-level triage added; no waiver or image adoption.",
+      "remaining": "Reconcile CVE/package/version with vendor advisories and KEV; evaluate alternative base and repeat scan."
     },
     {
       "id": "A06",

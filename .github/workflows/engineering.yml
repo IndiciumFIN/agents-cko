@@ -300,7 +300,7 @@ jobs:
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
-      - name: Retain sanitized severity counts only
+      - name: Retain sanitized severity and package-level triage
         env:
           IMAGE_KEY: ${{ matrix.image-key }}
           SCAN_JSON: ${{ steps.scan.outputs.json }}

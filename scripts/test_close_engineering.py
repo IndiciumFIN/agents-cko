@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from close_engineering import summarize_scan, array_count, audit, images, candidate_results
 from unittest.mock import patch
+from vulnerability_triage import triage, validate_triage
 
 class ClosureTests(unittest.TestCase):
     def test_scan_high_blocks(self):
@@ -41,6 +42,35 @@ class ClosureTests(unittest.TestCase):
         self.assertEqual(len(r["rows"]),3)
         self.assertTrue(all(x["disposition"]=="HOLD" for x in r["rows"]))
         self.assertFalse(r["automatic_promotion"])
+
+    def test_triage_duplicate_and_namespace(self):
+        def match(ns):
+            return {"artifact":{"name":"libexample","version":"1:2.3-4+deb12u1","type":"deb",
+                                "locations":[{"path":"/private/path"}]},
+                    "vulnerability":{"id":"CVE-2026-12345","namespace":ns,"severity":"High",
+                                     "fix":{"state":"wont-fix","versions":[]}},
+                    "matchDetails":[{"type":"exact-direct-match"}]}
+        raw={"matches":[match("debian:distro:debian:12"),match("debian:distro:debian:12"),
+                        match("nvd:cpe")],"descriptor":{"version":"0.110.0"}}
+        result=summarize_scan(raw,"development","test","a"*40)
+        t=validate_triage(result)
+        self.assertEqual(t["high_critical_matches"],3)
+        self.assertEqual(t["distinct_observations"],2)
+        self.assertEqual(t["incomplete_identity_matches"],0)
+        self.assertNotIn("/private/path",str(t))
+        self.assertEqual(result["result"],"FAIL")
+    def test_missing_metadata_is_not_cleared(self):
+        t=triage({"matches":[{"vulnerability":{"severity":"Critical"}}]})
+        self.assertEqual(t["incomplete_identity_matches"],1)
+        self.assertEqual(t["findings"][0]["review_state"],"PENDING_VENDOR_AND_APPLICABILITY_REVIEW")
+    def test_ignored_matches_visible(self):
+        t=triage({"matches":[],"ignoredMatches":[{"vulnerability":{"severity":"High"}}]})
+        self.assertEqual(t["ignored_high_critical_matches"],1)
+    def test_invalid_triage_reconciliation(self):
+        row=summarize_scan({"matches":[],"descriptor":{"version":"0.110.0"}},"opa","test","a"*40)
+        row["vulnerability_triage"]["high_critical_matches"]=1
+        with self.assertRaises(ValueError):
+            validate_triage(row)
 
 if __name__=="__main__":
     unittest.main()

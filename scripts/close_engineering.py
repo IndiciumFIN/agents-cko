@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from vulnerability_triage import triage, validate_triage
 
 ROOT=Path(__file__).resolve().parents[1]
 REPO="IndiciumFIN/agents-cko"
@@ -48,7 +49,7 @@ def summarize_scan(raw, key, ref, commit):
     return {"image_key":key,"image":ref,"commit":commit,"scanner":"Grype",
             "scanner_version":version,"counts":counts,"high_critical_fix_states":fix_states,
             "result":"FAIL" if counts["Critical"]+counts["High"] else "PASS",
-            "scope":"reported_matches_not_unique_CVEs"}
+            "scope":"reported_matches_not_unique_CVEs", "vulnerability_triage":triage(raw)}
 
 def query(endpoint, pages=False):
     args=["gh","api","--method","GET",endpoint]
@@ -87,6 +88,7 @@ def candidate_results(directory, commit, status):
                 or row["result"]!=expected or row["promotion_authorized"] is not False
                 or row["disposition"]!=("REVIEW_CANDIDATE" if expected=="PASS" and row["smoke_status"]=="success" else "HOLD")):
                 raise ValueError("invalid candidate evidence")
+            validate_triage(row)
             rows.append(row)
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             rows.append({"image_key":key,"image":ref,"disposition":"HOLD","reason":"missing or invalid candidate evidence"})
@@ -117,6 +119,7 @@ def rebuilt_results(directory,commit,status):
                 or row["result"]!=expected
                 or row["disposition"]!=("REVIEW_LOCAL_BUILD" if expected=="PASS" and row["smoke_status"]=="success" else "HOLD")):
                 raise ValueError("invalid rebuilt evidence")
+            validate_triage(row)
             rows.append(row)
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             rows.append({"image_key":key,"disposition":"HOLD","reason":"missing or invalid rebuild evidence"})
@@ -149,6 +152,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
                     or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
                     or x["result"]!=("FAIL" if c["Critical"]+c["High"] else "PASS")):
                 raise ValueError("scan identity or counts mismatch")
+            validate_triage(x)
             scan.append(x)
         except (OSError,ValueError,KeyError,TypeError):
             scan.append({"image_key":key,"image":ref,"result":"HOLD","reason":"missing or invalid observation"})
