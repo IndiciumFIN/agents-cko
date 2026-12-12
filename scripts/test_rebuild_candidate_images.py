@@ -7,6 +7,7 @@ import json
 import tarfile
 import tempfile
 from pathlib import Path
+from package_container_candidate import sbom_info
 class RebuildTests(unittest.TestCase):
     def setUp(self):
         self.base="example:1@sha256:"+"a"*64
@@ -78,5 +79,15 @@ class RebuildTests(unittest.TestCase):
     def test_wrong_platform_fails(self):
         with self.assertRaises(ValueError):
             config_fingerprint(json.dumps(self.config() | {"architecture":"arm64"}).encode())
+    def test_spdx_package_inventory(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"sbom.json"
+            p.write_text(json.dumps({"spdxVersion":"SPDX-2.3","creationInfo":{"creators":["Tool: synthetic"]},
+                                     "packages":[{"SPDXID":"SPDXRef-Package-1"}]}))
+            self.assertEqual(sbom_info(p)["packages"],1)
+            p.write_text(json.dumps({"spdxVersion":"SPDX-2.3","packages":[]}))
+            with self.assertRaises(ValueError):
+                sbom_info(p)
+
 if __name__=="__main__":
     unittest.main()

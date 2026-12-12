@@ -79,10 +79,10 @@ class BulkTransactionTests(unittest.TestCase):
             shutil.copyfile(Path(__file__).parent/name,self.root/"scripts"/name)
         # Canonical 119-file source and history are separately validated by real CI.
         for name in ("verify_migration.py","verify_cutover.py"):
-            (self.root/"scripts"/name).write_text('print("SYNTHETIC CANONICAL STUB")\\n',encoding="utf-8")
-        (self.root/"audit/legacy-review/README.md").write_text("synthetic\\n")
-        (self.root/"reports/README.md").write_text("synthetic\\n")
-        (self.root/"legacy/README.md").write_text("synthetic\\n")
+            (self.root/"scripts"/name).write_text('print("SYNTHETIC CANONICAL STUB")\n',encoding="utf-8")
+        (self.root/"audit/legacy-review/README.md").write_text("synthetic\n")
+        (self.root/"reports/README.md").write_text("synthetic\n")
+        (self.root/"legacy/README.md").write_text("synthetic\n")
         groups, census, records, external, approvals = [], [], [], [], []
         n = 0
         for g in range(43):

@@ -58,6 +58,13 @@
       "commit": "e1165082ffb1fe366ebaf02d8526e7c4989ea9d2",
       "upstream_signature_verified": true,
       "source": "https://api.github.com/repos/anchore/scan-action/commits/v7"
+    },
+    {
+      "action": "anchore/sbom-action",
+      "observed_tag": "v0",
+      "commit": "e22c389904149dbc22b58101806040fa8d37a610",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/anchore/sbom-action/commits/v0"
     }
   ],
   "other_dependencies": [
