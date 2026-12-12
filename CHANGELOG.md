@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.44 — 2026-12-12 (candidate)
+
+- Preserve backlog CANDIDATE vocabulary for A01 despite observed scoped PASS; make old entrypoint call detection explicitly fail closed. No change to physical migration or acceptance gates. CI pending.
+
 ## v0.38.0-rc.43 — 2026-12-12 (candidate)
 
 - A05: rc.42 per-finding evidence attributes all 87 PostgreSQL rebuild high/critical observations to Go stdlib go1.24.6. Candidate Alpine su-exec substitution for both upstream PostgreSQL initialization paths, fail-closed call-site checks, UID/GID tests and actual PID 1 privilege check. No accepted image pin changed; new CI pending. Migration unchanged (591/897).

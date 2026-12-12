@@ -10,8 +10,8 @@
       "id": "A01",
       "priority": "P0",
       "title": "Identidade Grype",
-      "status": "PASS",
-      "evidence": "rc.41 e rc.42: ambos rebuilds EXPORTED_CONFIG_SHA256 e smoke success.",
+      "status": "CANDIDATE",
+      "evidence": "PASS de identidade e smoke nos dois rebuilds rc.41 e rc.42; status CANDIDATE preserva vocabulário do backlog e não implica homologação.",
       "remaining": "Preservar validação nas próximas imagens; não implica segurança aprovada."
     },
     {

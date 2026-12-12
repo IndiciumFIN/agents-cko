@@ -28,7 +28,7 @@ def recipe(key, base):
                  "for f in /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-ensure-initdb.sh; do "
                  "test -f \"$f\"; test \"$(grep -c 'exec gosu postgres ' \"$f\")\" = 1; "
                  "sed -i 's|exec gosu postgres |exec /sbin/su-exec postgres |' \"$f\"; "
-                 "! grep -q 'exec gosu ' \"$f\"; bash -n \"$f\"; done; "
+                 "if grep -q 'exec gosu ' \"$f\"; then exit 1; fi; bash -n \"$f\"; done; "
                  "rm /usr/local/bin/gosu; "
                  "if [ -L /usr/local/bin/su-exec ]; then rm /usr/local/bin/su-exec; fi; "
                  "test ! -e /usr/local/bin/gosu; "
