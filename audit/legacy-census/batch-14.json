@@ -223,25 +223,25 @@
       "path": "FRAME-ITIL/00_identity.json",
       "source_size": 423,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/01_source_registry.json",
       "source_size": 73,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/02_version_snapshot.json",
       "source_size": 114,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/03_population.json",
       "source_size": 106,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/04_extraction.jsonl",
@@ -253,13 +253,13 @@
       "path": "FRAME-ITIL/05_applicability.json",
       "source_size": 101,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/06_crosswalks.csv",
       "source_size": 86,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/07_derived_cko_controls.jsonl",
@@ -271,13 +271,13 @@
       "path": "FRAME-ITIL/08_caat.json",
       "source_size": 78,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/09_ipe.json",
       "source_size": 77,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/10_test_plans.jsonl",
@@ -295,37 +295,37 @@
       "path": "FRAME-ITIL/12_exposure.json",
       "source_size": 156,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/13_progress.json",
       "source_size": 330,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/14_local_manifest.csv",
       "source_size": 27,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/evidence/README.md",
       "source_size": 55,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/README.md",
       "source_size": 82,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-ITIL/sources/README.md",
       "source_size": 92,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     }
   ]
 }

@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.51 — 2026-12-12 (candidate)
+
+- B01: recover 14 original FRAME-ITIL operational files; reconcile exact Git blobs, census and manifests. 633/897 physical, 514/778 legacy, 350/610 nonempty, 260 eligible pending plus four rights HOLD. No independent approval or deletion. CI pending.
+
 ## v0.38.0-rc.50 — 2026-12-12 (candidate)
 
 - B01: recover 14 original FRAME-COSO-ERM operational files; reconcile exact Git blobs, census and manifests. 619/897 physical, 500/778 legacy, 336/610 nonempty, 274 eligible pending plus four rights HOLD. No independent approval or deletion. CI pending.

@@ -90,3 +90,5 @@ Três grupos recuperados (42 não vazios), 12 vazios anteriormente preservados; 
 rc.49: FRAME-COBIT 14/14 nonempty operational artifacts recovered; 605/897 physical, 288 eligible pending, four external HOLD. Independent review and CI pending.
 
 rc.50: FRAME-COSO-ERM 14/14 nonempty operational artifacts recovered; 619/897 physical, 274 eligible pending, four external HOLD. Independent review and CI pending.
+
+rc.51: FRAME-ITIL 14/14 nonempty operational artifacts recovered; 633/897 physical, 260 eligible pending, four external HOLD. Independent review and CI pending.
