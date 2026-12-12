@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.46 — 2026-12-12 (candidate)
+
+- B01: add synthetic detached Git transaction regression using 778 records and three real legacy/cross-register validators, validate preservation and pre-write drift rejection. Harden input isolation and census reconciliation. Actual migration unchanged (591/897); full private export and independent review still required. CI pending.
+
 ## v0.38.0-rc.45 — 2026-12-12 (candidate)
 
 - A05: rc.44 PostgreSQL rebuilt image observed zero High/Critical and three Medium with identity and smoke PASS. Compare Ubuntu 24.04 LTS Python 3.12 candidate using existing hash-locked dependencies; add CISA KEV exact-ID/alias correlation with source freshness and evidence hash. No promotion or waiver. CI pending. Migration unchanged (591/897).

@@ -41,3 +41,7 @@ python scripts/orchestrate_legacy.py --source /private/legacy-export --ledger /p
 ```
 
 This creates a detached local candidate commit only after preflight, verifies exact staged bytes, updates the four migration registers and affected census batches, and runs five reconciliation checks. No push, branch update, Drive deletion or release. The output worktree must not exist; after a failure inspect the detached worktree and choose a fresh directory for a new run. Independently validate the ledger and inspect the candidate before any promotion. Full hosted CI and release/version approval remain separate. No private export is allowed in a public runner.
+
+### rc.46 transaction regression
+
+The bulk test builds a synthetic 778-record / 43-group Git fixture with 164 pre-existing empty files, 610 eligible nonempty files and four external HOLD files. It uses the real legacy, census and cross-register validators, and explicitly stubs only the two canonical/history validators in that synthetic fixture (real canonical tests remain in the regular CI). Two approved synthetic files must be committed in a detached worktree with the original main and all originals unchanged. Same-size source drift must fail before worktree creation. Input symlinks and overlapping private source/repository paths are rejected; candidate status and census updates are reconciled. No actual Drive content is processed by this test.

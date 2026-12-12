@@ -60,7 +60,7 @@
       "title": "Recuperação de auxiliares",
       "status": "PARTIAL",
       "evidence": "308/610 não vazios; 302 pendentes; quatro externos separados.",
-      "remaining": "Orquestrador candidato integrado; exportação privada completa, revisão independente dos 302 candidatos, hashes e CI pendentes."
+      "remaining": "Orquestrador integrado; regressão transacional sintética de 778 registros candidata; exportação privada completa e revisão independente dos 302 arquivos ainda pendentes."
     },
     {
       "id": "B02",

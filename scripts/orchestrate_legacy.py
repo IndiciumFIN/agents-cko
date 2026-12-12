@@ -73,13 +73,16 @@ def check_ledger(ledger, plan):
 
 
 def prepare(root, source, ledger_path, target, expected_head):
+    require(not any(p.is_symlink() for p in (root, source, ledger_path, target)),
+            "symlink input")
     root, source, ledger_path, target = (p.resolve() for p in
                                         (root, source, ledger_path, target))
     require(not target.exists(), "target already exists")
     require(not target.is_relative_to(root) and not target.is_relative_to(source)
             and not source.is_relative_to(target) and not root.is_relative_to(target),
             "target must be separate from source and repository")
-    require(not ledger_path.is_relative_to(root) and not source.is_relative_to(root),
+    require(not ledger_path.is_relative_to(root) and not source.is_relative_to(root)
+            and not root.is_relative_to(source) and not ledger_path.is_relative_to(target),
             "private inputs must be outside Git repository")
     require(git(root, "rev-parse", "HEAD").decode().strip() == expected_head,
             "baseline changed")
@@ -106,6 +109,7 @@ def prepare(root, source, ledger_path, target, expected_head):
             "baseline changed during preflight")
     git(root, "worktree", "add", "--detach", str(target), expected_head)
     review_ref = "audit/legacy-review/bulk-" + expected_head[:12] + ".json"
+    require((target / "audit/legacy-review").is_dir(), "review directory missing")
     require(not (target / review_ref).exists(), "review already exists")
     rows = []
     for r in plan["records"]:
@@ -130,6 +134,9 @@ def prepare(root, source, ledger_path, target, expected_head):
         if touched:
             save(target / name, doc)
             changed.append(name)
+    require(sum(r["publication_status"] == "MIGRATED_PROJECT_ARTIFACT"
+                and r["path"] in selected for d in docs.values() for r in d["records"]) == len(selected),
+            "census update did not reconcile")
     review = {"schema_version": 2, "lot": "M06F-BULK", "baseline": expected_head,
               "review_kind": "PRIVATE_LEDGER_DECLARATION_NOT_AUTHENTICATED_BY_SCRIPT",
               "independent_human_review": False, "normative_text_publication": False,
@@ -181,6 +188,9 @@ def prepare(root, source, ledger_path, target, expected_head):
                   "verify_execution_backlog.py", "verify_cutover.py"):
         subprocess.run([sys.executable, str(target / "scripts" / check)],
                        cwd=target, check=True)
+    require(git(root, "rev-parse", "HEAD").decode().strip() == expected_head,
+            "original repository HEAD changed")
+    require(not git(target, "status", "--porcelain"), "candidate worktree not clean")
     return {"mode": "DETACHED_LOCAL_CANDIDATE_NOT_PUSHED",
             "baseline": expected_head, "candidate": git(target, "rev-parse", "HEAD").decode().strip(),
             "recovered": len(rows), "physical": n + 119, "pending": remain-4,
