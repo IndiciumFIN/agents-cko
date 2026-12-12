@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "95ed7f480abd92658b27bc3f36becfde92fa2896",
-  "observed_run": 49032616828,
+  "observed_commit": "40ab449223ac4a330b775c81d76238f7f9a500e0",
+  "observed_run": 49033199725,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,8 +43,8 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.42: PostgreSQL 87/87 ocorrências stdlib go1.24.6 (52 NVD,35 Go DB); Development 115 em 34 pacotes binários Debian; su-exec candidato, sem promoção.",
-      "remaining": "CI novo rebuild e triagem vendor/KEV; avaliar Development sem waivers."
+      "evidence": "rc.44 PostgreSQL local rebuild 0 Critical/High, 3 Medium, exact config and smoke PASS; Development 8 Critical/107 High. Ubuntu 24.04 and KEV candidate controls integrated; no promotion.",
+      "remaining": "Validate Ubuntu candidate, KEV and residual Medium; publish immutable approved PostgreSQL artifact and replace reviewed pin only after approval."
     },
     {
       "id": "A06",

@@ -4,6 +4,9 @@ from pathlib import Path
 from close_engineering import summarize_scan, array_count, audit, images, candidate_results
 from unittest.mock import patch
 from vulnerability_triage import triage, validate_triage
+from kev_triage import catalog, correlate
+from datetime import datetime, timezone
+import json
 
 class ClosureTests(unittest.TestCase):
     def test_scan_high_blocks(self):
@@ -71,6 +74,28 @@ class ClosureTests(unittest.TestCase):
         row["vulnerability_triage"]["high_critical_matches"]=1
         with self.assertRaises(ValueError):
             validate_triage(row)
+
+    def test_kev_catalog_and_alias(self):
+        now=datetime(2026,12,12,tzinfo=timezone.utc)
+        entry={"cveID":"CVE-2026-12345","dateAdded":"2026-12-10",
+               "dueDate":"2026-12-31","knownRansomwareCampaignUse":"Unknown"}
+        raw=json.dumps({"catalogVersion":"2026.12.10","dateReleased":"2026-12-10T00:00:00Z",
+                        "count":1,"vulnerabilities":[entry]}).encode()
+        index,meta=catalog(raw,now)
+        match={"artifact":{"name":"libexample","version":"1","type":"deb"},
+               "vulnerability":{"id":"GHSA-example","namespace":"github","severity":"High"},
+               "relatedVulnerabilities":[{"id":"CVE-2026-12345"}]}
+        row=summarize_scan({"matches":[match],"descriptor":{"version":"0.110.0"}},"development","image","a"*40)
+        result=correlate({"rows":[{"id":"P0-02","images":[row]}]},index)
+        self.assertEqual(result[0]["kev_cves"],["CVE-2026-12345"])
+        self.assertEqual(result[0]["status"],"MATCHED_KEV")
+        self.assertEqual(row["result"],"FAIL")
+    def test_kev_invalid_count(self):
+        with self.assertRaises(ValueError):
+            catalog(b'{"count":1,"vulnerabilities":[]}',datetime.now(timezone.utc))
+    def test_kev_missing_triage(self):
+        result=correlate({"rows":[{"id":"P0-02","images":[{"image_key":"opa"}]}]}, {})
+        self.assertEqual(result[0]["status"],"HOLD_MISSING_TRIAGE")
 
 if __name__=="__main__":
     unittest.main()

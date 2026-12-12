@@ -356,12 +356,17 @@ jobs:
           REMEDIATION_STATUS: ${{ needs.remediation-candidates.result }}
           REBUILD_STATUS: ${{ needs.remediation-rebuilds.result }}
         run: python3 scripts/close_engineering.py --rebuild-dir rebuilt-results --rebuild-status "$REBUILD_STATUS" --scan-dir closure-scans --remediation-dir remediation-results --remediation-status "$REMEDIATION_STATUS" --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
+      - name: Cross-reference sanitized findings with CISA KEV
+        if: ${{ always() }}
+        run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json
       - name: Retain closure report even when findings block acceptance
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: engineering-closure-${{ github.run_id }}-${{ github.run_attempt }}
-          path: engineering-closure.json
+          path: |
+            engineering-closure.json
+            kev-triage.json
           retention-days: 30
           if-no-files-found: error
 

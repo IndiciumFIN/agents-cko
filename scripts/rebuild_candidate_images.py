@@ -13,7 +13,7 @@ from evaluate_container_candidates import run, pinned, candidate_ref, smoke
 from close_engineering import summarize_scan
 
 KEYS=("postgres","development")
-SLIM="python:3.12.16-slim-trixie"
+DEVELOPMENT_BASE="ubuntu:24.04"
 TAG_PREFIX="agcko-remediation-local-"
 
 def recipe(key, base):
@@ -37,17 +37,22 @@ def recipe(key, base):
                  "test \"$(/sbin/su-exec postgres id -u)\" != 0; "
                  "apk info -e su-exec; apk info -v su-exec\n")
     elif key=="development":
-        command=("RUN apt-get update && apt-get upgrade -y && "
-                 "apt-get install -y --no-install-recommends git ca-certificates && "
+        command=("RUN set -eux; apt-get update; "
+                 "DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; "
+                 "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "
+                 "python3.12 python3.12-venv git ca-certificates; "
+                 "ln -s /usr/bin/python3.12 /usr/local/bin/python; "
+                 "python -c 'import sys; assert sys.version_info[:2] == (3, 12)'; "
+                 "git --version; dpkg-query -W python3.12 python3.12-venv git ca-certificates; "
                  "rm -rf /var/lib/apt/lists/*\n")
     else:
         raise ValueError("unknown candidate")
     return "FROM "+base+"\nUSER root\n"+command
 
-def resolve_slim():
-    run("docker","pull","--platform","linux/amd64",SLIM)
-    p=run("docker","image","inspect","--format","{{json .RepoDigests}}",SLIM,capture_output=True,text=True)
-    return pinned(SLIM,json.loads(p.stdout))
+def resolve_development_base():
+    run("docker","pull","--platform","linux/amd64",DEVELOPMENT_BASE)
+    p=run("docker","image","inspect","--format","{{json .RepoDigests}}",DEVELOPMENT_BASE,capture_output=True,text=True)
+    return pinned(DEVELOPMENT_BASE,json.loads(p.stdout))
 
 def image_id(tag):
     p=run("docker","image","inspect","--format","{{.Id}}",tag,capture_output=True,text=True)
@@ -110,7 +115,7 @@ def docker_config(tag, expected):
     return result
 
 def build(key, meta_path):
-    base=candidate_ref("postgres") if key=="postgres" else resolve_slim()
+    base=candidate_ref("postgres") if key=="postgres" else resolve_development_base()
     tag=TAG_PREFIX+key+":candidate"
     data=recipe(key,base)
     with tempfile.TemporaryDirectory(prefix="agcko-build-") as d:

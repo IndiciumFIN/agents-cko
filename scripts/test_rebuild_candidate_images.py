@@ -20,8 +20,14 @@ class RebuildTests(unittest.TestCase):
                          "!= 0", "bash -n", "apk info -e su-exec"):
             self.assertIn(expected,text)
         self.assertIn("grep -c 'exec gosu postgres '",text)
-    def test_slim_git(self):
-        self.assertIn("--no-install-recommends git ca-certificates",recipe("development",self.base))
+    def test_ubuntu_python_git(self):
+        text=recipe("development",self.base)
+        for expected in ("apt-get upgrade -y", "--no-install-recommends ",
+                         "python3.12 python3.12-venv git ca-certificates",
+                         "/usr/bin/python3.12 /usr/local/bin/python",
+                         "sys.version_info[:2] == (3, 12)", "dpkg-query -W"):
+            self.assertIn(expected,text)
+        self.assertNotIn("--allow-unauthenticated",text)
     def test_mutable_base_blocked(self):
         with self.assertRaises(ValueError): recipe("postgres","example:1")
     def test_unknown_candidate(self):
