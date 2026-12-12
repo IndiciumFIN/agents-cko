@@ -3,9 +3,9 @@
   "source_total": 778,
   "source_external_hold": 4,
   "source_empty_total": 164,
-  "migrated": 486,
+  "migrated": 500,
   "empty_migrated": 164,
-  "nonempty_migrated": 322,
+  "nonempty_migrated": 336,
   "records": [
     {
       "path": "legacy/STD-ISO-45001/04_extraction.jsonl",
@@ -4051,6 +4051,132 @@
       "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
       "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
       "review_ref": "audit/legacy-review/batch-23.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/00_identity.json",
+      "source_size": 405,
+      "sha256": "07293f7df9eae51378a11ed6483916645bb73068cfb566f674f0487b60c96f22",
+      "git_blob": "983609f752c4d28d398bc55a7aef10c108494b75",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/01_source_registry.json",
+      "source_size": 77,
+      "sha256": "858b42f82cde25bc302d9529d4878d74c7a7cf13071a22bd8aaa8e3f4a4766ae",
+      "git_blob": "89f038cf836f21d8bce938ad4434d2455641884e",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/02_version_snapshot.json",
+      "source_size": 118,
+      "sha256": "8ac23462341c6cc91867c806772c4e8ae861dba6b6cb2b8c794a82b7c4d07988",
+      "git_blob": "61c9c07bf4e60323b810dee7e94fc8d07c5f646e",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/03_population.json",
+      "source_size": 110,
+      "sha256": "77d505f7609845b33fbc16a0ff457eca2bda3b9ee61c1075fec94d6f5bfa7e62",
+      "git_blob": "f27d5370ce50deea66a992ef8fe1d15d145c44d2",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/05_applicability.json",
+      "source_size": 105,
+      "sha256": "434a539d633eb38ad0222388c5e8cea773bca0430f2c77d8fdca8368258c9317",
+      "git_blob": "ace6add9722bb5a121161b94553ebe650add0865",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/08_caat.json",
+      "source_size": 82,
+      "sha256": "5f5a5a14f4248d12ed128b0e6ffe23891fd830f50f68fecb716cab972e4720e6",
+      "git_blob": "030a944f02c924a58bcc8c060e286c7f8488c65c",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/09_ipe.json",
+      "source_size": 81,
+      "sha256": "b1d769a282f57bf94cb2a738c4d47f36e462405ece693a755476c983963f1276",
+      "git_blob": "c1aaa5b7d4af48f6551d0162efa87ed55a664d65",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/12_exposure.json",
+      "source_size": 160,
+      "sha256": "c9e5dd84dadfa70ce9c3e2dc83db07794ddc19bfcc5569dbdead4a11c67c3126",
+      "git_blob": "eb58cb7567a67797fae08561c76b4106591c9c4a",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/13_progress.json",
+      "source_size": 334,
+      "sha256": "8b9d23bce5eda0108c6716e6ca7b2c7787db427d82b4c9e3581c81959216480f",
+      "git_blob": "f7ede49db7ce0eb2164371252072cec8a66f16a8",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/README.md",
+      "source_size": 90,
+      "sha256": "467fee84934283744ad31604081aa80a9edda1217069b613e65959185afe7657",
+      "git_blob": "b0275ab2198a80e17f6a55311e0ecca8366094fe",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/FRAME-COSO-ERM/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-24.json",
       "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
     }
   ],
