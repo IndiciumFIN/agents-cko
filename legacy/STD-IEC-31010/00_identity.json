@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-IEC-31010",
+  "canonical_name": "IEC 31010:2019 — Risk assessment techniques",
+  "record_class": "STANDARD",
+  "authority": "IEC",
+  "domain": "Risk techniques",
+  "priority": "P1",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N016",
+  "checkpoint_anchor": "R115",
+  "checkpoint_anchor_legacy": "R115",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

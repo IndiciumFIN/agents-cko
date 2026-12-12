@@ -3,9 +3,9 @@
   "source_total": 778,
   "source_external_hold": 4,
   "source_empty_total": 164,
-  "migrated": 514,
+  "migrated": 528,
   "empty_migrated": 164,
-  "nonempty_migrated": 350,
+  "nonempty_migrated": 364,
   "records": [
     {
       "path": "legacy/STD-ISO-45001/04_extraction.jsonl",
@@ -4303,6 +4303,132 @@
       "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
       "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
       "review_ref": "audit/legacy-review/batch-25.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/00_identity.json",
+      "source_size": 439,
+      "sha256": "e2e473bb34f35b3be4c8da25e12857d8d0cc903955f0910d19f1796a7be1f04f",
+      "git_blob": "d7db3f2fa7da944465b63e78d92ab105a3d567bd",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/01_source_registry.json",
+      "source_size": 76,
+      "sha256": "e749b65eb54e1eb31156da048617561141ae26e7138621272594673b7e8a92d9",
+      "git_blob": "d47d0b15c9ba183c7e59359daf69c472066c3ee3",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/02_version_snapshot.json",
+      "source_size": 132,
+      "sha256": "2ff81b0b01943f203d28eea36bc98cb2f0a797c2aef040e16f239513ce2aed08",
+      "git_blob": "d77fd70f88b9910e51c8938c01698efd2f331661",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/03_population.json",
+      "source_size": 109,
+      "sha256": "ca431d761903403502c5e497043eb5c79f31d60829f1e39a1b8e6f9b1181d4d5",
+      "git_blob": "4d7a5f97ec5ef613dde0190308ba9f1600e18946",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/05_applicability.json",
+      "source_size": 104,
+      "sha256": "8e815b12234639645b02732098d6eec6dbd2a5c3e67924783285a589f293208b",
+      "git_blob": "09cd45973808caf90a023317ae2b6774d7608071",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/08_caat.json",
+      "source_size": 81,
+      "sha256": "15242477daa50acbdcfc4c3f2cbda957e2a051a6c2ac3903917d0c1469be6deb",
+      "git_blob": "fd84b3b220dbb104f7dadf36dc562208a1e9ea5d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/09_ipe.json",
+      "source_size": 80,
+      "sha256": "67fad5a743c3ed201369096a916988c16aac711cf90c02d4105e5d4aa198fe67",
+      "git_blob": "55fe18e3e2fbe62bc950a36c14fe5cbc815ecd15",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/12_exposure.json",
+      "source_size": 159,
+      "sha256": "dda47e80e5cd266bebab837a4a3fdc5bc9203bc816d3a3dd6ff669cec775c0b2",
+      "git_blob": "f584d93dfe333c556949d4ae8c780667c19ebe68",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/13_progress.json",
+      "source_size": 333,
+      "sha256": "ec202e65799c633afe59fdb648f3e60f9e4b7dd88dd24395ab163c37a0f90044",
+      "git_blob": "201e09090d814b2752bccab2d93db450e24a5d8e",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/README.md",
+      "source_size": 126,
+      "sha256": "72df41d80cb00e58f352555bb4d6466d0727dae73627e5fc7e7829be48249c75",
+      "git_blob": "e11ccd83914be88fb604a1991f2f7fd68ecfdb9e",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEC-31010/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-26.json",
       "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
     }
   ],

@@ -92,3 +92,5 @@ rc.49: FRAME-COBIT 14/14 nonempty operational artifacts recovered; 605/897 physi
 rc.50: FRAME-COSO-ERM 14/14 nonempty operational artifacts recovered; 619/897 physical, 274 eligible pending, four external HOLD. Independent review and CI pending.
 
 rc.51: FRAME-ITIL 14/14 nonempty operational artifacts recovered; 633/897 physical, 260 eligible pending, four external HOLD. Independent review and CI pending.
+
+rc.52: STD-IEC-31010 14/14 nonempty operational artifacts recovered; 647/897 physical, 246 eligible pending, four external HOLD. Independent review and CI pending.
