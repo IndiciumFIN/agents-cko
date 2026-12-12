@@ -107,6 +107,11 @@ def rebuilt_results(directory,commit,status):
                 or row["scanner_version"].lstrip("v")!="0.110.0"
                 or not re.fullmatch(r"sha256:[a-f0-9]{64}",row["local_image_id"])
                 or row["image"]!=row["local_image_id"]
+                or row["scan_identity_method"] not in ("EXPORTED_CONFIG_SHA256","EXPORTED_CONFIG_CANONICAL_JSON")
+                or any(not re.fullmatch(r"sha256:[a-f0-9]{64}",row[k]) for k in ("config_sha256","config_json_sha256"))
+                or not re.fullmatch(r"[a-f0-9]{64}",row["scan_json_sha256"])
+                or not isinstance(row["diff_ids"],list) or not row["diff_ids"]
+                or any(not re.fullmatch(r"sha256:[a-f0-9]{64}",v) for v in row["diff_ids"])
                 or not re.fullmatch(r"[a-f0-9]{64}",row["recipe_sha256"])
                 or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
                 or row["result"]!=expected

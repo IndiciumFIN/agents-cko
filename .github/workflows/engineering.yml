@@ -441,6 +441,7 @@ jobs:
           image: ${{ steps.rebuild.outputs.tag }}
           output-format: json
           fail-build: false
+          severity-cutoff: high
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'

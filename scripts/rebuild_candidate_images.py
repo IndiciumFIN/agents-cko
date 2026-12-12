@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import tarfile
 from evaluate_container_candidates import run, pinned, candidate_ref, smoke
 from close_engineering import summarize_scan
 
@@ -40,6 +41,59 @@ def image_id(tag):
         raise ValueError("invalid local image ID")
     return value
 
+def config_fingerprint(data):
+    """Hash the exact bytes and a deterministic JSON representation separately."""
+    obj=json.loads(data)
+    if not isinstance(obj,dict):
+        raise ValueError("invalid image configuration")
+    rootfs=obj.get("rootfs",{})
+    layers=rootfs.get("diff_ids")
+    if (obj.get("os")!="linux" or obj.get("architecture")!="amd64"
+        or not isinstance(layers,list) or not layers
+        or any(not isinstance(x,str) or not re.fullmatch(r"sha256:[a-f0-9]{64}",x) for x in layers)):
+        raise ValueError("invalid platform or layer identity")
+    canonical=json.dumps(obj,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+    return {"config_sha256":"sha256:"+hashlib.sha256(data).hexdigest(),
+            "config_json_sha256":"sha256:"+hashlib.sha256(canonical).hexdigest(),
+            "diff_ids":layers}
+
+def archive_config(path):
+    """Read one Docker-save config; no extraction of paths to the filesystem."""
+    with tarfile.open(path,"r:*") as archive:
+        def read_member(name,limit):
+            matches=[m for m in archive.getmembers() if m.name==name]
+            if len(matches)!=1 or not matches[0].isfile() or matches[0].size>limit:
+                raise ValueError("missing, ambiguous or oversized archive member")
+            with archive.extractfile(matches[0]) as stream:
+                return stream.read()
+        manifest=json.loads(read_member("manifest.json",1024*1024))
+        if not isinstance(manifest,list) or len(manifest)!=1:
+            raise ValueError("expected exactly one platform image")
+        config=manifest[0]["Config"]
+        if not re.fullmatch(r"(?:blobs/sha256/)?[a-f0-9]{64}(?:\.json)?",config):
+            raise ValueError("invalid archive config path")
+        result=config_fingerprint(read_member(config,16*1024*1024))
+        if result["config_sha256"].split(":")[1]!=config.split("/")[-1].removesuffix(".json"):
+            raise ValueError("archive config content address mismatch")
+        if len(manifest[0]["Layers"])!=len(result["diff_ids"]):
+            raise ValueError("archive layer count mismatch")
+        return result
+
+def docker_config(tag, expected):
+    """Bind platform config to the exact daemon image, not the daemon ID hash."""
+    if image_id(tag)!=expected:
+        raise ValueError("local image changed before export")
+    p=run("docker","image","inspect","--format","{{json .RootFS.Layers}}",
+          expected,capture_output=True,text=True)
+    layers=json.loads(p.stdout)
+    with tempfile.TemporaryDirectory(prefix="agcko-image-proof-") as tmp:
+        archive=Path(tmp)/"image.tar"
+        run("docker","image","save","--platform","linux/amd64","-o",str(archive),expected)
+        result=archive_config(archive)
+    if result["diff_ids"]!=layers or image_id(tag)!=expected:
+        raise ValueError("export does not match selected local image")
+    return result
+
 def build(key, meta_path):
     base=candidate_ref("postgres") if key=="postgres" else resolve_slim()
     tag=TAG_PREFIX+key+":candidate"
@@ -52,6 +106,7 @@ def build(key, meta_path):
           "recipe_sha256":hashlib.sha256(data.encode()).hexdigest(),
           "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
           "run_attempt":os.environ["GITHUB_RUN_ATTEMPT"]}
+    meta.update(docker_config(tag,meta["local_image_id"]))
     with meta_path.open("x",encoding="utf-8") as f:
         json.dump(meta,f,indent=2)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
@@ -66,6 +121,8 @@ def checked_meta(key,path):
         or meta["local_image_id"]!=image_id(meta["local_tag"])
         or meta["recipe_sha256"]!=hashlib.sha256(recipe(key,meta["base"]).encode()).hexdigest()):
         raise ValueError("local candidate identity mismatch")
+    if any(meta.get(k)!=v for k,v in docker_config(meta["local_tag"],meta["local_image_id"]).items()):
+        raise ValueError("local image configuration changed")
     return meta
 
 def verify_scan_identity(raw, expected):
@@ -73,29 +130,34 @@ def verify_scan_identity(raw, expected):
     if source.get("type")!="image" or not isinstance(source.get("target"),dict):
         raise ValueError("expected image source")
     target=source["target"]
-    actual=target.get("imageID")
+    # OCI ImageID is implementation-defined; scanner configuration is compared
+    # to independently exported platform config, never to Docker's daemon ID.
     encoded=target.get("config")
-    if encoded:
-        try:
-            config=base64.b64decode(encoded,validate=True)
-        except (ValueError,TypeError,binascii.Error) as exc:
-            raise ValueError("invalid scanner image config") from exc
-        if "sha256:"+hashlib.sha256(config).hexdigest()!=expected:
-            raise ValueError("scanner image config digest mismatch")
-        return "CONFIG_SHA256"
-    if actual!=expected:
-        raise ValueError("scanner did not bind to exact local image ID")
-    return "EXACT_IMAGE_ID"
+    if not encoded:
+        raise ValueError("scanner configuration proof missing")
+    try:
+        config=base64.b64decode(encoded,validate=True)
+        observed=config_fingerprint(config)
+    except (ValueError,TypeError,binascii.Error) as exc:
+        raise ValueError("invalid scanner image config") from exc
+    if observed["diff_ids"]!=expected["diff_ids"]:
+        raise ValueError("scanner layer identity mismatch")
+    if observed["config_sha256"]==expected["config_sha256"]:
+        return "EXPORTED_CONFIG_SHA256"
+    if observed["config_json_sha256"]==expected["config_json_sha256"]:
+        return "EXPORTED_CONFIG_CANONICAL_JSON"
+    raise ValueError("scanner image config digest mismatch")
 
 def report(key,path,scan_path,smoke_status,output):
     meta=checked_meta(key,path)
     raw=json.loads(scan_path.read_text())
-    identity_method=verify_scan_identity(raw,meta["local_image_id"])
+    identity_method=verify_scan_identity(raw,meta)
     row=summarize_scan(raw,key,meta["local_image_id"],meta["commit"])
     if row["scanner_version"].lstrip("v")!="0.110.0":
         raise ValueError("unexpected scanner version")
     row.update(meta)
     row["scan_identity_method"]=identity_method
+    row["scan_json_sha256"]=hashlib.sha256(scan_path.read_bytes()).hexdigest()
     row.update(smoke_status=smoke_status,
                disposition="REVIEW_LOCAL_BUILD" if row["result"]=="PASS" and smoke_status=="success" else "HOLD",
                promotion_authorized=False,scope="LOCAL_BUILD_ONLY_NOT_REGISTRY_DIGEST")

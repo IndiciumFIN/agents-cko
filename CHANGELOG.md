@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.41 — 2026-12-12 (candidate)
+
+- A01: separate Docker daemon identity from exported platform configuration and layer identities, based on OCI issue #1333 and PR #1336. Verify Grype configuration and retain scan digest; fail closed on mismatches. Retain high/critical gate and no automatic promotion. CI pending. Add evidence-based remediation register and admin runbook. Physical migration unchanged (591/897).
+
 ## v0.38.0-rc.40 — 2026-12-12 (candidate)
 
 - B01: add one-command private offline candidate orchestration, with staged-byte verification, synchronized migration registers, detached local commit and fail-closed tests. No additional legacy files recovered; 591/897 physical files. CI pending; external rights and independent review HOLD.

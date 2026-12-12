@@ -1,7 +1,12 @@
 import unittest
-from rebuild_candidate_images import recipe, KEYS, verify_scan_identity
+from rebuild_candidate_images import recipe, KEYS, verify_scan_identity, config_fingerprint, archive_config
 import base64
 import hashlib
+import io
+import json
+import tarfile
+import tempfile
+from pathlib import Path
 class RebuildTests(unittest.TestCase):
     def setUp(self):
         self.base="example:1@sha256:"+"a"*64
@@ -13,19 +18,51 @@ class RebuildTests(unittest.TestCase):
         with self.assertRaises(ValueError): recipe("postgres","example:1")
     def test_unknown_candidate(self):
         with self.assertRaises(ValueError): recipe("opa",self.base)
-    def test_exact_id(self):
-        expected="sha256:"+"a"*64
-        self.assertEqual(verify_scan_identity({"source":{"type":"image","target":{"imageID":expected}}},expected),"EXACT_IMAGE_ID")
-    def test_config_digest(self):
-        config=b'{"architecture":"amd64"}'
-        expected="sha256:"+hashlib.sha256(config).hexdigest()
-        raw={"source":{"type":"image","target":{"imageID":"other","config":base64.b64encode(config).decode()}}}
-        self.assertEqual(verify_scan_identity(raw,expected),"CONFIG_SHA256")
-    def test_config_mismatch_fails(self):
-        expected="sha256:"+"a"*64
+    def config(self):
+        return {"os":"linux","architecture":"amd64","rootfs":{"type":"layers","diff_ids":["sha256:"+"b"*64]}}
+    def raw(self,data,image_id="sha256:"+"a"*64):
+        return {"source":{"type":"image","target":{"imageID":image_id,"config":base64.b64encode(data).decode()}}}
+    def test_distinct_daemon_id(self):
+        data=json.dumps(self.config()).encode()
+        self.assertEqual(verify_scan_identity(self.raw(data),config_fingerprint(data)),"EXPORTED_CONFIG_SHA256")
+    def test_equivalent_json_encoding(self):
+        data=json.dumps(self.config()).encode()
+        other=json.dumps(self.config(),sort_keys=True,separators=(",",":")).encode()
+        self.assertEqual(verify_scan_identity(self.raw(other),config_fingerprint(data)),"EXPORTED_CONFIG_CANONICAL_JSON")
+    def test_changed_config_fails(self):
+        data=json.dumps(self.config()).encode()
+        other=json.dumps(self.config() | {"config":{"User":"root"}}).encode()
         with self.assertRaises(ValueError):
-            verify_scan_identity({"source":{"type":"image","target":{"imageID":expected,"config":"e30="}}},expected)
+            verify_scan_identity(self.raw(other),config_fingerprint(data))
+    def test_changed_layer_fails(self):
+        data=json.dumps(self.config()).encode()
+        obj=self.config()
+        obj["rootfs"]["diff_ids"]=["sha256:"+"c"*64]
+        with self.assertRaises(ValueError):
+            verify_scan_identity(self.raw(json.dumps(obj).encode()),config_fingerprint(data))
+    def test_missing_config_fails_even_if_id_matches(self):
+        with self.assertRaises(ValueError):
+            verify_scan_identity({"source":{"type":"image","target":{"imageID":"sha256:"+"a"*64}}},config_fingerprint(json.dumps(self.config()).encode()))
+    def test_invalid_base64_fails(self):
+        with self.assertRaises(ValueError):
+            verify_scan_identity({"source":{"type":"image","target":{"config":"!!!"}}},config_fingerprint(json.dumps(self.config()).encode()))
     def test_nonimage_fails(self):
-        with self.assertRaises(ValueError): verify_scan_identity({"source":{"type":"directory","target":"/"}}, "sha256:"+"a"*64)
+        with self.assertRaises(ValueError):
+            verify_scan_identity({"source":{"type":"directory","target":"/"}}, {})
+    def test_archive_config(self):
+        data=json.dumps(self.config()).encode()
+        name=hashlib.sha256(data).hexdigest()+".json"
+        manifest=json.dumps([{"Config":name,"Layers":["layer.tar"]}]).encode()
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"image.tar"
+            with tarfile.open(p,"w") as archive:
+                for n,b in [("manifest.json",manifest),(name,data)]:
+                    item=tarfile.TarInfo(n)
+                    item.size=len(b)
+                    archive.addfile(item,io.BytesIO(b))
+            self.assertEqual(archive_config(p),config_fingerprint(data))
+    def test_wrong_platform_fails(self):
+        with self.assertRaises(ValueError):
+            config_fingerprint(json.dumps(self.config() | {"architecture":"arm64"}).encode())
 if __name__=="__main__":
     unittest.main()

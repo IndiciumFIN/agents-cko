@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "c2f2cc1227dd836692d36de1cfb510948fa3c0e5",
-  "observed_run": 49031183913,
+  "observed_commit": "08655cf75d0ae557799aba000b9e9494ba7e26e3",
+  "observed_run": 49031638860,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -11,8 +11,8 @@
       "priority": "P0",
       "title": "Identidade Grype",
       "status": "CANDIDATE",
-      "evidence": "Validar Docker ID ou SHA-256 da configuração retornada; fonte docker explícita.",
-      "remaining": "CI dos rebuilds"
+      "evidence": "OCI issue #1333 / PR #1336: daemon ID separado de SHA-256 da configuração exportada e DiffIDs; Grype ligado ao ID exato.",
+      "remaining": "CI rc.41 e validação runtime nos dois rebuilds"
     },
     {
       "id": "A02",
@@ -51,7 +51,7 @@
       "priority": "P0",
       "title": "Proteção e segurança administrativa",
       "status": "HOLD_ADMIN",
-      "evidence": "main sem proteção; rights de escrita administrativa indisponíveis.",
+      "evidence": "API: main protected=false; rulesets=[]; endpoint protection 403 integration; nenhuma alteração administrativa disponível.",
       "remaining": "Admin e revisão de alertas"
     },
     {
