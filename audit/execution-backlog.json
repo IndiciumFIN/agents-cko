@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "f4fe2cfa46a68aae50ae29d7052136fdd50b74a9",
-  "observed_run": 49034926760,
+  "observed_commit": "6f5e14ce9f4be3716937daa16be0835ef1560052",
+  "observed_run": 49035478960,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,8 +43,8 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.45: PostgreSQL 0 Critical/High, 3 Medium; Development Ubuntu 0 Critical/High, 252 Medium; ambos identidade/smoke PASS; KEV observado. rc.47 empacotamento e SBOM candidatos.",
-      "remaining": "CI empacotamento; direitos redistribuição e retenção de bytes; adoção autorizada e revalidação baseline; médias e KEV residual."
+      "evidence": "rc.47: 15/16 jobs; both image packages zero High/Critical; 48 PostgreSQL and 131 Development SPDX records, both SBOM SHA-256 matched downloaded bytes; four attestations; no adoption.",
+      "remaining": "179 package-level license reviews, exact image byte retention, residual vulnerability triage and adoption; rc.48 candidate license register and Ubuntu base digest frozen."
     },
     {
       "id": "A06",
@@ -60,7 +60,7 @@
       "title": "Recuperação de auxiliares",
       "status": "PARTIAL",
       "evidence": "308/610 não vazios; 302 pendentes; quatro externos separados.",
-      "remaining": "Orquestrador integrado; regressão transacional sintética de 778 registros candidata; exportação privada completa e revisão independente dos 302 arquivos ainda pendentes."
+      "remaining": "rc.47 synthetic transaction 10/10 PASS; private full export and independent review of 302 real files pending."
     },
     {
       "id": "B02",

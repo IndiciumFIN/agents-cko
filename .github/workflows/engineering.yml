@@ -491,6 +491,9 @@ jobs:
         env:
           IMAGE_KEY: ${{ matrix.image-key }}
         run: python3 scripts/package_container_candidate.py manifest --key "$IMAGE_KEY" --meta rebuild-meta.json --report rebuild-result.json --archive candidate-image.tar --sbom candidate-sbom.spdx.json --output candidate-image-manifest.json
+      - name: Prepare package license obligation register
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: python3 scripts/review_container_licenses.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --output candidate-license-review.json
       - name: Attest candidate archive provenance
         if: ${{ steps.package.outputs.eligible == 'true' }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
@@ -517,6 +520,7 @@ jobs:
           path: |
             candidate-image-manifest.json
             candidate-sbom.spdx.json
+            candidate-license-review.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

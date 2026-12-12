@@ -8,6 +8,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 from package_container_candidate import sbom_info
+from review_container_licenses import review
 class RebuildTests(unittest.TestCase):
     def setUp(self):
         self.base="example:1@sha256:"+"a"*64
@@ -88,6 +89,23 @@ class RebuildTests(unittest.TestCase):
             p.write_text(json.dumps({"spdxVersion":"SPDX-2.3","packages":[]}))
             with self.assertRaises(ValueError):
                 sbom_info(p)
+
+    def test_license_register_does_not_approve(self):
+        raw=json.dumps({"spdxVersion":"SPDX-2.3","packages":[
+            {"SPDXID":"SPDXRef-A","name":"fixture","licenseDeclared":"GPL-2.0-only",
+             "licenseConcluded":"NOASSERTION"}]}).encode()
+        m={"sbom":{"sha256":hashlib.sha256(raw).hexdigest(),"packages":1},
+           "promotion_authorized":False,"public_archive_distribution_authorized":False,
+           "image_key":"postgres","commit":"a"*40,"run_id":"1","archive_sha256":"b"*64}
+        r=review(raw,m)
+        self.assertEqual(r["concluded_unresolved"],1)
+        self.assertIn("COPYLEFT_OBLIGATION_REVIEW",r["records"][0]["flags"])
+        self.assertEqual(r["reviewed_approved"],0)
+        self.assertFalse(r["public_archive_distribution_authorized"])
+        with self.assertRaises(ValueError):
+            review(raw+b" ",m)
+        with self.assertRaises(ValueError):
+            review(raw,m | {"public_archive_distribution_authorized":True})
 
 if __name__=="__main__":
     unittest.main()

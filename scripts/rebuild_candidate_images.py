@@ -14,6 +14,7 @@ from close_engineering import summarize_scan
 
 KEYS=("postgres","development")
 DEVELOPMENT_BASE="ubuntu:24.04"
+DEVELOPMENT_REF=DEVELOPMENT_BASE+"@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
 TAG_PREFIX="agcko-remediation-local-"
 
 def recipe(key, base):
@@ -50,9 +51,11 @@ def recipe(key, base):
     return "FROM "+base+"\nUSER root\n"+command
 
 def resolve_development_base():
-    run("docker","pull","--platform","linux/amd64",DEVELOPMENT_BASE)
-    p=run("docker","image","inspect","--format","{{json .RepoDigests}}",DEVELOPMENT_BASE,capture_output=True,text=True)
-    return pinned(DEVELOPMENT_BASE,json.loads(p.stdout))
+    run("docker","pull","--platform","linux/amd64",DEVELOPMENT_REF)
+    p=run("docker","image","inspect","--format","{{json .RepoDigests}}",DEVELOPMENT_REF,capture_output=True,text=True)
+    if pinned(DEVELOPMENT_BASE,json.loads(p.stdout))!=DEVELOPMENT_REF:
+        raise ValueError("development base digest drift")
+    return DEVELOPMENT_REF
 
 def image_id(tag):
     p=run("docker","image","inspect","--format","{{.Id}}",tag,capture_output=True,text=True)

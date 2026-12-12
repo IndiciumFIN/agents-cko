@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.48 — 2026-12-12 (candidate)
+
+- Record rc.47 package evidence and successful synthetic migration regression. Add SPDX package-level license review register and pin observed Ubuntu base digest. Public archive distribution remains HOLD; no adoption, rights conclusion or actual migration. CI pending.
+
 ## v0.38.0-rc.47 — 2026-12-12 (candidate)
 
 - Fix synthetic fixture literal newline regression found in rc.46 CI. Add exact passing-image archive export, SPDX SBOM, SHA-256 manifest and GitHub attestations; retain evidence only pending redistribution review. No registry publication or automatic adoption. CI pending.
