@@ -86,3 +86,5 @@ Três grupos recuperados (42 não vazios), 12 vazios anteriormente preservados; 
 ## Recuperação B01 — rc.39
 
 14 auxiliares ISO 25964-1 recuperados; 591/897 físicos, 472/778 legados, 308/610 não vazios. Direitos normativos e homologação HOLD; CI pendente.
+
+rc.49: FRAME-COBIT 14/14 nonempty operational artifacts recovered; 605/897 physical, 288 eligible pending, four external HOLD. Independent review and CI pending.

@@ -1,0 +1,5 @@
+{
+  "normative_id": "FRAME-COBIT",
+  "populations": [],
+  "rule": "Never merge overlapping denominators."
+}

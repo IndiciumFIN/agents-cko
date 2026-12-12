@@ -59,8 +59,8 @@
       "priority": "P1",
       "title": "Recuperação de auxiliares",
       "status": "PARTIAL",
-      "evidence": "308/610 não vazios; 302 pendentes; quatro externos separados.",
-      "remaining": "rc.47 synthetic transaction 10/10 PASS; private full export and independent review of 302 real files pending."
+      "evidence": "322/610 não vazios; 288 pendentes; quatro externos separados.",
+      "remaining": "23/43 grupos completos; continuar recuperação de registros operacionais, revisão independente e CI."
     },
     {
       "id": "B02",

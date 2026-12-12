@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.49 — 2026-12-12 (candidate)
+
+- B01: recover 14 original FRAME-COBIT operational files; verify exact original bytes against candidate Git blobs, reconcile census and manifests. 605/897 physical, 486/778 legacy, 322/610 nonempty, 288 eligible pending plus four rights HOLD. No independent approval or deletion. CI pending.
+
 ## v0.38.0-rc.48 — 2026-12-12 (candidate)
 
 - Record rc.47 package evidence and successful synthetic migration regression. Add SPDX package-level license review register and pin observed Ubuntu base digest. Public archive distribution remains HOLD; no adoption, rights conclusion or actual migration. CI pending.
