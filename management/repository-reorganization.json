@@ -16728,5 +16728,250 @@
     "functional_validation": "PENDING_CI_REORGANIZATION_HOLD",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "org01_reference_reconciliation": {
+    "scope": "INTERMEDIATE_PATH_RECONCILIATION_NOT_FUNCTIONAL_OR_RIGHTS_APPROVAL",
+    "source_commit": "84d42c1973ad6cb23b3867295920b59244b8114f",
+    "records": [
+      {
+        "source": "audit/cutover.json",
+        "intermediate": "history/AGCKO-HIS-007_REGISTRO_TRANSICAO_CANONICA.json",
+        "disposition": "RETIRED_HISTORICAL_ONLY",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a",
+        "git_blob": "7e4a42886498637fd35fcd7fcfc5c1a69e58f745"
+      },
+      {
+        "source": "canonical/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+        "intermediate": "administration/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+        "destination": "management/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "622963e1339f06f16da6616d9a9bcd42e4767436",
+        "reference_commit": "d37674ff500d8cb80c773c52a156d9fcac35e422"
+      },
+      {
+        "source": "scripts/check_f02_completion.py",
+        "intermediate": "tests/check_f02_completion.py",
+        "destination": "tests/check_container_acceptance_projection.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "1e81ba9fa3577f3e84c5d1cbe42fe376d1af518e",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_f01_stabilizer.py",
+        "intermediate": "tests/test_f01_stabilizer.py",
+        "destination": "tests/test_host_crypto_runtime.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "ea372646beda4fc3f850e205ca8c39834ec2909b",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_f02_completion.py",
+        "intermediate": "tests/test_f02_completion.py",
+        "destination": "tests/test_container_acceptance_projection.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "c4549720bfc40b61849bcf97a994b2442773c4b4",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_f02_prospective.py",
+        "intermediate": "tests/test_f02_prospective.py",
+        "destination": "tests/test_container_transaction_lock.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "026ad24681f342276ec08257ca39e8943622269f",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_f03_integration.py",
+        "intermediate": "tests/test_f03_integration.py",
+        "destination": "tests/test_normative_integration.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "76a25204290763d09fcb627d9812f8b5c3be1d65",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_f04_alternative_comparison.py",
+        "intermediate": "tests/test_f04_alternative_comparison.py",
+        "destination": "tests/test_medium_candidate_alternatives.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "b4f6984fc70f1e19dcd55e95c3c5ac0a24909c17",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_f04_next_step.py",
+        "intermediate": "tests/test_f04_next_step.py",
+        "destination": "tests/test_medium_base_ancestry_evidence.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "98d47ede045b2a10b9b20318aa9b7dc47b4cedc1",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_orchestrate_legacy.py",
+        "intermediate": "tests/test_orchestrate_legacy.py",
+        "disposition": "RETIRED_HISTORICAL_ONLY",
+        "reference_commit": "3b66e7ae7dfaeadc03b04744efb1f0bdab80edb4",
+        "git_blob": "767c052daf7a5b70b29690cd6169b7b1c469baba"
+      },
+      {
+        "source": "scripts/test_pip_seed_license_evidence.py",
+        "intermediate": "tests/test_pip_seed_license_evidence.py",
+        "destination": "tests/test_pip_wheel_license_evidence.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "dabc1917b2a23930cadd055c14c12545e12b6b3a",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_preflight_legacy.py",
+        "intermediate": "tests/test_preflight_legacy.py",
+        "disposition": "RETIRED_HISTORICAL_ONLY",
+        "reference_commit": "3b66e7ae7dfaeadc03b04744efb1f0bdab80edb4",
+        "git_blob": "47c8c7835d211e4a127a7c8ac79ce5b3748259a8"
+      },
+      {
+        "source": "scripts/test_private_revision_recovery.py",
+        "intermediate": "tests/test_private_revision_recovery.py",
+        "disposition": "RETIRED_HISTORICAL_ONLY",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd",
+        "git_blob": "6172ab0f230e3616f25fdd362a7cb6e4fbadade9"
+      },
+      {
+        "source": "scripts/test_private_revision_retention.py",
+        "intermediate": "tests/test_private_revision_retention.py",
+        "disposition": "RETIRED_HISTORICAL_ONLY",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd",
+        "git_blob": "504a59d832650903e8f44d3774099df5bdf5cf89"
+      },
+      {
+        "source": "scripts/test_r12_evidence.py",
+        "intermediate": "tests/test_r12_evidence.py",
+        "destination": "tests/test_master_execution_evidence.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "1027b143c9cc2a50f095fb3e2b7f0e6fac108deb",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_r13.py",
+        "intermediate": "tests/test_r13.py",
+        "destination": "tests/test_scan_and_journal_controls.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "df3e2ac34c80722b8dce54a79c02ce36777272c0",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_r14_evidence.py",
+        "intermediate": "tests/test_r14_evidence.py",
+        "destination": "tests/test_independent_evidence_gates.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "0ede645029eccadde5b615f796d69aa04c3b22bb",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_r17_candidate_runtime.py",
+        "intermediate": "tests/test_r17_candidate_runtime.py",
+        "destination": "tests/test_candidate_knowledge_admin_runtime.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "026ec0295ea9a6fb848acf79147d164249236a56",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81"
+      },
+      {
+        "source": "scripts/test_seed_apt_update_review.py",
+        "intermediate": "tests/test_seed_apt_update_review.py",
+        "destination": "tests/test_apt_update_candidates.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "c7c4e31d1c4e0637ec240e71fa60f770a21fcfe0",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_archive_rescan.py",
+        "intermediate": "tests/test_seed_archive_rescan.py",
+        "destination": "tests/test_retained_archive_scans.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "7d505101c327cb54dceb77f2e65b8e5bb3f108ce",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_closure_evidence.py",
+        "intermediate": "tests/test_seed_closure_evidence.py",
+        "destination": "tests/test_alternative_closure_evidence.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "c068a339c3351daacf610d1bc50c4130917999ca",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_common_license_evidence.py",
+        "intermediate": "tests/test_seed_common_license_evidence.py",
+        "destination": "tests/test_common_license_observation.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "35904728abec77aa869b5ae24f7df29534f8c4a9",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_homologation_queue.py",
+        "intermediate": "tests/test_seed_homologation_queue.py",
+        "destination": "tests/test_supply_chain_review_queue.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "87129822dd027c5c551d0799c77aa18b560c5610",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_independent_review_packet.py",
+        "intermediate": "tests/test_seed_independent_review_packet.py",
+        "destination": "tests/test_independent_review_packet.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "44d5d205411e38aec6bca94be90490ca7aaf73bd",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_license_packet.py",
+        "intermediate": "tests/test_seed_license_packet.py",
+        "destination": "tests/test_alternative_license_packet.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "382321b84e0dd9b58c7605830dbe5995ac684cee",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_license_review_matrix.py",
+        "intermediate": "tests/test_seed_license_review_matrix.py",
+        "destination": "tests/test_package_license_review_matrix.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "181f7bd80c2631be2e8b2f40449d83bbaa4b0455",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_missing_license_review.py",
+        "intermediate": "tests/test_seed_missing_license_review.py",
+        "destination": "tests/test_missing_license_diagnostics.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "2760e819f2754f33d233e336ac2336821b935d57",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_optional_dependency_experiment.py",
+        "intermediate": "tests/test_seed_optional_dependency_experiment.py",
+        "destination": "tests/test_optional_dependency_candidate.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "5ffa6a2ad8dc6dc60d94f374713f3ac465ebdfe2",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_seed_verified_update_experiment.py",
+        "intermediate": "tests/test_seed_verified_update_experiment.py",
+        "destination": "tests/test_verified_update_candidate.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "ebcf98074705752231e6e01e5e9b1830e367b388",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      },
+      {
+        "source": "scripts/test_ubuntu_residual_vendor_review.py",
+        "intermediate": "tests/test_ubuntu_residual_vendor_review.py",
+        "destination": "tests/test_ubuntu_vendor_vulnerabilities.py",
+        "disposition": "ACTIVE_RECLASSIFIED",
+        "observed_blob": "149ab061bf1bd7fc61eeea233bd9134b00d0f241",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0"
+      }
+    ],
+    "static_review": "KNOWN_DESTINATIONS_RECONCILED",
+    "functional_validation": "PENDING",
+    "production_authorized": false,
+    "formal_approval": false
   }
 }

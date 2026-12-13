@@ -37,16 +37,41 @@ def main():
     changes = [r for r in bulk["records"] if r["source"] != r["destination"]]
     # Historical manifest data is not rewritten. Track consumers for explicit correction.
     bulk_rows = []
+    overlays = inventory.get("org01_reference_reconciliation", {}).get("records", [])
+    by_source = {r["source"]: r for r in overlays}
+    if len(by_source) != len(overlays):
+        raise ValueError("duplicate reconciliation identity")
+    used = set()
     for r in changes:
         old, new = r["source"], r["destination"]
-        if old in files or new not in files:
-            raise ValueError("staged move missing or duplicated: "+old)
+        if old in files:
+            raise ValueError("old path retained: "+old)
+        if old in by_source:
+            entry = by_source[old]
+            used.add(old)
+            if entry["intermediate"] != new or new in files:
+                raise ValueError("intermediate path drift: "+old)
+            if entry["disposition"] == "RETIRED_HISTORICAL_ONLY":
+                if git("rev-parse", entry["reference_commit"]+":"+new).decode().strip() != r["git_blob"] or entry["git_blob"] != r["git_blob"]:
+                    raise ValueError("retired blob identity drift: "+old)
+                bulk_rows.append({"source":old,"intermediate":new,"disposition":"RETIRED_HISTORICAL_ONLY",
+                                  "reference_commit":entry["reference_commit"],"source_blob":r["git_blob"],
+                                  "literal_consumers": [p for p in consumers(old) if p!="management/repository-reorganization.json"],
+                                  "intermediate_consumers": [p for p in consumers(new) if p!="management/repository-reorganization.json"]})
+                continue
+            if entry["disposition"] != "ACTIVE_RECLASSIFIED":
+                raise ValueError("invalid disposition: "+old)
+            new = entry["destination"]
+        if new not in files:
+            raise ValueError("staged move missing: "+old)
         actual_blob = git("rev-parse", "HEAD:"+new).decode().strip()
         bulk_rows.append({"source":old,"destination":new,"source_blob":r["git_blob"],
                           "current_blob":actual_blob,"byte_identical":actual_blob==r["git_blob"],
                           "literal_consumers":[p for p in consumers(old) if p!="management/repository-reorganization.json"],
                           "basename_consumers":[p for p in consumers(Path(old).name) if p!=new and p!="management/repository-reorganization.json"]})
 
+    if used != set(by_source):
+        raise ValueError("unused reconciliation decisions")
     observed = {p for p in files if p.startswith("templates/")}
     expected = {r["destination"] for r in bulk["records"] if r["destination"].startswith("templates/")}
     final_audit = inventory.get("audit_final_cleanup", {})
