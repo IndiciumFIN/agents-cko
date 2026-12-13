@@ -8,8 +8,8 @@ import re
 import subprocess
 import tempfile
 
-from seed_apt_update_review import NAME, VERSION, targets
-from ubuntu_residual_vendor_review import compare_debian
+from observe_apt_update_candidates import NAME, VERSION, targets
+from review_ubuntu_vendor_vulnerabilities import compare_debian
 from rebuild_candidate_images import image_id, docker_config, verify_scan_identity
 from development_pip_seed_experiment import smoke
 from close_engineering import summarize_scan

@@ -27,7 +27,9 @@ def main():
     result=compare(codes)
     with a.output.open("x") as out: json.dump(result,out,indent=2);out.write("\n")
     if a.f02_output:
-        from check_f02_completion import assess
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+        from check_container_acceptance_projection import assess
         master=json.loads(a.verify.read_bytes()) if result["status"]=="PASS_SCOPE" else None
         f02=assess(master,result)
         with a.f02_output.open("x") as out:json.dump(f02,out,indent=2);out.write("\n")

@@ -29,14 +29,15 @@ def derive_policy(d, identity):
     return items
 
 def derive(root):
-    manifest=json.loads((root/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
+    from reorganization_layout import resolve
+    manifest=json.loads(resolve(root, "canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
     selected=[r for r in manifest["artifacts"] if r["document_profile"]=="POL" and r["name"].endswith(".json")]
     require(len(selected)==len(EXPECTED) and {r["artifact_id"] for r in selected}==EXPECTED,"policy population")
     rows=[]
     for r in selected:
         path="canonical/"+r["name"]
         require(Path(r["name"]).name==r["name"],"invalid policy path")
-        d=json.loads((root/path).read_text(encoding="utf-8-sig"))
+        d=json.loads(resolve(root, path).read_text(encoding="utf-8-sig"))
         rows.append({"artifact_id":r["artifact_id"],"path":path,"rules":derive_policy(d,r["artifact_id"])})
     return {"scope":"STRUCTURAL_TRACEABILITY_ONLY","formal_approval":False,"production_authorized":False,
             "policies":len(rows),"rules":sum(len(r["rules"]) for r in rows),"rows":rows}

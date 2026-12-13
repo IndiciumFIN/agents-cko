@@ -12,7 +12,7 @@ from rebuild_candidate_images import image_id, docker_config, verify_scan_identi
 from development_pip_seed_experiment import smoke
 from close_engineering import summarize_scan
 from residual_container_review import residual
-from seed_archive_rescan import population
+from compare_retained_archive_scans import population
 
 BASE = "agcko-seed-prune-base:local"
 TAG = "agcko-seed-prune:experiment"

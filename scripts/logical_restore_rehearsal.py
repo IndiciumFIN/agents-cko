@@ -9,6 +9,9 @@ from pathlib import Path
 from verify_physical_coverage import MAPPINGS
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+from reorganization_layout import resolve
 ROLES = ("agcko_src_test_a", "agcko_src_test_b", "agcko_src_test_unmapped")
 SCHEMAS = ("metadata", "documents", "policy", "requirements", "testing",
            "source_candidate", "source_candidate_private", "rights_candidate",
@@ -273,7 +276,7 @@ def rehearse(container, output):
         for name in (source, target):
             cmd(["createdb", "-U", "postgres", "--template=template0", name])
             made.append(name)
-        query(source, (ROOT / "canonical/AGCKO-DAT-005_DDL_INICIAL.sql").read_text(encoding="utf-8-sig"))
+        query(source, resolve(ROOT, "canonical/AGCKO-DAT-005_DDL_INICIAL.sql").read_text(encoding="utf-8-sig"))
         fixture = (ROOT / "tests/physical/source_identity_candidate.sql").read_text(encoding="utf-8-sig")
         query(source, fixture_for_restore(fixture))
         before = snapshot(source)

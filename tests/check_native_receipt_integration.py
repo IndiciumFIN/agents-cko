@@ -10,6 +10,7 @@ import uuid
 from candidate_agent_journal import initialize, snapshot, digest
 from check_journal_opa_integration import ROOT, fixture, policy_input, evaluate, require, verify_authentication_boundary
 from logical_restore_rehearsal import fixture_for_restore
+from reorganization_layout import resolve
 
 PG = "postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
 NAMESPACE = uuid.UUID("9e284caa-051d-4935-b71d-36266e97beed")
@@ -105,7 +106,7 @@ def run():
                 raise ValueError("synthetic PostgreSQL failure: "+out.stderr[-1800:])
             return out.stdout.strip()
 
-        query((ROOT/"canonical/AGCKO-DAT-005_DDL_INICIAL.sql").read_text(encoding="utf-8-sig"))
+        query(resolve(ROOT, "canonical/AGCKO-DAT-005_DDL_INICIAL.sql").read_text(encoding="utf-8-sig"))
         source = (ROOT/"tests/physical/source_identity_candidate.sql").read_text(encoding="utf-8-sig")
         query(fixture_for_restore(source))
         # All receipt insertions and reads use the exact already-tested relational DDL.

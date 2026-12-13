@@ -13,7 +13,7 @@ from medium_plus_policy import validate as validate_medium, summary as medium_su
 from reconcile_container_packages import validate_package, prioritize_license_records
 from inspect_installed_package_rights import locator, verify_installed_inventory
 from source_package_publications import verify_retained
-from ubuntu_residual_vendor_review import classify, BASE
+from review_ubuntu_vendor_vulnerabilities import classify, BASE
 from openvex_investigation import build as build_vex, SCHEMA_COMMIT, SCHEMA_BLOB
 
 ROOTS={"postgres":("su-exec",),"development":("python3.12","python3.12-venv","git","ca-certificates")}
