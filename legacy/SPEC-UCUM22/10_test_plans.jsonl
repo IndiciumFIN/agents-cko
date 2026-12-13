@@ -1,4 +1,0 @@
-{"test_id": "T-R100-1", "name": "Extraction substring integrity", "target": "04_extraction.jsonl", "method": "re-run CAAT-EXTRACT-SUBSTRING; expected 208/208 PASS", "acceptance": "0 substring failures"}
-{"test_id": "T-R100-2", "name": "Population recount reproducibility", "target": "03_population.json", "method": "re-parse captured HTML tables; compare denominators", "acceptance": "denominators identical on re-run"}
-{"test_id": "T-R100-3", "name": "Version/registry consistency", "target": "02_version_snapshot.json + 01_REGISTRY/FRONT_NORMATIVE_REGISTRY.csv", "method": "compare captured version block to registry current_or_target_version", "acceptance": "both equal 2.2"}
-{"test_id": "T-R100-4", "name": "Exposure classification basis", "target": "12_exposure.json", "method": "license clauses UCUM22-LIC-SEC2/SEC3 must support the publicExposureAllowed value", "acceptance": "license permits verbatim reproduction+distribution with attribution; no derivatives"}

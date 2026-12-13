@@ -1,3 +1,0 @@
-{"test_id": "T-R101-1", "name": "Catalog capture integrity", "target": "sources/abnt-catalog-search-nbr5891-20260911.html", "method": "hash recorded; substring checks of extraction records", "acceptance": "0 failures"}
-{"test_id": "T-R101-2", "name": "Version/registry consistency", "target": "02_version_snapshot.json + registry", "method": "catalog id equals canonical name", "acceptance": "match"}
-{"test_id": "T-R101-3", "name": "Restricted-content compliance", "target": "whole object", "method": "no exact standard prose beyond public catalog abstract; no standard bytes", "acceptance": "compliant"}

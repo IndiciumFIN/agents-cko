@@ -1,0 +1,5 @@
+# Referenciais normativos
+
+Registro consolidado: [AGCKO-NOR-009](AGCKO-NOR-009_RECONCILIACAO_REFERENCIAIS.json). Contém 43 grupos, 609 registros não vazios com bytes históricos verificáveis e referências ao inventário de fontes AGCKO-SRC-002, registro de direitos AGCKO-LIC-003 e requisitos AGCKO-REQ-001. As 164 estruturas de zero byte foram desativadas conforme AGCKO-HIS-005.
+
+O acervo original é preservado no histórico Git e no [manifesto de migração](../history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json); não existem cópias físicas concorrentes em legacy/. Os dados históricos, inclusive CAAT, IPE, exposição, direitos e testes, não constituem aprovação atual ou autorização de redistribuição. Os cinco objetos de fonte restritos continuam HOLD conforme AGCKO-HIS-004. As dez regras derivadas UCUM/ABNT são candidatas, não requisitos homologados. A incorporação de 30 fontes ao cadastro definitivo e a verificação de edição, aplicabilidade, direitos e implementação permanecem pendentes.
