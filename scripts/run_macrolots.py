@@ -42,6 +42,8 @@ CHECKS = {
         ("installed_package_rights_tests", [PY, "scripts/test_installed_package_rights.py"]),
         ("package_binary_observation_tests", [PY, "scripts/test_observe_package_binaries.py"]),
         ("residual_container_review_tests", [PY, "scripts/test_residual_container_review.py"]),
+        ("openvex_investigation_tests", [PY, "scripts/test_openvex_investigation.py"]),
+        ("scorecard_observation_tests", [PY, "scripts/test_verify_scorecard_observation.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),

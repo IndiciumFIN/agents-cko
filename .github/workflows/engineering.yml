@@ -3,6 +3,26 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  scorecard-observation:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Observe official OpenSSF Scorecard
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        run: bash scripts/scorecard_observation.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: scorecard-observation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: scorecard-observation.json
+          retention-days: 30
+          if-no-files-found: error
   devcontainer-lifecycle-candidate:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
@@ -863,6 +883,9 @@ jobs:
       - name: Inspect installed distribution package evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/inspect_installed_package_rights.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --register candidate-license-review.json --output installed-package-rights.json
+      - name: Generate investigation-only OpenVEX
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: python3 scripts/openvex_investigation.py --residual residual-vulnerability-review.json --manifest candidate-image-manifest.json --output candidate-openvex.json --evidence candidate-openvex-evidence.json
       - name: Observe currently retrievable package binary hashes
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/observe_package_binaries.py --manifest candidate-image-manifest.json --sbom candidate-sbom.spdx.json --installed installed-package-rights.json --output package-binary-observations.json
@@ -927,6 +950,8 @@ jobs:
             candidate-license-review.json
             installed-package-rights.json
             package-binary-observations.json
+            candidate-openvex.json
+            candidate-openvex-evidence.json
             source-publication-review.json
           retention-days: 30
           if-no-files-found: error
