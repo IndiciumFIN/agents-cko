@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.144 — 2026-12-13 (candidate)
+
+- Bind baseline security observations and closure to exact CI attempt (commit a6482d2f). Add an isolated authenticated request envelope with exact principal/key/scope/audience, finite validity, signature verification and replay-safe journal submission. Fourteen synthetic regression tests join L06; global CI pending. No production identity provider, transport, operational keys, dispatch, authorization or formal approval.
+
 ## v0.38.0-rc.143 — 2026-12-13 (candidate)
 
 - rc.142 completed 16/16 technical jobs; all eight static macrolots PASS; 124 decomposition checks, 56 policy rules and 15 native integration cases PASS; closure FAIL. Independent native review PASS_SCOPE; no approvals.

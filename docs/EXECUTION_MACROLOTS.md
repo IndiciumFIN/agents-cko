@@ -150,3 +150,7 @@ gh workflow run engineering.yml -R IndiciumFIN/agents-cko --ref main
 - A06 compara as regras ativas aplicáveis a main com audit/main-ruleset-candidate.json. Esta proposta exige PR com revisão independente e os cinco checks disponíveis também em PR. Os testes de legado fazem parte de integrity. A aplicação exigirá um revisor habilitado, validação do emissor dos checks e conferência de eventuais exceções pelo administrador. O fluxo da CI apenas lê as configurações. Proteção clássica e política de bypass precisam de revisão administrativa separada.
 
 Referências de implementação em [regras do GitHub](https://docs.github.com/en/rest/repos/rules) e [restrições do PostgreSQL 17](https://www.postgresql.org/docs/17/ddl-constraints.html).
+
+## rc.144 — autenticação candidata do agente
+
+L06 inclui `test_candidate_authenticated_gateway.py` no executor único. O envelope sintético assinado é vinculado à audiência, identidade da chave, principal, tenant, agente/versão, recurso, operação e política; exige janela de validade máxima de 300 s. Falhas de autenticação não reservam identidade no journal. Contexto, catálogo, relógio e chave são fornecidos pelo ambiente confiável do ensaio; não há IdP, gestão de chaves operacional, transporte, autorização efetiva ou despacho. O aceite B06 permanece PARTIAL e a execução integral é disparada pelo push.
