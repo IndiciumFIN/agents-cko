@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.65 — 2026-12-12 (candidate)
+
+- B04.2: extend rollback-only source experiment with authority assessments and verifications, tenant/work/edition foreign keys, append-only fixture permissions and no authorization effect. 12 new SQL scenarios; rc.64 logs confirm 18/18 PASS. 30 total scenarios pending CI; canonical 19/77 unchanged. No production or semantic approval.
+
 ## v0.38.0-rc.64 — 2026-12-12 (candidate)
 
 - B04.1: add rollback-only PostgreSQL source identity and edition experiment, composite tenant PK/FK, isolated fixture principal mapping, RLS and least-privilege grants. 18 positive/negative scenarios wired into existing native CI and local disposable runtime. No canonical DDL change, real IAM integration or deployment. CI pending.

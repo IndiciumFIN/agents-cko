@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "baseline": "4c478c33f382a9b815a78e1542c8f8d14d4d379b",
+  "prior_execution": {
+    "run_id": 49052681924,
+    "job_id": 150885207981,
+    "scenarios_passed": 18,
+    "scenarios_total": 18
+  },
+  "state": "E5_DISPOSABLE_SQL_CANDIDATE",
+  "source_contract": "audit/semantic-contracts-rc63.json",
+  "test_path": "tests/physical/source_identity_candidate.sql",
+  "entities": [
+    "source.registry",
+    "source.editions",
+    "source.authority_assessments",
+    "source.verifications"
+  ],
+  "additional_scenarios": 12,
+  "total_scenarios": 30,
+  "execution": "PENDING_CI",
+  "canonical_tables": 19,
+  "canonical_target": 77,
+  "canonical_tables_added": 0,
+  "formal_approval": false,
+  "production_authorized": false,
+  "limitations": [
+    "Reported evidence classes and references are unverified synthetic observations.",
+    "Composite FK checks tenant and work; optional authority reference does not confer rights.",
+    "Scope text is experimental; structured scope, applicability assessment, evidence FK and IAM remain unresolved.",
+    "Fixture roles have SELECT/INSERT only on observations; privileged immutability not demonstrated.",
+    "No rights decisions or canonical schema changes."
+  ]
+}

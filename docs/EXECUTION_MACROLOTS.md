@@ -116,3 +116,5 @@ rc.62 B03: 290 logical fields / 503 incidences reconciled by ID and object/field
 rc.63: B03/B04 role contract candidate: 12 cases, 31 roles, 13 entities; tenant keys, reference targets, optionalities, bridge representation, and unresolved business/identity/RLS dependencies explicitly recorded. No DDL change; frozen DAT-004 and DAT-017 preserved. CI pending.
 
 rc.64 B04.1: isolated source registry/edition experiment; 18 SQL scenarios, composite tenant PK/FK and RLS using synthetic principals; rollback only; native CI pending. Canonical DDL unchanged.
+
+rc.65 B04.2: two additional disposable observation entities; 30 SQL scenarios, 18 prior verified and 12 new pending CI; no authorization effect or canonical change.

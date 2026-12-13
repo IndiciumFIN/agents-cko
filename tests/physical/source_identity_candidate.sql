@@ -183,6 +183,136 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+-- B04.2: reported observations are not rights decisions. Disposable fixture only.
+ALTER TABLE source_candidate.editions ADD CONSTRAINT uq_src_edition_work UNIQUE (tenant_id,source_id,edition_id);
+CREATE TABLE source_candidate.authority_assessments (
+ tenant_id uuid NOT NULL,
+ authority_assessment_id uuid NOT NULL,
+ source_id uuid NOT NULL,
+ reported_evidence_class text NOT NULL CHECK (reported_evidence_class IN ('E1','E2','E3','E4','E5','E6')),
+ localizer text NOT NULL CHECK (btrim(localizer)<>''),
+ assessment_note text NOT NULL CHECK (btrim(assessment_note)<>''),
+ authority_scope_candidate text NOT NULL CHECK (btrim(authority_scope_candidate)<>''),
+ assessed_at timestamptz NOT NULL,
+ reported_evidence_ref text NOT NULL CHECK (btrim(reported_evidence_ref)<>''),
+ authorization_effect text GENERATED ALWAYS AS ('NONE'::text) STORED,
+ PRIMARY KEY (tenant_id,authority_assessment_id),
+ UNIQUE (tenant_id,source_id,authority_assessment_id),
+ FOREIGN KEY (tenant_id,source_id) REFERENCES source_candidate.registry(tenant_id,source_id) ON UPDATE RESTRICT ON DELETE RESTRICT
+);
+CREATE TABLE source_candidate.verifications (
+ tenant_id uuid NOT NULL,
+ verification_id uuid NOT NULL,
+ source_id uuid NOT NULL,
+ edition_id uuid NOT NULL,
+ authority_assessment_id uuid,
+ checked_at timestamptz NOT NULL,
+ next_review_at timestamptz CHECK (next_review_at>checked_at),
+ access_status text NOT NULL CHECK (access_status IN ('PUBLIC','RESTRICTED','UNKNOWN')),
+ observed_revision_ref text,
+ observed_sha256 text CHECK (observed_sha256 ~ '^[0-9a-f]{64}$'),
+ observation_method text,
+ reported_evidence_ref text NOT NULL CHECK (btrim(reported_evidence_ref)<>''),
+ authorization_effect text GENERATED ALWAYS AS ('NONE'::text) STORED,
+ PRIMARY KEY (tenant_id,verification_id),
+ FOREIGN KEY (tenant_id,source_id,edition_id) REFERENCES source_candidate.editions(tenant_id,source_id,edition_id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+ FOREIGN KEY (tenant_id,source_id,authority_assessment_id) REFERENCES source_candidate.authority_assessments(tenant_id,source_id,authority_assessment_id) ON UPDATE RESTRICT ON DELETE RESTRICT,
+ CHECK (observed_sha256 IS NULL OR (observation_method IS NOT NULL AND btrim(observation_method)<>''))
+);
+ALTER TABLE source_candidate.authority_assessments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.authority_assessments FORCE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.verifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.verifications FORCE ROW LEVEL SECURITY;
+CREATE POLICY authority_read ON source_candidate.authority_assessments FOR SELECT USING (tenant_id=source_candidate.current_tenant());
+CREATE POLICY authority_insert ON source_candidate.authority_assessments FOR INSERT WITH CHECK (tenant_id=source_candidate.current_tenant());
+CREATE POLICY verification_read ON source_candidate.verifications FOR SELECT USING (tenant_id=source_candidate.current_tenant());
+CREATE POLICY verification_insert ON source_candidate.verifications FOR INSERT WITH CHECK (tenant_id=source_candidate.current_tenant());
+REVOKE ALL ON source_candidate.authority_assessments,source_candidate.verifications FROM PUBLIC;
+GRANT SELECT,INSERT ON source_candidate.authority_assessments,source_candidate.verifications TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+INSERT INTO source_candidate.registry(tenant_id,source_id,source_code,source_kind)
+ VALUES ('00000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000003','OTHER_A','SYNTHETIC');
+INSERT INTO source_candidate.authority_assessments(tenant_id,authority_assessment_id,source_id,reported_evidence_class,localizer,assessment_note,authority_scope_candidate,assessed_at,reported_evidence_ref)
+ VALUES
+ ('00000000-0000-0000-0000-000000000002','30000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','E5','fixture','reported','fixture','2026-12-12 12:00:00+00','fixture-B'),
+ ('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000003','10000000-0000-0000-0000-000000000003','E5','fixture','reported','fixture','2026-12-12 12:00:00+00','fixture-other-A');
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+DECLARE a constant uuid := '00000000-0000-0000-0000-000000000001';
+ b constant uuid := '00000000-0000-0000-0000-000000000002';
+ work constant uuid := '10000000-0000-0000-0000-000000000001';
+ other_work constant uuid := '10000000-0000-0000-0000-000000000003';
+ ed constant uuid := '20000000-0000-0000-0000-000000000001';
+ auth constant uuid := '30000000-0000-0000-0000-000000000001';
+ auth_b constant uuid := '30000000-0000-0000-0000-000000000002';
+ auth_other constant uuid := '30000000-0000-0000-0000-000000000003';
+ vr constant uuid := '40000000-0000-0000-0000-000000000001';
+ stamp constant timestamptz := '2026-12-12 12:00:00+00';
+BEGIN
+ INSERT INTO source_candidate.authority_assessments(tenant_id,authority_assessment_id,source_id,reported_evidence_class,localizer,assessment_note,authority_scope_candidate,assessed_at,reported_evidence_ref)
+ VALUES(a,auth,work,'E5','fixture','reported','fixture',stamp,'fixture-A');
+ INSERT INTO source_candidate.verifications(tenant_id,verification_id,source_id,edition_id,authority_assessment_id,checked_at,access_status,reported_evidence_ref,observed_sha256,observation_method)
+ VALUES(a,vr,work,ed,auth,stamp,'PUBLIC','fixture-A',repeat('a',64),'SYNTHETIC');
+ IF (SELECT count(*) FROM source_candidate.authority_assessments)<>2 OR (SELECT count(*) FROM source_candidate.verifications)<>1 THEN RAISE EXCEPTION 'isolation failed'; END IF;
+ RAISE NOTICE 'PASS T19 same-tenant observations';
+ IF EXISTS(SELECT 1 FROM source_candidate.verifications WHERE authorization_effect<>'NONE') OR EXISTS(SELECT 1 FROM source_candidate.authority_assessments WHERE authorization_effect<>'NONE') THEN RAISE EXCEPTION 'observation grants rights'; END IF;
+ RAISE NOTICE 'PASS T20 public observation grants no rights';
+ BEGIN
+ INSERT INTO source_candidate.verifications(tenant_id,verification_id,source_id,edition_id,authority_assessment_id,checked_at,access_status,reported_evidence_ref)
+ VALUES(a,gen_random_uuid(),work,ed,auth_b,stamp,'UNKNOWN','fixture');
+ RAISE EXCEPTION 'cross-tenant authority accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T21 cross-tenant authority denied'; END;
+ BEGIN
+ INSERT INTO source_candidate.verifications(tenant_id,verification_id,source_id,edition_id,authority_assessment_id,checked_at,access_status,reported_evidence_ref)
+ VALUES(a,gen_random_uuid(),work,ed,auth_other,stamp,'UNKNOWN','fixture');
+ RAISE EXCEPTION 'wrong-work authority accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T22 other-work authority denied'; END;
+ BEGIN
+ INSERT INTO source_candidate.verifications(tenant_id,verification_id,source_id,edition_id,checked_at,access_status,reported_evidence_ref)
+ VALUES(a,gen_random_uuid(),other_work,ed,stamp,'UNKNOWN','fixture');
+ RAISE EXCEPTION 'wrong edition accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T23 edition-work mismatch denied'; END;
+ BEGIN
+ INSERT INTO source_candidate.verifications(tenant_id,verification_id,source_id,edition_id,checked_at,access_status,reported_evidence_ref)
+ VALUES(b,gen_random_uuid(),work,ed,stamp,'UNKNOWN','fixture');
+ RAISE EXCEPTION 'cross-tenant insert accepted';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T24 cross-tenant insert denied'; END;
+ BEGIN
+ INSERT INTO source_candidate.verifications(tenant_id,verification_id,source_id,edition_id,checked_at,next_review_at,access_status,reported_evidence_ref)
+ VALUES(a,gen_random_uuid(),work,ed,stamp,stamp,'UNKNOWN','fixture');
+ RAISE EXCEPTION 'bad review time accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T25 invalid review interval denied'; END;
+ BEGIN
+ INSERT INTO source_candidate.verifications(tenant_id,verification_id,source_id,edition_id,checked_at,access_status,reported_evidence_ref,observed_sha256)
+ VALUES(a,gen_random_uuid(),work,ed,stamp,'UNKNOWN','fixture',repeat('b',64));
+ RAISE EXCEPTION 'digest without method accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T26 digest requires method'; END;
+ BEGIN
+ UPDATE source_candidate.authority_assessments SET reported_evidence_class='E1' WHERE authority_assessment_id=auth;
+ RAISE EXCEPTION 'history rewrite accepted';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T27 authority update denied'; END;
+ BEGIN
+ DELETE FROM source_candidate.verifications WHERE verification_id=vr;
+ RAISE EXCEPTION 'history deletion accepted';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T28 verification delete denied'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM source_candidate.authority_assessments)<>1 OR EXISTS(SELECT 1 FROM source_candidate.verifications) THEN RAISE EXCEPTION 'B leakage'; END IF;
+ RAISE NOTICE 'PASS T29 tenant B observation isolation';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT 1 FROM source_candidate.authority_assessments) OR EXISTS(SELECT 1 FROM source_candidate.verifications) THEN RAISE EXCEPTION 'unmapped leakage'; END IF;
+ RAISE NOTICE 'PASS T30 unmapped observations denied';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN

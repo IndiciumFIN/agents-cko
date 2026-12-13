@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "4adaf834902aa4e4c36fa3cbafb9fb6546883599",
-  "observed_run": 49050864766,
+  "observed_commit": "4c478c33f382a9b815a78e1542c8f8d14d4d379b",
+  "observed_run": 49052681924,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,8 +83,8 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "19/77 tabelas DDL canônico; 2 entidades experimentais source.registry/editions em schemas descartáveis; 18 cenários SQL candidatos rc.64, CI pendente.",
-      "remaining": "Validar SQL/RLS em CI, identidade IAM real, escopo tenant, chaves naturais, referências e homologação; nenhuma tabela canônica adicional."
+      "evidence": "19/77 DDL canônico; rc.64 18/18 cenários confirmados nos logs; rc.65 quatro entidades experimentais, 30 cenários totais, CI pendente.",
+      "remaining": "Direitos, autorizações, revogações, IAM real, evidência, escopo, chaves de negócio, retenção e homologação; sem mudança canônica."
     },
     {
       "id": "B05",
