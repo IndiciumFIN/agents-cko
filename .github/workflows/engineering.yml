@@ -437,6 +437,8 @@ jobs:
       contents: read
       actions: read
       security-events: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -594,6 +596,16 @@ jobs:
       - name: Build and validate signed triage governance packet
         if: ${{ always() }}
         run: python3 scripts/triage_governance.py --packages candidate-package-evidence --rebuilds rebuilt-results --queues medium-review-queues.json --closure engineering-closure.json --kev kev-triage.json --packet triage-review-packet.json --output triage-governance.json
+      - name: Attest canonical closure observations for separate master verification
+        if: ${{ always() }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            engineering-closure.json
+            corrective-macrolot-evidence.json
+            global-execution-evidence.json
+            medium-review-queues.json
+            triage-governance.json
       - name: Retain closure report even when findings block acceptance
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -610,6 +622,43 @@ jobs:
             triage-review-packet.json
             triage-governance.json
             f01-evidence/f01-crypto-evidence.json
+          retention-days: 30
+          if-no-files-found: error
+
+  master-evidence:
+    if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    needs: [engineering-closure]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Retrieve canonical closure observations from this attempt
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: engineering-closure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-inputs
+      - name: Retrieve immutable zero and prior security reference
+        run: |
+          git fetch --no-tags --depth=1 origin 0e1740017bb2634ca1842a8eec35d220211dd056
+          git fetch --no-tags --depth=1 origin c7015533ae106b852322114623590ccec578cb5e
+      - name: Verify attested sources and reconstruct master observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/master_execution_evidence.py --sources master-inputs --output master-execution-evidence.json
+          python3 scripts/master_execution_evidence.py --sources master-inputs --verify master-execution-evidence.json
+      - name: Retain verified observations without granting approval
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: master-execution-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-execution-evidence.json
           retention-days: 30
           if-no-files-found: error
 

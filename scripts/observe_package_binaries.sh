@@ -21,8 +21,9 @@ while IFS="$(printf '\t')" read -r name version arch; do
   state=HOLD_UNAVAILABLE
   digest=-
   if [ "$kind" = deb ]; then
-    chown _apt "$work/pkg"
+    # Set mode while root still owns the directory: FOWNER is deliberately absent.
     chmod 0755 "$work/pkg"
+    chown _apt "$work/pkg"
     spec="$name:$arch=$version"
     [ "$arch" != all ] || spec="$name=$version"
     if apt-get -o APT::Get::AllowUnauthenticated=false -o Acquire::AllowInsecureRepositories=false download "$spec" >&2; then

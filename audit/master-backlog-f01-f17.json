@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "version": "R1.1",
+  "version": "R1.2",
   "scope": "MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL",
-  "base_commit": "aa5f5871d6b60fbed8189df59dba0a0e14e56143",
+  "base_commit": "c7015533ae106b852322114623590ccec578cb5e",
   "prior_ci": {
     "P01_P12": "49117082073",
-    "T01_T12": "49117563927"
+    "T01_T12": "49117563927",
+    "F01": "49120136748"
   },
   "baseline_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
   "formal_approval": false,
@@ -82,7 +83,7 @@
       "id": "ENG-012",
       "title": "Corrigir recuperação APT",
       "lot": "F02",
-      "status": "PARTIAL"
+      "status": "IMPLEMENTED_CI_PENDING"
     },
     {
       "id": "ENG-013",
@@ -1042,5 +1043,22 @@
       "id": "F01.12",
       "status": "IMPLEMENTED_CI_PENDING"
     }
-  ]
+  ],
+  "r12": {
+    "prior_ci": {
+      "passed": 17,
+      "failed": 2
+    },
+    "corrected": [
+      "F01 lifecycle structured result",
+      "F02 APT permission order",
+      "EVD-01–EVD-12 fixed projection and attestations"
+    ],
+    "verification": "CI_PENDING",
+    "limitations": [
+      "F12 and F13 lack operational source",
+      "F17 remains deferred",
+      "No formal gate closure"
+    ]
+  }
 }

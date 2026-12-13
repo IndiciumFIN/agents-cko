@@ -42,7 +42,7 @@ lock="$workspace/.devcontainer/devcontainer-lock.json"
 cp "$lock" "$evidence/devcontainer-lock.json"
 # Frozen lock enforces the observed version graph; feature internals remain subject to review.
 "$cli" up --workspace-folder "$workspace" --id-label "$label" --frozen-lockfile --oci-auth-hardening 2>&1 | tee "$tmp/up.log"
-grep -F 'PASS: isolated hash-locked development bootstrap; native jobs not run' "$tmp/up.log"
+python3 "$workspace/scripts/bootstrap_result.py" "$tmp/up.log"
 "$cli" exec --workspace-folder "$workspace" --id-label "$label" python -c 'import sys; assert sys.version_info[:2] == (3,12)'
 "$cli" exec --workspace-folder "$workspace" --id-label "$label" git --version
 "$cli" exec --workspace-folder "$workspace" --id-label "$label" gh --version

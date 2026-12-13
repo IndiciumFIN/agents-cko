@@ -1,0 +1,161 @@
+"""Read-only projection of independently attested canonical CI sources.
+
+No generic field/path supplied by producers, no permissive identity, no write
+to sources. Observed partial evidence is not completion. Missing mandatory
+sources fail; genuinely unimplemented scopes remain explicitly HOLD.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from collections import Counter
+
+ROOT=Path(__file__).resolve().parents[1]
+REPO="IndiciumFIN/agents-cko"
+BASE="c7015533ae106b852322114623590ccec578cb5e"
+ZERO="0e1740017bb2634ca1842a8eec35d220211dd056"
+ZERO_TREE="77627e77731fb75665d79c4773f325a5461e0bfb"
+SOURCES={"closure":"engineering-closure.json","corrective":"corrective-macrolot-evidence.json",
+         "global":"global-execution-evidence.json","queues":"medium-review-queues.json",
+         "triage":"triage-governance.json"}
+SCOPES=("F02_SUPPLY_CHAIN_REPRODUCTION","F03_NORMATIVE_INTEGRATION","F04_MEDIUM_PLUS_REMEDIATION","F05_LICENSE_REVIEW",
+        "F06_GOVERNANCE_DECISIONS","F07_ADMIN_SECURITY","F08_ADOPTION_AND_CLOSURE","F09_DATA_AND_POLICIES",
+        "F10_BACKEND_IAM_KERNEL","F11_AGENTS_ORCHESTRATION","F12_AI_KNOWLEDGE_CONNECTORS","F13_ADMIN_PORTAL_TELEMETRY",
+        "F14_INFRASTRUCTURE","F15_HOMOLOGATION","F16_RELEASE","F17_DEFERRED_HISTORY")
+GATES={"P0-01","P0-02","P0-03","P0-04","P1-01","P1-02","P1-03","P1-04","P2-01"}
+def require(ok,why):
+    if not ok: raise ValueError(why)
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+def canonical(d): return json.dumps(d,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+def parse(raw):
+    def pairs(items):
+        out={}
+        for k,v in items:
+            require(k not in out,"duplicate JSON key")
+            out[k]=v
+        return out
+    def bad(_):raise ValueError("nonfinite JSON")
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=bad)
+def count(n):
+    require(type(n) is int and n>=0,"invalid count")
+    return n
+def identity(env):
+    require(env.get("GITHUB_REPOSITORY")==REPO,"repository identity")
+    ident=tuple(env.get(k) for k in ("GITHUB_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT"))
+    require(all(isinstance(x,str) for x in ident) and re.fullmatch("[a-f0-9]{40}",ident[0]) and all(re.fullmatch("[1-9][0-9]*",x) for x in ident[1:]),"mandatory run identity")
+    return ident
+def bind(d,ident,scope):
+    require(isinstance(d,dict) and d["scope"]==scope and tuple(d[k] for k in ("commit","run_id","run_attempt"))==ident,"source identity or scope")
+    for k in ("formal_approval","production_authorized","promotion_authorized","release_authorized","scanner_suppression_authorized"):
+        if k in d:require(d[k] is False,"source authority")
+def exact_paths(root):
+    require(root.is_dir() and not root.is_symlink(),"source root")
+    result={}
+    for k,n in SOURCES.items():
+        p=root/n
+        require(p.is_file() and not p.is_symlink() and p.resolve().parent==root.resolve() and 0<p.stat().st_size<=32*1024*1024,"missing or unsafe canonical source "+k)
+        result[k]=p
+    return result
+def attest(path,ident):
+    subprocess.run(["gh","attestation","verify",str(path),"--repo",REPO,"--signer-workflow",REPO+"/.github/workflows/engineering.yml","--source-ref","refs/heads/main","--source-digest",ident[0]],check=True,capture_output=True,timeout=90)
+def git(*args):
+    return subprocess.run(["git","-C",str(ROOT),*args],check=True,capture_output=True,timeout=90).stdout
+def zero_boundary(ident):
+    require(git("rev-parse","HEAD").decode().strip()==ident[0],"checkout identity")
+    require(git("rev-parse",ZERO+"^{tree}").decode().strip()==ZERO_TREE,"zero tree")
+    paths=("audit/version-zero.json","audit/action-dependencies.json","scripts/medium_plus_policy.py")
+    for p in paths:
+        require(git("show",BASE+":"+p)==(ROOT/p).read_bytes(),"frozen security reference drift "+p)
+    z=parse((ROOT/paths[0]).read_bytes())
+    require(z["source"]["commit"]==ZERO and z["source"]["tree"]==ZERO_TREE and z["production_authorized"] is False and z["history"]["deletion_authorized"] is False,"zero authority")
+    return z
+def project(d,h,ident,z,backlog):
+    c,r,g,q,t=(d[k] for k in ("closure","corrective","global","queues","triage"))
+    for obj,scope in ((c,"ENGINEERING_CLOSURE_NOT_HOMOLOGATION"),(r,"CORRECTIVE_MACROLOT_EVIDENCE_NOT_HOMOLOGATION"),(g,"GLOBAL_EXECUTION_EVIDENCE_NOT_HOMOLOGATION"),(q,"MEDIUM_REVIEW_QUEUES_NOT_RISK_ACCEPTANCE"),(t,"SIGNED_RECOMMENDATION_VALIDATION_NOT_APPROVAL")):
+        bind(obj,ident,scope)
+    require(c["formal_approval"] is False and c["production_authorized"] is False and c["status"] in ("FAIL","HOLD"),"closure boundary")
+    require(r["status"]==g["technical_evidence_status"]==q["evidence_status"]==t["evidence_status"]=="PASS_SCOPE","canonical checks not successful")
+    require(g["closure_status"]==c["status"] and q["review_status"]==t["review_status"]=="HOLD","review boundary")
+    require(type(q["risk_accepted"]) is int and q["risk_accepted"]==0 and type(t["accepted_risk"]) is int and t["accepted_risk"]==0,"no risk acceptance")
+    gates={x["id"]:x["status"] for x in c["rows"]}
+    require(len(gates)==len(c["rows"])==9 and set(gates)==GATES and gates==g["closure_gates"],"gate population")
+    require(set(gates.values())<={"PASS_SCOPE","HOLD","HOLD_ADMIN","FAIL"},"gate state")
+    require(c["status"]==("FAIL" if "FAIL" in gates.values() else "HOLD"),"aggregate gate")
+    l=r["lots"]; require(set(l)=={f"L{i:02d}" for i in range(1,8)},"corrective population")
+    def by_image(rows):
+        out={x["image_key"]:x for x in rows}
+        require(len(rows)==len(out)==2 and set(out)=={"postgres","development"},"image population")
+        return out
+    b=by_image(l["L01"]); repeats=by_image(l["L02"]); norm=by_image(r["normative_macrolot"]["images"]); plans=by_image(r["medium_macrolot"]["plans"]); adopt=by_image(l["L04"])
+    for key in b:
+        require(count(b[key]["observed"])<=count(b[key]["total"]),"binary count")
+        require(set(repeats[key]["equal"])=={"config_json_sha256","config_sha256","diff_ids","local_image_id"} and all(type(x) is bool for x in repeats[key]["equal"].values()),"rebuild equality fields")
+        require(adopt[key]["status"]=="HOLD" and adopt[key]["promotion_authorized"] is False,"adoption")
+    medium={k:count(v["medium_matches"]) for k,v in plans.items()}
+    require(q["per_image"]==medium and count(q["medium_matches"])==sum(medium.values())==count(t["medium_matches"]),"Medium population")
+    require(sum(count(n) for n in q["action_counts"].values())==sum(count(n) for n in q["dependency_counts"].values())==q["medium_matches"],"queue totals")
+    require(not q["medium_matches"] or gates["P0-02"]=="FAIL","Medium+ cannot pass")
+    lic=l["L03"]; require(count(lic["approved"])==0 and sum(count(n) for n in lic["priorities"].values())==count(lic["records"]),"license population")
+    require(t["scanner_suppression_authorized"] is False and t["esm_purchase_authorized"] is False,"governance authority")
+    require(backlog["scope"]=="MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL" and backlog["baseline_commit"]==ZERO and all(backlog[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"backlog boundary")
+    ids=[x["id"] for x in backlog["items"]]; require(len(ids)==len(set(ids))==98,"master population")
+    mods=backlog["modules"]; require(len(mods)==15 and {x["id"] for x in mods}=={f"P{i:02d}" for i in range(1,16)},"module population")
+    def row(i,fields,refs,status="OBSERVED_PARTIAL"):
+        return {"scope":SCOPES[i-2],"status":status,"facts":fields,"source_sha256":{k:h[k] for k in refs},"completion":"DEFERRED" if i==17 else "HOLD"}
+    rows=[
+      row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
+      row(3,{"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status")} for k in norm}},["corrective"]),
+      row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"p0_02":gates["P0-02"]},["closure","corrective","queues"]),
+      row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"]},["corrective"]),
+      row(6,{"trusted_identities":count(t["trusted_identities"]),"events":count(t["events"]),"review_status":t["review_status"]},["triage"]),
+      row(7,{"gates":{k:gates[k] for k in ("P0-01","P0-03","P0-04","P1-01")},"scorecard":l["L05"]["score"]},["closure","corrective"]),
+      row(8,{"candidate_registry_manifest_digests":{k:adopt[k]["candidate_registry_manifest_digest"] for k in adopt},"closure":c["status"]},["closure","corrective"]),
+      row(9,{"native_entities":count(g["physical_evidence"]["native_entities"]),"native_tables":count(g["physical_evidence"]["native_tables"]),"identity_contracts":count(g["physical_evidence"]["identity_contracts"]),"operational_restore":g["physical_evidence"]["operational_restore"]},["global"]),
+      row(10,{"native_integration_cases_shared":count(g["native_integration_cases"]),"native_authentication_verified":g["native_authentication_verified"],"scope_limit":"synthetic integration only"},["global"]),
+      row(11,{"native_integration_cases_shared":count(g["native_integration_cases"]),"scope_limit":"synthetic integration only; not independent extra tests"},["global"]),
+      row(12,{},[],"HOLD_NO_SOURCE"),
+      row(13,{},[],"HOLD_NO_SOURCE"),
+      row(14,{"lifecycle_gate":gates["P1-03"],"codespaces_gate":gates["P1-04"],"cd_gate":gates["P1-02"],"operational_restore":g["physical_evidence"]["operational_restore"]},["closure","global"]),
+      row(15,{"formal_approval":False,"closure":c["status"],"gates":gates},["closure","global"]),
+      row(16,{"release_gate":gates["P2-01"],"release_authorized":False},["closure","global"]),
+      row(17,{"historical_total":count(z["history"]["total"]),"historical_pending":count(z["history"]["pending"]),"source":"frozen version-zero register; historical, not current custody"},[],"DEFERRED_HISTORICAL_REGISTER")
+    ]
+    require(tuple(x["scope"] for x in rows)==SCOPES,"scope population")
+    return {"schema_version":1,"scope":"MASTER_EXECUTION_OBSERVATIONS_NOT_HOMOLOGATION","commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],
+            "source_sha256":h,"baseline_commit":ZERO,"baseline_tree":ZERO_TREE,"version_zero_preserved":True,
+            "master_sha256":sha(canonical(backlog)),"items":len(ids),"modules":len(mods),"rows":rows,
+            "observed_partial":sum(x["status"]=="OBSERVED_PARTIAL" for x in rows),"hold_no_source":sum(x["status"]=="HOLD_NO_SOURCE" for x in rows),
+            "verification_status":"PASS_SCOPE","program_status":"HOLD","formal_approval":False,"production_authorized":False,"promotion_authorized":False}
+
+def collect(root,ident,verify=attest):
+    paths=exact_paths(root); docs={}; hashes={}
+    for k,p in paths.items():
+        raw=p.read_bytes()
+        verify(p,ident)
+        require(raw==p.read_bytes(),"source changed during verification")
+        docs[k]=parse(raw); hashes[k]=sha(raw)
+    return docs,hashes
+def verify_report(actual,expected):
+    require(canonical(actual)==canonical(expected),"master evidence differs from canonical projection")
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sources",type=Path,required=True)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output",type=Path);mode.add_argument("--verify",type=Path)
+    a=p.parse_args()
+    try:
+        ident=identity(os.environ);z=zero_boundary(ident)
+        d,h=collect(a.sources,ident)
+        result=project(d,h,ident,z,parse((ROOT/"audit/master-backlog-f01-f17.json").read_bytes()))
+        if a.verify: verify_report(parse(a.verify.read_bytes()),result)
+        else:
+            with a.output.open("x") as out:json.dump(result,out,indent=2,sort_keys=True);out.write("\n")
+        print("Master evidence: PASS_SCOPE observations",result["observed_partial"],"HOLD_NO_SOURCE",result["hold_no_source"],"; program HOLD")
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,subprocess.SubprocessError) as err:
+        # Never print arbitrary source values or paths.
+        print(json.dumps({"verification_status":"FAIL","error_type":type(err).__name__,"program_status":"HOLD","production_authorized":False}))
+        raise SystemExit(1)
+if __name__=="__main__":main()

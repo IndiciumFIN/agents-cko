@@ -62,6 +62,8 @@ def main():
     finally:
         # The raw report is not retained or uploaded, even on failure.
         (directory/"pip-report.json").unlink(missing_ok=True)
+    from bootstrap_result import MARKER, result
+    print(MARKER+json.dumps(result((directory/"macrolot-report.json").read_bytes()),sort_keys=True),flush=True)
     print("PASS: isolated hash-locked development bootstrap; native and mandatory host signature checks not run here")
     print("Activate: source "+str(directory/"venv/bin/activate"))
 
