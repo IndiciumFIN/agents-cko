@@ -10,6 +10,33 @@ assert len(rows)==m["migrated"]==len({x["path"] for x in rows})
 assert m["empty_migrated"]==sum(x["source_size"]==0 for x in rows)==164
 assert m["nonempty_migrated"]==len(rows)-m["empty_migrated"]
 external={x["path"] for x in i["external_source_files"]}
+# The original migration register stays immutable. Retirement is a separate decision.
+retirement_path=root/"history/legacy/AGCKO-HIS-005_DESATIVACAO_ARQUIVOS_VAZIOS.json"
+retired=set()
+if retirement_path.exists():
+    reg=json.loads(retirement_path.read_text(encoding="utf-8"))
+    manifest_bytes=(root/"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json").read_bytes()
+    manifest_blob=hashlib.sha1(f"blob {len(manifest_bytes)}\0".encode()+manifest_bytes).hexdigest()
+    assert reg["artifact_id"]=="AGCKO-HIS-005" and reg["schema_version"]==1
+    assert reg["scope"]=="OWNER_AUTHORIZED_ZERO_BYTE_PLACEHOLDER_RETIREMENT_ONLY"
+    assert reg["prior_commit"]=="8ba6fb728bc3ec7cea4cff4637907316cdd5ee18" and reg["prior_tree"]=="f13ff25c820f77db34df40ed00e11e27d6460f8d"
+    assert reg["migration_manifest_blob"]==manifest_blob=="fdf52e94675d98c5816336785d2761f076adc433"
+    assert reg["original_sources_deleted"]==0 and reg["formal_approval"] is False and reg["production_authorized"] is False
+    empty_rows=[{k:x[k] for k in ("path","source_size","sha256","git_blob")} for x in rows if x["source_size"]==0]
+    retired={x["path"] for x in reg["records"]}
+    assert len(retired)==len(reg["records"])==reg["retired_count"]==164
+    assert reg["records"]==empty_rows and reg["retained_migrated_nonempty"]==m["nonempty_migrated"]==609
+    assert all(x["source_size"]==0 and x["git_blob"]=="e69de29bb2d1d6434b8b29ae775ad8c2e48c5391" and x["sha256"]=="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" for x in reg["records"])
+    # When the pre-retirement commit is locally available, independently recheck every original blob.
+    prior=subprocess.run(["git","cat-file","-e",reg["prior_commit"]+"^{commit}"],cwd=root,capture_output=True)
+    if prior.returncode==0:
+        raw=subprocess.check_output(["git","ls-tree","-r","-z",reg["prior_commit"],"--","legacy"],cwd=root)
+        previous={}
+        for item in raw.split(b"\0"):
+            if item:
+                meta,path=item.split(b"\t",1)
+                previous[path.decode("utf-8")]=meta.decode("ascii").split()
+        assert all(previous.get(p)==["100644","blob","e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"] for p in retired)
 expected=set()
 blob_digests={}
 for x in rows:
@@ -20,6 +47,9 @@ for x in rows:
     p=root/x["path"]
     assert p.resolve().is_relative_to(root/"legacy")
     assert x["path"].removeprefix("legacy/") not in external
+    if x["path"] in retired:
+        assert x["source_size"]==0 and not p.exists() and not p.is_symlink(), ("retired path unexpectedly present",x["path"])
+        continue
     data=p.read_bytes()
     # Compare Git object bytes and checkout bytes separately, without relaxing the manifest.
     stored=subprocess.check_output(["git","cat-file","blob","HEAD:"+x["path"]],cwd=root)
