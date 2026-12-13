@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.123 — 2026-12-13 (candidate)
+
+- L03 only: rc.122 CI still running at implementation. Add a conditional isolated upgrade experiment requiring public vendor fixed-source versions, exact newer APT binary candidate and matching source package/version metadata. Preserve original image, prohibit package removals, pin versions and verify base-layer ancestry.
+- If an eligible candidate exists, build, rescan and smoke-test the experimental image; otherwise retain HOLD without installing. Six new fixture tests. No adoption, public archive distribution, risk acceptance or license approval.
+
 ## v0.38.0-rc.122 — 2026-12-13 (candidate)
 
 - L03 only: rc.120 16/16 technical PASS, 135 license records and 217/217 linked security matches. rc.121 15/16 technical PASS: archive scan found 217 matches but comparison failed on missing local_image_id.

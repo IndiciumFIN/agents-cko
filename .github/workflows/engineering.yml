@@ -575,6 +575,37 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_seed_apt_update_review.py
           python3 scripts/seed_apt_update_review.py --manifest seed-manifest.json --vendor seed-vendor-review.json --output seed-apt-update-review.json
+      - name: Build only vendor-fixed and APT-verified experimental updates
+        id: seed_verified_update
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_verified_update_experiment.py
+          python3 scripts/seed_verified_update_experiment.py build --manifest seed-manifest.json --vendor seed-vendor-review.json --apt seed-apt-update-review.json --output seed-verified-update.json
+      - name: Scan isolated verified update experiment
+        id: seed_verified_scan
+        if: ${{ steps.seed_verified_update.outputs.built == 'true' }}
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        with:
+          image: ${{ steps.seed_verified_update.outputs.tag }}
+          output-format: json
+          fail-build: false
+          severity-cutoff: high
+          only-fixed: false
+          cache-db: false
+          grype-version: 'v0.110.0'
+      - name: Verify experimental scan identity and smoke
+        if: ${{ steps.seed_verified_update.outputs.built == 'true' }}
+        env:
+          VERIFIED_SCAN_JSON: ${{ steps.seed_verified_scan.outputs.json }}
+        run: python3 scripts/seed_verified_update_experiment.py verify --meta seed-verified-update.json --scan "$VERIFIED_SCAN_JSON" --output seed-verified-update-scan.json
+      - name: Retain experimental update scan evidence
+        if: ${{ steps.seed_verified_update.outputs.built == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: development-verified-update-scan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: seed-verified-update-scan.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Retain alternative inventory evidence only
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -593,6 +624,7 @@ jobs:
             seed-homologation-queue.json
             seed-archive-rescan.json
             seed-apt-update-review.json
+            seed-verified-update.json
           retention-days: 30
           if-no-files-found: error
       - name: Retain experiment evidence only
