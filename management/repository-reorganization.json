@@ -13256,5 +13256,86 @@
         "reference_commit": "097f730853269bd350bace09adb8b691c1fb948e"
       }
     ]
+  },
+  "historical_operational_retirement": {
+    "scope": "OWNER_DIRECTED_HISTORICAL_MIGRATION_NOT_APPLICABLE_TO_CURRENT_OPERATION",
+    "source_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd",
+    "source_tree": "ce549a119215c509b8644a3274143db044bd07b8",
+    "retired": [
+      {
+        "path": "scripts/verify_legacy.py",
+        "git_blob": "9ca5ed422c132a9df64f3a69dbb416b0eb4630e7",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "scripts/verify_legacy_census.py",
+        "git_blob": "3c54bc041c8c69869547d673752b943bd1b2125f",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "scripts/verify_cutover.py",
+        "git_blob": "f66a41c9732f20ea7f6f1f7b53660f5c9b80b34d",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "scripts/verify_lote02_revision_metadata.py",
+        "git_blob": "a5ba69505785f215950c8cc9cc5a655fffd951ab",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "scripts/private_revision_recovery.py",
+        "git_blob": "b4d4fef441a4023141bdb2fd499e6b09c634fe5e",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "scripts/private_revision_retention.py",
+        "git_blob": "44ee9e7ad39be8d22ae73e1f8607798ab6f49ab5",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "tests/test_private_revision_recovery.py",
+        "git_blob": "6172ab0f230e3616f25fdd362a7cb6e4fbadade9",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "tests/test_private_revision_retention.py",
+        "git_blob": "504a59d832650903e8f44d3774099df5bdf5cf89",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      },
+      {
+        "path": "tests/history_text_reconciliation.py",
+        "git_blob": "85ab92db92eb42f50e2d6a576d64a243a0ffc18b",
+        "mode": "100644",
+        "reference_commit": "4576cf073f1a6b08d71629b646221add39a8c8bd"
+      }
+    ],
+    "preserved": [
+      "version zero immutable reference",
+      "current artifact map",
+      "current rights boundary",
+      "historical records in Git",
+      "legal retention obligations",
+      "independent primary and secondary security gates"
+    ],
+    "deferred_requirements": [
+      "REQ-DOC-012",
+      "REQ-DOC-013"
+    ],
+    "baseline_helper_name": "scripts/verify_migration.py",
+    "baseline_helper_note": "Existing import path temporarily retained for current documentary consumers; operational migration code removed; final functional naming reconciliation pending",
+    "historical_custody_release_dependency": false,
+    "external_mutations": false,
+    "reference_census": "known consumers reviewed; full reference census pending",
+    "functional_validation": "PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

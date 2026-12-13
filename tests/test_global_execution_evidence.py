@@ -68,16 +68,17 @@ class GlobalTests(unittest.TestCase):
     def test_document_requirement_support(self):
         report=reconcile(*fixture())["document_requirement_support"]
         self.assertEqual(report["requirements"],24)
-        self.assertEqual(report["with_passed_supporting_checks"],24)
-        self.assertEqual(report["without_direct_evidence"],0)
+        self.assertEqual(report["with_passed_supporting_checks"],22)
+        self.assertEqual(report["without_direct_evidence"],2)
         self.assertEqual(report["full_linked_tests_executed"],0)
+        self.assertEqual({r["requirement_id"] for r in report["records"] if r["supporting_status"]=="HOLD_NO_DIRECT_EVIDENCE"},{"REQ-DOC-012","REQ-DOC-013"})
         self.assertTrue(all(r["acceptance"]=="HOLD" for r in report["records"]))
 
     def test_document_requirement_failed_support(self):
         from document_requirement_ci_links import link
         static,core,*_=fixture()
         row=next(r for r in static["lots"] if r["lot"]=="L01")
-        next(c for c in row["checks"] if c["check"]=="migration")["status"]="FAIL"
+        next(c for c in row["checks"] if c["check"]=="baseline_integrity")["status"]="FAIL"
         report=link(static,core)
         first=report["records"][0]
         self.assertEqual(first["supporting_status"],"HOLD_SUPPORTING_CHECK_NOT_PASSED")

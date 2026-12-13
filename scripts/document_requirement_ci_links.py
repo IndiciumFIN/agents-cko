@@ -5,7 +5,7 @@ supply operational evidence, validate a normative clause or approve a requiremen
 """
 # Each row: static check references, native core job references, scope limitation.
 LINKS={
- 1:(("L01/migration","L08/cutover_baseline"),(),"Local canonical identity and byte hashes; live Drive revision and independent review remain pending."),
+ 1:(("L01/baseline_integrity",),(),"Frozen baseline identity and current artifact paths only; current content and independent review remain pending."),
  2:(("L03/document_contract",),(),"Synthetic envelope only; named authority and actual scope are pending."),
  3:(("L03/document_contract","L02/source_rights_register"),(),"Synthetic claim classification and source metadata only; clauses not verified."),
  4:(("L03/document_requirement_review",),(),"Artifact and source references only; section/field and evidence linkage incomplete."),
@@ -16,8 +16,8 @@ LINKS={
  9:(("L02/source_rights_register",),(),"Exact source/action records; rights and source authority unapproved."),
  10:(("L03/document_representation_review","L03/document_lifecycle_candidate_tests"),(),"Actual Markdown representation observations only; translation equivalence and accessibility acceptance remain unverified."),
  11:(("L04/logical_restore_rehearsal_tests",),("opa-native",),"Isolated restore and candidate authorization; live access and recovery unverified."),
- 12:(("L01/migration","L08/cutover_baseline","L04/lote02_revision_metadata"),(),"Local bytes and revision inventory; original historical hashes and durable custody pending."),
- 13:(("L04/private_revision_retention_tests",),("ddl-smoke",),"Retention fixtures only; provider retention and lawful disposal pending."),
+ 12:((),(),"Historical migration verification retired from operational routine; no direct evidence of current revision custody."),
+ 13:((),(),"Historical retention tooling retired; provider retention and lawful disposal remain unverified."),
  14:(("L03/document_lifecycle_candidate_tests",),("ddl-smoke",),"Synthetic distribution lifecycle and database binding; real recipient delivery, acknowledgment and revocation remain unverified."),
  15:(("L03/document_contract",),(),"Synthetic specialized profiles; actual payload conversion and semantic coverage pending."),
  16:(("L05/policy_incidence","L05/candidate_policy_register"),(),"Candidate policy incidence and rule/test links; effectiveness pending."),
@@ -25,7 +25,7 @@ LINKS={
  18:(("L03/document_contract","L05/authorization_input"),("opa-native","ddl-smoke"),"Named supporting suites; full linked test plan and operational evidence pending."),
  19:(("L04/column_contract","L04/physical_coverage","L04/model_migration_review"),("ddl-smoke",),"Disposable physical checks; canonical production migration and IAM pending."),
  20:(("L05/policy_incidence","L05/policy_mutations","L05/candidate_policy_evidence_cases","L05/policy_bound_evidence","L05/policy_bound_evidence_tests"),(),"Candidate target/reference and exact rule-context checks; physical and operational enforcement pending."),
- 21:(("L01/migration","L08/cutover_baseline"),(),"Canonical snapshot only; live folder and authority review pending."),
+ 21:(("L01/baseline_integrity",),(),"Frozen baseline identity and mapped current paths only; live folder and authority review pending."),
  22:(("L05/policy_mutations",),("opa-native",),"Candidate negative scenarios; actual legal exception decisions and bypass review pending."),
  23:(("L03/document_contract","L03/document_requirements"),(),"Executable schema and candidate tests; full real payload pending."),
  24:(("L08/independent_review_queue","L08/pending_front_reconciliation"),(),"Preparation and routing only; actual independent decision and release approval pending."),

@@ -10,9 +10,8 @@ git switch main
 git pull --ff-only
 git switch -c feat/lote-identificado
 # editar candidatos, executar validações
-python scripts/verify_migration.py
-python scripts/verify_cutover.py
-python scripts/verify_legacy.py
+python scripts/verify_migration.py  # baseline and current layout only
+python scripts/verify_legacy_rights.py  # current publication boundary
 git diff --check
 git add -- <arquivos-revisados>
 git commit -m 'feat: descrever lote'
@@ -66,4 +65,4 @@ git ls-remote --tags origin
 gh codespace list -R IndiciumFIN/agents-cko
 ```
 
-A ausência de autorização, autenticação, quota ou evidência é HOLD, não PASS. Não executar gh auth token, não persistir segredos e não usar --force. Conferir a origem antes de executar qualquer bootstrap. Para verificações locais, usar o bootstrap com lock revisado e os macrolotes estáticos; testes nativos e evidências de CI continuam obrigatórios quando aplicáveis. A CLI de Dev Containers e gh foram ensaiadas em runner hospedado conforme docs/ENGINEERING_DEVCONTAINER_LIFECYCLE.md; isso não valida o computador do usuário nem um Codespace real. A criação de tag, release, Codespace, Packages e ambiente de staging exige decisão separada; não executar exemplos históricos de escrita sem autorização. Versão zero permanece 0.0.0, commit 0e1740017bb2634ca1842a8eec35d220211dd056, conforme audit/version-zero.json; não alterar esse registro.
+A ausência de autorização, autenticação, quota ou evidência é HOLD, não PASS. Não executar gh auth token, não persistir segredos e não usar --force. Conferir a origem antes de executar qualquer bootstrap. Para verificações locais, usar o bootstrap com lock revisado e os macrolotes estáticos; testes nativos e evidências de CI continuam obrigatórios quando aplicáveis. A CLI de Dev Containers e gh foram ensaiadas em runner hospedado conforme docs/ENGINEERING_DEVCONTAINER_LIFECYCLE.md; isso não valida o computador do usuário nem um Codespace real. A criação de tag, release, Codespace, Packages e ambiente de staging exige decisão separada; não executar exemplos históricos de escrita sem autorização. Versão zero permanece 0.0.0, commit 0e1740017bb2634ca1842a8eec35d220211dd056, conforme versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json; não alterar esse registro.

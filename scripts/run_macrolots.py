@@ -76,11 +76,9 @@ CHECKS = {
         ("execution_backlog", [PY, "scripts/verify_execution_backlog.py"]),
     ],
     "L01": [
-        ("migration", [PY, "scripts/verify_migration.py"]),
-        ("legacy_bytes", [PY, "scripts/verify_legacy.py"]),
-        ("census", [PY, "scripts/verify_legacy_census.py"]),
-        # Write/preflight migration tooling retired after frozen version zero.
-        # Retained L01 checks verify historical source integrity; L02 checks live rights boundary.
+        ("baseline_integrity", [PY, "scripts/verify_migration.py"]),
+        # Historical migration and recovery are deferred, not routine operational checks.
+        # L02 retains the live rights boundary.
     ],
     "L02": [("source_rights_register", [PY, "scripts/verify_macro_baseline.py", "sources"]),
             ("legacy_rights_boundary", [PY, "scripts/verify_legacy_rights.py"]),
@@ -118,9 +116,6 @@ CHECKS = {
         ("semantic_cross_field_candidate", [PY, "tests/semantic_cross_field_candidate.py"]),
         ("semantic_cross_field_tests", [PY, "tests/test_semantic_cross_field_candidate.py"]),
         ("logical_restore_rehearsal_tests", [PY, "tests/test_logical_restore_rehearsal.py"]),
-        ("lote02_revision_metadata", [PY, "scripts/verify_lote02_revision_metadata.py"]),
-        ("private_revision_recovery_tests", [PY, "tests/test_private_revision_recovery.py"]),
-        ("private_revision_retention_tests", [PY, "tests/test_private_revision_retention.py"]),
         ("migration_dependency_tests", [PY, "tests/test_dependency_migration.py"]),
         ("database_reference_cases", [PY, "tests/AGCKO-DAT-016_PLANO_TESTES_BANCO.py", "templates/AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
         ("data_quality", [PY, "tests/AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "templates", "tests/physical"]),
@@ -143,12 +138,11 @@ CHECKS = {
             ("candidate_agent_journal_tests", [PY, "tests/test_candidate_agent_journal.py"]),
             ("authenticated_gateway_tests", [PY, "tests/test_candidate_authenticated_gateway.py"]),
             ("observation_transport_tests", [PY, "tests/test_candidate_observation_transport.py"])],
-    "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"]),
-            ("independent_review_queue", [PY, "scripts/prepare_independent_review_queue.py"]),
+    "L08": [("independent_review_queue", [PY, "scripts/prepare_independent_review_queue.py"]),
             ("pending_front_reconciliation", [PY, "scripts/verify_execution_backlog.py", "--pending-fronts"])],
 }
 PENDING = {
-    "L01": ["remaining auxiliary files, external rights and historical revisions"],
+    "L01": ["current baseline integrity; historical recovery deferred outside operational release scope"],
     "L02": ["primary source, edition, rights and requirement verification"],
     "L03": ["semantic review and independent document approval"],
     "L04": ["full physical model, business data and RLS validation"],

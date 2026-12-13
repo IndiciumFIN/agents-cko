@@ -1,32 +1,56 @@
-"""Revalidate frozen version-zero migration bytes, not the mutable working tree."""
+"""Read immutable baseline references and verify the current repository layout.
+
+No migration, historical revision recovery, or claim of operational approval.
+"""
+import json
 from pathlib import Path, PurePosixPath
-import hashlib
 import subprocess
-from verify_legacy_rights import historical_json
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ZERO = "0e1740017bb2634ca1842a8eec35d220211dd056"
+ZERO_TREE = "77627e77731fb75665d79c4773f325a5461e0bfb"
+BASE = "c7015533ae106b852322114623590ccec578cb5e"
+REGISTER = "versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json"
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
 
 def zero_bytes(path):
     p = PurePosixPath(path)
-    if p.is_absolute() or p.as_posix() != path or ".." in p.parts or ":" in path or "\\" in path or not (path.startswith("canonical/") or path.startswith("history/drive-text/")):
-        raise ValueError("unexpected frozen version-zero path")
-    return subprocess.check_output(["git", "cat-file", "blob", ZERO + ":" + path], cwd=ROOT)
-
+    require(not p.is_absolute() and p.as_posix() == path and ".." not in p.parts
+            and ":" not in path and "\\" not in path
+            and (path.startswith("canonical/") or path.startswith("history/drive-text/")),
+            "unexpected frozen reference path")
+    return git("cat-file", "blob", ZERO + ":" + path)
 
 def main():
-    m = historical_json("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")
-    assert m["migrated"] + m["pending"] == m["source_total"]
-    assert len(m["records"]) == m["migrated"] == 119
-    assert len({x["path"] for x in m["records"]}) == m["migrated"]
-    for row in m["records"]:
-        path = row["path"]
-        p = PurePosixPath(path)
-        assert p.parts[0] == "canonical" and not p.is_absolute() and ".." not in p.parts and p.as_posix() == path
-        data = zero_bytes(path)
-        assert hashlib.sha256(data).hexdigest() == row["sha256"], path
-        assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest() == row["git_blob"], path
-    print(f"PASS_SCOPE: {m['migrated']}/{m['source_total']} frozen version-zero migration hashes; not current working-tree equivalence")
+    require(git("rev-parse", ZERO+"^{tree}").decode().strip()==ZERO_TREE, "zero tree drift")
+    for path in (REGISTER, ".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json",
+                 "scripts/medium_plus_policy.py"):
+        require(git("show", BASE+":"+path)==(ROOT/path).read_bytes(), "protected reference drift: "+path)
+    z=json.loads((ROOT/REGISTER).read_bytes())
+    require(z["version"]=="0.0.0" and z["source"]["commit"]==ZERO and z["source"]["tree"]==ZERO_TREE
+            and z["formal_approval"] is False and z["production_authorized"] is False
+            and z["history"]["deletion_authorized"] is False, "baseline authority")
+    sys.path.insert(0,str(ROOT/"tests"))
+    from reorganization_layout import canonical_paths
+    mapped=canonical_paths(ROOT)
+    manifest=json.loads(zero_bytes("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"))
+    expected={"canonical/"+x["name"] for x in manifest["artifacts"]}
+    require(len(expected)==len(manifest["artifacts"])==119 and set(mapped)==expected
+            and len(set(mapped.values()))==119, "current artifact identity map")
+    for target in mapped.values():
+        p=ROOT/target
+        require(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(ROOT), "missing or unsafe current artifact: "+target)
+    for name in ("history","audit","canonical","reports"):
+        p=ROOT/name
+        require(not p.exists() and not p.is_symlink(), "retired directory recreated: "+name)
+    print("PASS_SCOPE: protected baseline and 119 mapped current artifact paths; historical recovery not executed; no approval")
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
