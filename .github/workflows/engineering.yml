@@ -467,6 +467,51 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+  development-pip-seed-experiment:
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Fetch hash-pinned official pip wheel
+        run: |
+          printf '%s\n' 'pip==26.3.1 --hash=sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb' > seed-lock.txt
+          python3 -m pip download --isolated --index-url https://pypi.org/simple --require-hashes --no-deps --only-binary=:all: -r seed-lock.txt -d seed-wheel
+      - name: Build isolated alternative
+        id: build
+        run: python3 scripts/development_pip_seed_experiment.py build --meta seed-meta.json --wheel seed-wheel/pip-26.3.1-py3-none-any.whl
+      - name: Scan exact alternative image
+        id: scan
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        with:
+          image: ${{ steps.build.outputs.tag }}
+          output-format: json
+          fail-build: false
+          severity-cutoff: high
+          only-fixed: false
+          cache-db: false
+          grype-version: 'v0.110.0'
+      - name: Smoke with upstream pip seed
+        id: smoke
+        continue-on-error: true
+        run: python3 scripts/development_pip_seed_experiment.py smoke --meta seed-meta.json
+      - name: Bind alternative scan and smoke
+        env:
+          SCAN_JSON: ${{ steps.scan.outputs.json }}
+          SMOKE_STATUS: ${{ steps.smoke.outcome }}
+        run: python3 scripts/development_pip_seed_experiment.py report --meta seed-meta.json --scan "$SCAN_JSON" --smoke-status "$SMOKE_STATUS" --output seed-result.json
+      - name: Retain experiment evidence only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: development-pip-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: seed-result.json
+          retention-days: 30
+          if-no-files-found: error
+
   remediation-rebuilds:
     if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest

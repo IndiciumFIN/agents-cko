@@ -3,6 +3,7 @@
 Supported baseline: CPython 3.12 Linux x86_64. No cloud provisioning, login,
 global pip installation, or production access. Outputs remain outside sources.
 """
+import argparse
 import os
 from pathlib import Path
 import platform
@@ -30,6 +31,12 @@ def commands(python, directory):
     ]
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed-wheel",type=Path,help="explicit reviewed upstream pip seed experiment")
+    args=parser.parse_args()
+    if args.seed_wheel is not None:
+        from pinned_pip_seed import verify_wheel
+        verify_wheel(args.seed_wheel)
     if not supported(sys.version_info,sys.platform,platform.machine()):
         raise SystemExit("HOLD: bootstrap supports CPython 3.12 Linux x86_64 only")
     if not shutil.which("git"):
@@ -39,9 +46,12 @@ def main():
     env.pop("PYTHONOPTIMIZE",None)
     env["PYTHONDONTWRITEBYTECODE"]="1"
     print("Developer environment and reports: "+str(directory),flush=True)
-    venv.EnvBuilder(with_pip=True).create(directory/"venv")
+    venv.EnvBuilder(with_pip=args.seed_wheel is None).create(directory/"venv")
     python = directory/"venv/bin/python"
     try:
+        if args.seed_wheel is not None:
+            from pinned_pip_seed import install_seed
+            install_seed(python,args.seed_wheel)
         for command in commands(python,directory):
             subprocess.run(command,cwd=ROOT,env=env,check=True,timeout=600)
     finally:

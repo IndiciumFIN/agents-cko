@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.113 — 2026-12-13 (candidate)
+
+- L03 only: rc.112 confirms 251/265 official vendor status observations; 14 evidence holds, 37 not-affected requiring review; 3 at fixed source version and 9 ESM.
+- Add isolated Ubuntu CPython 3.12 alternative with official upstream pip 26.3.1 wheel pinned by SHA-256, optional explicit seed bootstrap, exact-image Grype scan and full static bootstrap smoke. Three regression tests. Preserve existing images, no ESM activation, distribution, risk acceptance or promotion.
+
 ## v0.38.0-rc.112 — 2026-12-13 (candidate)
 
 - L03 only: rc.111 integrity restores six source-publication tests, Alpine 35/36 origin groups confirmed. Download and inspect rc.109 official vendor evidence. Native dpkg comparison: three released findings already at fixed GCC version, nine below published ESM Python pip versions.

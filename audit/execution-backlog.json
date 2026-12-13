@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "e8f7154e9ae56eb1639c604c18219b5d044dc254",
-  "observed_run": 49078570961,
+  "observed_commit": "8a81e693db95196c3b1fe3bc74673b9f68320d88",
+  "observed_run": 49078847905,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.111 integrity PASS six source-publication tests, PostgreSQL rebuild PASS 35/36 Alpine origin groups, 45/48 records; only virtual origin unresolved. Downloaded rc.109 artifact 16661661017. Native dpkg compared all 12 released findings: three gcc-14 already at fixed source version, nine python-pip below ESM-only published versions. rc.112 automates exact Debian comparison and conservative applicability states; five added tests. 41 not-affected still require applicability review. No package changes, subscription, risk acceptance or promotion.",
+      "evidence": "rc.112 15/15 technical PASS; Canonical 251/265 matches, 109/114 documents, 14 evidence holds, 37 not-affected, 3 installed at fixed version, 9 ESM. rc.113 separate Ubuntu CPython 3.12 upstream pip 26.3.1 hash-pinned seed experiment, no distro pip wheel, explicit optional bootstrap, scan and compatibility test on exact local image, 3 new tests. Existing candidates and pins unchanged; no ESM activation, publication, risk waiver or adoption.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {
