@@ -16973,5 +16973,140 @@
     "functional_validation": "PENDING",
     "production_authorized": false,
     "formal_approval": false
+  },
+  "org01_08_execution": {
+    "scope": "CURRENT_TREE_STATIC_RECONCILIATION_AND_LIMITED_SYNTHETIC_CHECKS_NOT_HOMOLOGATION",
+    "observed_commit": "bde31703ee5041e33cf070858516899f40a62f02",
+    "base_commit": "11e6f08349871c910bbf69e65f90dcbe1e0684de",
+    "observed_files": 426,
+    "unique_git_blobs": 426,
+    "root_counts": {
+      ".devcontainer": 1,
+      "root": 7,
+      ".github": 12,
+      "database": 1,
+      "docs": 34,
+      "management": 8,
+      "normative": 12,
+      "policies": 12,
+      "releases": 1,
+      "requirements": 1,
+      "scripts": 103,
+      "templates": 103,
+      "tests": 127,
+      "versioning": 4
+    },
+    "canonical_current_paths_verified": 119,
+    "protected_blobs": [
+      {
+        "path": "versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json",
+        "git_blob": "c3ef9d28b84f3fcf46aa57609885d6c2eed1d78f"
+      },
+      {
+        "path": "scripts/medium_plus_policy.py",
+        "git_blob": "a63fea28d5a80381b3c0742d3334e6e06d5fa5ca"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json",
+        "git_blob": "ff5a17c3efd4a14bc58ffa7709c3929c3e7d7bca"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-004_REGISTRO_DECISOES_ASSINADAS.json",
+        "git_blob": "512470c43d6e49d8495555383f74765c3269f2f9"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-005_REGISTRO_IDENTIDADES_REVISORES.json",
+        "git_blob": "d3e92a34adf5ad7cb6848b01c876d3ae6b31a122"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "8283d25003daf89755fa2443b8c84bd3d840ba8c",
+        "scope": "architecture source identity and active semantic holds"
+      },
+      {
+        "sha": "97cd286d9c5883fe6741628f4d2edd5078e60ad7",
+        "scope": "shared layout resolver and negative tests"
+      },
+      {
+        "sha": "80fed29ce4efbecb93582ec14ddf61a90b5d430e",
+        "scope": "macrolot output boundary and tests"
+      },
+      {
+        "sha": "bde31703ee5041e33cf070858516899f40a62f02",
+        "scope": "integrity checkout complete Git history; triggers and closure remain paused"
+      }
+    ],
+    "stages": [
+      {
+        "id": "ORG-01",
+        "state": "PARTIAL_FUNCTIONAL_VALIDATION_PENDING",
+        "observed": "30/30 intermediate paths classified; 119/119 current canonical paths located; resolver synthetic tests passed on exact Git blob 26bb857fca21a75d5dc45cff15bd6afd78f88056",
+        "remaining": "full reference and import census, live regression, authorized license custody"
+      },
+      {
+        "id": "ORG-02",
+        "state": "PARTIAL",
+        "observed": "34 document paths inspected; simple relative Markdown links resolved; 46 architecture source identities reconciled",
+        "remaining": "12 changed design sources HOLD semantic review; historical document consolidation requires complete consumer and retention review"
+      },
+      {
+        "id": "ORG-03",
+        "state": "PARTIAL",
+        "observed": "103 templates in current tree; 14 POL authority references and 56 rule/test links observed; design source observations versioned",
+        "remaining": "individual semantic/template validation, naming and derived contracts; no automatic rename of frozen identities"
+      },
+      {
+        "id": "ORG-04",
+        "state": "PARTIAL",
+        "observed": "103 script paths; prior 96 Python modules inspected for explicit retired imports; existing runner output guard corrected",
+        "remaining": "functional regression and equivalence review, no automatic consolidation"
+      },
+      {
+        "id": "ORG-05",
+        "state": "PARTIAL",
+        "observed": "127 test artifacts; shared resolver and existing suites extended; exact resolver blob synthetic positive and negative tests passed",
+        "remaining": "full suite and PostgreSQL/OPA/native runtime not executed"
+      },
+      {
+        "id": "ORG-06",
+        "state": "PARTIAL",
+        "observed": "98 master backlog items, preserved distinct official and module populations",
+        "remaining": "reconcile ownership, review rights and authorized custody; no automatic status upgrades"
+      },
+      {
+        "id": "ORG-07",
+        "state": "PASS_STATIC_SCOPE_NOT_CLOSURE",
+        "observed": "426 unique blobs; 119 current canonical paths; protected blobs unchanged; retired root directories absent",
+        "remaining": "complete dynamic reference and semantic equivalence review"
+      },
+      {
+        "id": "ORG-08",
+        "state": "HOLD",
+        "observed": "integrity job checkout now retrieves full immutable Git proof objects",
+        "remaining": "automatic CI and closure gate still suspended; complete current checkout regression then restore authorized triggers and validate all native and administrative gates"
+      }
+    ],
+    "master_backlog_observed_counts": {
+      "TOTAL": 10,
+      "PARTIAL": 40,
+      "HOLD_ADMIN": 24,
+      "TECHNICALLY_CLOSED_SCOPE": 6,
+      "HOLD_REVIEW": 15,
+      "DEFERRED": 3
+    },
+    "architecture_sources": {
+      "total": 46,
+      "byte_identical": 34,
+      "semantic_review_hold": 12
+    },
+    "limitations": [
+      "Remote GitHub metadata and fetched source checks; full clone unavailable due to DNS; no live full-suite execution.",
+      "Indexed code search incomplete; no deletion on name/similarity alone.",
+      "No private normative corpus imported, no rights, external IAM, release or production approval inferred."
+    ],
+    "formal_approval": false,
+    "production_authorized": false,
+    "automatic_ci_reactivated": false
   }
 }

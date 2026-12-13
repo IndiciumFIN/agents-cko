@@ -12,7 +12,7 @@ Interface candidata JSON/WSGI de observações, ligada aos ensaios nativos e à 
 
 ## Arquitetura do produto — desenho v1.0.0
 
-[Arquitetura instanciada](docs/architecture/PRODUCT_ARCHITECTURE.md) · [Decisões](docs/architecture/ADR_REGISTER.md) · [Interfaces](docs/architecture/RUNTIME_CONTRACTS.md) · [Aceite e operação](docs/architecture/ACCEPTANCE_AND_OPERATIONS.md) · [Matriz rastreável](templates/architecture-product-v1.json). Cobertura de desenho dos 15 módulos, sem homologação ou implantação. A versão zero e os contratos canônicos continuam congelados.
+[Arquitetura instanciada](docs/architecture/PRODUCT_ARCHITECTURE.md) · [Decisões](docs/architecture/ADR_REGISTER.md) · [Interfaces](docs/architecture/RUNTIME_CONTRACTS.md) · [Aceite e operação](docs/architecture/ACCEPTANCE_AND_OPERATIONS.md) · [Matriz rastreável](templates/architecture-product-v1.json). Cobertura de desenho dos 15 módulos, sem homologação ou implantação. A versão zero e os snapshots canônicos de referência permanecem congelados; revisões candidatas na árvore ativa são reconciliadas separadamente, sem inferência de equivalência semântica.
 
 ## Decisão de arquitetura
 
@@ -29,7 +29,7 @@ Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano
 
 ## Organização da biblioteca
 
-[Políticas internas](policies/README.md) · [Referenciais normativos](normative/README.md) · [Templates](templates/) · [Planejamento](management/). Registros históricos de rodadas de engenharia não são novas fontes de requisitos; consultar o Git para recuperar versões anteriores. A reorganização da main permanece em andamento, sem homologação ou autorização produtiva.
+[Políticas internas](policies/README.md) · [Referenciais normativos](normative/README.md) · [Templates](templates/) · [Planejamento](management/). Registros históricos de rodadas de engenharia não são novas fontes de requisitos; consultar o Git para recuperar versões anteriores. A reorganização da main permanece em andamento; consulte o [registro de reorganização](management/repository-reorganization.json) para os estados ORG-01 a ORG-08. O escopo estático não equivale a homologação. A CI automática e o gate de encerramento permanecem suspensos até a conclusão autorizada.
 
 ## Direitos e revisão documental
 
