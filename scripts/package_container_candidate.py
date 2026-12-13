@@ -8,6 +8,7 @@ import re
 from rebuild_candidate_images import checked_meta, archive_config
 from evaluate_container_candidates import run
 from vulnerability_triage import validate_triage
+from medium_plus_policy import summary as medium_summary
 
 
 def eligibility(meta, row):
@@ -54,7 +55,7 @@ def package(key, meta_path, report_path, archive, sbom, output, private_store=No
             "recipe_sha256":meta["recipe_sha256"],"archive_sha256":sha(archive),
             "archive_bytes":archive.stat().st_size,"scan_report_sha256":sha(report_path),
             "raw_scan_sha256":row["scan_json_sha256"],"counts":row["counts"],"sbom":info,
-            "smoke_status":row["smoke_status"],"promotion_authorized":False,
+            "smoke_status":row["smoke_status"],"medium_plus":medium_summary(row),"diagnostic_only":True,"promotion_authorized":False,
             "public_archive_distribution_authorized":False}
     result["restore_drill"] = recover(archive, result["archive_sha256"], result["archive_bytes"], private_store)
     print("Exact archive restore verified:", result["restore_drill"]["scope"], result["archive_bytes"])

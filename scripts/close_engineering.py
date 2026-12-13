@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 from vulnerability_triage import triage, validate_triage
+from medium_plus_policy import observe as observe_medium, validate as validate_medium, summary as medium_summary
 from reconcile_container_packages import reconcile_packages
 from main_rules import coverage
 from lifecycle_closure_evidence import verify as verify_lifecycle
@@ -53,7 +54,8 @@ def summarize_scan(raw, key, ref, commit):
             "run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),
             "scanner_version":version,"counts":counts,"high_critical_fix_states":fix_states,
             "result":"FAIL" if counts["Critical"]+counts["High"] else "PASS",
-            "scope":"reported_matches_not_unique_CVEs", "vulnerability_triage":triage(raw)}
+            "scope":"reported_matches_not_unique_CVEs", "vulnerability_triage":triage(raw),
+            "result_scope":"LEGACY_HIGH_CRITICAL_DIAGNOSTIC_ONLY", "medium_plus":observe_medium(raw)}
 
 def query(endpoint, pages=False):
     args=["gh","api","--method","GET",endpoint]
@@ -83,6 +85,9 @@ def closure_observations(row):
         return {"status": evidence.get("status", "HOLD"),
                  "baseline_status": row.get("baseline_status", "HOLD"),
                  "candidate_remediation": row.get("candidate_remediation", {"status": "HOLD"}),
+                 "candidate_security_status":row.get("candidate_security_status","HOLD"),
+                 "candidate_security":row.get("candidate_security",[]),
+                 "blocking_severities":row.get("blocking_severities",[]),
                  "adoption_status": row.get("adoption_status", "HOLD"),
                 "license_queue": {k: queue.get(k) for k in ("complete","verified_records","flags","reviewed_approved","investigation")},
                 "images": [{k: item.get(k) for k in fields} for item in evidence.get("rows", [])]}
@@ -117,7 +122,7 @@ def candidate_results(directory, commit, status):
                 or row["result"]!=expected or row["promotion_authorized"] is not False
                 or row["disposition"]!=("REVIEW_CANDIDATE" if expected=="PASS" and row["smoke_status"]=="success" else "HOLD")):
                 raise ValueError("invalid candidate evidence")
-            validate_triage(row)
+            validate_medium(row)
             rows.append(row)
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             rows.append({"image_key":key,"image":ref,"disposition":"HOLD","reason":"missing or invalid candidate evidence"})
@@ -149,7 +154,7 @@ def rebuilt_results(directory,commit,status):
                 or row["result"]!=expected
                 or row["disposition"]!=("REVIEW_LOCAL_BUILD" if expected=="PASS" and row["smoke_status"]=="success" else "HOLD")):
                 raise ValueError("invalid rebuilt evidence")
-            validate_triage(row)
+            validate_medium(row)
             rows.append(row)
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             rows.append({"image_key":key,"disposition":"HOLD","reason":"missing or invalid rebuild evidence"})
@@ -180,7 +185,9 @@ def candidate_remediation(scan, scan_status, remediation, rebuilt):
                 or row.get("disposition") != disposition
                 or set(counts) != set(SEVERITIES)
                 or any(type(value) is not int or value < 0 for value in counts.values())
-                or counts["Critical"] or counts["High"]):
+                or counts["Critical"] or counts["High"] or counts["Medium"]):
+                return False
+            if validate_medium(row)["result"]!="PASS":
                 return False
             triage_result = validate_triage(row)
             return (triage_result["ignored_matches"] == 0
@@ -193,7 +200,7 @@ def candidate_remediation(scan, scan_status, remediation, rebuilt):
     base = indexed({"job_status": scan_status, "rows": scan}, KEYS)
     rows = []
     for key in KEYS:
-        status = base.get(key, {}).get("result", "HOLD")
+        status = base.get(key, {}).get("policy_result", "HOLD")
         methods = []
         if clean(direct.get(key, {}), "REVIEW_CANDIDATE"):
             methods.append("PINNED_CANDIDATE")
@@ -207,6 +214,7 @@ def candidate_remediation(scan, scan_status, remediation, rebuilt):
     complete = (bool(required) and all(row["baseline_result"] in ("PASS", "FAIL") for row in rows)
                 and all(row["status"] == "PASS_SCOPE" for row in required))
     return {"scope": "CANDIDATE_SCAN_COVERAGE_NOT_ADOPTION",
+            "blocking_severities":["Critical","High","Medium"],
             "status": "PASS_SCOPE" if complete else
                       "NOT_REQUIRED" if all(row["baseline_result"] == "PASS" for row in rows) else "HOLD",
             "required_images": len(required),
@@ -249,24 +257,43 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
                     or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
                     or x["result"]!=("FAIL" if c["Critical"]+c["High"] else "PASS")):
                 raise ValueError("scan identity or counts mismatch")
+            policy = validate_medium(x)
+            x["policy_result"]=policy["result"]
             t = validate_triage(x)
             if t["ignored_high_critical_matches"] and x["result"] == "PASS":
                 x = dict(x, result="HOLD", reason="ignored high/critical findings require independent review")
             scan.append(x)
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
-            scan.append({"image_key":key,"image":ref,"result":"HOLD","reason":"missing or invalid observation"})
-    scan_result=("FAIL" if scan_status=="failure" or any(x["result"]=="FAIL" for x in scan)
-                 else "PASS_SCOPE" if scan_status=="success" and all(x["result"]=="PASS" for x in scan)
+            scan.append({"image_key":key,"image":ref,"result":"HOLD","policy_result":"HOLD","reason":"missing or invalid observation"})
+    scan_result=("FAIL" if scan_status=="failure" or any(x["policy_result"]=="FAIL" for x in scan)
+                 else "PASS_SCOPE" if scan_status=="success" and all(x["policy_result"]=="PASS" for x in scan)
                  else "HOLD")
     rem_results=candidate_results(remediation_dir,commit,remediation_status) if remediation_dir is not None else None
     reb_results=rebuilt_results(rebuild_dir,commit,rebuild_status) if rebuild_dir is not None else None
     candidate_coverage=candidate_remediation(scan,scan_status,rem_results,reb_results)
+    candidate_security=[]
+    for label,batch in (("PINNED_CANDIDATE",rem_results),("LOCAL_REBUILD",reb_results)):
+        if batch is None: continue
+        for row in batch["rows"]:
+            try:
+                p=medium_summary(row)
+                candidate_security.append({"method":label,"image_key":row["image_key"],**p})
+            except (KeyError,ValueError,TypeError,AttributeError):
+                candidate_security.append({"method":label,"image_key":row["image_key"],"result":"HOLD"})
+        if batch["job_status"]!="success":
+            candidate_security.append({"method":label,"result":"FAIL" if batch["job_status"]=="failure" else "HOLD","reason":"candidate job not successful"})
+    candidate_status=("FAIL" if any(x["result"]=="FAIL" for x in candidate_security) else
+                      "HOLD" if not candidate_security or any(x["result"]=="HOLD" for x in candidate_security) else "PASS_SCOPE")
+    security_status=("FAIL" if "FAIL" in (scan_result,candidate_status) else
+                     "HOLD" if scan_result=="HOLD" or (candidate_security and candidate_status=="HOLD") else scan_result)
     rows=[
       {"id":"P0-01","area":"CodeQL","status":"FAIL" if core_status=="failure" else "HOLD",
        "scan_and_package_status":core_status,"open_alerts":alerts,
        "observation_status":"PASS_SCOPE" if core_status=="success" and alerts==0 else "HOLD",
        "remaining":"independent alert triage"},
-      {"id":"P0-02","area":"Container vulnerabilities","status":scan_result,"images":scan,
+      {"id":"P0-02","area":"Container vulnerabilities","status":security_status,"images":scan,
+       "blocking_severities":["Critical","High","Medium"],"candidate_security_status":candidate_status,
+       "candidate_security":candidate_security,
        "remediation":rem_results,
        "second_wave":reb_results,
        "baseline_status":scan_result,

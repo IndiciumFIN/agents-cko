@@ -183,7 +183,7 @@ class ClosureTests(unittest.TestCase):
 
     def test_candidate_coverage_rejects_empty_partial_duplicate_or_failed(self):
         from close_engineering import candidate_remediation
-        baseline=[{"image_key":key,"result":"FAIL" if key!="opa" else "PASS"} for key in images()]
+        baseline=[{"image_key":key,"result":"FAIL" if key!="opa" else "PASS","policy_result":"FAIL" if key!="opa" else "PASS"} for key in images()]
         def clean(key, disposition="REVIEW_LOCAL_BUILD"):
             r=summarize_scan({"matches":[],"descriptor":{"version":"0.110.0"}},key,"test","a"*40)
             return dict(r,smoke_status="success",disposition=disposition,promotion_authorized=False)
@@ -203,7 +203,7 @@ class ClosureTests(unittest.TestCase):
         self.assertEqual(result["status"],"PASS_SCOPE")
         self.assertEqual(result["covered_images"],2)
         self.assertFalse(result["promotion_authorized"])
-        next(row for row in baseline if row["image_key"]=="opa")["result"]="FAIL"  # OPA is not covered by local rebuilds.
+        next(row for row in baseline if row["image_key"]=="opa")["policy_result"]="FAIL"  # OPA is not covered by local rebuilds.
         self.assertEqual(candidate_remediation(baseline,"success",None,{"job_status":"success","rows":good})["status"],"HOLD")
         direct=[clean(key,"REVIEW_CANDIDATE") for key in images()]
         self.assertEqual(candidate_remediation(baseline,"success",{"job_status":"success","rows":direct},None)["status"],"PASS_SCOPE")
@@ -228,6 +228,33 @@ class ClosureTests(unittest.TestCase):
                     self.assertEqual(row["adoption_status"],"HOLD")
                     self.assertEqual(report["status"],"FAIL")
                     self.assertFalse(report["production_authorized"])
+
+    def test_medium_plus_blocks_baseline_without_losing_diagnostic_scan(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ",{"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1"}):
+            root=Path(d)
+            for key,ref in images().items():
+                raw={"matches":[{"vulnerability":{"severity":"Medium"}}] if key=="postgres" else [],
+                     "descriptor":{"version":"0.110.0"}}
+                (root/(key+".json")).write_text(json.dumps(summarize_scan(raw,key,ref,"a"*40)))
+            result=audit(root,"a"*40,"success","success",lambda *a:None)
+            row=result["rows"][1]
+            self.assertEqual(row["baseline_status"],"FAIL")
+            self.assertEqual(row["images"][0]["result"],"PASS")  # historic diagnostic filter
+            self.assertEqual(row["images"][0]["medium_plus"]["result"],"FAIL")
+            self.assertEqual(result["status"],"FAIL")
+            self.assertFalse(result["production_authorized"])
+
+    def test_medium_plus_candidate_blocker_even_with_clean_baseline(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ",{"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1"}):
+            root=Path(d)
+            for key,ref in images().items():
+                (root/(key+".json")).write_text(json.dumps(summarize_scan({"matches":[],"descriptor":{"version":"0.110.0"}},key,ref,"a"*40)))
+            blocked=summarize_scan({"matches":[{"vulnerability":{"severity":"Medium"}}],"descriptor":{"version":"0.110.0"}},"postgres","test","a"*40)
+            with patch("close_engineering.rebuilt_results",return_value={"job_status":"success","rows":[blocked]}):
+                result=audit(root,"a"*40,"success","success",lambda *a:None,rebuild_dir=root)
+            self.assertEqual(result["rows"][1]["baseline_status"],"PASS_SCOPE")
+            self.assertEqual(result["rows"][1]["candidate_security_status"],"FAIL")
+            self.assertEqual(result["status"],"FAIL")
 
     def test_scan_high_blocks(self):
         row=summarize_scan({"matches":[{"vulnerability":{"severity":"High"}}],"descriptor":{"version":"1.0"}},"opa","test","a"*40)

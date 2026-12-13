@@ -390,6 +390,7 @@ jobs:
           image: ${{ steps.image.outputs.ref }}
           output-format: json
           fail-build: false
+          severity-cutoff: medium
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
@@ -569,6 +570,7 @@ jobs:
           image: ${{ steps.candidate.outputs.ref }}
           output-format: json
           fail-build: false
+          severity-cutoff: medium
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
@@ -617,7 +619,7 @@ jobs:
           image: ${{ steps.build.outputs.tag }}
           output-format: json
           fail-build: false
-          severity-cutoff: high
+          severity-cutoff: medium
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
@@ -695,7 +697,7 @@ jobs:
           image: docker-archive:seed-image.tar
           output-format: json
           fail-build: false
-          severity-cutoff: high
+          severity-cutoff: medium
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
@@ -725,7 +727,7 @@ jobs:
           image: ${{ steps.seed_verified_update.outputs.tag }}
           output-format: json
           fail-build: false
-          severity-cutoff: high
+          severity-cutoff: medium
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
@@ -756,7 +758,7 @@ jobs:
           image: ${{ steps.seed_optional_dependency.outputs.tag }}
           output-format: json
           fail-build: false
-          severity-cutoff: high
+          severity-cutoff: medium
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
@@ -821,6 +823,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
       - name: Build isolated remediation candidate
         id: rebuild
         env:
@@ -833,7 +838,7 @@ jobs:
           image: ${{ steps.rebuild.outputs.tag }}
           output-format: json
           fail-build: false
-          severity-cutoff: high
+          severity-cutoff: medium
           only-fixed: false
           cache-db: false
           grype-version: 'v0.110.0'
@@ -896,8 +901,9 @@ jobs:
       - name: Validate OpenVEX with pinned official schema and existing Python lock
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: |
-          python3 -m venv "$RUNNER_TEMP/agcko-vex"
-          "$RUNNER_TEMP/agcko-vex/bin/python" -m pip install --require-hashes --only-binary=:all: -r requirements/ci-python312-linux-x86_64.txt
+          python -c 'import platform,sys; assert sys.version_info[:2] == (3,12) and sys.platform == "linux" and platform.machine() == "x86_64"'
+          python -m venv "$RUNNER_TEMP/agcko-vex"
+          "$RUNNER_TEMP/agcko-vex/bin/python" -m pip install --isolated --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r requirements/ci-python312-linux-x86_64.txt
           curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 https://raw.githubusercontent.com/openvex/spec/93139bd2c65390b504e47f82f11c50451289f93a/openvex_json_schema.json -o "$RUNNER_TEMP/openvex-schema.json"
           "$RUNNER_TEMP/agcko-vex/bin/python" scripts/openvex_investigation.py --schema "$RUNNER_TEMP/openvex-schema.json" --residual residual-vulnerability-review.json --manifest candidate-image-manifest.json --output candidate-openvex.json --evidence candidate-openvex-evidence.json
       - name: Independently repeat the exact recipe without cache
@@ -976,6 +982,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ always() }}
         with:
           name: rebuilt-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: rebuild-result.json

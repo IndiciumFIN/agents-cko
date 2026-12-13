@@ -11,6 +11,7 @@ from rebuild_candidate_images import compare_rebuild
 from observe_package_binaries import reconcile as reconcile_binaries
 from openvex_investigation import SCHEMA_BLOB, SCHEMA_COMMIT
 from verify_scorecard_observation import REPO, VERSION
+from medium_plus_policy import summary as medium_summary
 KEYS=("postgres","development")
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -31,7 +32,7 @@ def adoption(baseline,m,verified):
             "candidate_archive_sha256":m["archive_sha256"],"candidate_registry_manifest_digest":None,
             "scoped_reference_files":[f for f in files if baseline in (ROOT/f).read_text() or f=="audit/action-dependencies.json"],
             "required_gates":["INDEPENDENT_LICENSE_REVIEW","AUTHORIZED_DURABLE_CUSTODY","REGISTRY_MANIFEST_IDENTITY","ADMIN_AUTHORIZATION","FULL_RESCAN_AND_COMPATIBILITY"],
-            "status":"HOLD","promotion_authorized":False}
+            "medium_plus":m["medium_plus"],"status":"HOLD","promotion_authorized":False}
 
 def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
     for doc in (closure,global_report,scorecard): identity(doc,ident)
@@ -46,6 +47,8 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         p=root/f"candidate-image-evidence-{key}-{ident[1]}-{ident[2]}"
         m=read(p/"candidate-image-manifest.json")
         identity(m,ident); require(m["image_key"]==key,"image key")
+        rr=read(rebuilds/f"rebuilt-{key}-{ident[1]}-{ident[2]}"/"rebuild-result.json")
+        require(m["medium_plus"]==medium_summary(rr) and m["diagnostic_only"] is True,"Medium+ manifest binding")
         i=read(p/"installed-package-rights.json")
         b=read(p/"package-binary-observations.json")
         identity(b,ident)

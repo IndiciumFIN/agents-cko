@@ -45,6 +45,7 @@ CHECKS = {
         ("openvex_investigation_tests", [PY, "scripts/test_openvex_investigation.py"]),
         ("scorecard_observation_tests", [PY, "scripts/test_verify_scorecard_observation.py"]),
         ("corrective_macrolot_tests", [PY, "scripts/test_corrective_macrolot_evidence.py"]),
+        ("medium_plus_policy_tests", [PY, "scripts/test_medium_plus_policy.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),

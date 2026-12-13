@@ -6,6 +6,7 @@ import re
 from review_container_licenses import review
 from source_package_publications import verify_retained
 from vulnerability_triage import validate_triage
+from medium_plus_policy import summary as medium_summary
 from inspect_installed_package_rights import verify_installed_inventory
 
 
@@ -33,6 +34,8 @@ def validate_package(manifest, sbom, license_register, rebuild_bytes, key, commi
     for k in ("local_image_id", "config_sha256", "diff_ids", "recipe_sha256", "counts", "smoke_status"):
         require(manifest[k] == rebuilt[k], "rebuild mismatch: " + k)
     require(manifest["raw_scan_sha256"] == rebuilt["scan_json_sha256"], "raw scan hash")
+    if "medium_plus" in rebuilt or "medium_plus" in manifest:
+        require(manifest["medium_plus"]==medium_summary(rebuilt) and manifest["diagnostic_only"] is True,"Medium+ diagnostic scope")
     require(manifest["counts"]["High"] == manifest["counts"]["Critical"] == 0
             and manifest["smoke_status"] == "success", "candidate gate")
     require(re.fullmatch(r"[0-9a-f]{64}", manifest["archive_sha256"])
