@@ -17,3 +17,7 @@ CI 47618511112: três candidatos passaram em compatibilidade; somente OPA passou
 ## Segunda onda — rc.31
 
 OPA revalidado na CI 47618845916 (35/35 Rego e zero ocorrências). Dois builds experimentais em paralelo: PostgreSQL Alpine fixado com apk upgrade, e Python slim-trixie (base resolvida por digest) com git e certificados mínimos. O build usa repositórios de pacotes correntes, portanto não é reproduzível por si só. O scan deve corresponder ao ID local exato e o smoke usa a mesma imagem; os resultados são consolidados no relatório único. ID local não é digest de manifesto publicado. Nenhum push de imagem, aprovação formal ou troca de pin automática. O fechamento permanece bloqueado pelas imagens baseline até remediação demonstrada e nova avaliação.
+
+## rc.127 — evidência alternativa no encerramento
+
+O job engineering-closure aguarda também o experimento development-pip-seed e verifica o artefato da mesma execução/tentativa. O arquivo alternative-closure-evidence.json acompanha os nove gates originais, sem substituir a baseline nem modificar o limiar de segurança. PASS_SCOPE significa apenas evidência reconciliada; HOLD mantém aprovação independente de licenças, revisão de riscos residuais, custódia privada durável e adoção autorizada por digest com nova varredura. Ausência ou inconsistência de evidência reprova a etapa de verificação. Não há publicação de bytes da imagem. O comando de execução continua o mesmo.

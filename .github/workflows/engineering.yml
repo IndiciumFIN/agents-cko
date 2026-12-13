@@ -356,7 +356,7 @@ jobs:
 
   engineering-closure:
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
-    needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds]
+    needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds, development-pip-seed-experiment]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -395,6 +395,12 @@ jobs:
           pattern: candidate-image-evidence-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: candidate-package-evidence
           merge-multiple: false
+      - name: Retrieve same-run alternative evidence
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: development-pip-seed-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: alternative-evidence
       - name: Run all nine closure assessments
         env:
           GH_TOKEN: ${{ github.token }}
@@ -403,6 +409,13 @@ jobs:
           REMEDIATION_STATUS: ${{ needs.remediation-candidates.result }}
           REBUILD_STATUS: ${{ needs.remediation-rebuilds.result }}
         run: python3 scripts/close_engineering.py --package-dir candidate-package-evidence --rebuild-dir rebuilt-results --rebuild-status "$REBUILD_STATUS" --scan-dir closure-scans --remediation-dir remediation-results --remediation-status "$REMEDIATION_STATUS" --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
+      - name: Verify alternative evidence without replacing baseline
+        if: ${{ always() }}
+        env:
+          ALTERNATIVE_STATUS: ${{ needs.development-pip-seed-experiment.result }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_closure_evidence.py
+          python3 scripts/seed_closure_evidence.py --directory alternative-evidence --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$ALTERNATIVE_STATUS" --output alternative-closure-evidence.json
       - name: Cross-reference sanitized findings with CISA KEV
         if: ${{ always() }}
         run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json
@@ -414,6 +427,7 @@ jobs:
           path: |
             engineering-closure.json
             kev-triage.json
+            alternative-closure-evidence.json
           retention-days: 30
           if-no-files-found: error
 

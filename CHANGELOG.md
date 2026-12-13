@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.127 — 2026-12-13 (candidate)
+
+- L03: integrate the alternative seed job as an explicit engineering-closure dependency; verify same-run/attempt archive, SBOM, scan, license and security populations from its retained evidence and report a separate closure companion. Missing or invalid evidence remains HOLD and fails the verification step. Five tests. Existing nine baseline assessments remain intact; no adoption, legal approval, risk acceptance or durable custody. rc.126 CI not fully observed at implementation.
+
 ## v0.38.0-rc.126 — 2026-12-13 (candidate)
 
 - L03: rc.125 CI 16/16 technical PASS, closure FAIL; 2,312 recognized DEP5 file stanzas, 14 outside conservative syntax, 218 inline, 1,154 exact standalone references, 940 without exact text reference. 107 unresolved conclusions have local labels; eight do not.
