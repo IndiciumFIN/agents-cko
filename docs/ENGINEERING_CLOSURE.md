@@ -29,3 +29,23 @@ A CI produz independent-review-packet.json com identidade de commit, execução 
 ## Vinculação integral de tentativa CI
 
 A observação de cada imagem baseline e o relatório de encerramento passam a registrar `run_id` e `run_attempt`; o pacote independente e a reconciliação dos oito macrolotes rejeitam tentativa divergente, duplicação de gates, divergência do resultado agregado e injeção de autorização no resumo nativo. Relatórios antigos sem essa identidade não satisfazem o novo gate. Nenhum risco, licença, implantação ou aprovação é liberado. O push dispara a rodada integral.
+
+## E09 — auditoria consolidada de encerramento (13/12/2026)
+
+Observação fixada no commit `a1a3fb1f6747970870c818fe49807e4e18d614a9`, CI [49105431673](https://github.com/IndiciumFIN/agents-cko/actions/runs/49105431673). As três últimas execuções observadas apresentam 16/17 jobs aprovados; os oito macrolotes estáticos passam com conclusão HOLD. A única falha de job continua sendo engineering-closure. A matriz [E09](../audit/engineering-closure-e09.json) registra os nove gates, evidências e critérios de saída por categoria; não substitui o gate dinâmico.
+
+| Gate | Dependência principal | Situação |
+|---|---|---|
+| P0-01 | INDEPENDENT_REVIEW | HOLD |
+| P0-02 | TECHNICAL / INDEPENDENT_REVIEW / ADMIN_AUTHORIZATION | FAIL |
+| P0-03 | ADMIN_AUTHORIZATION / INDEPENDENT_REVIEW | HOLD |
+| P0-04 | ADMIN_AUTHORIZATION | HOLD_ADMIN |
+| P1-01 | ADMIN_AUTHORIZATION | HOLD |
+| P1-02 | OPERATIONAL_HOMOLOGATION / ADMIN_AUTHORIZATION | HOLD |
+| P1-03 | TECHNICAL | HOLD |
+| P1-04 | ADMIN_AUTHORIZATION / OPERATIONAL_HOMOLOGATION | HOLD |
+| P2-01 | ADMIN_AUTHORIZATION / OPERATIONAL_HOMOLOGATION | HOLD |
+
+As duas frentes com trabalho técnico explicitamente identificado são P0-02 (cadeia de suprimentos e adoção segura das imagens) e P1-03 (feature e lifecycle Dev Container). As demais exigem evidências administrativas, revisão independente ou homologação operacional, sem dispensar eventual correção revelada por essa revisão. A classificação não aceita riscos nem reduz os nove gates. O pacote de revisão independente e a fila de licenças de containers têm escopos diferentes; seus quantitativos não devem ser somados.
+
+Priorizar P1-03 em ambiente descartável, em paralelo à preparação de evidências P0-02. Não repetir reconstruções sem mudança de insumo ou objetivo de validação. Não criar recursos pagos, publicar imagens, tags ou releases, nem alterar as regras administrativas existentes sem autorização aplicável. A versão zero permanece preservada. O encerramento formal permanece FAIL; a aprovação independente permanece HOLD.
