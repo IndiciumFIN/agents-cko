@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "lot": "M06F-02-38",
+  "group": "STD-IEEE-754",
+  "source_census": 18,
+  "already_preserved_empty": 4,
+  "nonempty_recovered": 14,
+  "source_sha256_matches": 14,
+  "source_hash_basis": "RAW_DRIVE_DOWNLOAD_BYTES_HASHED_IN_PRIVATE_CONTAINER_BEFORE_CANDIDATE_RECONSTRUCTION",
+  "independent_provider_sha256_verified": 0,
+  "nonempty_bytes": 1983,
+  "format_counts": {
+    "json": 9,
+    "csv": 2,
+    "markdown": 3
+  },
+  "format_readable": 14,
+  "source_content_uploaded_to_git": 14,
+  "review_disposition": "PROJECT_ARTIFACT_INTEGRATED_NORMATIVE_TEXT_HOLD",
+  "reason": "Raw downloads isolated and hashed; candidate content reconciled with Git blobs. Operational metadata and empty registers only, no normative clauses. Original publication restrictions and verification states retained; provider checksums not independently obtained.",
+  "review_kind": "ASSISTANT_CONTENT_INSPECTION_USER_AUTHORIZED_COMMIT",
+  "independent_human_review": false,
+  "normative_text_publication": false,
+  "originals_deleted": 0,
+  "records": [
+    {
+      "path": "legacy/STD-IEEE-754/00_identity.json",
+      "source_size": 470,
+      "sha256": "09ddd7776130da2a72c48579054482e926d67180345fe1ceb46f80eb21f0048c",
+      "git_blob": "6570c61f57b8e85c511a8a2a7319294efa0f74d2",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/01_source_registry.json",
+      "source_size": 119,
+      "sha256": "db1f598db1616c12599e51c757765640515cff100e5c506da4d336249c7cac0e",
+      "git_blob": "950727d93e32cb67027113ce7e73736ba4cd93c8",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/02_version_snapshot.json",
+      "source_size": 129,
+      "sha256": "8528a149f5794f100ec68cfa1143242184744b50cdbfffc10c2cd207c94612ea",
+      "git_blob": "c93fa91d093154f52f035f069fb8d58412c43e9a",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/03_population.json",
+      "source_size": 108,
+      "sha256": "b5e799e37e82781a78db5ca165c8062854d57c1b6789f030ce382d6ebbef9ecb",
+      "git_blob": "48f1b25378e1bc58cae709bf7ff6c56487af5f6c",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/05_applicability.json",
+      "source_size": 125,
+      "sha256": "6ab4be79d460ee74cae17d936093c65769557e2941512f9923d214bc407a612c",
+      "git_blob": "da3c33c8de70f341fc3dbfaacaba8f48b15fd9d4",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/08_caat.json",
+      "source_size": 80,
+      "sha256": "0d4bdbab04dfaec3caeed373fccdcade37ade29556d91b06a1d94ce29252c450",
+      "git_blob": "ec639edde06b223044241d60889693a0c5b19df9",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/09_ipe.json",
+      "source_size": 79,
+      "sha256": "0ee9f5ad56d91ff54a7fe909610378792d20af5891435457207c5cc3d585466b",
+      "git_blob": "9f5433c41121d82a1fb58b995f4363ec161ce27f",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/12_exposure.json",
+      "source_size": 158,
+      "sha256": "0cd7489a631ee713aa8fbfe6d7a397ad0efcfd7577686f18e4a3cf31ae19e94c",
+      "git_blob": "bbf06c8bb8691c7c99da4c0177b3dd3c3ea1ca1b",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/13_progress.json",
+      "source_size": 332,
+      "sha256": "6d69fd9dbff8f2827185a0e3612bbdfe77aeaa8cb276b00ff1399af28e501172",
+      "git_blob": "9627c7e7f6b5390b013cc57179a147970b4142a3",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/README.md",
+      "source_size": 123,
+      "sha256": "d0c6520a13c085bd471f36f0284283286ac2d4d4e852757c1ba364eb13d17aa4",
+      "git_blob": "4759f7fb574c4c7a762c01c7fbcc08bf1da8abda",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-IEEE-754/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "classification": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    }
+  ]
+}

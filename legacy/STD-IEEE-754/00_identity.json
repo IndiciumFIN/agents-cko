@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-IEEE-754",
+  "canonical_name": "IEEE 754-2019 — Floating-Point Arithmetic",
+  "record_class": "STANDARD",
+  "authority": "IEEE",
+  "domain": "NUMERIC_COMPUTATION_MACHINE_ARITHMETIC",
+  "priority": "P1",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N017",
+  "checkpoint_anchor": "R116",
+  "checkpoint_anchor_legacy": "R116",
+  "origin": "ADDITIVE_CANDIDATE",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

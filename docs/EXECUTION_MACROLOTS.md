@@ -102,3 +102,5 @@ rc.54: STD-ISO-25010 and STD-ISO-25012 28/28 nonempty operational artifacts reco
 rc.55: STD-ISO-12207, STD-ISO-10007 and STD-ARCHIMATE 42/42 nonempty operational artifacts recovered; 731/897 physical, 162 eligible pending, four external HOLD. M02 physical recovery 70/70; independent review and CI pending.
 
 rc.56: ISO 15489-1 and ISO/IEC 11179-1/-3/-31 56/56 nonempty operational artifacts recovered; 787/897 physical, 106 eligible pending, four external HOLD. M03 physical recovery 56/56; independent review and CI pending.
+
+rc.57: ISO 10015 and IEEE 754 28/28 nonempty operational artifacts recovered; 815/897 physical, 78 eligible pending, four external HOLD. M04 28/106; independent review and CI pending.

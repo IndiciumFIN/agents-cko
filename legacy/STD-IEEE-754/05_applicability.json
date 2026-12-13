@@ -1,0 +1,6 @@
+{
+  "normative_id": "STD-IEEE-754",
+  "decision": "VERIFY_PENDING",
+  "trigger": "FLOATING_POINT_RUNTIME",
+  "evidence": []
+}
