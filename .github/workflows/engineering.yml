@@ -606,6 +606,37 @@ jobs:
           path: seed-verified-update-scan.json
           retention-days: 30
           if-no-files-found: error
+      - name: Investigate optional dependency removal
+        id: seed_optional_dependency
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_optional_dependency_experiment.py
+          python3 scripts/seed_optional_dependency_experiment.py build --manifest seed-manifest.json --initial seed-residual.json --output seed-optional-dependency.json
+      - name: Scan isolated optional dependency experiment
+        id: seed_optional_scan
+        if: ${{ steps.seed_optional_dependency.outputs.built == 'true' }}
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        with:
+          image: ${{ steps.seed_optional_dependency.outputs.tag }}
+          output-format: json
+          fail-build: false
+          severity-cutoff: high
+          only-fixed: false
+          cache-db: false
+          grype-version: 'v0.110.0'
+      - name: Compare optional experiment scan and smoke
+        if: ${{ steps.seed_optional_dependency.outputs.built == 'true' }}
+        env:
+          OPTIONAL_SCAN_JSON: ${{ steps.seed_optional_scan.outputs.json }}
+        run: python3 scripts/seed_optional_dependency_experiment.py verify --meta seed-optional-dependency.json --initial seed-residual.json --scan "$OPTIONAL_SCAN_JSON" --output seed-optional-dependency-scan.json
+      - name: Retain optional experiment scan evidence
+        if: ${{ steps.seed_optional_dependency.outputs.built == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: development-optional-dependency-scan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: seed-optional-dependency-scan.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Retain alternative inventory evidence only
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -625,6 +656,7 @@ jobs:
             seed-archive-rescan.json
             seed-apt-update-review.json
             seed-verified-update.json
+            seed-optional-dependency.json
           retention-days: 30
           if-no-files-found: error
       - name: Retain experiment evidence only

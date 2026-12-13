@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.124 — 2026-12-13 (candidate)
+
+- L03 only: rc.122/123 CI 16/16 technical PASS each; exact archive rescan 217/217 persistent, 42/42 APT packages and 176/176 target matches without newer candidates; no eligible update experiment. Global closure FAIL.
+- Simulate optional APT autoremove; protect essential, manually installed, nonoptional and core runtime packages. Only if the safe plan intersects scanner findings, build an isolated no-network purge experiment, verify exact package delta and base ancestry, rescan and smoke-test. Six regression tests; no promotion, waiver, durable custody or legal approval.
+
 ## v0.38.0-rc.123 — 2026-12-13 (candidate)
 
 - L03 only: rc.122 CI still running at implementation. Add a conditional isolated upgrade experiment requiring public vendor fixed-source versions, exact newer APT binary candidate and matching source package/version metadata. Preserve original image, prohibit package removals, pin versions and verify base-layer ancestry.
