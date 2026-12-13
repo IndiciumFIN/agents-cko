@@ -1,0 +1,48 @@
+{
+  "normative_id": "SPEC-UCUM22",
+  "status": "EXECUTED",
+  "execution_date": "2026-09-11",
+  "items": [
+    {
+      "item_id": "IPE-1",
+      "evidence": "Official specification page HTML (545,722 bytes)",
+      "artifact": "sources/ucum-spec-2.2-page.html",
+      "sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c",
+      "official_url": "https://ucum.org/ucum",
+      "inspected_date": "2026-09-11",
+      "outcome": "CAPTURED"
+    },
+    {
+      "item_id": "IPE-2",
+      "evidence": "Whitespace-normalized plain-text derivative used for granular extraction",
+      "artifact": "sources/ucum-spec-2.2-extracted.txt",
+      "sha256": "bb3216def563992741abeddf1d96427ab485fec6ca2a741d643365bf9afba5dd",
+      "derived_from": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c",
+      "inspected_date": "2026-09-11",
+      "outcome": "CAPTURED"
+    },
+    {
+      "item_id": "IPE-3",
+      "evidence": "Official UCUM Copyright Notice and License v1.1 (June 2024)",
+      "artifact": "sources/ucum-license-v1.1.html",
+      "sha256": "1598a9dffcd2d184b6badad1bbd2f26973f9fe0d9fde0ca558b915118f705583",
+      "official_url": "https://ucum.org/license",
+      "inspected_date": "2026-09-11",
+      "outcome": "CAPTURED"
+    },
+    {
+      "item_id": "IPE-4",
+      "evidence": "Granular extraction, 208 records, zero substring failures",
+      "artifact": "04_extraction.jsonl",
+      "inspected_date": "2026-09-11",
+      "outcome": "VERIFIED"
+    },
+    {
+      "item_id": "IPE-5",
+      "evidence": "Population denominators counted per terminal-symbol table group (§27-§49)",
+      "artifact": "03_population.json",
+      "inspected_date": "2026-09-11",
+      "outcome": "VERIFIED"
+    }
+  ]
+}

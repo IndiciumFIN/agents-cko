@@ -108,3 +108,5 @@ rc.57: ISO 10015 and IEEE 754 28/28 nonempty operational artifacts recovered; 81
 rc.58: ASTM E29, ALCOA++ and COPSOQ III 42/42 recovered; 857/897 physical, 36 pending content review, four external HOLD. M04 70/106; ABNT/UCUM specific review pending.
 
 rc.59: ABNT 18/18 operational records preserved, external catalog HTML HOLD. 875/897 physical, 18 UCUM pending and four external HOLD. Historical local manifest self-entry stale, preserved. Independent review and CI pending.
+
+rc.60: UCUM 17/18 project records preserved; exact-text extraction and four external sources HOLD. 892/897 physical, M04 105/106. Official license v1.2 observed; historical v1.1 and test states preserved but not revalidated. Independent review and CI pending.

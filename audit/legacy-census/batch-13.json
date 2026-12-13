@@ -115,25 +115,25 @@
       "path": "SPEC-UCUM22/00_identity.json",
       "source_size": 448,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/01_source_registry.json",
       "source_size": 1297,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/02_version_snapshot.json",
       "source_size": 1125,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/03_population.json",
       "source_size": 3652,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/04_extraction.jsonl",
@@ -145,79 +145,79 @@
       "path": "SPEC-UCUM22/05_applicability.json",
       "source_size": 769,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/06_crosswalks.csv",
       "source_size": 86,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/07_derived_cko_controls.jsonl",
       "source_size": 2617,
       "mime": "application/jsonl",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/08_caat.json",
       "source_size": 1363,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/09_ipe.json",
       "source_size": 1738,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/10_test_plans.jsonl",
       "source_size": 970,
       "mime": "application/jsonl",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/11_test_execution.jsonl",
       "source_size": 749,
       "mime": "application/jsonl",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/12_exposure.json",
       "source_size": 763,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/13_progress.json",
       "source_size": 531,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/14_local_manifest.csv",
       "source_size": 1957,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/evidence/README.md",
       "source_size": 55,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/README.md",
       "source_size": 977,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/sources/README.md",
       "source_size": 92,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/sources/ucum-license-v1.1.html",

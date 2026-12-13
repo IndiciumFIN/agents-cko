@@ -1,0 +1,4 @@
+{"test_id": "T-R100-1", "executed_date": "2026-09-11", "result": "PASS", "evidence": "208/208 records matched captured official text"}
+{"test_id": "T-R100-2", "executed_date": "2026-09-11", "result": "PASS", "evidence": "prefixes=20, base_units=7, derived=86, customary=104, legacy=111, IT units=4, IT prefixes=4, appendix D=222; two counting methods consistent"}
+{"test_id": "T-R100-3", "executed_date": "2026-09-11", "result": "PASS", "evidence": "captured 'Version: 2.2 ... 2024-06-17' equals registry target 2.2"}
+{"test_id": "T-R100-4", "executed_date": "2026-09-11", "result": "PASS", "evidence": "License v1.1 §2 grants reproduce/distribute rights; §3 conditions: attribution required, no modifications/derivatives, no competing standard"}

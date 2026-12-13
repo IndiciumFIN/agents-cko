@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "6b8e054fc7d9d2805b097a4c02ff52ec89f5fa52",
+  "observed_commit": "e96c4f155d3a39fc349d06f692643f5d3c1a18da",
   "observed_run": 49045563945,
   "formal_approval": false,
   "production_authorized": false,
@@ -59,8 +59,8 @@
       "priority": "P1",
       "title": "Recuperação de auxiliares",
       "status": "PARTIAL",
-      "evidence": "592/610 não vazios; 18 pendentes; quatro externos separados.",
-      "remaining": "42/43 grupos com registros operacionais preservados; M04 88/106; UCUM exige revisão de extração/licença; quatro fontes externas HOLD; revisão independente e CI."
+      "evidence": "609/610 não vazios; um arquivo de extração UCUM pendente; quatro fontes externas separadas.",
+      "remaining": "42/43 grupos com escopo operacional completo; M04 105/106; UCUM extraction HOLD (208 registros, 229842 bytes); quatro fontes externas HOLD; revisão independente e CI."
     },
     {
       "id": "B02",

@@ -1,0 +1,86 @@
+{
+  "normative_id": "SPEC-UCUM22",
+  "populations": [
+    {
+      "population_id": "4.1_prefixes",
+      "denominator": 20,
+      "cross_check_tr_tag_count": 21,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "4.2_base_units",
+      "denominator": 7,
+      "cross_check_tr_tag_count": 8,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "4.3_derived_unit_atoms",
+      "denominator": 86,
+      "cross_check_tr_tag_count": 91,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "4.4_customary_unit_atoms",
+      "denominator": 104,
+      "cross_check_tr_tag_count": 113,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "4.5_other_legacy_units",
+      "denominator": 111,
+      "cross_check_tr_tag_count": 116,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "4.6_it_units",
+      "denominator": 4,
+      "cross_check_tr_tag_count": 5,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "4.6_it_prefixes",
+      "denominator": 4,
+      "cross_check_tr_tag_count": 5,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "D_example_unit_terms",
+      "denominator": 222,
+      "cross_check_tr_tag_count": 222,
+      "counting_method": "data rows parsed from official HTML tables (header rows excluded)",
+      "source_artifact": "sources/ucum-spec-2.2-page.html",
+      "source_artifact_sha256": "408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c"
+    },
+    {
+      "population_id": "4.2_base_units_enumeration",
+      "denominator": 7,
+      "members": [
+        "meter",
+        "second",
+        "gram",
+        "radian",
+        "kelvin",
+        "coulomb",
+        "candela"
+      ],
+      "note": "UCUM base units differ from SI base units (gram not kilogram; radian, coulomb, candela are base; no mole, ampere as separate dimension)"
+    }
+  ],
+  "rule": "Never merge overlapping denominators.",
+  "note": "Table populations are disjoint by definition (§27-§49); no merged total is published as a normative denominator.",
+  "counted_date": "2026-09-11"
+}

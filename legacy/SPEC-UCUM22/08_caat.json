@@ -1,0 +1,34 @@
+{
+  "normative_id": "SPEC-UCUM22",
+  "status": "EXECUTED",
+  "execution_date": "2026-09-11",
+  "checks": [
+    {
+      "check_id": "CAAT-EXTRACT-SUBSTRING",
+      "description": "Every granular extraction record must match (whitespace-normalized) the captured official text",
+      "method": "Automated python substring assertion of 208 records against sources/ucum-spec-2.2-extracted.txt",
+      "result": "PASS",
+      "records_checked": 208,
+      "failures": 0
+    },
+    {
+      "check_id": "CAAT-POPULATION-RECOUNT",
+      "description": "Table populations recounted via two independent parsing methods (tr-tag count vs data-row filter)",
+      "method": "Automated recount on captured HTML",
+      "result": "PASS",
+      "detail": "tr-tag count exceeds data-row count by exactly the number of header rows in each table group"
+    },
+    {
+      "check_id": "CAAT-VERSION-CONSISTENCY",
+      "description": "Version block in captured page must equal registry target version",
+      "method": "Automated regex check: 'Version: 2.2 ... Date: 2024-06-17' present in captured text; equals 02_version_snapshot target",
+      "result": "PASS"
+    },
+    {
+      "check_id": "CAAT-ARTIFACT-HASH",
+      "description": "All source artifacts hashed (SHA-256) and recorded in manifest at capture time",
+      "method": "sha256sum",
+      "result": "PASS"
+    }
+  ]
+}

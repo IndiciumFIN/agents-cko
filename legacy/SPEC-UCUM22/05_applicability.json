@@ -1,0 +1,21 @@
+{
+  "normative_id": "SPEC-UCUM22",
+  "decision": "APPLICABLE",
+  "applicability_class": "CLINICAL_AND_NUMERIC_FIELDS",
+  "trigger": "Representation, storage, exchange or comparison of units of measure on numeric/clinical quantity fields in the CKO governance domain",
+  "evidence": [
+    {
+      "clause_id": "UCUM22-INTRO-PURPOSE",
+      "fact": "Purpose: unambiguous electronic communication of quantities together with their units"
+    },
+    {
+      "clause_id": "UCUM22-S02-B2",
+      "fact": "Full conformance requires semantic comparison of unit expressions"
+    },
+    {
+      "clause_id": "UCUM22-S02-B3",
+      "fact": "Limited conformance (literal comparison) is a permitted adoption path for constrained systems"
+    }
+  ],
+  "decision_date": "2026-09-11"
+}

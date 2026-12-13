@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.60 — 2026-12-12 (candidate)
+
+- B01: preserve 17 original UCUM operational records; keep 208-record exact-text extraction and four external sources HOLD. Official UCUM license page now v1.2 (December 2026), historical v1.1 evidence unchanged. 892/897 physical, 773/778 legacy, 609/610 nonempty; no downstream promotion or source deletion. CI pending.
+
 ## v0.38.0-rc.59 — 2026-12-12 (candidate)
 
 - B01: preserve 18 original ABNT NBR 5891 project records. Catalog metadata/derived controls only; exact normative text and catalog HTML remain restricted/HOLD. Preserve historical test states and stale local manifest self-entry; 17 non-self local manifest hashes match. 875/897 physical, 756/778 legacy, 592/610 nonempty, 18 UCUM pending and four external HOLD. CI pending; no deletion or independent approval.
