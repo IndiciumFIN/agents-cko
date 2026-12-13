@@ -13,3 +13,5 @@ rc.51 candidata: 119/119 canônicos, 514/778 legados, 633/897 físicos, 164 vazi
 rc.52 candidata: 119/119 canônicos, 528/778 legados, 647/897 físicos, 164 vazios, 364/610 auxiliares não vazios, 246 pendentes e quatro fontes externas HOLD. 26/43 grupos completos. CI pendente; sem exclusão ou homologação.
 
 rc.53 candidata: 119/119 canônicos, 542/778 legados, 661/897 físicos, 164 vazios, 378/610 auxiliares não vazios, 232 pendentes e quatro fontes externas HOLD. 27/43 grupos completos. CI pendente; sem exclusão ou homologação.
+
+rc.54 candidata: 119/119 canônicos, 570/778 legados, 689/897 físicos, 164 vazios, 406/610 auxiliares não vazios, 204 pendentes e quatro fontes externas HOLD. 29/43 grupos completos. CI pendente; sem exclusão ou homologação.

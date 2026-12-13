@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-25010",
+  "canonical_name": "ISO/IEC 25010:2023 — Product quality model",
+  "record_class": "STANDARD",
+  "authority": "ISO/IEC",
+  "domain": "Software quality",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N009",
+  "checkpoint_anchor": "R108",
+  "checkpoint_anchor_legacy": "R108",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

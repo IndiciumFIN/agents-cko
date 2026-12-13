@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.54 — 2026-12-12 (candidate)
+
+- B01: preserve 28 original ISO 25010 and ISO 25012 operational files in one transaction; exact Git blobs and census reconciled. 689/897 physical, 570/778 legacy, 406/610 nonempty, 204 eligible pending and four external HOLD. M02 28/70. No independent approval or deletion. CI pending.
+
 ## v0.38.0-rc.53 — 2026-12-12 (candidate)
 
 - B01: recover 14 original STD-ISO-19011 operational files; reconcile exact Git blobs, census and manifests. 661/897 physical, 542/778 legacy, 378/610 nonempty, 232 eligible pending plus four rights HOLD. M01 physical recovery 70/70. No independent approval or deletion. CI pending.
