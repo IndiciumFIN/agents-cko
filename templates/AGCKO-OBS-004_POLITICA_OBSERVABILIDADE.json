@@ -1,7 +1,7 @@
 {
   "artifact_id": "AGCKO-OBS-004",
-  "version": "0.1.0",
-  "date": "2026-12-05",
+  "version": "0.2.0",
+  "date": "2026-12-13",
   "title": "Observabilidade e monitoramento",
   "document_profile": "POL",
   "status": "DRAFT_INTERNAL",
@@ -85,7 +85,8 @@
     "AGCKO-OBS-001",
     "AGCKO-OBS-002",
     "AGCKO-OBS-003",
-    "AGCKO-DAT-015"
+    "AGCKO-DAT-015",
+    "AGCKO-GOV-002"
   ],
   "identity_rule": {
     "grain": "Uma avaliação de controle por escopo, objeto e versão de política.",
@@ -97,7 +98,7 @@
     "Definir responsáveis, direitos, classificação, retenção e critérios aplicáveis; revisão independente antes da vigência."
   ],
   "profile_content": {
-    "authority_ref": null,
+    "authority_ref": "AGCKO-GOV-002",
     "rules": [
       {
         "rule_id": "OBS-004-R01",
@@ -480,6 +481,11 @@
     {
       "version": "0.1.0",
       "change": "Materialização candidata lote 13A",
+      "approval": "PENDING"
+    },
+    {
+      "version": "0.2.0",
+      "change": "Vínculo de autoridade documental candidata AGCKO-GOV-002 v0.6.0, commit 8bf86bb8a360099f272e23a98f200ce43a5f198f; snapshots anteriores preservados como evidência histórica, sem revalidação de hashes ou aprovação. Contrato de instância e IDs de teste preservados; incidência física HOLD.",
       "approval": "PENDING"
     }
   ]

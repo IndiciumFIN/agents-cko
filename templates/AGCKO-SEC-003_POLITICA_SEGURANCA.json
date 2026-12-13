@@ -1,7 +1,7 @@
 {
   "artifact_id": "AGCKO-SEC-003",
-  "version": "0.1.0",
-  "date": "2026-12-05",
+  "version": "0.2.0",
+  "date": "2026-12-13",
   "title": "Segurança e desenvolvimento seguro",
   "document_profile": "POL",
   "status": "DRAFT_INTERNAL",
@@ -85,7 +85,8 @@
     "AGCKO-SEC-001",
     "AGCKO-SEC-002",
     "AGCKO-KRN-001",
-    "AGCKO-TOL-001"
+    "AGCKO-TOL-001",
+    "AGCKO-RSK-002"
   ],
   "identity_rule": {
     "grain": "Uma avaliação de controle por escopo, objeto e versão de política.",
@@ -97,7 +98,7 @@
     "Definir responsáveis, direitos, classificação, retenção e critérios aplicáveis; revisão independente antes da vigência."
   ],
   "profile_content": {
-    "authority_ref": null,
+    "authority_ref": "AGCKO-RSK-002",
     "rules": [
       {
         "rule_id": "SEC-003-R01",
@@ -153,7 +154,7 @@
       {
         "rule_id": "SEC-003-R04",
         "modality": "MUST",
-        "statement": "Bloquear release com vulnerabilidade crítica sem tratamento aprovado",
+        "statement": "Bloquear promoção com achados Critical, High ou Medium, ou evidência obrigatória ausente/inválida, inclusive achados ignorados Medium+ ou de severidade desconhecida, conforme AGCKO-RSK-002; sem dispensa por aceite ou diagnóstico",
         "operation": "EXECUTE",
         "target_fields": [
           "security_gate_ref",
@@ -313,7 +314,7 @@
     {
       "field_id": "AGCKO-SEC-003.security_gate_ref",
       "name": "security_gate_ref",
-      "definition": "Referência verificável de evidência: Bloquear release com vulnerabilidade crítica sem tratamento aprovado",
+      "definition": "Referência verificável de evidência: Bloquear promoção com achados Critical, High ou Medium, ou evidência obrigatória ausente/inválida, inclusive achados ignorados Medium+ ou de severidade desconhecida, conforme AGCKO-RSK-002; sem dispensa por aceite ou diagnóstico",
       "type": "string",
       "cardinality": "1",
       "nullable": false,
@@ -325,7 +326,7 @@
       "physical_mapping": "HOLD_DAT_004_RECONCILIATION",
       "validation": {
         "type": "string",
-        "description": "Referência verificável de evidência: Bloquear release com vulnerabilidade crítica sem tratamento aprovado",
+        "description": "Referência verificável de evidência: Bloquear promoção com achados Critical, High ou Medium, ou evidência obrigatória ausente/inválida, inclusive achados ignorados Medium+ ou de severidade desconhecida, conforme AGCKO-RSK-002; sem dispensa por aceite ou diagnóstico",
         "minLength": 1
       }
     }
@@ -371,7 +372,7 @@
       },
       "security_gate_ref": {
         "type": "string",
-        "description": "Referência verificável de evidência: Bloquear release com vulnerabilidade crítica sem tratamento aprovado",
+        "description": "Referência verificável de evidência: Bloquear promoção com achados Critical, High ou Medium, ou evidência obrigatória ausente/inválida, inclusive achados ignorados Medium+ ou de severidade desconhecida, conforme AGCKO-RSK-002; sem dispensa por aceite ou diagnóstico",
         "minLength": 1
       }
     },
@@ -442,13 +443,13 @@
     },
     {
       "test_id": "T-SEC-003-R04",
-      "criterion": "Bloquear release com vulnerabilidade crítica sem tratamento aprovado",
+      "criterion": "Bloquear promoção com achados Critical, High ou Medium, ou evidência obrigatória ausente/inválida, inclusive achados ignorados Medium+ ou de severidade desconhecida, conforme AGCKO-RSK-002; sem dispensa por aceite ou diagnóstico",
       "field_refs": [
         "AGCKO-SEC-003.security_gate_ref"
       ],
-      "positive_fixture": "Evidência válida, contextual e verificada para Bloquear release com vulnerabilidade crítica sem tratamento aprovado",
+      "positive_fixture": "Evidência válida, contextual e verificada para Bloquear promoção com achados Critical, High ou Medium, ou evidência obrigatória ausente/inválida, inclusive achados ignorados Medium+ ou de severidade desconhecida, conforme AGCKO-RSK-002; sem dispensa por aceite ou diagnóstico",
       "expected_positive": "Controle isolado satisfeito, demais gates exigidos",
-      "negative_fixture": "Achado crítico aberto",
+      "negative_fixture": "Achado Critical, High ou Medium aberto; achado ignorado Medium+ ou de severidade desconhecida; evidência ausente ou inválida (casos separados)",
       "expected_negative": "DENY/HOLD conforme contexto; sem promoção",
       "status": "NOT_RUN",
       "evidence_ref": null
@@ -474,12 +475,18 @@
   },
   "limits": [
     "Sem aprovação, vigência, implementação ou conformidade normativa.",
-    "Regras e referências não integradas à incidência canônica; verificar existência e validade de referências em execução."
+    "Regras e referências não integradas à incidência canônica; verificar existência e validade de referências em execução.",
+    "O controle derivado não substitui a execução do gate Medium+; a ampliação semântica R04 requer testes, não executados nesta revisão."
   ],
   "history": [
     {
       "version": "0.1.0",
       "change": "Materialização candidata lote 13A",
+      "approval": "PENDING"
+    },
+    {
+      "version": "0.2.0",
+      "change": "Vínculo de autoridade documental candidata AGCKO-RSK-002 v0.7.0, commit 8bf86bb8a360099f272e23a98f200ce43a5f198f; snapshots anteriores preservados como evidência histórica, sem revalidação de hashes ou aprovação. Contrato de instância e IDs de teste preservados; incidência física HOLD. Critério R04, descrições e teste candidato alinhados ao Medium+.",
       "approval": "PENDING"
     }
   ]
