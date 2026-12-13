@@ -1,0 +1,450 @@
+{
+  "scope": "PUBLIC_METADATA_CANDIDATES_ONLY",
+  "revision": "R22-decomposition",
+  "homologation": "HOLD",
+  "promotion_authorized": false,
+  "groups": [
+    {
+      "pending_ref": "R11-PEND-0006",
+      "normative_ref": "AGCKO-NRM-000004",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000004-32",
+          "parent_ref": "AGCKO-NRM-000004",
+          "kind": "SPECIFICATION",
+          "designation": "ArchiMate 3.2 / C226",
+          "edition_label": "3.2",
+          "part_number": null,
+          "source_url": "https://publications.opengroup.org/c226",
+          "external_status": "SUPERSEDED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000004-4",
+          "parent_ref": "AGCKO-NRM-000004",
+          "kind": "SPECIFICATION",
+          "designation": "ArchiMate 4 / C260",
+          "edition_label": "4",
+          "part_number": null,
+          "source_url": "https://publications.opengroup.org/c260",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0008",
+      "normative_ref": "AGCKO-NRM-000007",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000007-2019",
+          "parent_ref": "AGCKO-NRM-000007",
+          "kind": "FRAMEWORK",
+          "designation": "COBIT 2019",
+          "edition_label": "2019",
+          "part_number": null,
+          "source_url": "https://support.isaca.org/s/article/COBIT-Certificate-and-Exam-Updates",
+          "external_status": "TRANSITION",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000007-7",
+          "parent_ref": "AGCKO-NRM-000007",
+          "kind": "FRAMEWORK",
+          "designation": "COBIT 7",
+          "edition_label": "7",
+          "part_number": null,
+          "source_url": "https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0010",
+      "normative_ref": "AGCKO-NRM-000010",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000010-icif",
+          "parent_ref": "AGCKO-NRM-000010",
+          "kind": "FRAMEWORK",
+          "designation": "Internal Control — Integrated Framework",
+          "edition_label": "2013",
+          "part_number": null,
+          "source_url": "https://www.coso.org/internal-control",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000010-erm",
+          "parent_ref": "AGCKO-NRM-000010",
+          "kind": "FRAMEWORK",
+          "designation": "Enterprise Risk Management",
+          "edition_label": "2017",
+          "part_number": null,
+          "source_url": "https://www.coso.org/guidance-erm",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0013",
+      "normative_ref": "AGCKO-NRM-000016",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000016-schema",
+          "parent_ref": "AGCKO-NRM-000016",
+          "kind": "SPECIFICATION_FAMILY",
+          "designation": "CVE Record Format",
+          "edition_label": null,
+          "part_number": null,
+          "source_url": "https://cveproject.github.io/cve-schema/",
+          "external_status": "REFERENCE",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000016-520",
+          "parent_ref": "R22-CAND-000016-schema",
+          "kind": "SPECIFICATION",
+          "designation": "CVE Record Format",
+          "edition_label": "5.2.0",
+          "part_number": null,
+          "source_url": "https://www.cve.org/Media/News/item/blog/2025/10/29/CVE-Record-Format-CVE-Services-Updated",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000016-dataset",
+          "parent_ref": "AGCKO-NRM-000016",
+          "kind": "DATASET",
+          "designation": "CVE List V5",
+          "edition_label": null,
+          "part_number": null,
+          "source_url": "https://github.com/CVEProject/cvelistV5",
+          "external_status": "ROLLING_UNPINNED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0017",
+      "normative_ref": "AGCKO-NRM-000023",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000023-dv21",
+          "parent_ref": "AGCKO-NRM-000023",
+          "kind": "METHODOLOGY_REFERENCE",
+          "designation": "Data Vault 2.1",
+          "edition_label": "2.1",
+          "part_number": null,
+          "source_url": "https://datavaultalliance.com/dv2-1-modeling-and-delivery/",
+          "external_status": "REFERENCE_ONLY",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0033",
+      "normative_ref": "AGCKO-NRM-000051",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000051-100-2016",
+          "parent_ref": "AGCKO-NRM-000051",
+          "kind": "STANDARD",
+          "designation": "ISO 8000-100:2016",
+          "edition_label": "2016",
+          "part_number": "100",
+          "source_url": "https://www.iso.org/standard/62392.html",
+          "external_status": "PUBLISHED_CONFIRMED_2026",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0042",
+      "normative_ref": "AGCKO-NRM-000085",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000085-1-2023",
+          "parent_ref": "AGCKO-NRM-000085",
+          "kind": "STANDARD",
+          "designation": "ISO/IEC 27035-1:2023",
+          "edition_label": "2023",
+          "part_number": "1",
+          "source_url": "https://www.iso.org/standard/78973.html",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000085-2-2023",
+          "parent_ref": "AGCKO-NRM-000085",
+          "kind": "STANDARD",
+          "designation": "ISO/IEC 27035-2:2023",
+          "edition_label": "2023",
+          "part_number": "2",
+          "source_url": "https://www.iso.org/standard/78974.html",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000085-3-2020",
+          "parent_ref": "AGCKO-NRM-000085",
+          "kind": "STANDARD",
+          "designation": "ISO/IEC 27035-3:2020",
+          "edition_label": "2020",
+          "part_number": "3",
+          "source_url": "https://www.iso.org/standard/74033.html",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0049",
+      "normative_ref": "AGCKO-NRM-000117",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000117-4",
+          "parent_ref": "AGCKO-NRM-000117",
+          "kind": "FRAMEWORK",
+          "designation": "ITIL 4",
+          "edition_label": "4",
+          "part_number": null,
+          "source_url": "https://www.peoplecert.org/itil-version-5-explained",
+          "external_status": "AVAILABLE_TRANSITION",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000117-5",
+          "parent_ref": "AGCKO-NRM-000117",
+          "kind": "FRAMEWORK",
+          "designation": "ITIL Version 5",
+          "edition_label": "5",
+          "part_number": null,
+          "source_url": "https://www.peoplecert.org/itil-version-5-explained",
+          "external_status": "PHASED_RELEASE",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0051",
+      "normative_ref": "AGCKO-NRM-000118",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000118-book3",
+          "parent_ref": "AGCKO-NRM-000118",
+          "kind": "BOOK",
+          "designation": "The Data Warehouse Toolkit",
+          "edition_label": "3",
+          "part_number": null,
+          "source_url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/books/data-warehouse-dw-toolkit/",
+          "external_status": "PUBLISHED_2013",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000118-techniques",
+          "parent_ref": "AGCKO-NRM-000118",
+          "kind": "METHODOLOGY_REFERENCE",
+          "designation": "Kimball Techniques",
+          "edition_label": null,
+          "part_number": null,
+          "source_url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/",
+          "external_status": "REFERENCE_ONLY",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0066",
+      "normative_ref": "AGCKO-NRM-000142",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000142-1",
+          "parent_ref": "AGCKO-NRM-000142",
+          "kind": "STANDARD",
+          "designation": "ECMA-427",
+          "edition_label": "1",
+          "part_number": null,
+          "source_url": "https://ecma-international.org/publications-and-standards/standards/ecma-427/",
+          "external_status": "PUBLISHED_2025",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000142-2",
+          "parent_ref": "AGCKO-NRM-000142",
+          "kind": "STANDARD",
+          "designation": "ECMA-427",
+          "edition_label": "2",
+          "part_number": null,
+          "source_url": "https://ecma-international.org/news/ecma-international-approves-new-standards-13/",
+          "external_status": "APPROVED_2026_12_08_TEXT_NOT_VERIFIED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    },
+    {
+      "pending_ref": "R11-PEND-0073",
+      "normative_ref": "AGCKO-NRM-000148",
+      "adopted_version_ref": null,
+      "status": "PASS_METADATA_DECOMPOSITION",
+      "objects": [
+        {
+          "candidate_ref": "R22-CAND-000148-10",
+          "parent_ref": "AGCKO-NRM-000148",
+          "kind": "FRAMEWORK",
+          "designation": "TOGAF Standard",
+          "edition_label": "10",
+          "part_number": null,
+          "source_url": "https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard",
+          "external_status": "PUBLISHED",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000148-fundamental",
+          "parent_ref": "R22-CAND-000148-10",
+          "kind": "COMPONENT_GROUP",
+          "designation": "TOGAF Fundamental Content",
+          "edition_label": null,
+          "part_number": null,
+          "source_url": "https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard",
+          "external_status": "REFERENCE",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        },
+        {
+          "candidate_ref": "R22-CAND-000148-guides",
+          "parent_ref": "R22-CAND-000148-10",
+          "kind": "COMPONENT_GROUP",
+          "designation": "TOGAF Series Guides",
+          "edition_label": null,
+          "part_number": null,
+          "source_url": "https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard",
+          "external_status": "REFERENCE",
+          "canonical_id": null,
+          "object_uuid": null,
+          "rights_status": "HOLD",
+          "adoption_status": "HOLD",
+          "promotion_authorized": false
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "normative_ref": "AGCKO-NRM-000144",
+    "pending_refs": [
+      "R11-PEND-0069",
+      "R11-PEND-0070"
+    ],
+    "state": "HOLD_IDENTITY_UNRESOLVED",
+    "removal_authorized": false
+  }
+}
