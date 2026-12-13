@@ -8,7 +8,7 @@ Testes Python ficam co-localizados em `scripts/test_*.py`; testes nativos Rego e
 
 ## Idioma e dependências
 
-Novas entradas do CHANGELOG em português; identificadores e registros históricos são preservados. Dependabot cobre GitHub Actions. Atualizações Python devem regenerar o lock com hashes para a plataforma alvo e revalidar SBOM, auditoria e testes; não aceitar atualização automática sem essas evidências. A extensão do Dependabot a pip permanece em avaliação.
+Novas entradas do CHANGELOG em português; identificadores e registros históricos são preservados. Dependabot está configurado para GitHub Actions, pip em `/requirements` e Features de Dev Containers, com revisão semanal e limites de PRs de atualização de versão de 3, 2 e 1, respectivamente. Atualizações Python devem regenerar o lock com hashes de wheels para CPython 3.12 Linux x86_64 e revalidar SBOM, auditoria e testes; `requirements/.python-version` delimita a versão do interpretador para o resolvedor, sem alterar o bootstrap. Atualizações de Actions exigem revisão de origem, SHA integral, assinatura/proveniência e inventário; a fronteira da versão zero não deve ser alterada automaticamente. Atualizações de Features exigem validação de origem, digest, dependências transitivas, lock e teste de ciclo de vida. Não aceitar atualização automática sem evidências e revisão aplicável. A configuração não comprova execução dos jobs Dependabot nem ativação administrativa de alertas ou security updates.
 
 ## Convenção de nomes e localização — integração GitHub e ambiente de desenvolvimento
 
@@ -18,7 +18,7 @@ A estrutura de integração com ferramentas externas tem precedência sobre a co
 |---|---|---|
 | `templates/engineering_template.yml` | Modelo de issue | Fonte única; uso manual |
 | `templates/pull_request_template.md` | Modelo de PR | Fonte única; uso manual |
-| `.github/dependabot.yml` | Configuração de manutenção | Manter; cobertura atual de GitHub Actions, sem aprovação automática |
+| `.github/dependabot.yml` | Configuração de manutenção | Manter; GitHub Actions, pip e Features de Dev Containers, sem aprovação automática |
 | `.github/workflows/engineering.yml` | CI de engenharia | Manter nome, localização, IDs de jobs e contratos de evidência |
 | `.github/workflows/licensing.yml` | Validação de decisão assinada | Manter; execução não concede aprovação jurídica |
 | `.devcontainer/devcontainer.json` | Configuração de desenvolvimento | Manter; descoberta automática e ciclo de vida na CI |
@@ -34,3 +34,7 @@ Referências oficiais: https://docs.github.com/en/communities/using-templates-to
 ### Uso dos modelos de colaboração
 
 Os arquivos `templates/engineering_template.yml` e `templates/pull_request_template.md` são as fontes únicas. A criação de issues e PRs permanece disponível, mas o GitHub não carregará automaticamente esses modelos a partir de `templates/`. O formulário YAML serve como referência dos campos para preenchimento manual; o Markdown pode ser copiado para a descrição da PR. O validador `python scripts/verify_collaboration_templates.py` exige os dois arquivos não vazios e sem duplicatas nos caminhos anteriores. Não recriar automaticamente a pasta ISSUE_TEMPLATE nem cópias nativas. Histórico anterior preservado no Git.
+
+### Limites do monitoramento de dependências
+
+As imagens PostgreSQL, OPA, base do Dev Container e outras imagens referenciadas em workflows e scripts continuam sob os controles de Supply Chain e de vulnerabilidades existentes. Não cadastrar um ecossistema Docker sem manifesto compatível; não cadastrar npm, Go, Cargo ou outros ecossistemas sem manifesto real. A presença de JavaScript vendorizado não constitui projeto npm. Dependabot não substitui a revisão de licenças, a política Medium+, a avaliação F02/F03/F04 ou os portões de homologação. A expansão não modifica pins, locks, regras de proteção, permissões ou configurações administrativas. Referência: https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories .

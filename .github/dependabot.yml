@@ -1,5 +1,6 @@
 version: 2
 updates:
+  # Preserve existing Actions coverage; proposals require pin and provenance review.
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
@@ -9,3 +10,21 @@ updates:
       actions-updates:
         patterns:
           - '*'
+
+  # Only the reviewed Python requirements directory; do not loosen its hashes.
+  - package-ecosystem: pip
+    directory: '/requirements'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    groups:
+      python-updates:
+        patterns:
+          - '*'
+
+  # Dev Container Features; the base image digest is governed separately.
+  - package-ecosystem: devcontainers
+    directory: '/'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
