@@ -920,6 +920,9 @@ jobs:
       - name: Reconcile Ubuntu residual vendor status
         if: ${{ steps.package.outputs.eligible == 'true' && matrix.image-key == 'development' }}
         run: python3 scripts/ubuntu_residual_vendor_review.py --residual residual-vulnerability-review.json --publications source-publication-review.json --output ubuntu-vendor-review.json
+      - name: Reconcile Medium findings, dependencies and vendor evidence
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: python3 scripts/medium_residual_plan.py --directory . --rebuild rebuild-result.json --output medium-remediation-plan.json
       - name: Retain Ubuntu vendor review evidence
         if: ${{ steps.package.outputs.eligible == 'true' && matrix.image-key == 'development' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -979,6 +982,9 @@ jobs:
             candidate-openvex.json
             candidate-openvex-evidence.json
             source-publication-review.json
+            residual-vulnerability-review.json
+            ubuntu-vendor-review.json
+            medium-remediation-plan.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

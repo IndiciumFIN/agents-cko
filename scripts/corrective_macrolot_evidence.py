@@ -12,6 +12,7 @@ from observe_package_binaries import reconcile as reconcile_binaries
 from openvex_investigation import SCHEMA_BLOB, SCHEMA_COMMIT
 from verify_scorecard_observation import REPO, VERSION
 from medium_plus_policy import summary as medium_summary
+from medium_residual_plan import derive as derive_medium_plan
 KEYS=("postgres","development")
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -42,7 +43,7 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
     require(packages["status"]=="PASS_SCOPE" and packages["license_queue"]["complete"] and packages["license_queue"]["reviewed_approved"]==0,"license queue")
     require(scorecard["scope"]=="OFFICIAL_SCORECARD_CLI_OBSERVATION_NOT_CERTIFICATION" and scorecard["repository"]==REPO and scorecard["requested_cli_version"]==VERSION and scorecard["promotion_authorized"] is False,"scorecard scope")
     require(len(scorecard["checks"])>0 and len({c["name"] for c in scorecard["checks"]})==len(scorecard["checks"]),"scorecard checks")
-    binaries=[]; repeats=[]; proposals=[]; vex=[]
+    binaries=[]; repeats=[]; proposals=[]; vex=[]; medium_plans=[]
     for key in KEYS:
         p=root/f"candidate-image-evidence-{key}-{ident[1]}-{ident[2]}"
         m=read(p/"candidate-image-manifest.json")
@@ -73,8 +74,15 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         s=e["schema_validation"]
         require(s["status"]=="PASS_SCOPE" and s["schema_blob"]==SCHEMA_BLOB and s["schema_commit"]==SCHEMA_COMMIT and s["statements"]==len(d["statements"]) and all(x["status"]=="under_investigation" for x in d["statements"]) and e["promotion_authorized"] is False and e["risk_accepted"]==0,"VEX scope")
         vex.append({"image_key":key,"statements":len(d["statements"]),"status":"PASS_SCOPE"})
+        plan=derive_medium_plan(p,rebuilds/f"rebuilt-{key}-{ident[1]}-{ident[2]}"/"rebuild-result.json")
+        require(plan==read(p/"medium-remediation-plan.json"),"Medium plan reconstitution drift")
+        medium_plans.append({k:plan[k] for k in ("image_key","medium_matches","scanner_fix_reported_matches","exact_spdx_matches","source_identity_observed_matches","dependency_path_matches","vendor_bound_matches","actions","recipe_decision","license_approved","medium_plus_status","evidence_status")})
+    if any(p["medium_matches"] for p in medium_plans):
+        p0=next(row for row in closure["rows"] if row["id"]=="P0-02")
+        require(p0["status"]=="FAIL" and closure["status"]=="FAIL","Medium+ closure drift")
     return {"scope":"CORRECTIVE_MACROLOT_EVIDENCE_NOT_HOMOLOGATION","commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],
             "status":"PASS_SCOPE","lots":{"L01":binaries,"L02":repeats,"L03":{"records":packages["license_queue"]["verified_records"],"priorities":packages["license_queue"]["priorities"],"approved":0},"L04":proposals,"L05":{"score":scorecard["score"],"checks":scorecard["checks"],"corrective_queue":scorecard["corrective_queue"]},"L06":vex,"L07":{"closure_status":closure["status"],"global_status":global_report["technical_evidence_status"]}},
+            "medium_macrolot":{"scope":"RECONCILED_NOT_REMEDIATED","plans":medium_plans,"recipe_change_authorized":False,"independent_review":"HOLD"},
             "formal_approval":False,"production_authorized":False,"promotion_authorized":False}
 
 def main():
