@@ -66,6 +66,8 @@ def query(endpoint, pages=False):
         return None
 
 def closure_observations(row):
+    if row["id"] in ("P0-01","P0-03"):
+        return {key:row.get(key) for key in ("observation_status","open_alerts","scan_and_package_status","secret_scanning","push_protection") if key in row}
     if row["id"] == "P0-04":
         return {"protected": row.get("protected"), "ruleset_count": row.get("ruleset_count"),
                 "active_rules": row.get("active_rules", {"status": "UNKNOWN"})}
@@ -149,6 +151,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
     rules=array_count(get(prefix+"/rulesets?per_page=100",True))
     active_rules=coverage(get(prefix+"/rules/branches/main?per_page=100",True))
     alerts=array_count(get(prefix+"/code-scanning/alerts?state=open&per_page=100",True))
+    secret_alerts=array_count(get(prefix+"/secret-scanning/alerts?state=open&per_page=100",True))
     env=get(prefix+"/environments?per_page=100")
     packages=array_count(get("users/IndiciumFIN/packages?package_type=container&per_page=100",True))
     codespaces=get(prefix+"/codespaces?per_page=100")
@@ -179,14 +182,18 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
                  else "HOLD")
     rows=[
       {"id":"P0-01","area":"CodeQL","status":"FAIL" if core_status=="failure" else "HOLD",
-       "scan_and_package_status":core_status,"open_alerts":alerts,"remaining":"independent alert triage"},
+       "scan_and_package_status":core_status,"open_alerts":alerts,
+       "observation_status":"PASS_SCOPE" if core_status=="success" and alerts==0 else "HOLD",
+       "remaining":"independent alert triage"},
       {"id":"P0-02","area":"Container vulnerabilities","status":scan_result,"images":scan,
        "remediation":candidate_results(remediation_dir,commit,remediation_status) if remediation_dir is not None else None,
        "second_wave":rebuilt_results(rebuild_dir,commit,rebuild_status) if rebuild_dir is not None else None,
        "retained_package_evidence":reconcile_packages(package_dir,rebuild_dir,commit,os.environ.get("GITHUB_RUN_ID"),os.environ.get("GITHUB_RUN_ATTEMPT")) if package_dir is not None and rebuild_dir is not None else None,
        "remaining":"review findings, freshness and residual vulnerabilities; candidate evidence does not replace accepted images"},
       {"id":"P0-03","area":"Secret scanning","status":"HOLD","secret_scanning":setting("secret_scanning"),
-       "push_protection":setting("secret_scanning_push_protection"),"remaining":"admin confirmation and private alert review"},
+       "push_protection":setting("secret_scanning_push_protection"),"open_alerts":secret_alerts,
+       "observation_status":"PASS_SCOPE" if setting("secret_scanning")=="enabled" and setting("secret_scanning_push_protection")=="enabled" and secret_alerts==0 else "HOLD",
+       "remaining":"admin confirmation and private alert review"},
       {"id":"P0-04","area":"Main protection","status":"HOLD_ADMIN","protected":protected,"ruleset_count":rules,"active_rules":active_rules,
        "remaining":"effective required checks, review and bypass policy"},
       {"id":"P1-01","area":"Projects and Packages","status":"HOLD",

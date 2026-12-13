@@ -810,6 +810,126 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.70: withdrawal and containment are requests, not authorization to dispose.
+-- Synthetic records only, explicitly linked to an output and edition.
+CREATE TABLE rights_candidate.takedown_requests (
+ tenant_id uuid NOT NULL, request_id uuid NOT NULL, edition_id uuid NOT NULL,
+ requested_at timestamptz NOT NULL CHECK(isfinite(requested_at)),
+ reason text NOT NULL CHECK(btrim(reason)<>''),
+ owner_ref text CHECK(owner_ref IS NULL OR btrim(owner_ref)<>''),
+ state text NOT NULL DEFAULT 'HOLD' CHECK(state IN ('HOLD','OPEN')),
+ PRIMARY KEY(tenant_id,request_id),
+ UNIQUE(tenant_id,request_id,edition_id),
+ FOREIGN KEY(tenant_id,edition_id) REFERENCES source_candidate.editions(tenant_id,edition_id)
+);
+CREATE TABLE rights_candidate.takedown_targets (
+ tenant_id uuid NOT NULL, request_id uuid NOT NULL, edition_id uuid NOT NULL,
+ output_id uuid NOT NULL,
+ PRIMARY KEY(tenant_id,request_id,output_id),
+ FOREIGN KEY(tenant_id,request_id,edition_id)
+ REFERENCES rights_candidate.takedown_requests(tenant_id,request_id,edition_id),
+ FOREIGN KEY(tenant_id,output_id,edition_id)
+ REFERENCES source_candidate.derivations(tenant_id,output_id,edition_id)
+);
+CREATE TABLE rights_candidate.containment_actions (
+ tenant_id uuid NOT NULL, request_id uuid NOT NULL, output_id uuid NOT NULL,
+ action_id uuid NOT NULL, planned_at timestamptz NOT NULL CHECK(isfinite(planned_at)),
+ action_kind text NOT NULL CHECK(action_kind IN ('REVIEW','ISOLATE_CANDIDATE')),
+ PRIMARY KEY(tenant_id,action_id),
+ FOREIGN KEY(tenant_id,request_id,output_id)
+ REFERENCES rights_candidate.takedown_targets(tenant_id,request_id,output_id)
+);
+ALTER TABLE rights_candidate.takedown_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.takedown_requests FORCE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.takedown_targets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.takedown_targets FORCE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.containment_actions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.containment_actions FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON rights_candidate.takedown_requests FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+CREATE POLICY tenant_read ON rights_candidate.takedown_targets FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+CREATE POLICY tenant_read ON rights_candidate.containment_actions FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+REVOKE ALL ON rights_candidate.takedown_requests,rights_candidate.takedown_targets,rights_candidate.containment_actions FROM PUBLIC;
+GRANT SELECT ON rights_candidate.takedown_requests,rights_candidate.takedown_targets,rights_candidate.containment_actions
+ TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ ed constant uuid:='20000000-0000-0000-0000-000000000001';
+ req uuid:=gen_random_uuid();
+ leaf uuid;
+ root uuid;
+ stamp timestamptz:=statement_timestamp();
+BEGIN
+ SELECT output_id INTO STRICT leaf FROM source_candidate.version_bindings WHERE tenant_id=a;
+ -- Use the actual upstream root of the bound leaf instead of inferring an identifier.
+ SELECT input_id INTO STRICT root FROM source_candidate.derivation_inputs
+ WHERE tenant_id=a AND output_generation=1;
+ INSERT INTO rights_candidate.takedown_requests(tenant_id,request_id,edition_id,requested_at,reason)
+ VALUES(a,req,ed,stamp,'synthetic review request');
+ INSERT INTO rights_candidate.takedown_targets VALUES(a,req,ed,leaf),(a,req,ed,root);
+ INSERT INTO rights_candidate.containment_actions VALUES(a,req,leaf,gen_random_uuid(),stamp,'REVIEW');
+ IF NOT EXISTS(SELECT FROM rights_candidate.takedown_requests WHERE tenant_id=a AND request_id=req AND state='HOLD')
+ OR NOT EXISTS(SELECT FROM source_candidate.version_bindings WHERE tenant_id=a AND output_id=leaf)
+ OR NOT EXISTS(SELECT FROM source_candidate.evidence WHERE tenant_id=a AND output_id=leaf)
+ THEN RAISE EXCEPTION 'request affected existing custody'; END IF;
+ RAISE NOTICE 'PASS T76 withdrawal request targets explicit outputs without disposal';
+ BEGIN
+ INSERT INTO rights_candidate.takedown_targets VALUES(b,req,ed,leaf);
+ RAISE EXCEPTION 'cross tenant request accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T77 cross tenant withdrawal reference blocked'; END;
+ BEGIN
+ INSERT INTO rights_candidate.takedown_targets VALUES(a,req,ed,gen_random_uuid());
+ RAISE EXCEPTION 'unknown output accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T78 unknown derivative blocked'; END;
+ BEGIN
+ INSERT INTO rights_candidate.containment_actions VALUES(a,req,gen_random_uuid(),gen_random_uuid(),stamp,'REVIEW');
+ RAISE EXCEPTION 'unlinked action accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T79 containment requires explicit target'; END;
+ BEGIN
+ UPDATE rights_candidate.takedown_requests SET state='APPROVED' WHERE tenant_id=a AND request_id=req;
+ RAISE EXCEPTION 'unsupported approval';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T80 no approval state in fixture'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM rights_candidate.takedown_requests)<>1 OR
+ (SELECT count(*) FROM rights_candidate.takedown_targets)<>2 OR
+ (SELECT count(*) FROM rights_candidate.containment_actions)<>1
+ THEN RAISE EXCEPTION 'tenant request visibility mismatch'; END IF;
+ RAISE NOTICE 'PASS T81 correct tenant sees explicit withdrawal scope';
+ BEGIN
+ DELETE FROM rights_candidate.takedown_requests;
+ RAISE EXCEPTION 'reader deleted request';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T82 reader cannot delete request'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM rights_candidate.takedown_requests) OR
+ EXISTS(SELECT FROM rights_candidate.takedown_targets) OR
+ EXISTS(SELECT FROM rights_candidate.containment_actions)
+ THEN RAISE EXCEPTION 'foreign withdrawal evidence visible'; END IF;
+ RAISE NOTICE 'PASS T83 withdrawal evidence isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM rights_candidate.takedown_requests) OR
+ EXISTS(SELECT FROM rights_candidate.takedown_targets) OR
+ EXISTS(SELECT FROM rights_candidate.containment_actions)
+ THEN RAISE EXCEPTION 'unmapped withdrawal evidence visible'; END IF;
+ RAISE NOTICE 'PASS T84 unmapped principal sees no withdrawal evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN

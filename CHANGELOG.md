@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.70 — 2026-12-13 (candidate)
+
+- B04: add rollback-only withdrawal targets and containment planning with composite tenant/output keys, restricted fixture state and RLS. Nine added physical scenarios T76–T84; CI must verify the complete T01–T84 population. No canonical table count increase or production permission.
+- P0-01/P0-03: record scoped aggregate security observations; unavailable APIs remain unknown/HOLD; independent review remains required. Two regression scenarios.
+- A05 and migration rights exceptions remain HOLD; no container distribution, promotion, release, settings change or source deletion.
+
 ## v0.38.0-rc.69 — 2026-12-12 (candidate)
 
 - A05 adds digest-checked restore drills and one image-scoped SPDX queue. Private permanent custody and license approval remain open.

@@ -12,6 +12,31 @@ from datetime import datetime, timezone
 import json
 
 class ClosureTests(unittest.TestCase):
+    def test_security_observation_never_approves(self):
+        def getter(endpoint, pages=False):
+            if "/alerts?" in endpoint:
+                return [[]]
+            if endpoint == "repos/IndiciumFIN/agents-cko":
+                return {"security_and_analysis":{"secret_scanning":{"status":"enabled"},
+                    "secret_scanning_push_protection":{"status":"enabled"}}}
+            return None
+        with tempfile.TemporaryDirectory() as d:
+            result=audit(Path(d),"a"*40,"success","success",getter)
+        rows={r["id"]:r for r in result["rows"]}
+        for key in ("P0-01","P0-03"):
+            self.assertEqual(rows[key]["observation_status"],"PASS_SCOPE")
+            self.assertEqual(rows[key]["status"],"HOLD")
+            self.assertEqual(rows[key]["open_alerts"],0)
+        self.assertFalse(result["formal_approval"])
+
+    def test_security_unavailable_is_not_zero(self):
+        with tempfile.TemporaryDirectory() as d:
+            result=audit(Path(d),"a"*40,"success","success",lambda *a:None)
+        rows={r["id"]:r for r in result["rows"]}
+        for key in ("P0-01","P0-03"):
+            self.assertIsNone(rows[key]["open_alerts"])
+            self.assertEqual(rows[key]["observation_status"],"HOLD")
+
     def test_observations(self):
         from close_engineering import closure_observations
         self.assertEqual(closure_observations({"id":"P0-02"})["status"], "HOLD")
