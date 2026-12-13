@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.139 — 2026-12-13 (candidate)
+
+- B04/B05/B06: exercise the same synthetic SQLite receipts in an isolated PostgreSQL instance using the existing verified physical fixture and receipt DDL. Exact relational round-trip comparison followed by native OPA (two HOLD and two DENY cases), rollback and SQLite snapshot checks. Deterministic UUID mapping and action digest reuse are fixture conventions only. No production DDL, external credentials, deployment, authenticated identity or operational authorization. rc.138 CI running at implementation.
+
 ## v0.38.0-rc.138 — 2026-12-13 (candidate)
 
 - rc.137 CI 16/16 technical PASS, 74/74 OPA, 298 physical cases and 85-table restore PASS; closure FAIL.
