@@ -1110,5 +1110,23 @@
       "deferred": 1
     },
     "new_changes": "CI_PENDING"
+  },
+  "r14": {
+    "status": "IMPLEMENTED_CI_PENDING",
+    "source_run": "49126475218",
+    "source_artifact": "16681625985",
+    "virtual_identity": ".postgresql-rundeps",
+    "historical_binary_observations": {
+      "apk": 45,
+      "apk_total": 46,
+      "apt": 130,
+      "apt_total": 130
+    },
+    "direct_dependency_reconciliation": "HOLD_PENDING_CI",
+    "rebuild_reproduction": "HOLD",
+    "two_gates": "IMPLEMENTED_CI_PENDING",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }

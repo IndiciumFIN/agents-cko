@@ -9,6 +9,7 @@ from close_engineering import images
 from reconcile_container_packages import reconcile_packages
 from rebuild_candidate_images import compare_rebuild
 from observe_package_binaries import reconcile as reconcile_binaries
+from apk_virtual_reconciliation import verify as verify_virtual
 from openvex_investigation import SCHEMA_BLOB, SCHEMA_COMMIT
 from verify_scorecard_observation import REPO, VERSION
 from medium_plus_policy import summary as medium_summary
@@ -64,13 +65,15 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         expected=reconcile_binaries(i["installed_inventory"]["installed_packages"],raw,"deb" if key=="development" else "apk")
         require(rows==expected and b["installed_count"]==len(rows) and b["binary_hash_observations"]==sum(r["sha256"] is not None for r in rows),"binary population")
         binaries.append({"image_key":key,"observed":b["binary_hash_observations"],"total":len(rows),"collection_status":b["collection_status"],"diagnostic":b["diagnostic"]})
+        if key=="postgres":
+            binaries[-1]["virtual_reconciliation"]=verify_virtual(b["apk_virtual_reconciliation"],(p/"candidate-sbom.spdx.json").read_bytes(),i,rows)
         r=read(p/"repeat-build-evidence.json"); identity(r,ident)
         require(r["image_key"]==key and r["first"]["local_image_id"]==m["local_image_id"] and r["recipe_sha256"]==m["recipe_sha256"] and r["first"]["diff_ids"]==m["diff_ids"] and r["first"]["config_sha256"]==m["config_sha256"] and r["second_smoke_status"]=="success","repeat identity")
         first={k:r[k] for k in ("image_key","base","recipe_sha256","commit","run_id","run_attempt")}
         second=dict(first); first.update(r["first"]); second.update(r["second"])
         calc=compare_rebuild(first,second)
         require(all(r[k]==v for k,v in calc.items()),"repeat comparison")
-        repeats.append({"image_key":key,"status":r["status"],"equal":r["equal"]})
+        repeats.append({"image_key":key,"status":r["status"],"equal":r["equal"],"layer_comparison":calc["layer_comparison"]})
         proposals.append(adoption(images()[key],m,next(x for x in packages["rows"] if x["image_key"]==key)))
         e=read(p/"candidate-openvex-evidence.json"); identity(e,ident)
         d=read(p/"candidate-openvex.json")

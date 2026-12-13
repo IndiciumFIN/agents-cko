@@ -607,7 +607,7 @@ jobs:
             directory="candidate-package-evidence/candidate-image-evidence-$key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             rebuild="rebuilt-results/rebuilt-$key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/rebuild-result.json"
             "$RUNNER_TEMP/vex-verify/bin/python" scripts/vex_interoperability.py --directory "$directory" --rebuild "$rebuild" --schemas "$RUNNER_TEMP/vex-schemas" --verify
-            for file in candidate-openvex.json candidate-cyclonedx-vex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json; do
+            for file in candidate-openvex.json candidate-cyclonedx-vex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json package-binary-observations.json repeat-build-evidence.json installed-package-rights.json; do
               gh attestation verify "$directory/$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
             done
           done
@@ -679,13 +679,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/master_execution_evidence.py --sources master-inputs --output master-execution-evidence.json
-          python3 scripts/master_execution_evidence.py --sources master-inputs --verify master-execution-evidence.json
+      - name: Require both evidence gates without exceptions
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/compare_evidence_gates.py --sources master-inputs --verify master-execution-evidence.json --output two-gates-evidence.json
       - name: Retain verified observations without granting approval
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: master-execution-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: master-execution-evidence.json
+          path: |
+            master-execution-evidence.json
+            two-gates-evidence.json
           retention-days: 30
           if-no-files-found: error
 
@@ -1136,12 +1142,15 @@ jobs:
             vex-interoperability-evidence.json
             complementary-sbom-scan.json
             candidate-runtime-identity.json
+            package-binary-observations.json
+            repeat-build-evidence.json
+            installed-package-rights.json
       - name: Verify normative diagnostic attestations
         if: ${{ steps.package.outputs.eligible == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in normative-observations.json candidate-cyclonedx-vex.json candidate-openvex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json; do
+          for file in normative-observations.json candidate-cyclonedx-vex.json candidate-openvex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json package-binary-observations.json repeat-build-evidence.json installed-package-rights.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
           done
       - name: Retain Ubuntu vendor review evidence

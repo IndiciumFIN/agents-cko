@@ -106,7 +106,7 @@ def project(d,h,ident,z,backlog):
     def row(i,fields,refs,status="OBSERVED_PARTIAL"):
         return {"scope":SCOPES[i-2],"status":status,"facts":fields,"source_sha256":{k:h[k] for k in refs},"completion":"DEFERRED" if i==17 else "HOLD"}
     rows=[
-      row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
+      row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
       row(3,{"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status")} for k in norm}},["corrective"]),
       row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"p0_02":gates["P0-02"]},["closure","corrective","queues"]),
       row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"]},["corrective"]),

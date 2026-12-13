@@ -1,0 +1,48 @@
+"""Secondary R1.4 gate; canonical attestation plus additional strict checks."""
+import argparse
+import os
+from pathlib import Path
+import re
+from master_execution_evidence import (ROOT,ZERO,ZERO_TREE,SCOPES,identity,zero_boundary,
+    collect,parse,project,verify_report,require,count)
+
+def additional(report,ident):
+    require(type(report["schema_version"]) is int and report["schema_version"]==1,"schema")
+    require(tuple(report[k] for k in ("commit","run_id","run_attempt"))==ident,"identity")
+    require(report["version_zero_preserved"] is True and report["baseline_commit"]==ZERO and report["baseline_tree"]==ZERO_TREE,"zero")
+    require(report["verification_status"]=="PASS_SCOPE" and report["program_status"]=="HOLD","boundary")
+    require(all(report[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"authority")
+    rows=report["rows"]
+    require(tuple(row["scope"] for row in rows)==SCOPES,"exact scopes")
+    for row in rows:
+        require(type(row["facts"]) is dict and type(row["source_sha256"]) is dict,"fact type")
+        require(all(re.fullmatch(r"[0-9a-f]{64}",v) for v in row["source_sha256"].values()),"source hashes")
+        if row["status"]=="OBSERVED_PARTIAL":
+            require(bool(row["facts"]) and bool(row["source_sha256"]),"empty observations")
+        require(row["completion"] in ("HOLD","DEFERRED"),"scope approval")
+    require(count(report["observed_partial"])==sum(r["status"]=="OBSERVED_PARTIAL" for r in rows),"observations")
+    require(count(report["hold_no_source"])==sum(r["status"]=="HOLD_NO_SOURCE" for r in rows),"holds")
+    f02=rows[0]["facts"]
+    v=f02["apk_virtual_reconciliation"]
+    apk=f02["binaries"]["postgres"]
+    require(count(v["binary_hash_observations"])==count(apk["observed"])<=count(apk["total"]),"binary count")
+    require(count(v["installed_identities"])==apk["total"] and count(v["reconciled_components"])<=apk["total"],"identity count")
+    require(all(v[k] is False for k in ("original_build_inputs_verified","reproducibility_verified","promotion_authorized")),"virtual authority")
+    medium=rows[2]["facts"]
+    require(not count(medium["medium_matches"]) or medium["p0_02"]=="FAIL","Medium+")
+    return True
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sources",type=Path,required=True)
+    p.add_argument("--verify",type=Path,required=True)
+    a=p.parse_args()
+    ident=identity(os.environ)
+    z=zero_boundary(ident)
+    d,h=collect(a.sources,ident)
+    expected=project(d,h,ident,z,parse((ROOT/"audit/master-backlog-f01-f17.json").read_bytes()))
+    actual=parse(a.verify.read_bytes())
+    additional(actual,ident)
+    verify_report(actual,expected)
+    print("Secondary R1.4: PASS_SCOPE; program HOLD")
+if __name__=="__main__": main()

@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 from inspect_installed_package_rights import verify_installed_inventory
+from apk_virtual_reconciliation import collect as collect_virtual
 
 ROOT=Path(__file__).resolve().parents[1]
 VALID=r"[A-Za-z0-9.+:~_-]{1,240}"
@@ -77,6 +78,8 @@ def main():
         installed_count=len(items),binary_hash_observations=sum(r["sha256"] is not None for r in items),
         records=items,original_build_inputs_verified=False,repository_snapshot_verified=False,
         reproducibility_verified=False,promotion_authorized=False)
+    if kind=="apk":
+        result["apk_virtual_reconciliation"]=collect_virtual(image,raw,installed,items)
     with a.output.open("x") as f: json.dump(result,f,indent=2); f.write("\n")
     print("Sanitized binary diagnostic:",json.dumps(diagnostic,sort_keys=True))
     print("Current binary observations:",result["binary_hash_observations"],"/",len(items),job,"original build lock HOLD")

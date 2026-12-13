@@ -237,7 +237,13 @@ def compare_rebuild(first, second):
         raise ValueError("rebuild identity mismatch")
     fields=("local_image_id","config_sha256","config_json_sha256","diff_ids")
     equal={k:first[k]==second[k] for k in fields}
-    return {"scope":"NO_CACHE_REPEAT_NOT_IMMUTABLE_INPUT_REPRODUCTION",
+    a,b=first["diff_ids"],second["diff_ids"]
+    common=0
+    for x,y in zip(a,b):
+        if x!=y: break
+        common+=1
+    layers={"first_count":len(a),"second_count":len(b),"common_prefix":common,"different_positions":[i+1 for i in range(max(len(a),len(b))) if i>=len(a) or i>=len(b) or a[i]!=b[i]]}
+    return {"scope":"NO_CACHE_REPEAT_NOT_IMMUTABLE_INPUT_REPRODUCTION","layer_comparison":layers,
             **{k:first[k] for k in keys},"first":{k:first[k] for k in fields},
             "second":{k:second[k] for k in fields},"equal":equal,
             "status":"PASS_SCOPE" if all(equal.values()) else "HOLD_NON_IDENTICAL",
