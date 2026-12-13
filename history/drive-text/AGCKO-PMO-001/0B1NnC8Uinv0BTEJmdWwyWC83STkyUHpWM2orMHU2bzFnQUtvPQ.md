@@ -1,0 +1,230 @@
+# AGCKO-PMO-001 — Plano diretor Agents-CKO
+
+| Campo de controle | Valor |
+|---|---|
+| Identificador canônico | AGCKO-PMO-001 |
+| Versão | 0.15.0 |
+| Perfil documental | PLN |
+| Tipo documental | Plano diretor |
+| Estado documental | DRAFT |
+| Estado de aprovação | PENDING |
+| Estado de vigência | NOT_EFFECTIVE |
+| Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
+| Estado de conformidade | NOT_ASSESSED — sem homologação |
+| Emissão | 2026-12-05 |
+| Revisão documental | 2026-12-05 |
+| Aprovação em | NULL — pendente |
+| Publicação em | NULL — pendente |
+| Vigente desde | NULL — não vigente |
+| Vigente até | NULL — vigência não iniciada |
+| Próxima revisão | NULL — calendário a aprovar |
+| Proprietário funcional | Governança do projeto; titular nominal a designar |
+| Autor responsável | Assistência técnica de IA; responsável humano a designar |
+| Revisor independente | Pendente; revisor a designar |
+| Aprovador autorizado | PENDING — autoridade humana a designar |
+| Referência de aprovação | NULL — sem decisão formal |
+| Classificação | Uso interno; acesso conforme permissões existentes |
+| Idioma | pt-BR |
+| Formato | MD |
+| Objetivo | Planejamento, escopo, dependências, gates e cobertura do ciclo de vida |
+| Escopo | Agents-CKO independente; aplicabilidade específica no corpo |
+| Referências e base de evidência | AGCKO-NOR-001; relatório de pesquisa de 2026-12-05 (referência de escopo); AGCKO-SRC-001/002 e AGCKO-LIC-001; não presumir direitos de reprodução |
+| Dependências | AGCKO-CMP-001; AGCKO-GOV-001; AGCKO-AUD-001; AGCKO-REL-001 |
+| Evidências | AGCKO-REL-001 e AGCKO-AUD-001; aprovação independente não realizada |
+| Direitos | AGCKO-LIC-001 (candidato); autorização específica por fonte/uso pendente |
+| Regra de acesso | Permissões efetivas no Drive; autorização/revisão de acesso pendente conforme GOV-001 / LIC-001 |
+| Regra de preservação | GOV-001 / EVD-002 (candidatos); integridade SHA-256 e revisão Drive; recuperação e retenção permanente não comprovadas |
+| Regra de retenção | Conforme AGCKO-GOV-001; prazo e retenção permanente das revisões a confirmar |
+| Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
+| Identidade Drive | 1yN1pvIWtkHkGMNir2vzRXlXz0RiVQumu |
+| Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
+| Motivo da revisão | Conferência bibliográfica remanescente e reconciliação de direitos por referência; sem homologação |
+| Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
+| Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
+| Contexto — motivo anterior | Ampliação controlada da fundação; escopo interno E5; sem homologação |
+
+## 1. Autoridade e administração do plano
+| Campo | Valor |
+|---|---|
+| ID | AGCKO-PMO-001 (preservar) |
+| Tipo | Plano diretor |
+| Proprietário funcional | Governança Agents-CKO; designação nominal pendente |
+| Elaboração | Assistência técnica; responsável humano a designar |
+| Revisor independente | A designar |
+| Aprovador | Autoridade do projeto a designar |
+| Vigência | Após aprovação; não homologado |
+| Revisão | A cada gate, mudança material, nova edição de referência ou alteração de escopo; periodicidade operacional a aprovar |
+| Retenção | Conforme política de versionamento; retenção permanente de revisões não comprovada |
+| Distribuição | Pasta Governança; acesso autorizado; sem alteração automática de compartilhamento |
+
+## 2. Mandato, objetivo e escopo
+Projeto independente de CE/CKO/NCOS e de fornecedor. Construir uma biblioteca reutilizável de engenharia, governança, risco, compliance, segurança, qualidade, documentação e assurance para sistemas com agentes autônomos, multiagentes e agentic AI, da concepção à desativação. Entregáveis: inventário bibliográfico e direitos, requisitos aplicáveis, templates especializados, contratos, metamodelos, dicionários, modelo conceitual/lógico/físico, SQL/constraints, políticas executáveis, testes e evidências. Não implementar nem promover um agente em produção como condição do baseline documental. Não presumir setor, fornecedor, jurisdição única ou certificação.
+
+## 3. Fontes e estratégia de derivação
+Fonte de escopo: relatório de pesquisa “Documentação de ciclo de vida para projetos com agentes de IA: inventário normativo, técnico e auditável”, de 2026-12-05, Library ID libfile_864062d072188191890564942278ef61 (referência ao original; não copiar acervo). Matriz de reconciliação [AGCKO-CMP-001](https://drive.google.com/file/d/1U8zyZ5URJJuUJ_tiQXzdbau7Ir_hl4EA/view). Referencial AGCKO-NOR-001 e padrão AGCKO-DAT-001. A aquisição de normas ISO pagas não é pré-requisito nem autorizada. Usar dados bibliográficos factuais, escopo publicado e informações oficiais permitidas, fontes públicas com direitos avaliados e engenharia própria; não reconstruir texto protegido, ingerir/trenar ou republicar sem base autorizada. Conformidade ISO integral = NOT_ASSESSED_FULL_TEXT; não convertê-la em PASS. Registrar edições, emendas, status, vigência, licenças e monitoramento de versões; drafts não são normas vigentes. Revisar COBIT 2019 versus COBIT 7 (decisão de adoção pendente), COSO ICIF/ERM/IA, NIST AI RMF/AI 600-1/CSF/SSDF 218 e 218A, ISO/IEC/IEEE 15289, 10013, 42001, 5338, 15288/12207, 29148, 42010, 23894, 42005, 25010/25059, 29119, 42119, TS 6254, 27001/27002/27701, 11179, 19763, 9075, 15489, 23081, 5259, 8000; OWASP, ATLAS, OPA/Rego, MCP, A2A, SPIFFE/SPIRE, OpenTelemetry, W3C DCAT/PROV-O/SHACL/ODRL, SPDX, JSON Schema, PostgreSQL; LGPD/ANPD, legislação autoral/software, GDPR/AI Act e legislação setorial quando aplicáveis. Confirmar cada fonte oficial antes de usar uma alegação legal ou normativa; a pesquisa é referência de escopo, não evidência de conformidade por si só.
+
+## 4. Método e classificações independentes
+Fonte/edição → direitos → afirmação com localizador → requisito atomizado → aplicabilidade → interpretação revisada → tipo documental/seção/campo → contrato → schema/tabela/coluna/constraint → controle → teste → evidência → aprovação. Classe de obrigação: LEGAL, NORM, FRAME, TECH, PROP (do relatório). Classe de evidência: E1–E6 (AGCKO-NOR-001). Um requisito E5 não vira NORM por associação; NORM condicional sem acesso integral permanece não avaliado. Distinguir requisitos obrigatórios, recomendações, inferências, uso opcional de tecnologia e obrigação legal condicionada. Registrar N/A com justificativa e aprovação; não confundir HOLD com PASS.
+
+## 5. Universo de escopo e catálogos reconciliados
+Matriz de pesquisa: 52 tipos — ORG 10, PRJ 30, OPS 9, RET 3; conservar IDs originais como identificadores de referência, não como IDs canônicos duplicados. AGCKO-CMP-001 preserva a linha completa do relatório, classe, responsável/aprovador propostos, fase/frequência, evidência, dependências, mapeamento e remediação. Os 52 são tipos lógicos, não 52 arquivos obrigatórios. Manter adicionalmente 40 famílias propostas na conversa (GOV STR POL STD PRC RSK CTL CMP IMP ETH REQ ARC ADR AGT MAS KRN ORC OPA IAM TOL MDL PMT DAT MEM KNO PRI SEC TST EVL RED HUM OBS INC BCP CHG SUP AUD EVD REL RET); 18 requisitos NOR-R01–18; 25 tipos SRC/LIC; 20 tipos DAT; 26 entidades source/rights/provenance e 19 entidades metadata propostas. Não somar conjuntos sobrepostos: mapear muitos-para-muitos, reconciliar códigos e normalizar, justificando combinação, subdivisão, não aplicabilidade e não duplicação. GOV-001 é política de versionamento; GOV-002 é reservado como candidato à política de IA (ainda não criada); DAT-001 é padrão estrutural; DAT-002 é contrato de coluna; DAT-007 é candidato ao dicionário de dados; SRC-002 é inventário; EVD-001 é relatório de aquisição e EVD-002 é candidato à gestão de evidências. CMP-001 é matriz de reconciliação; a futura declaração de aplicabilidade deve receber ID distinto (CMP-002 candidato). A identidade do arquivo existente e o ID lógico permanecem estáveis. Não reutilizar estes códigos em outros documentos; distinguir IDs de artefatos de IDs de linhas do registro de fontes. Catálogo mestre define tipos, subtipos, sequência, identidade, finalidade, dependências, responsável, aprovador, retenção, estado, versão e campos obrigatórios. Não declarar universo completo antes de deduplicação e revisão independente.
+
+### 5.1 Camadas e perfis de aplicabilidade
+Separar ORG (governança corporativa AIMS/ISMS/PIMS reutilizável) e PRJ/OPS/RET (instâncias e evidências por sistema, agente e release). Cada projeto referencia a versão adotada da política, não a copia. Perfil baseline de baixo impacto: ORG-02/03/04/05; PRJ-01/02/04/06/08/09/11/13/16/17/18/21/25/27/28/30; OPS-01/03/04/05; RET-01/02, sujeito a aplicabilidade. Enterprise: baseline + PRJ-03/05/07 quando aplicável, PRJ-10/12/19–24/26/29, todos OPS, vendor dossier e audit pack. Alto impacto/risco/autonomia: enterprise + independência reforçada, SoD, avaliação de impacto e red team, autorização granular, supervisão comprovada, pós-implantação, teste de falhas/recuperação, aceite executivo do residual e documentação legal aplicável. Perfis são propostas internas, não categorias legais nem substitutos de avaliações setoriais.
+
+## 6. Arquitetura documental e competência de pastas
+Governança contém plano, políticas, normas/padrões, referenciais, procedimentos, instruções, especificações, templates e relatórios. Demais pastas reservadas ao próprio domínio: biblioteca normativa (metadados e fontes autorizadas); licenciamento (registros de direitos/autorização); requisitos (átomos e aplicabilidade); matrizes (crosswalks); contratos (JSON Schema/YAML/XML); modelagem (ERD, DDL, migrations, dicionário estruturado); políticas executáveis (Rego/OPA); testes e validações (scripts/fixtures/resultados); evidências (logs/hashes/atestados); homologação (decisões e aprovações); releases (manifestos); histórico (registro de revisões). Criar áreas técnicas de agentes, manifests, kernel, ferramentas, IAM, integrações, memória e observabilidade somente quando houver entregáveis concretos e sem duplicar artefatos já vinculados. Arquivo canônico por identidade; nomenclatura AGCKO-DOM[-SUBTIPO]-NNN_DESCRICAO.ext; sem sufixo de versão. Revisões no mesmo ID Drive, semVer no conteúdo/contrato, histórico, hash, revision ID, changelog e aprovação. Exportações DOCX/PDF/HTML sob demanda, sem versões editáveis paralelas. Manifesto deve refletir nomes/caminhos/IDs/revisões/hashes atuais; não declarar release íntegra até confirmação. Preservar pastas e arquivos existentes e direitos de acesso.
+
+## 7. Roadmap e gates de execução
+| Fase | Entregas e critérios de saída |
+|---|---|
+| 00 — Saneamento P0 | Regularizar os 13 arquivos auditados (incluindo relatório de auditoria), reservar IDs, padrão mestre, metadados, perfis documentais, atualizar plano e manifesto no mesmo ID; corrigir links e referências conflitantes; comprovar revisões e hashes. Não criar em massa novos templates antes deste gate. |
+| 01 — Fontes e direitos | Reconciliar inventários de 38, 31 ISO + 12 fontes complementares, referências estruturais e pesquisa; deduplicar por fonte/edição; registrar autoridade, licença, permissão por finalidade (leitura, armazenamento, derivação, treinamento, RAG, embeddings, distribuição), proveniência e vigência; exceções e decisões; impedir uso sem direito. |
+| 02 — Metamodelo e contratos de fundação | Implementar catálogo documental, source/rights/provenance/metadata, contratos de identidade/versão/schema/tabela/coluna/relação/constraint, modelos conceitual, lógico, físico, DDL e dicionário; normalizar propostas de 26/19 entidades e os 20 tipos DAT. Validar PK/FK, UNIQUE, NOT NULL, CHECK, EXCLUDE quando aplicável, DEFAULT, índices, RLS/GRANTS, transações, triggers, migrations, qualidade, retenção e rastreabilidade. Testar PostgreSQL real em ambiente isolado; JSON Schema e validação semântica (FK composta, escala, tipos, referências e invariantes). |
+| 03 — Requisitos e crosswalk | Congelar escopo de fontes autorizadas/metadata; requisitos atomizados, classe LEGAL/NORM/FRAME/TECH/PROP, E1–E6, aplicabilidade e verificação; mapear fontes e frameworks por artefato, mantendo os 52 IDs de pesquisa e os requisitos próprios. |
+| 04 — Catálogo e governança ORG | Resolver 10 itens ORG: charter AIMS, política IA, registro legal, inventário sistemas, risco/apetite, RACI/SoD/delegação, letramento, terceiros/supply chain, auditoria/controle interno, incidentes/continuidade. Integrar 25 tipos SRC/LIC e perfis de governança; política vs registro não é o mesmo artefato. |
+| 05 — Projeto PRJ | Desdobrar 30 itens PRJ: business case, finalidade/usos proibidos, stakeholders, requisitos/RTM, impacto, riscos, RIPD/DPIA/RoPA, arquitetura/trust boundaries/ADR, manifesto, multiagentes, autonomia, supervisão, tools, MCP/A2A condicionais, prompts/modelos, dados/memória/TTL, IAM/workloads e entitlement, OPA/Rego, decision logs, kernel/sandbox, threat model, secure development/SBOM, avaliação/testes/red team e go-live. |
+| 06 — Implementação e controles | Contratos por campo e artefatos técnicos; kernel de enforcement separado de Semantic Kernel (framework opcional com versão e transição); default deny, tool gate, identidade, egress, sandbox, quotas, kill switch, escalonamento; política, assinatura e logs; segurança de MCP/A2A conforme adoção; evidências minimizadas e sem segredos. |
+| 07 — Operações OPS | Nove itens OPS: telemetria, SLO/KRI, runbook, incidentes, mudanças/revalidação, monitoramento pós-implantação, fornecedor contínuo, BCP/DR e evidence index; testes de fallback, revogação, restauração e resposta a incidentes. |
+| 08 — Desativação RET | Três itens RET: plano/aceite, evidência de revogação/deleção, relatório final e lições aprendidas; legal hold, dependências e registros preservados. |
+| 09 — Assurance e release | Testes positivos/negativos/exceções/regressão, risco residual, evidências, aprovação independente e trilha de auditoria. Homologação interna por template/perfil; checklist de go-live com versões pinadas, autorização, rollback, condições, risco e responsáveis; não publicar nem declarar conformidade ISO integral. |
+
+G01 fontes, G02 direitos, G03 derivação, G04 aplicabilidade, G05 cobertura documental, G06 campos, G07 persistência, G08 testes, G09 revisão independente, G10 homologação. Estados: DRAFT, IN_REVIEW, HOLD_SOURCE (para alegação não comprovada, não para todo desenvolvimento baseado em metadata), HOLD_LICENSE/HOLD_RIGHTS (uso não autorizado), HOLD_APPLICABILITY, HOLD_VALIDATION, APPROVED, RETIRED; distinguir NOT_ASSESSED_FULL_TEXT. Um HOLD nunca vira PASS por mera decisão de escopo. Regras por perfil exigem N/A justificado. Gates de produção de uma solução são distintos dos gates de publicação de templates do framework.
+
+## 8. Pacotes de entrega e rastreabilidade
+Preservar os 25 entregáveis globais propostos: inventário normativo; matriz cláusula/requisito; catálogo mestre; padrão documental; templates; JSON Schema; ERD conceitual; ERD lógico; DDL PostgreSQL; dicionário; matriz documento/tabela/campo; RCM; SoD; políticas SQL/Rego; contratos agentes; contratos kernel; testes Python/SQL/Rego; manifestos de evidência; gates CI; manual de auditoria; dashboard; matriz de lacunas; plano; parecer de homologação; migrations. Para cada template, pacote lógico de 15 elementos: fonte editável canônica, representação PDF, Markdown, formulário HTML quando pertinente, exemplo sintético, manual, matriz de aderência, contrato de campos, modelo físico, dicionário, ERD, validação, política de acesso/execução, testes, parecer. Não gerar formatos redundantes; compartilhar componentes por referência e produzir exportações sob demanda. Se elemento for N/A justificar. A meta é rastreabilidade verificável e não número de arquivos. Não introduzir schemas concorrentes; reconciliar o registro de 40 schemas conceituais propostos antes de congelar o físico: core, normative, governance, documents, strategy, risk, controls, compliance, architecture, requirements, agents, multiagent, kernel, orchestration, policy, identity, tools, models, prompts, data_governance, memory, knowledge, privacy, security, testing, evaluation, redteam, human_oversight, observability, incidents, continuity, change_management, suppliers, audit, evidence, release, retirement, assurance, quality, integration. Estes nomes são candidatos conceituais, não schemas criados; source, rights, provenance e metadata são módulos posteriores a reconciliar, sem duplicação de responsabilidades.
+
+## 9. Readiness e controles críticos
+Para release real: intended purpose, owner e classificação; risco e legal; autonomia e ações externas; identidade e least privilege; dados, memória e direitos; contratos tools/MCP/A2A; supply chain/SBOM e versão; threat model, segurança/OWASP/ATLAS; métricas e testes; rastreabilidade telemétrica usuário/request → agente → modelo → tool → decisão → resultado; operação, rollback, incidentes e continuidade; go-live com versões/hash/policies, riscos, exceções, condições e aprovadores; retirement com revogação/deleção. Explicabilidade por eventos, contexto autorizado e rationale operacional disponível, não por exposição de raciocínio interno. Conservar requisitos, evidências e versão exata por projeto e release. Monitorar vigência de referências e mudanças; revisar antes de uso jurídico.
+
+## 10. Riscos, métricas e controle de mudanças
+Riscos P0: conflito de códigos, manifesto incompleto, fontes não avaliadas, retenção de revisão não comprovada, atribuição indevida de requisitos ISO, documentos duplicados, critérios técnicos sem enforcement, ausência de responsáveis/aprovação. Mitigação por catálogo, contrato, segregação, controle de revisão, hash, gates e testes. Indicadores com denominador congelado: linhas de pesquisa mapeadas/52; requisitos internos aplicáveis cobertos/total aprovado; campos rastreáveis/total; constraints validadas/total aplicável; fontes e direitos avaliados/escopo; testes aprovados/planejados; templates homologados/total definido. N/A e HOLD separados; denominador zero = N/A, não 100%. Distinguir cobertura de planejamento, construção, testes e aprovação. Não somar famílias e catálogos sobrepostos. Acompanhamento por fase, entregável, dependência, responsável, esforço/prazo a aprovar e evidência. Mudança formal no mesmo arquivo e manifestação de impacto; nenhuma aprovação automática de trabalho próprio.
+
+## 11. Referências internas, evidências e aceite
+AGCKO-GOV-001; AGCKO-SRC-001/002; AGCKO-LIC-001; AGCKO-TPL-STD-001; AGCKO-NOR-001; AGCKO-DAT-001/002; AGCKO-PRI-001; AGCKO-EVD-001; AGCKO-AUD-001; AGCKO-REL-001; AGCKO-CMP-001. Aceite do plano: revisar com responsável humano, comprovar que cada linha do relatório está vinculada e que todo requisito complementar da conversa está preservado; confirmar nomenclatura, links e manifesto no mesmo ID; aprovar escopo, prioridades e responsáveis. Aceite do framework: gates G01–G10 por perfil, sem alegação de conformidade ISO integral. A retenção permanente de revisões e o provisionamento de ambiente PostgreSQL são pendências técnicas, não concluídos.
+
+## 12. Histórico de mudanças
+| Versão | Data | Alteração | Aprovação |
+|---|---|---|---|
+| 0.1.0 | 2026-12-05 | Instituição, fases 00–08, escopo temático, gates | Rascunho |
+| 0.2.0 | 2026-12-05 | Reconciliação 52 linhas, classes, perfis ORG/PRJ/OPS/RET, metamodelo e fontes/direitos; decisões de governança e nomes; regularização antes de expansão; preservação do escopo anterior | Pendente; revisão canônica em desenvolvimento |
+
+## Diretriz de regularização sem proliferação documental
+Ajustar os artefatos existentes no mesmo ID. Catálogo mestre de identidades efetivas no manifesto REL-001; perfil e contrato lógico de metadados no TPL-STD-001; achados/remediação no AUD-001; escopo e prioridades neste plano. Não criar documento de controle separado quando a função cabe em um existente. Os futuros templates especializados do escopo aprovado são entregáveis distintos, não relatórios de regularização. A verificação independente, as decisões de direitos por fonte, os testes físicos e a retenção permanente das revisões continuam condicionantes reais.
+
+
+### Registro desta revisão — 0.2.1
+2026-12-05 — Regularização do conteúdo e do controle documental, sem novo arquivo. Estado rascunho; revisão e aprovação independentes pendentes. Referenciar manifesto e histórico do Drive para revisão e integridade.
+
+## EAP executável: regularização e catálogo planejado
+Universo verificado antes da onda: 14 arquivos; dez Markdown e quatro registros/contratos. Decisão por arquivo:
+| Artefato | Revisão/decisão | Pendência ou objeto | Prioridade |
+|---|---|---|---|
+| AGCKO-TPL-STD-001 | 0.4.0 | Perfis e envelope; validar semântica de todos os campos, revisão independente | P0 |
+| AGCKO-PMO-001 | 0.3.0 | Candidatos, sequência e critérios; recursos/prazos/owners pendentes | P0 |
+| AGCKO-GOV-001 | 0.4.0 | Identidade e nomenclatura; testar retenção e conflitos | P0 |
+| AGCKO-DAT-001 | 0.3.0 | Metamodelo e nomenclatura física; DDL real e testes pendentes | P0 |
+| AGCKO-CMP-001 | 0.3.0 | 52 referências mapeadas; aplicabilidade e campos pendentes | P0 |
+| AGCKO-AUD-001 | 0.3.0 | Reconciliar achados e testes; revisão independente pendente | P0 |
+| AGCKO-REL-001 | 0.4.0 | Reconciliar hashes, revisões, candidatos; aprovação pendente | P0 |
+| AGCKO-SRC-001 | manter 0.3.0 | Revisar incidência, contrato fonte e proveniência | P1 |
+| AGCKO-LIC-001 | manter 0.3.0 | Avaliar direitos por edição/finalidade e regras executáveis | P1 |
+| AGCKO-SRC-002 | manter 0.2.0 | 63 fontes: verificar edições, URLs, licenças; não presumir ALLOW | P1 |
+| AGCKO-NOR-001 | manter 0.2.0 | Reconciliar 18 requisitos e referências com perfis e novos candidatos | P1 |
+| AGCKO-EVD-001 | manter 0.2.0 | Atualizar após verificar fontes reais; histórico não é aquisição | P1 |
+| AGCKO-DAT-002 | manter 0.2.0 | Checar compatibilidade e validações semânticas; sem alterar contrato arbitrariamente | P1 |
+| AGCKO-PRI-001 | manter 0.2.0 | RIPD: comparação oficial, contrato por campo, testes e jurídico | P1 |
+
+## Inventário de criação sem duplicidade
+Dois novos artefatos técnicos P0 distintos: AGCKO-TPL-CON-001 (contrato JSON Schema de envelope/perfis) e AGCKO-TST-STD-001 (validador e cenários sintéticos). Os 52 IDs da pesquisa estão mapeados na matriz CMP-001 para 49 pacotes lógicos candidatos (48 novos e um template existente PRI-001), não arquivos já criados. O pacote pode requerer instâncias técnicas ou registros distintos; escopo de RoPA/DPIA, red team e OPA detalhado na matriz. Reservar IDs no manifesto antes de criação. Não misturar este catálogo com os 25 tipos de fontes/direitos e 20 DAT, que podem compartilhar registro/contrato.
+
+| ID candidato | Temas de política (combinação proposta) | Ação |
+|---|---|---|
+| AGCKO-GOV-001 | Identidade/versionamento; gestão documental | VERSIONAR |
+| AGCKO-GOV-002 | Governança IA; ética; competências; SoD/alçadas; compliance | CRIAR |
+| AGCKO-CHG-002 | Gestão de mudanças; homologação e releases | CRIAR |
+| AGCKO-RSK-002 | Riscos/apetite; controles internos; exceções | CRIAR |
+| AGCKO-SRC-001 | Fontes e proveniência | VERSIONAR |
+| AGCKO-LIC-001 | Direitos autorais/IP; licenciamento; derivados/atribuição; treinamento/RAG/embeddings; distribuição/publicação | VERSIONAR |
+| AGCKO-DAT-021 | Governança de dados; qualidade; classificação; retenção/legal hold | CRIAR |
+| AGCKO-PRI-004 | Proteção de dados pessoais | CRIAR |
+| AGCKO-SEC-003 | Segurança; credenciais/segredos; desenvolvimento seguro | CRIAR |
+| AGCKO-IAM-003 | Identidades e controle de acesso | CRIAR |
+| AGCKO-AGT-003 | Autonomia/autoridade; comunicação multiagente; ferramentas; explicabilidade/transparência | CRIAR |
+| AGCKO-HUM-002 | Supervisão humana | CRIAR |
+| AGCKO-PMT-002 | Gestão de prompts | CRIAR |
+| AGCKO-MDL-002 | Gestão de modelos | CRIAR |
+| AGCKO-MEM-001 | Memória/contexto; retenção e deleção | CRIAR |
+| AGCKO-SUP-001 | Fornecedores | CRIAR |
+| AGCKO-INC-001 | Incidentes; continuidade/recuperação | CRIAR |
+| AGCKO-OBS-004 | Observabilidade/monitoramento | CRIAR |
+| AGCKO-EVL-002 | Testes/avaliações; red teaming | CRIAR |
+| AGCKO-AUD-003 | Auditoria/assurance; integridade/custódia de evidências | CRIAR |
+| AGCKO-RET-004 | Descomissionamento | CRIAR |
+
+São 21 agrupamentos de política (3 existentes), proposta de deduplicação dos 44 temas discutidos, não políticas ISO nominalmente exigidas. Integrar com mapeamento CMP-001; códigos candidatos condicionais. A aprovação das combinações é pendente. Padrões e procedimentos têm autoridade separada de políticas e artefatos operacionais.
+
+## Sequência de execução e saídas
+| EAP | Trabalho | Dependência | Critério de saída | Papel proposto |
+|---|---|---|---|---|
+| 00.01 | Censo 14 arquivos, classificação, identidade e revisão | Drive | manifesto íntegro e sem duplicata | Governança |
+| 00.02 | Padrão mestre 28 perfis, contrato envelope, testes | 00.01 | casos sintéticos PASS; perfis especializados completos e aprovados ainda HOLD | Arquitetura documental/QA |
+| 00.03 | Dicionário e metamodelo documental normalizado, estados/eventos | 00.02 | ERD, contratos por campo, validação semântica/concorrente, autoreferência | Arquitetura de dados |
+| 01 | Fontes, direitos, proveniência e aplicabilidade | 00 | edições, autoridade, decisões por ação e direitos; não comprar normas pagas | Steward/Jurídico |
+| 02 | Modelos, metadados, dicionários e constraints | 00.03/01 | 19 + 26 entidades reconciliadas e demais famílias, DDL e testes em PostgreSQL isolado | Dados/QA |
+| 03 | Requisitos, riscos, controles, compliance e crosswalk | 01/02 | requisitos atomizados, classes E1–E6 e LEGAL/NORM/FRAME/TECH/PROP, RTM | GRC |
+| 04 | Políticas, normas, procedimentos e templates ORG | 00–03 | perfis, regras, incidência, vigência, revisão independente | Governança |
+| 05 | Arquitetura, agentes/multiagentes, kernel, orquestração, IAM, tools, APIs, MCP/A2A, modelos, prompts, memória, KG/RAG | 00–04 | contratos e especificações, modelos especializados, limites de autoridade e riscos | Engenharia |
+| 06 | Privacidade, segurança/supply chain, OPA, CI/CD, testes, avaliação e red team | 05 | regras executáveis, negativos, isolamento, supervisão | Segurança/QA |
+| 07 | Observabilidade, incidentes, continuidade, fornecedores | 05/06 | runbooks, métricas, logs e recuperação testados | Operações |
+| 08 | Desativação, revogação, eliminação e lições | 07 | evidência de encerramento | Operações/Privacidade |
+| 09 | Auditoria, evidências, homologação, releases e mudanças | todas | G01–G10 por perfil; decisão humana independente | Assurance |
+Cada subatividade futura recebe ID EAP, objetivo, requisitos, fonte, política/padrão, entregável, contrato, metamodelo, tabela/campo/constraint, dependência, responsável e aprovador, estimativa/prazo aprovado, teste, evidência, estado e bloqueante. Datas e responsáveis nominais não definidos não serão inventados. O detalhamento de todos os pacotes em campos individuais e a aprovação da EAP são pendências; não confundir 52 linhas mapeadas com implementação. Bloqueio de escala mantido até validação da fundação.
+
+### Revisão 0.3.0 — 2026-12-05
+Ampliação interna; versões anteriores preservadas no mesmo ID. Estado DRAFT_INTERNAL; revisão independente pendente.
+
+## Revisão 0.4.0 — 2026-12-05
+Incorporados como candidatos DRAFT_INTERNAL seis documentos distintos: GOV-002 política IA, GOV-003 charter AIMS, RSK-002 riscos/apetite, DAT-015 retenção (duas versões recebidas consolidadas; DAT-021 permanece política abrangente candidata), BCP-001 continuidade e RET-001 desativação. Não são políticas vigentes nem evidência de operação. Documentos em Governança, DDL DAT-005 em Modelagem de Dados. Contrato e validador TPL-CON-001/TST-STD-001 v0.4.0: 28 perfis estruturados mínimos e 98/98 testes sintéticos; nenhuma homologação. Padrão mestre v0.6.0, DAT-001 v0.5.0; DDL candidato v0.2.0, sem execução PostgreSQL. Atualizar o estado dos pacotes pela matriz e manifesto, não por duplicação de documentos. Gate de fundação permanece HOLD; não criar em massa novos documentos antes de validar semântica, banco, fontes e aprovação independente.
+
+
+## Reconciliação da revisão recebida v0.9 — 2026-12-05
+Pacote original: Agents-CKO_REVISAO_COMPLETA_v0.9_2026-12-05.zip; SHA-256 2f048c6ebc5ce0cdeec59c996b23acc8d7e0a835c305a8b92bc76d45316707ec; 85 entradas. O plano diretor mantém o escopo e a EAP anteriores. Não substituir a EAP completa pelos resumos de status v0.6–0.9. Os 52 tipos de ciclo de vida continuam no CMP-001 v0.5.0; propostas de fases, gaps e excelência são insumos nas colunas novas, não evidência de completude. Identificadores PRJ/OPS são referências de pesquisa e mapeiam para as famílias canônicas.
+
+### Entregáveis revisados e sequência
+- NOR-002–007: estudos temáticos revisados conforme páginas oficiais, em Governança/Referenciais Normativos. ISO integral NOT_ASSESSED_FULL_TEXT; crosswalks de terceiros não equivalem a certificação.
+- CMP-003: registro temático de aplicabilidade de segurança; não SoA formal; SEC-001 continua reservado ao threat model. CMP-002 permanece registro legal/regulatório/contratual.
+- RSK-003: 15 cenários candidatos, avaliação por sistema e risco residual pendentes. EVD-002: especificação de custódia e índice. AGT-002: matriz de autonomia com deny-by-default e condições de aprovação. DAT-007: dicionário estrutural declarado de 19 tabelas e 104 colunas extraído do DDL canônico, não catálogo de banco implantado.
+- PRI-002 RoPA, KRN-001, demais artefatos de fases e gaps continuam candidatos; o material recebido está referenciado e preservado como insumo no CMP-001 e no ZIP original. Não publicar esqueletos como documentos completos.
+- Baseline documental 28 perfis; contrato/validador canônicos v0.4.0 mantidos (98/98 testes locais reexecutados); SQL v0.2.0 mantido, sem execução física; versões do ZIP não substituem os arquivos mais avançados.
+- Próximo gate: completar semântica dos perfis, verificar cada fonte/edição/direito, normalizar os modelos, testar PostgreSQL isolado, constraints concorrentes e RLS, testar policy-as-code; revisão humana e homologação. Designações, vigência, alçadas e prazos dependem de decisão humana.
+
+### Histórico
+0.10.0 — revisão canônica no mesmo ID, absorção dos resumos de planejamento sem criar cópia. HOLD para homologação.
+
+## Complemento da revisão 0.11.0 — integração do pacote v1.0
+A versão 1.0 recebida é candidato, não release homologado. Preservar plano integral, 52 tipos e 49 pacotes lógicos. AGT-003 (antes POL-003) especializa política GOV-002; AGT-002 permanece matriz de autonomia. RSK-004 é matriz operacional e incorpora controles de goal hijack, sem duplicar catálogo RSK-003. OPA-002 é especificação, OPA-003 módulo Rego de decisão única, TST-OPA-001 testes nativos. Avaliação OPA e PostgreSQL ainda NOT_RUN; integração kernel/IAM, replay, RLS, direitos, aprovação humana e homologação HOLD. Ação P0: validar contrato de entrada confiável, executar OPA v1 fixado, testar integração e vincular requisitos/controles/evidências. Não liberar ações reais antes dos gates. AUD-006 é relatório temático, não certificação; AUD-007 é nota de revisão superada pelo manifesto e verificação de RSK-003 v0.2.0.
+
+
+## Revisão 0.12.0 — integração seletiva do pacote v1.1
+Preservar 52 linhas da pesquisa e gates. DAT-021 consolida política de dados recebida como DAT-008 (código reservado a domínios); DAT-022 métricas de qualidade (alias DAT-009, reservado a constraints); DAT-023 extração física (alias DAT-010, reservado a relacionamentos). NOR-008 integra referencial; fontes em SRC-002 único. OPA-004 contrato de entrada, OPA-005 validador sem defaults, TST-OPA-002 testes; OPA-003 continua decisão única. Vincular governança/qualidade a EAP 02/03 e gateway a EAP 05/06; owners e thresholds pendentes. Dicionário DAT-007 candidato: reconciliar execução real DAT-023 e constraints; não promover 19 tabelas declaradas a homologadas. Risco goal hijack: controles existentes RSK-004; detalhamento incorporado ao próprio registro. Revisar fontes/rights, executar OPA e PostgreSQL isolados, migrar consumidores e G09/G10. Nenhuma nota de status substitui este plano.
+
+## Onda de controle editorial e fundação
+Aplicar o cabeçalho uniforme do TPL-STD-001 em todos os documentos atuais; mapear perfis no REL-001. Testar o acervo real além de instâncias sintéticas. Próxima execução: (1) inventariar requisitos internos E5 por controle e respectivos vínculos com fontes e campos; (2) registro de direitos por fonte/uso e aprovação; (3) completar payloads estruturados, contratos/dicionários e testes por perfil; (4) validar PostgreSQL e OPA em ambiente isolado; (5) proceder a revisão independente e homologação. Sem liberação de produção por métricas de estrutura.
+
+### Revisão 0.13.0 — 2026-12-05
+Controle editorial normalizado no mesmo ID; versão anterior 0.12.0 preservada pelo histórico do provedor. Conteúdo anterior preservado, sem aprovação ou vigência atribuída.
+
+## Onda de verificação de fontes e direitos
+Marco executado: SRC-002 v0.6.0, 72 registros (36 com metadados oficiais conferidos, 36 ainda pendentes de conferência ou de individualização por edição); LIC-003 v0.1.0, 720 avaliações candidatas por ação, zero autorizações efetivas. O registro de requisitos REQ-002 permanece em 24 requisitos internos E5. Próximos gates P0: (a) conferir os 36 registros remanescentes e resolver apontadores de famílias sem edição; (b) identificar titular, termos, edição, finalidade, beneficiário, escopo e jurisdição para as decisões específicas de direitos, com aprovação independente; (c) validar os payloads reais dos perfis documentais, dicionários e constraints; (d) executar PostgreSQL e OPA em ambiente isolado. Não antecipar vigência, certificação, execução física ou aprovação. Não adquirir ou reproduzir ISOs pagas. A fonte oficial consultável não constitui aquisição nem licença.
+
+### Revisão 0.14.0 — 2026-12-05
+Atualização no mesmo arquivo canônico, sem aprovação ou vigência atribuída.
+
+## Revisão 0.15.0 — 2026-12-05
+
+Conferência das 36 referências remanescentes e inclusão de COBIT 7 (SRC-073). SRC-002 v0.7.0: 73 registros com identidade/status da fonte conferidos, dos quais 66 com edição identificada, 3 remissões de família, 2 fontes dinâmicas não fixadas e 2 projetos sem publicação final confirmada. COBIT 2019 permanece distinto do COBIT 7. ISO/IEC 42105 em estágio 60.00; OMG IMM apenas RFP identificado. Referências compostas de base/emenda exigem desdobramento antes da autorização de uso. Não representa acesso integral, escolha definitiva de baseline ou conformidade ISO.
+
+LIC-003 v0.2.0: 730 avaliações por fonte e ação, todas HOLD_RIGHTS efetivo; nenhum ALLOW vigente. Unicidade, cobertura de dez ações por fonte, referência íntegra e ausência de aprovação fictícia verificadas localmente. Direitos específicos e aprovação independente pendentes.
+
+Próximo gate: validação semântica dos perfis reais, avaliação de aplicabilidade e requisitos internos E5; nenhum bloqueante de runtime ou homologação liberado.

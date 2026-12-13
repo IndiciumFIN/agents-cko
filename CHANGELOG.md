@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.91 — 2026-12-13 (candidate)
+
+- Consolidated historical recovery: 89 new text revisions across eight documents, 2,206,014 recovered UTF-8 bytes with source size reconciliation. Total 101/252, 151 pending; no original hash verification.
+- Validate one-to-one historical register and repository file coverage; reject duplicate revision identities, paths, current revisions and size mismatches.
+- Preserve canonical files, Drive originals, closure gates and independent review.
+
 ## v0.38.0-rc.90 — 2026-12-13 (candidate)
 
 - N07: re-observe four Drive revision populations; recover 4 additional text revisions with matching UTF-8 byte sizes, retained Git blobs and no original hash claim.

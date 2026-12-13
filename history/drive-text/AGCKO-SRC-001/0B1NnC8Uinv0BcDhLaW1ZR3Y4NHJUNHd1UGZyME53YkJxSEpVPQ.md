@@ -1,0 +1,59 @@
+# AGCKO-SRC-001 — Política de fontes, metadados e proveniência
+
+Versão: 0.1.0 | 2026-12-05 | Estado: DRAFT_INTERNAL | Proprietário e aprovador: a designar; revisão independente pendente.
+
+## 1. Escopo e autoridade
+Aplica-se a normas, leis, datasets, código, modelos, prompts, artigos, imagens, ferramentas e conteúdo derivado; abrange aquisição, catalogação, verificação, ingestão, transformação, publicação, manutenção e descarte. Complementa, sem copiar, o inventário canônico [INVENTARIO_FONTES.csv](https://drive.google.com/file/d/1e-h56I-gVprhuIxmTPbCQqN8ccSPCnAf/view), o [relatório de aquisição](https://docs.google.com/document/d/1YhxHaoLriw8BdbYUBP9vMR1ubjsVPw1k/edit) e [AGCKO-NOR-001](https://docs.google.com/document/d/1CJ2TzhnySdG0-uvNWVYyWO6PNyuwogf0/edit). Não adquirir normas pagas. Registrar fatos bibliográficos mínimos e elaboração própria; não reconstruir textos protegidos.
+
+## 2. Regras internas (E5)
+| ID | Regra | Critério de teste |
+|---|---|---|
+| SRC-R01 | Identidade estável por obra, edição distinta e identificador externo normalizado; URL não é identidade única. | Reentrada da mesma edição não duplica cadastro. |
+| SRC-R02 | Registrar emissor, título, edição, tipo, idioma, URL oficial, data de consulta e situação de publicação. | Cadastro incompleto não vira VERIFIED. |
+| SRC-R03 | Separar acesso, autoridade, vigência, integridade, direitos e aplicabilidade; nenhum implica os demais. | Acesso público sem avaliação jurídica não libera ingestão. |
+| SRC-R04 | Priorizar emissor oficial; fontes secundárias são hipóteses quando não há confirmação primária. | Afirmação não pode receber classificação E1 a partir de metadados E2. |
+| SRC-R05 | Toda transformação deve registrar entrada, saída, atividade, responsável humano/agente, versão de ferramenta, timestamp e identificador de execução. | Derivado sem aresta de proveniência não é aprovado. |
+| SRC-R06 | Citação identifica edição, localização verificável e finalidade; não inventar cláusula; para ISO paga usar apenas escopo temático E2. | Validador rejeita alegação de cláusula não verificada. |
+| SRC-R07 | Atualizar status quando houver emenda, errata, revogação, mudança de URL, licença ou autoridade; revisar fontes críticas trimestralmente (cadência interna proposta). | Revisão vencida sinaliza HOLD_REVIEW. |
+| SRC-R08 | Registrar hash de bytes somente se a captura for autorizada e realizada; diferenciar hash de metadados de hash da obra. | Sem bytes não há alegação de integridade do arquivo original. |
+| SRC-R09 | Versionar decisões e eventos; preservar ID do arquivo Drive; registrar revisão, hash e changelog; não duplicar fontes. | Revisão de cadastro não cria uma nova obra. |
+| SRC-R10 | Revisão independente para fonte crítica ou mudança material; segregação de papéis de aquisição, validação e autorização. | Autor não aprova sozinho a própria análise crítica. |
+
+## 3. Contrato lógico do registro de fontes
+Obrigatoriedade condicional: dados desconhecidos permanecem nulos com motivo, nunca inventados. Tipos SQL indicativos, não migration executada.
+| Campo | Tipo | Regra | Significado |
+|---|---|---|---|
+| source_id | uuid | PK | identidade da obra |
+| source_code | text | UNIQUE NOT NULL | código estável |
+| publisher_id | uuid | FK | emissor identificado |
+| title | text | NOT NULL, não vazio | título bibliográfico |
+| source_kind | code | FK domínio | norma, lei, dataset, software etc. |
+| edition_id | uuid | PK na entidade edition | edição/versão |
+| edition_label | text | NOT NULL; UNIQUE por obra | identificação da edição |
+| canonical_url | text | validação URI | localização oficial, se disponível |
+| checked_at | timestamptz | obrigatório para verificação | data da conferência |
+| publication_status | code | FK domínio | vigente, substituído, rascunho, desconhecido |
+| access_status | code | FK domínio | metadata_only, public_full, restricted, unavailable |
+| evidence_class | code | E1–E6 | escopo probatório, por afirmação |
+| rights_decision_id | uuid | FK condicional | decisão específica de uso |
+| authority_assessment_id | uuid | FK condicional | parecer de autoridade |
+| content_sha256 | char(64) | nullable; formato hex | hash somente de bytes autorizados |
+| metadata_sha256 | char(64) | nullable; formato hex | hash da representação de metadados |
+| steward_id | uuid | FK | responsável |
+| next_review_at | timestamptz | obrigatório para fontes críticas aprovadas | revisão prevista |
+
+A identidade de edição deve considerar jurisdição/idioma quando material. DOI, ISBN, número de norma e outras chaves são identificadores alternativos em tabela própria. Citações, licenças e decisões são relações muitos-para-muitos por edição, atividade e finalidade, sem coluna polimórfica sem FK.
+
+## 4. Fluxo e estados
+DISCOVERED → METADATA_VERIFIED → RIGHTS_REVIEWED → APPROVED_FOR_SPECIFIC_USE. HOLD_SOURCE, HOLD_RIGHTS, HOLD_REVIEW e REJECTED são estados/decisões explícitos; aprovação de metadados não autoriza conteúdo. A retirada de autorização invalida novas decisões; dependências existentes são reavaliadas. Registro de atividades e decisões append-only por papéis sem privilégios de alteração; administradores privilegiados requerem controles adicionais.
+
+## 5. Catálogo de registros e responsabilidades
+SRC-001 política (este arquivo); SRC-002 registro mestre (inventário existente, evoluir no mesmo ID); SRC-003 metodologia de aquisição (auditoria existente mais regras acima); SRC-004 avaliação de autoridade; SRC-005 contrato de metadados (vincular a AGCKO-DAT-001); SRC-006 revisão/vigência; SRC-007 proveniência; SRC-008 citações; SRC-009 hierarquia; SRC-010 auditoria. Os últimos registros serão especializados na base de dados; não são dez arquivos já homologados. Steward mantém; especialista verifica; responsável jurídico decide direitos; auditor revisa.
+
+## 6. Referências e limites
+- E2: ISO/IEC 11179-1/-3/-6:2023 (https://www.iso.org/standard/78914.html, https://committee.iso.org/standard/78915.html, https://www.iso.org/standard/78916.html); ISO 15489-1:2016 (https://www.iso.org/standard/62542.html); ISO 23081-1:2017 (https://www.iso.org/standard/73172.html).
+- E4: W3C PROV-O (https://www.w3.org/TR/prov-o/), DCAT 3 (https://www.w3.org/TR/vocab-dcat-3/): padrões públicos para interoperabilidade; mapeamento formal e condições de reutilização pendentes. Não presumir conformidade integral.
+- E5: regras e campos acima são autoria técnica própria; não reprodução de cláusulas ISO.
+
+## 7. Homologação e changelog
+Requer contrato lógico/físico, casos positivos e negativos, matriz de direitos, teste de deduplicação, verificação independente e evidências. 0.1.0: política e desenho inicial; ainda não implantados nem homologados.
