@@ -8,6 +8,836 @@
   "formal_approval": false,
   "records": [
     {
+      "path": "history/drive-text/AGCKO-AGT-003/0B1NnC8Uinv0Bcy92Nk9mWHB3b2hCb0pXRS9aREpLREkyelZnPQ.md",
+      "artifact_id": "AGCKO-AGT-003",
+      "revision_id": "0B1NnC8Uinv0Bcy92Nk9mWHB3b2hCb0pXRS9aREpLREkyelZnPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "781f929805dfea0f41e76ed9ee2fd111e5e9d056",
+      "historical_sha256": "e63ed712f707883e70e07b95a344118d89585a593ebb3caecfc6bf398a113ead",
+      "historical_size": 7440,
+      "canonical_path": "canonical/AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md",
+      "canonical_git_blob": "aceb16658eb19a5138b14d1ee9c6fedefcb3fed8",
+      "canonical_sha256": "aaa5425444faa0f3565860cd23d93e390cc287042233cf7be61e263c95b0ffa5",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.3.0 |",
+          "canonical_line": "| Versão | 0.4.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 7440,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-001/0B1NnC8Uinv0BM0FPbDNjc1J3Q3g4WDkzVlJDY0swTGhwaWZBPQ.md",
+      "artifact_id": "AGCKO-AUD-001",
+      "revision_id": "0B1NnC8Uinv0BM0FPbDNjc1J3Q3g4WDkzVlJDY0swTGhwaWZBPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "acf3ec83caa43a78436f0752a42c47c3024c8309",
+      "historical_sha256": "b71bdf8e9e35e69a83fba1ba2ca51c9b4de16b64476fac952512ab0184e334f1",
+      "historical_size": 23331,
+      "canonical_path": "canonical/AGCKO-AUD-001_AUDITORIA_PADRAO_DOCUMENTAL.md",
+      "canonical_git_blob": "d5ff1a0ff5e867a92be75fde90d618b44582188e",
+      "canonical_sha256": "3e0c214b86b0ad6b12519c968bf44d1ed11281bd7ac3e367d7493909ef6e8d8b",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.7.0 |",
+          "canonical_line": "| Versão | 0.8.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Validação semântica incremental e reconciliação de controles; sem homologação |",
+          "canonical_line": "| Motivo da revisão | Normalização POL, resultados verificáveis e limites do mapeamento candidato |"
+        }
+      ],
+      "prefix_bytes": 23331,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-001/0B1NnC8Uinv0BaXcxWitwNHVYQlExVm1wMW5od3hWWVJyNk8wPQ.md",
+      "artifact_id": "AGCKO-AUD-001",
+      "revision_id": "0B1NnC8Uinv0BaXcxWitwNHVYQlExVm1wMW5od3hWWVJyNk8wPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "c03c565baf2844200c015fa6cf52190d72e93eba",
+      "historical_sha256": "2c017b721b8a330de7c2f5c4d8f67ff819d5d32ea0714e2da706f9fea4e7c845",
+      "historical_size": 20752,
+      "canonical_path": "canonical/AGCKO-AUD-001_AUDITORIA_PADRAO_DOCUMENTAL.md",
+      "canonical_git_blob": "d5ff1a0ff5e867a92be75fde90d618b44582188e",
+      "canonical_sha256": "3e0c214b86b0ad6b12519c968bf44d1ed11281bd7ac3e367d7493909ef6e8d8b",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.6.0 |",
+          "canonical_line": "| Versão | 0.8.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização POL, resultados verificáveis e limites do mapeamento candidato |"
+        }
+      ],
+      "prefix_bytes": 20752,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BKzFyZ004K3NRYVF5ZGFISlFCdzRkMXVibkc0PQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BKzFyZ004K3NRYVF5ZGFISlFCdzRkMXVibkc0PQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "2331c94db216272e29f74e40bc7e4e74031800fa",
+      "historical_sha256": "b1dde37c9e2c25da585294c14db04250f78c87df2da4a0a682fc624fe5322980",
+      "historical_size": 28201,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.21.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 13A–B: 13 artefatos candidatos, especialização DAT-013 PRJ-18, 126 campos, 406 testes de forma PASS, 44 regras candidatas novas; sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 28201,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BMFJlR1kzMzVLcjRadEE5TWZDa0lRQklCSjQwPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BMFJlR1kzMzVLcjRadEE5TWZDa0lRQklCSjQwPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "f435a3d742208d1408b9a367c58e2d1be2eefba8",
+      "historical_sha256": "19aa6cc2cdca97b103d4c3bbbdf636da678c429db411dbbc648f3703e1b77bd2",
+      "historical_size": 23356,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.16.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W5/W6: 63 regras decomposições candidatas em 156 enunciados, CMP-002 aplicabilidade candidata, lineage por regra; nenhuma aprovação ou mudança de autorização. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 23356,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BMlZFMy9BTDlUNW1CNkJGRFJNWmV5K2RVYkxZPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BMlZFMy9BTDlUNW1CNkJGRFJNWmV5K2RVYkxZPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "8592b9687b044703dbda0dfbfe48d4c85e1ec99d",
+      "historical_sha256": "5f82ea0bc9b16d2e7b4f86c81d3397c8a5f0cb77639a6883b334083003783759",
+      "historical_size": 15035,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.10.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Revisão técnica dos bloqueantes, dependências e perfis de coluna; DDL preservado |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 15035,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BNzlJbG82cTQrMFlWcDRiMm90YU1zSFljZHVjPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BNzlJbG82cTQrMFlWcDRiMm90YU1zSFljZHVjPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "af1a4e7c48bd1de18da4e1bb29d4cd1fe504d69e",
+      "historical_sha256": "c23bcc80675c6ce5462561c3a9ba8cad3b459eedada36d1c7131a26d844749aa",
+      "historical_size": 6026,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.4.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação de incidências POL, dicionário e DDL declarado; sem execução física |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 6026,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BODdyamtYMlVRY2x4aTFESTM3K2U1Q0hmcFdNPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BODdyamtYMlVRY2x4aTFESTM3K2U1Q0hmcFdNPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "332fefbc6a508b9152a68589b098752589b8464d",
+      "historical_sha256": "8bf5d4be930193ca0479be1edd93388f78d896b01f95318d1d5b005ccc28832d",
+      "historical_size": 27510,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.20.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 10–12: 14 pacotes candidatos, 168 campos, 532 testes de forma PASS, 42 cenários semânticos planejados. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 27510,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BRzNZenNnczh5SGFHcmdxN3NvNExwaVJjWHRZPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BRzNZenNnczh5SGFHcmdxN3NvNExwaVJjWHRZPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "2497f35fc1c086cdceb97f47e1e429bfa6f87483",
+      "historical_sha256": "9c4c95acbb2df3aa0d6b1c216e3e6a9b9cb266fe256cebfb00fd04978b01a275",
+      "historical_size": 16016,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.11.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W1: 104 conceitos triados sem fusão; 13 grupos de representação revisados; 24 testes sintéticos PASS; DAT-016 plano STR-01–16; HOLD físico/semântico. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 16016,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BTHpQUDhkOGpnSVV3QTQzdjlVUXE5TVAxdDZzPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BTHpQUDhkOGpnSVV3QTQzdjlVUXE5TVAxdDZzPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "bf2f07fc2d095a6963be315e96578e20f9c58925",
+      "historical_sha256": "46fdf7bbcd036de0f4081f19868fd05bdd01548df4d0d4ce71cb3c9456ee8ca8",
+      "historical_size": 17398,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.12.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W1: revisão técnica dos 96 domínios, DAT-013 lineage de design e DAT-014 qualidade executável; 12 PASS/8 HOLD; DDL preservado. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 17398,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BUmQ5d0FuckIva3hZL203blFZeGN6R3BZSzZVPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BUmQ5d0FuckIva3hZL203blFZeGN6R3BZSzZVPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "0a3458bb6ae10c69f02a9aad91d433a14112d295",
+      "historical_sha256": "0968fb63de7c6f2f7720d2964bc41f3f0dc5bcfca28ca6bc53b78aa709e6fb0d",
+      "historical_size": 25643,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.18.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 4–6: 9 pacotes candidatos, 150 campos, 468 testes de forma PASS, 36 cenários semânticos planejados; 2 perfis POL candidatos sem incidência canônica integrada. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 25643,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BUnJIZkMzVkg2OFBPY0VFem5XcGpndkVYU2trPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BUnJIZkMzVkg2OFBPY0VFem5XcGpndkVYU2trPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "f5634c6cc7d92802f31da41915a45afa5c0c039c",
+      "historical_sha256": "1136c68570b73db02ddeb4b3826c0bbb6ac1cc9c2fbdceadb25c50ce3cc8c99f",
+      "historical_size": 26841,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.19.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 7–9: 8 pacotes candidatos, 141 campos, 439 testes de forma PASS, 32 cenários semânticos planejados; MEM-001 política candidata sem incidência canônica. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 26841,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BVkI4S1FENTJOYmgxanNiMllwMnMzek04eE5rPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BVkI4S1FENTJOYmgxanNiMllwMnMzek04eE5rPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "cf64f367ae62a46fbf5c46a1cc96a94bb8325408",
+      "historical_sha256": "c83e64465420c541f094118e2821ffab5e9983d200e43152e0667d2e5768ac23",
+      "historical_size": 10406,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.7.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 10406,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BWC9ldEcrRWxPUWY0KzN6S2ZKN2VIMVhGWGhRPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BWC9ldEcrRWxPUWY0KzN6S2ZKN2VIMVhGWGhRPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "c2604b1fe0a598231e08d1ceb0bf86f0f5c84024",
+      "historical_sha256": "48572b607ab638174e5a252bdd5674ae16fbe8307e4a19f57945e02ddf47ede8",
+      "historical_size": 13866,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.9.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Auditoria global, EAP por ondas e dependências semânticas candidatas; DDL preservado |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 13866,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BYWxVajB5ZSs4VFhDbmhoUTBiZUpxd2h1cFEwPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BYWxVajB5ZSs4VFhDbmhoUTBiZUpxd2h1cFEwPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "10108a5233259c0570612adac2803ea52d99c244",
+      "historical_sha256": "724c3db60d5c299865b4a55901ec86c2a9b66d4376e01be438bbb26ba857b4f9",
+      "historical_size": 6572,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.5.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 6572,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0Ba2NCaHFjc2dFUEgvV0tWK1N6ZDh6V25lUEFVPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0Ba2NCaHFjc2dFUEgvV0tWK1N6ZDh6V25lUEFVPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "3611d33b7faf100e7500c0aa82a97a7d2d35097e",
+      "historical_sha256": "0910f6fd33082c682437ed74cd4d27d0973de0f7c9a84ebf0fc909e0121f513a",
+      "historical_size": 8010,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.6.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 8010,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0Bam5EVjVUQ3dDd3hEWXdidDJHc2N0MWdiWUZzPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0Bam5EVjVUQ3dDd3hEWXdidDJHc2N0MWdiWUZzPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "7848d8a45c99d57e11b52e22425c62ef42b87c4b",
+      "historical_sha256": "0d583462bc7e4ac30a631c83eeeb299f46e404a77fec9456fe4e2edb9cf5e3fc",
+      "historical_size": 24612,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.17.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes ORG/PRJ e requisitos AUT: 7 pacotes candidatos, 108 campos, 230 testes de forma PASS, 28 cenários semânticos planejados; 27 critérios AUT e 88 vínculos lógicos candidatos em 51 incidências. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 24612,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BazROZjljeGxkQWQrSkVpVnNqK2Y3b05qZGhNPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BazROZjljeGxkQWQrSkVpVnNqK2Y3b05qZGhNPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "292bfeff2cda591eefd50248e6f2d581d864a944",
+      "historical_sha256": "4260a079691938ff99c3d6842d4b806db34c31ccbe53092d68ba8063668022de",
+      "historical_size": 13183,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.8.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Catálogos de índices, RBAC/RLS e propostas de domínios; DDL preservado |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 13183,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BcXA4cTJXeE0ybndUQThRVzlSWk9TNWp4em0wPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BcXA4cTJXeE0ybndUQThRVzlSWk9TNWp4em0wPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "e8c5f821479e101c1d89ac2228a2e3947f243248",
+      "historical_sha256": "9c9efb8cd4356cba03e8a0d3c0e0f0a067a930947533c004f87c5eeaf7de9cb1",
+      "historical_size": 4303,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.3.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 4303,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BeU0xTVNZZTg5ajdwVHI5K042NmMxcFkzK0JBPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BeU0xTVNZZTg5ajdwVHI5K042NmMxcFkzK0JBPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "1a7c820f45454501ff9a1283da382a46ecae30cf",
+      "historical_sha256": "d0f4b5667d11221e7a4c4c23b18b28498efe9d5fe847c63e870e239279ac40b6",
+      "historical_size": 18871,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.13.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W2: matriz de escopo e RBAC por entidade/operação, DAT-019 histórico e auditoria de projeções DAT-002; sem autorização ou alteração física. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 18871,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BeVpURkVsN2dZaUxTTjhMQzFuVlNFT05aQlZrPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BeVpURkVsN2dZaUxTTjhMQzFuVlNFT05aQlZrPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "3b8d057598379ce66a0c7343a363a3a697ac6d79",
+      "historical_sha256": "399eb6407797c57218719b0ed61923ac591a40fe5f62d6d4abf30b8d912b413b",
+      "historical_size": 21851,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.15.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W5/W6: REQ-001 RTM inicial, 63 regras E5 com hash verificado, 503 incidências vinculadas a candidatos; aprovação e atomização pendentes. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 21851,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/0B1NnC8Uinv0BekhMWGkyUVVtcUNHMzI4Z3hiOXd6OW0yREdJPQ.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BekhMWGkyUVVtcUNHMzI4Z3hiOXd6OW0yREdJPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "d95844ae4837f6f2d43dacb1ee1b323886965987",
+      "historical_sha256": "2dc0c6e086134462429a52e3b4a39cdb8afe2e3568fe9e5bceddda8520686ee4",
+      "historical_size": 20483,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.14.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W1/W2: projeções estáticas enriquecidas com defaults e participações PK/UQ/FK; 16 erros condicionais anteriores explicados; DAT-020 parecer técnico HOLD; nenhuma homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 20483,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-AUD-004/previous-v037.md",
+      "artifact_id": "AGCKO-AUD-004",
+      "revision_id": "0B1NnC8Uinv0BUm5xc0EwUm1hSStZVlRnRFVhdXo4Vmt4U1RVPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "51d8002cc97e1eb4353b2c33ecfb93e402bfc0a7",
+      "historical_sha256": "f56606017e7b02a5e2ed82511817509809313a3b87cb43864a7a598185717752",
+      "historical_size": 29207,
+      "canonical_path": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+      "canonical_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+      "canonical_sha256": "1fca9d5184d63fbd612f9768e653f754d3ebab71ca1d8dbcfbe924585f3aaa21",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.22.0 |",
+          "canonical_line": "| Versão | 0.23.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 13C–E: 14 grupos normalizados em registro candidato separado; 56 regras, 172 incidências de contrato, 88 lacunas de referência de teste; 129 critérios individuais adicionais (156/156 átomos anteriores). DAT-017 preservado; integração lógica, atomização das 56 regras e execução em HOLD. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 29207,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-001/0B1NnC8Uinv0BSllwa3huclBRNlQ0MXB0MWhyaG03Q2YwblpJPQ.md",
+      "artifact_id": "AGCKO-DAT-001",
+      "revision_id": "0B1NnC8Uinv0BSllwa3huclBRNlQ0MXB0MWhyaG03Q2YwblpJPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "8c0eab38000bdd83f5f832faa352774d747f2499",
+      "historical_sha256": "16fec0337d3f9bd1c0938dbb1b6ba5fc9fc230dcd9fb8f208ccb72ef154ebd90",
+      "historical_size": 23936,
+      "canonical_path": "canonical/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+      "canonical_git_blob": "bdc900a0936ac3fab6a0a2a4c870488ea78102fe",
+      "canonical_sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.8.0 |",
+          "canonical_line": "| Versão | 0.12.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização POL, resultados verificáveis e limites do mapeamento candidato |",
+          "canonical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |"
+        }
+      ],
+      "prefix_bytes": 23936,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-001/0B1NnC8Uinv0BV2I5eUY3Qm5JZnd5WTFla1Nqc1dzMm5mTUlzPQ.md",
+      "artifact_id": "AGCKO-DAT-001",
+      "revision_id": "0B1NnC8Uinv0BV2I5eUY3Qm5JZnd5WTFla1Nqc1dzMm5mTUlzPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "1f7f658d3e0d91992b5545735897d664fd41772a",
+      "historical_sha256": "39a91cf78c081ccbcf7571e6d9f30637efadbdd1d7080424f83002b24dcc4994",
+      "historical_size": 25662,
+      "canonical_path": "canonical/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+      "canonical_git_blob": "bdc900a0936ac3fab6a0a2a4c870488ea78102fe",
+      "canonical_sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.9.0 |",
+          "canonical_line": "| Versão | 0.12.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação de incidências POL, dicionário e DDL declarado; sem execução física |",
+          "canonical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |"
+        }
+      ],
+      "prefix_bytes": 25662,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-001/0B1NnC8Uinv0BdkxUelFCWHpza3FTK0JFQzhwM1RlSjZ0cHZjPQ.md",
+      "artifact_id": "AGCKO-DAT-001",
+      "revision_id": "0B1NnC8Uinv0BdkxUelFCWHpza3FTK0JFQzhwM1RlSjZ0cHZjPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "887cf005dab62548dda6c6e694035f012172fa23",
+      "historical_sha256": "f9affb516d0c21fed16263405a4408de5ea302546a2644574b97022e5faad371",
+      "historical_size": 22736,
+      "canonical_path": "canonical/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+      "canonical_git_blob": "bdc900a0936ac3fab6a0a2a4c870488ea78102fe",
+      "canonical_sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.7.0 |",
+          "canonical_line": "| Versão | 0.12.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |"
+        }
+      ],
+      "prefix_bytes": 22736,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-001/0B1NnC8Uinv0BdmdZMnBxT2x4SjF4RXRDWEJkb21DQmV1Y25FPQ.md",
+      "artifact_id": "AGCKO-DAT-001",
+      "revision_id": "0B1NnC8Uinv0BdmdZMnBxT2x4SjF4RXRDWEJkb21DQmV1Y25FPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "5609c7a43ebb97fd3129c0576d9d230a5f55314c",
+      "historical_sha256": "75fa2ab61fd9483c80058534ecf69e1409e55fbaf1c0f325510dffb66e7b8b13",
+      "historical_size": 26210,
+      "canonical_path": "canonical/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+      "canonical_git_blob": "bdc900a0936ac3fab6a0a2a4c870488ea78102fe",
+      "canonical_sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.10.0 |",
+          "canonical_line": "| Versão | 0.12.0 |"
+        }
+      ],
+      "prefix_bytes": 26210,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-001/0B1NnC8Uinv0BeTBNNFRKM1hJY2VMZEFaYXR6TlRWdVdGUXpvPQ.md",
+      "artifact_id": "AGCKO-DAT-001",
+      "revision_id": "0B1NnC8Uinv0BeTBNNFRKM1hJY2VMZEFaYXR6TlRWdVdGUXpvPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "7d67211c6a1eeba8fb7bfd6a8a02c2821d034130",
+      "historical_sha256": "f854fb5153f584fd1f442b91117eccafd63c8fc362337c151bbe8eb4d672aefe",
+      "historical_size": 27648,
+      "canonical_path": "canonical/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+      "canonical_git_blob": "bdc900a0936ac3fab6a0a2a4c870488ea78102fe",
+      "canonical_sha256": "4db6a36b7c7cc5b0f0e239ac1c3d44fe0f931691a52c6ff77303702d66be6907",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.11.0 |",
+          "canonical_line": "| Versão | 0.12.0 |"
+        }
+      ],
+      "prefix_bytes": 27648,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
       "path": "history/drive-text/AGCKO-DAT-003/0B1NnC8Uinv0BM1RML09vYm9EOUhVRnNzdFYySmovald4TUlRPQ.md",
       "artifact_id": "AGCKO-DAT-003",
       "revision_id": "0B1NnC8Uinv0BM1RML09vYm9EOUhVRnNzdFYySmovald4TUlRPQ",
@@ -56,6 +886,1009 @@
       "original_drive_binary_verified": false,
       "semantic_approval": false,
       "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-015/0B1NnC8Uinv0BdURkM1ZGQmlzaFd1T2MxWUJmMXY3ckM1MG9VPQ.md",
+      "artifact_id": "AGCKO-DAT-015",
+      "revision_id": "0B1NnC8Uinv0BdURkM1ZGQmlzaFd1T2MxWUJmMXY3ckM1MG9VPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "0579b18e5da0a702374f0a4623840f6f278a7e61",
+      "historical_sha256": "f69a31d4f211d4de4eaa43e35229367d8c6c77ff5f7e746618b3fdd5fae5e0b5",
+      "historical_size": 12387,
+      "canonical_path": "canonical/AGCKO-DAT-015_POLITICA_RETENCAO.md",
+      "canonical_git_blob": "26251ac52184aacb5a90ee2476ddee459c3964e4",
+      "canonical_sha256": "bd2805924adf390cb86da7d079b884ecd9f5198fc1424fac37e5708040884e0d",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.3.0 |",
+          "canonical_line": "| Versão | 0.4.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 12387,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-021/0B1NnC8Uinv0BNVRGRHpRdUlMMkphSk9tWnJEOU9sNWx6d3EwPQ.md",
+      "artifact_id": "AGCKO-DAT-021",
+      "revision_id": "0B1NnC8Uinv0BNVRGRHpRdUlMMkphSk9tWnJEOU9sNWx6d3EwPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "ce489369866e3ce8ab7b669d8b3dade57f3e874b",
+      "historical_sha256": "d627aca8832a7b64657e4c3d94973e77adfdf2d8288a1c3d612aaa07d0552aed",
+      "historical_size": 6498,
+      "canonical_path": "canonical/AGCKO-DAT-021_POLITICA_GOVERNANCA_DADOS.md",
+      "canonical_git_blob": "9dd312c47011be12cf221937143030c55fc57c26",
+      "canonical_sha256": "77f038dc472b1905bb0e29293771a3d5b6b3a6642a3c1e54d8f07e7bee25cb95",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.3.0 |",
+          "canonical_line": "| Versão | 0.4.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 6498,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-GOV-001/0B1NnC8Uinv0BTG9ycmpxcDlSRW1FRjBWamFvZlZOTUVxQUdnPQ.md",
+      "artifact_id": "AGCKO-GOV-001",
+      "revision_id": "0B1NnC8Uinv0BTG9ycmpxcDlSRW1FRjBWamFvZlZOTUVxQUdnPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "caf00908bfa02c399a04632db519a5ce9c581a0e",
+      "historical_sha256": "a3df1b4d34998a3fe954ac99f6526f14169f9cebec2caa2dcdef7797c320f5a2",
+      "historical_size": 15109,
+      "canonical_path": "canonical/AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md",
+      "canonical_git_blob": "7bd2367db873a4834f5309a25c7856826c6c73f9",
+      "canonical_sha256": "4104b52755fc6764ff18652475b8b84307e3ba81646f788d9383433762f175cf",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.5.0 |",
+          "canonical_line": "| Versão | 0.6.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 15109,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-GOV-002/0B1NnC8Uinv0BSlhSRUF1NVF5ZzRWNTJjUzhqcUp5bmg5ZlprPQ.md",
+      "artifact_id": "AGCKO-GOV-002",
+      "revision_id": "0B1NnC8Uinv0BSlhSRUF1NVF5ZzRWNTJjUzhqcUp5bmg5ZlprPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "fac369c82221a05f2ba704c52a80e212c877b5fb",
+      "historical_sha256": "72b2bff3ec7114b60f0cb396b498293071fe433c8bc3080cc21088b7d695cc4f",
+      "historical_size": 10990,
+      "canonical_path": "canonical/AGCKO-GOV-002_POLITICA_IA.md",
+      "canonical_git_blob": "3ad3a23ce07249be4ca6fcb04ffec7a2460e2059",
+      "canonical_sha256": "e0308608d00accb8d19b15f840aa69901293872d61d0417bfd7042436a84e084",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.4.0 |",
+          "canonical_line": "| Versão | 0.5.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Validação semântica incremental e reconciliação de controles; sem homologação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 10990,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-LIC-001/0B1NnC8Uinv0BZ0FsNDdLc2lTdUxXR3JiT0NkNlpyQTQ3ZFpZPQ.md",
+      "artifact_id": "AGCKO-LIC-001",
+      "revision_id": "0B1NnC8Uinv0BZ0FsNDdLc2lTdUxXR3JiT0NkNlpyQTQ3ZFpZPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "d8b5f9c661c9591f4a1f23e4edaaeee08ab935e3",
+      "historical_sha256": "7fa35fadef082caa581c7a1abbac59c588f5e375105d6690bb1e39061690b32f",
+      "historical_size": 17253,
+      "canonical_path": "canonical/AGCKO-LIC-001_POLITICA_DIREITOS.md",
+      "canonical_git_blob": "246e3c2ca2acc1c5a54208144244dcd291bb6a2e",
+      "canonical_sha256": "eafae2379cc09351bc721059efe3186fb626a527619417cce7604cec69741224",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.5.0 |",
+          "canonical_line": "| Versão | 0.6.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Materialização do registro de direitos por fonte e ação; verificação bibliográfica adicional; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 17253,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BMDc2VkVxQnlqZ3NnekZXaTVTaXV5YnJrQXg0PQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BMDc2VkVxQnlqZ3NnekZXaTVTaXV5YnJrQXg0PQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "29f04f4a7b3a34bd52c93ebeaf6bdfe6babf6ee8",
+      "historical_sha256": "e66d6219837b446c631f22092908eda8ce287976dd778b11a98d39080cd18f81",
+      "historical_size": 44308,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.21.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 44308,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BMFhNUjIyVFV5M1BYZnJHWWhmdHk3RGR3TFNjPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BMFhNUjIyVFV5M1BYZnJHWWhmdHk3RGR3TFNjPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "b745b14a01cf551c7276356ca03ed1c1c3544c93",
+      "historical_sha256": "08d416e1856ccccf526372a62a0c2d9a72b3c5c4dea2cb742ad0a1e7397d525f",
+      "historical_size": 63827,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.32.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 4–6: 9 pacotes candidatos, 150 campos, 468 testes de forma PASS, 36 cenários semânticos planejados; 2 perfis POL candidatos sem incidência canônica integrada. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 63827,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BNFZhY1NCOEVHajJXMFRvRXpGM04wM0ttenJzPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BNFZhY1NCOEVHajJXMFRvRXpGM04wM0ttenJzPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "80da61353ee46d37b7b70a0581116fe1d9e08b17",
+      "historical_sha256": "da556eab4ea819345ed75a4443e8e063b077fce518461133dc41fbcec2fadc64",
+      "historical_size": 61540,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.30.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W5/W6: 63 regras decomposições candidatas em 156 enunciados, CMP-002 aplicabilidade candidata, lineage por regra; nenhuma aprovação ou mudança de autorização. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 61540,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BNTNoZUdIWG9hSlAxbUdWMnJRTWE0WTJudEY4PQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BNTNoZUdIWG9hSlAxbUdWMnJRTWE0WTJudEY4PQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "2f872e5f58f90acf42ed2818281790e1eb86b786",
+      "historical_sha256": "fcb81fa8a0781e160d051d88989a3d3118317655ecc61a7cf8d4e9d569a407c7",
+      "historical_size": 60035,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.29.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W5/W6: REQ-001 RTM inicial, 63 regras E5 com hash verificado, 503 incidências vinculadas a candidatos; aprovação e atomização pendentes. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 60035,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BNjVjQVFiRDNzcmFqa2xZOEQ1eGNDaUJOYXdrPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BNjVjQVFiRDNzcmFqa2xZOEQ1eGNDaUJOYXdrPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "e604fc633fb99d5c45f17a073e62561dfde9c71f",
+      "historical_sha256": "e2c45f8f735ed5a9a75b06f19d0f6f1211cefe5c20a23bb92a701a5484494d41",
+      "historical_size": 41912,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.20.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 41912,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BQWJ1QUVHNGlBMjFEZnBtSmdEbCs5S0VRZkVJPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BQWJ1QUVHNGlBMjFEZnBtSmdEbCs5S0VRZkVJPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "4e36d0e810968da60151ba0bbfb8be8a60ef1256",
+      "historical_sha256": "a7a2fe91269c7bed595287e37e3e9275a8b27dd7d484349d960fcc643903ba06",
+      "historical_size": 39927,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.18.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação de incidências POL, dicionário e DDL declarado; sem execução física |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 39927,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BQmpTWHNBaDdVdEY5Y1k0ekZjWGYyL2k0dDE0PQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BQmpTWHNBaDdVdEY5Y1k0ekZjWGYyL2k0dDE0PQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "8b96a544f477bc6663ad98f965b957f65a4c9a07",
+      "historical_sha256": "e27a415f541f569bf3f7602b24ec5233aba0c7f5653f2da5ee1061034e89cdd3",
+      "historical_size": 51241,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.23.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Auditoria global, EAP por ondas e dependências semânticas candidatas; DDL preservado |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 51241,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BSjhDbldSN0IwS1l0clc5WmYrb3hlRDBTbkFZPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BSjhDbldSN0IwS1l0clc5WmYrb3hlRDBTbkFZPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "3de311a02eb8389392591c3642e305918360ade6",
+      "historical_sha256": "02cea8f18169754c0d60c596fbeaa9662e1f7bd9a4fc7801744af64b90553eca",
+      "historical_size": 55582,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.26.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W1: revisão técnica dos 96 domínios, DAT-013 lineage de design e DAT-014 qualidade executável; 12 PASS/8 HOLD; DDL preservado. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 55582,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BTEJmdWwyWC83STkyUHpWM2orMHU2bzFnQUtvPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BTEJmdWwyWC83STkyUHpWM2orMHU2bzFnQUtvPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "ed187383cbef687c63de4bad2bb14febe0b67d3c",
+      "historical_sha256": "e1d1b9711d3676754f589dd55fb8ca108d7729411ffb3b55e20388f3bef8d910",
+      "historical_size": 36667,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.15.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Conferência bibliográfica remanescente e reconciliação de direitos por referência; sem homologação |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 36667,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BTFV2U3dOQ05VNG8vQndnT05xa0g2SGdvMHlvPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BTFV2U3dOQ05VNG8vQndnT05xa0g2SGdvMHlvPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "3a4bfb72f4309f878ce872f673d004c7324114e8",
+      "historical_sha256": "0b3435bf2b12602cc83b87e11b2ff10235b3b62d5d8f9bb76d72cbdc1681ac99",
+      "historical_size": 62796,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.31.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes ORG/PRJ e requisitos AUT: 7 pacotes candidatos, 108 campos, 230 testes de forma PASS, 28 cenários semânticos planejados; 27 critérios AUT e 88 vínculos lógicos candidatos em 51 incidências. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 62796,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BV2kwZXYydm9Ibnp6Mjd1dlRzZ2tXZ3NhemFnPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BV2kwZXYydm9Ibnp6Mjd1dlRzZ2tXZ3NhemFnPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "fb86fb39cb3d782eb0348919b348c360e0072802",
+      "historical_sha256": "7a507cf2a5b808067cdda1a48c7d4770494761a296b1ac56787a0149bec461a7",
+      "historical_size": 34479,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.13.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 34479,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BV3NWaFQ1K3M4TXYrVUpNK3JVeDBjRkUvZlpzPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BV3NWaFQ1K3M4TXYrVUpNK3JVeDBjRkUvZlpzPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "c9a05320481b0893fbc97e7a8fbd8a126633eb87",
+      "historical_sha256": "0eb26bf25e9294b01aff710c48f25462c41bdd6675878b39daa19a0d474f2fc0",
+      "historical_size": 37487,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.16.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Validação semântica incremental e reconciliação de controles; sem homologação |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 37487,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BV3RjYjZVd1NQL1pKeDVROVEzeUJFTlhOUHpFPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BV3RjYjZVd1NQL1pKeDVROVEzeUJFTlhOUHpFPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "b0306e5a0d68fba5afc93c32033bcfb72041f6b2",
+      "historical_sha256": "621faa062efb22892550333892a0e9e46499ada746f496ff06429047a9782f0b",
+      "historical_size": 58667,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.28.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W1/W2: projeções estáticas enriquecidas com defaults e participações PK/UQ/FK; 16 erros condicionais anteriores explicados; DAT-020 parecer técnico HOLD; nenhuma homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 58667,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BVFlHTWVLNzlMWlhZdEVLdUxhd2J2alZTY3hNPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BVFlHTWVLNzlMWlhZdEVLdUxhd2J2alZTY3hNPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "9a22c2cbd7c9172048aaec9f5e8e8ff346bca933",
+      "historical_sha256": "b9f62dff6c05938dd2a02147d13352bf132f898b2efdda0f043447acb7ced863",
+      "historical_size": 65025,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.33.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 7–9: 8 pacotes candidatos, 141 campos, 439 testes de forma PASS, 32 cenários semânticos planejados; MEM-001 política candidata sem incidência canônica. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 65025,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BVVJuV1ptN28ydnVweU85bmg3ME5ML1J6RWNZPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BVVJuV1ptN28ydnVweU85bmg3ME5ML1J6RWNZPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "fdba6e45d4ebe9ef15d9a6f7c6d379d1014403fb",
+      "historical_sha256": "7253f9a69ff07ea8d5f07287c123f681f4dd70c5af7a15abeb2fba8bda8f0075",
+      "historical_size": 40474,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.19.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 40474,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BVk1DKzBZbjRwV1U4ZnA2L0dkaStsVVkvZk5RPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BVk1DKzBZbjRwV1U4ZnA2L0dkaStsVVkvZk5RPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "8f47f633e1eb33a713d404075ff56718083a1a07",
+      "historical_sha256": "c805dba37d148946cb4fc3dff6dc3d9cf685d6bb709e484526b7625c4d52fd11",
+      "historical_size": 38201,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.17.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização POL, resultados verificáveis e limites do mapeamento candidato |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 38201,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BWkVVZ1liLyt0R0hJQlVuM05GaWRMM1N2a0w4PQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BWkVVZ1liLyt0R0hJQlVuM05GaWRMM1N2a0w4PQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "d2c0d964f52d7f9009f4b4d40febc5d67e62b865",
+      "historical_sha256": "d9bcfac4ff31fd2e58740b44d6c2f85ee7e2e4da2839a42aa57a2130ca7a0c76",
+      "historical_size": 35580,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.14.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Verificação de fontes e materialização do registro de avaliações de direitos; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 35580,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BYUVpa2N3Y1RtaHIvWUg5S3YzMGc5dHhGQTYwPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BYUVpa2N3Y1RtaHIvWUg5S3YzMGc5dHhGQTYwPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "896715ec9ac6ea03886b09de80cd990308c0f08b",
+      "historical_sha256": "1655b32838690a70db6f6226ff527434c57c36904768d4d0c9afb0b7f93c45bc",
+      "historical_size": 66385,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.35.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 13A–B: 13 artefatos candidatos, especialização DAT-013 PRJ-18, 126 campos, 406 testes de forma PASS, 44 regras candidatas novas; sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 66385,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0Ba1BCR294clVRSmVYMHVYSDZRRk9tNlVOd1BRPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0Ba1BCR294clVRSmVYMHVYSDZRRk9tNlVOd1BRPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "eb51ae96a6cf4f72d8740aca5ce6257f6ce3670c",
+      "historical_sha256": "d2c4434ecbc621f7a651b0b59e2d17851ea94db55ec19ad48011e1169743b4b1",
+      "historical_size": 57055,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.27.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W2: matriz de escopo e RBAC por entidade/operação, DAT-019 histórico e auditoria de projeções DAT-002; sem autorização ou alteração física. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 57055,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BbEVpRmo2blliWXVVZHh2Y0U2T09zSXlMRzIwPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BbEVpRmo2blliWXVVZHh2Y0U2T09zSXlMRzIwPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "2bdbb365b1c3b362a4a070744d94f5f8c5a9f7b6",
+      "historical_sha256": "4c7093795edef9bdd91376f54bccede743df050ff42a3f610e946725386c3bf1",
+      "historical_size": 47468,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.22.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Catálogos de índices, RBAC/RLS e propostas de domínios; DDL preservado |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 47468,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BbjRHN0UwYnQyak1vSUJ0TGhlbHFOMElBQTcwPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BbjRHN0UwYnQyak1vSUJ0TGhlbHFOMElBQTcwPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "1f72a991400777baefefb07e7c680ace3e7aaebf",
+      "historical_sha256": "acd3cb8738143422c2b71d4a749625026fa7528eb7cc79dc02101973b7965b0a",
+      "historical_size": 65694,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.34.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 10–12: 14 pacotes candidatos, 168 campos, 532 testes de forma PASS, 42 cenários semânticos planejados. Sem homologação. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 65694,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BeDFZd2M2OVNiRC9HZERyTGJncWZnV2diTzdrPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BeDFZd2M2OVNiRC9HZERyTGJncWZnV2diTzdrPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "7bf10caf89d96fcb1085566113b5596173098859",
+      "historical_sha256": "ed2f8c865667353b665ce8af8802f9e989fd51ed1dee2b6b35ec7aca9c014ac2",
+      "historical_size": 53618,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.25.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | W1: 104 conceitos triados sem fusão; 13 grupos de representação revisados; 24 testes sintéticos PASS; DAT-016 plano STR-01–16; HOLD físico/semântico. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 53618,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/0B1NnC8Uinv0BeW1ROEd0aVhWUGxicnFDQmNZVFRMa2ZJQ2RVPQ.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BeW1ROEd0aVhWUGxicnFDQmNZVFRMa2ZJQ2RVPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "4749ccc341c478695bf39b2b6be063022a06a119",
+      "historical_sha256": "f6bcc8f981b7c3fb6dcaf21c6f24cceb10b4edf07999480d507d0896c2801551",
+      "historical_size": 52409,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.24.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Revisão técnica dos bloqueantes, dependências e perfis de coluna; DDL preservado |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 52409,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-PMO-001/previous-v037.md",
+      "artifact_id": "AGCKO-PMO-001",
+      "revision_id": "0B1NnC8Uinv0BM1BRbXFUTy9Ya1ZqWjYwaDhYM1FaVi9UejJjPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "d0c6a59a9b8cfff6a9b708b0877ccfeca2562706",
+      "historical_sha256": "c239c65e8e65709d54dfa49d1dc1d49823cb2faa14bc79e05cac6ed65731d06a",
+      "historical_size": 67391,
+      "canonical_path": "canonical/AGCKO-PMO-001_PLANO_DIRETOR.md",
+      "canonical_git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+      "canonical_sha256": "9164d0f0d458b0843a56809da4961fa26caf91ef7dedcd1527f20270ff6a24e3",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.36.0 |",
+          "canonical_line": "| Versão | 0.37.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Lotes 13C–E: 14 grupos normalizados em registro candidato separado; 56 regras, 172 incidências de contrato, 88 lacunas de referência de teste; 129 critérios individuais adicionais (156/156 átomos anteriores). DAT-017 preservado; integração lógica, atomização das 56 regras e execução em HOLD. |",
+          "canonical_line": "| Motivo da revisão | Lotes 13D.2–13E.3: 172 incidências triadas (73 com entidades relacionadas; 99 HOLD de alvo/grão), 88 planos de teste complementares e 121 átomos candidatos de 56 regras. Equivalência canônica e execução não demonstradas. |"
+        }
+      ],
+      "prefix_bytes": 67391,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-RSK-002/0B1NnC8Uinv0BTkZWUzQ0a3VSNzEyT093VjBpdjNRRnBrQ0hzPQ.md",
+      "artifact_id": "AGCKO-RSK-002",
+      "revision_id": "0B1NnC8Uinv0BTkZWUzQ0a3VSNzEyT093VjBpdjNRRnBrQ0hzPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "664bdadd88a5236b89cc358fb0d49b136ceab782",
+      "historical_sha256": "b3ab9a044db68f71e7ceb70640df3aa46cc8eb89890dc4f8d46e4eee438194d7",
+      "historical_size": 9675,
+      "canonical_path": "canonical/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md",
+      "canonical_git_blob": "51aa0c56fe03d75956baef094cb43f6778ff0ebe",
+      "canonical_sha256": "1c4d2f4e11b4afa41c2adedbdfb2f463fc8ae37abca1870bf8bffc46dbb6deb5",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.3.0 |",
+          "canonical_line": "| Versão | 0.4.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 9675,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-SRC-001/0B1NnC8Uinv0BL3hES0IzdzgwUW1XamRWZUxxWUZtZmdqSVhZPQ.md",
+      "artifact_id": "AGCKO-SRC-001",
+      "revision_id": "0B1NnC8Uinv0BL3hES0IzdzgwUW1XamRWZUxxWUZtZmdqSVhZPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "cad83e8a4f6910ee0b0118f0752ba0a6b253626f",
+      "historical_sha256": "8fccd374f13a8c336c928f63e3ab53eaac3ab9fd6e725621b146bd7bb43735fb",
+      "historical_size": 16267,
+      "canonical_path": "canonical/AGCKO-SRC-001_POLITICA_FONTES.md",
+      "canonical_git_blob": "cf5c17ab5ba9676855812966c9ea8a247419017f",
+      "canonical_sha256": "57b02db00f285534b96bf1f61d3d17bb7d19721ca8e17390ebd11e5cbf81845f",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.5.0 |",
+          "canonical_line": "| Versão | 0.6.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Materialização do registro de direitos por fonte e ação; verificação bibliográfica adicional; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |"
+        }
+      ],
+      "prefix_bytes": 16267,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-TPL-STD-001/0B1NnC8Uinv0BZjBpNlpVL29aM2daYnNOclprNGxtWG1BVHcwPQ.md",
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "revision_id": "0B1NnC8Uinv0BZjBpNlpVL29aM2daYnNOclprNGxtWG1BVHcwPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "e8fc18d56b92853278a44dbb188249de02ad2b5f",
+      "historical_sha256": "0318f409ccf7c518101d3c5250d1db6b5c9f11b1c3e3f3c52fcda839d8670774",
+      "historical_size": 51474,
+      "canonical_path": "canonical/AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md",
+      "canonical_git_blob": "eabed6360568971707a78c7498c7cbab539639cb",
+      "canonical_sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.7.0 |",
+          "canonical_line": "| Versão | 0.9.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |",
+          "canonical_line": "| Motivo da revisão | Normalização POL, resultados verificáveis e limites do mapeamento candidato |"
+        }
+      ],
+      "prefix_bytes": 51474,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-TPL-STD-001/0B1NnC8Uinv0Bd2hHU1FvUlJ3SXFkWTRiTUw0RSsydFFHK0FRPQ.md",
+      "artifact_id": "AGCKO-TPL-STD-001",
+      "revision_id": "0B1NnC8Uinv0Bd2hHU1FvUlJ3SXFkWTRiTUw0RSsydFFHK0FRPQ",
+      "original_commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "historical_git_blob": "54aa20fde1555cbc625372cdb67fd73118a8c37f",
+      "historical_sha256": "dcd510a894dcc3fc34091b83914469116f4f7d8096ffa9d28d08898b5c58b67a",
+      "historical_size": 53638,
+      "canonical_path": "canonical/AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md",
+      "canonical_git_blob": "eabed6360568971707a78c7498c7cbab539639cb",
+      "canonical_sha256": "a1e9b66210c9d0e69f0b8945b4057db5944e96885478e8289ecfdf70530f13ab",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.8.0 |",
+          "canonical_line": "| Versão | 0.9.0 |"
+        },
+        {
+          "field": "Motivo da revisão",
+          "historical_line": "| Motivo da revisão | Validação semântica incremental e reconciliação de controles; sem homologação |",
+          "canonical_line": "| Motivo da revisão | Normalização POL, resultados verificáveis e limites do mapeamento candidato |"
+        }
+      ],
+      "prefix_bytes": 53638,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    }
+  ],
+  "verification_batches": [
+    {
+      "commit": "d5482e840a9be97808253eea22adb4f40348a06c",
+      "workflow_run_id": 49158661444,
+      "artifact_id": 16694967364,
+      "artifact_zip_sha256": "92e93e0bdfdd29971299d84dc59f8c7c23dae1e1656d6fd9dd86cd7f69c5ed9e",
+      "exact_reconstruction_confirmed": 63,
+      "previously_retired": 2,
+      "new_retirements": 61,
+      "remaining_hold": 104,
+      "scope": "RECOVERED_TEXT_BYTES_ONLY_NOT_ORIGINAL_DRIVE_BINARY_OR_SEMANTIC_APPROVAL"
     }
   ]
 }
