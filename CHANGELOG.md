@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.58 — 2026-12-12 (candidate)
+
+- B01: preserve 42 original ASTM E29, ALCOA++ and COPSOQ III operational files. Exact Git blobs and census reconciled. 857/897 physical, 738/778 legacy, 574/610 nonempty, 36 eligible pending and four external HOLD. ABNT and UCUM require specific content/rights inspection. CI pending; no deletion or independent approval.
+
 ## v0.38.0-rc.57 — 2026-12-12 (candidate)
 
 - B01: preserve 28 original ISO 10015 and IEEE 754 operational files; exact Git blobs and census reconciled. 815/897 physical, 696/778 legacy, 532/610 nonempty, 78 eligible pending and four external HOLD. M04 28/106. No independent approval or deletion. CI pending.

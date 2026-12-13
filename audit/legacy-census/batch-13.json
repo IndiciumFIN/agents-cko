@@ -7,25 +7,25 @@
       "path": "REF-ALCOA-PLUS/00_identity.json",
       "source_size": 480,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/01_source_registry.json",
       "source_size": 77,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/02_version_snapshot.json",
       "source_size": 133,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/03_population.json",
       "source_size": 110,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/04_extraction.jsonl",
@@ -37,13 +37,13 @@
       "path": "REF-ALCOA-PLUS/05_applicability.json",
       "source_size": 105,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/06_crosswalks.csv",
       "source_size": 86,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/07_derived_cko_controls.jsonl",
@@ -55,13 +55,13 @@
       "path": "REF-ALCOA-PLUS/08_caat.json",
       "source_size": 82,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/09_ipe.json",
       "source_size": 81,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/10_test_plans.jsonl",
@@ -79,37 +79,37 @@
       "path": "REF-ALCOA-PLUS/12_exposure.json",
       "source_size": 160,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/13_progress.json",
       "source_size": 334,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/14_local_manifest.csv",
       "source_size": 27,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/evidence/README.md",
       "source_size": 55,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/README.md",
       "source_size": 115,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "REF-ALCOA-PLUS/sources/README.md",
       "source_size": 92,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "SPEC-UCUM22/00_identity.json",

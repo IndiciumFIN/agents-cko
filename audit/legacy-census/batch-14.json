@@ -7,25 +7,25 @@
       "path": "FRAME-COPSOQ3/00_identity.json",
       "source_size": 443,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/01_source_registry.json",
       "source_size": 76,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/02_version_snapshot.json",
       "source_size": 117,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/03_population.json",
       "source_size": 109,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/04_extraction.jsonl",
@@ -37,13 +37,13 @@
       "path": "FRAME-COPSOQ3/05_applicability.json",
       "source_size": 104,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/06_crosswalks.csv",
       "source_size": 86,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/07_derived_cko_controls.jsonl",
@@ -55,13 +55,13 @@
       "path": "FRAME-COPSOQ3/08_caat.json",
       "source_size": 81,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/09_ipe.json",
       "source_size": 80,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/10_test_plans.jsonl",
@@ -79,37 +79,37 @@
       "path": "FRAME-COPSOQ3/12_exposure.json",
       "source_size": 159,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/13_progress.json",
       "source_size": 333,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/14_local_manifest.csv",
       "source_size": 27,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/evidence/README.md",
       "source_size": 55,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/README.md",
       "source_size": 91,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COPSOQ3/sources/README.md",
       "source_size": 92,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "FRAME-COSO-ERM/00_identity.json",
