@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = "audit/semantic-reconciliation-rc62.json"
+REGISTER = "templates/semantic-reconciliation-rc62.json"
 
 
 def require(ok, reason):
@@ -86,7 +86,8 @@ def load_inputs(root=ROOT):
     report = json.loads((root / REGISTER).read_text(encoding="utf-8"))
     def source(key):
         ref = report[key]
-        data = (root / ref["path"]).read_bytes()
+        aliases = {"canonical/AGCKO-DAT-004_MODELO_LOGICO.json": "templates/AGCKO-DAT-004_MODELO_LOGICO.json", "canonical/AGCKO-DAT-017_MATRIZ_INCIDENCIA_POLITICAS_CAMPOS.csv": "templates/AGCKO-DAT-017_MATRIZ_INCIDENCIA_POLITICAS_CAMPOS.csv"}
+        data = (root / aliases.get(ref["path"], ref["path"])).read_bytes()
         require(hashlib.sha256(data).hexdigest() == ref["sha256"], "frozen source drift")
         return data
     model = json.loads(source("canonical_model"))

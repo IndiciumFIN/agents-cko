@@ -11948,5 +11948,174 @@
     ],
     "formal_approval": false,
     "production_authorized": false
+  },
+  "audit_final_cleanup": {
+    "scope": "ORG02.04_FINAL_PHYSICAL_AUDIT_REMOVAL_NOT_HOMOLOGATION",
+    "source_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+    "source_tree": "0987f8dba359790300f6ae65fcc065eac3007acf",
+    "moves": [
+      {
+        "source": "audit/container-remediation.json",
+        "destination": "templates/container-remediation.json",
+        "git_blob": "6fb8da1046c6878a73201a6f1725b0e8a8045fcf",
+        "mode": "100644",
+        "bytes": 1242,
+        "state": "RECLASSIFIED_ACTIVE_INPUT_BYTE_IDENTICAL",
+        "formal_approval": false,
+        "production_authorized": false
+      },
+      {
+        "source": "audit/field-identity-review-rc94.json",
+        "destination": "templates/field-identity-review-rc94.json",
+        "git_blob": "2dc648d1beddb1b74aa2a9562036d516661b604c",
+        "mode": "100644",
+        "bytes": 64815,
+        "state": "RECLASSIFIED_ACTIVE_INPUT_BYTE_IDENTICAL",
+        "formal_approval": false,
+        "production_authorized": false
+      },
+      {
+        "source": "audit/semantic-reconciliation-rc62.json",
+        "destination": "templates/semantic-reconciliation-rc62.json",
+        "git_blob": "61a7d33b1d33286b07656b07dd6e522b139cc24a",
+        "mode": "100644",
+        "bytes": 25958,
+        "state": "RECLASSIFIED_ACTIVE_INPUT_BYTE_IDENTICAL",
+        "formal_approval": false,
+        "production_authorized": false
+      },
+      {
+        "source": "audit/f01-technical-closure.json",
+        "destination": "management/f01-technical-closure.json",
+        "git_blob": "da7b8e3e8a4dbcc7901f920f35932b881dd34611",
+        "mode": "100644",
+        "bytes": 1170,
+        "state": "RECLASSIFIED_ACTIVE_INPUT_BYTE_IDENTICAL",
+        "formal_approval": false,
+        "production_authorized": false
+      }
+    ],
+    "retired": [
+      {
+        "path": "audit/alpine-recipe-observation-rc110.json",
+        "git_blob": "209b26a65106ffe599c3aeea78b7c15eb5b2431e",
+        "bytes": 1306,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/container-package-observation-rc47.json",
+        "git_blob": "a5bcdfa4688f2983b6900c0ee322b130dd22249a",
+        "bytes": 1582,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/engineering-acceptance.json",
+        "git_blob": "57e069637dd34855db9f6ea45a17102cd8b45c1c",
+        "bytes": 3633,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/engineering-closure-e09.json",
+        "git_blob": "63acedd80cf10d3d11f494ddaf4edc6badb68bea",
+        "bytes": 6215,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/engineering-observation-rc66.json",
+        "git_blob": "bc786155adfe40955c9b35ccf84eca990f78214e",
+        "bytes": 1069,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/field-identity-review-rc93.json",
+        "git_blob": "34c33ac75bc00012227974737f2f131903b4c1a1",
+        "bytes": 22110,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/residual-observation-rc109.json",
+        "git_blob": "7e7f7848bc3a6967331ee14afe6ef3eeffec3f57",
+        "bytes": 1211,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/rights-experiment-rc67.json",
+        "git_blob": "8b1943a1cadd6f0cf62e36426f5200806d114abb",
+        "bytes": 1254,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/seed-inventory-observation-rc117.json",
+        "git_blob": "bc523f14ac0b86cefa9d23fe42a5c38b4e8cb6b9",
+        "bytes": 2344,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/source-identity-experiment-rc64.json",
+        "git_blob": "19232ba69656336bae046d4a73f6bf5b70d81bb0",
+        "bytes": 1758,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/source-observation-experiment-rc65.json",
+        "git_blob": "c024b01bd9454ad913b5016bda0ab230ac22298a",
+        "bytes": 1229,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/source-package-observation-rc107.json",
+        "git_blob": "ef91522d49a6fd1d12bbe55c32566f3cf44a4e40",
+        "bytes": 1428,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/source-publication-observation-rc108.json",
+        "git_blob": "fb7c5d038983d7c07543836c78bfacaa9d652e1e",
+        "bytes": 569,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/vendor-residual-observation-rc114.json",
+        "git_blob": "981101bb155e357f74686d3a2fa8d406e204010f",
+        "bytes": 2395,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/vendor-seed-observation-rc113.json",
+        "git_blob": "0b284f4c1d35d71234c13b33cd1d8504723827d8",
+        "bytes": 1028,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      },
+      {
+        "path": "audit/vendor-version-observation-rc112.json",
+        "git_blob": "a56c766fec6b778c3fde505df2f757f8df76095b",
+        "bytes": 1410,
+        "reference_commit": "fd5c4337929f6da29a0843c26cbd87db993c3452",
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY"
+      }
+    ],
+    "before": 20,
+    "after": 0,
+    "retired_count": 16,
+    "moved_count": 4,
+    "template_identity_reconciliation_pending": true,
+    "reference_census": "KNOWN_CONSUMERS_CORRECTED_FULL_FUNCTIONAL_VALIDATION_PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

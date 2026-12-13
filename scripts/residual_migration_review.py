@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = "audit/residual-contracts-rc95.json"
+REGISTER = "templates/residual-contracts-rc95.json"
 REPRESENTATIONS = {"REFERENCE", "RELATION_SET", "CONTROLLED_VALUE",
                    "EVIDENCE_BOUND_PREDICATE", "EVENT_OR_INTERVAL_TIME", "STRUCTURED_SCOPE",
                    "DIGEST", "NONNEGATIVE_COUNT", "METHODOLOGY_BOUND_MEASURE",
@@ -16,7 +16,8 @@ def require(ok, reason):
 
 
 def load(name):
-    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+    aliases = {"canonical/AGCKO-DAT-004_MODELO_LOGICO.json": "templates/AGCKO-DAT-004_MODELO_LOGICO.json"}
+    return json.loads((ROOT / aliases.get(name, name)).read_text(encoding="utf-8"))
 
 
 def residual_review(model, prior, decomposition, register):
@@ -112,5 +113,5 @@ def migration_contracts(review, native, plan, residual, fields):
 
 
 def derive_residual(model):
-    return residual_review(model, load("audit/field-identity-review-rc94.json"),
-                           load("audit/semantic-contracts-rc63.json"), load(REGISTER))
+    return residual_review(model, load("templates/field-identity-review-rc94.json"),
+                           load("templates/semantic-contracts-rc63.json"), load(REGISTER))

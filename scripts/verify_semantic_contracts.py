@@ -14,7 +14,8 @@ def require(ok, reason):
 
 def load_inputs(root=ROOT):
     report = json.loads((root / REGISTER).read_text(encoding="utf-8"))
-    raw = (root / report["source_register"]).read_bytes()
+    require(report["source_register"] in ("audit/semantic-reconciliation-rc62.json", "templates/semantic-reconciliation-rc62.json"), "unexpected source register identity")
+    raw = (root / "templates/semantic-reconciliation-rc62.json").read_bytes()
     blob = hashlib.sha1(("blob %d\0" % len(raw)).encode() + raw).hexdigest()
     require(blob == report["source_register_git_blob"], "source register drift")
     return json.loads(raw), report

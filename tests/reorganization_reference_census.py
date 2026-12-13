@@ -49,6 +49,15 @@ def main():
 
     observed = {p for p in files if p.startswith("templates/")}
     expected = {r["destination"] for r in bulk["records"] if r["destination"].startswith("templates/")}
+    final_audit = inventory.get("audit_final_cleanup", {})
+    for r in final_audit.get("moves", []):
+        old, new = r["source"], r["destination"]
+        if old in files or new not in files or git("rev-parse", "HEAD:"+new).decode().strip() != r["git_blob"]:
+            raise ValueError("audit input move drift: "+old)
+        if new.startswith("templates/"):
+            expected.add(new)
+    if final_audit and audit:
+        raise ValueError("audit directory unexpectedly retained")
     if observed != expected:
         raise ValueError("template population drift")
     for r in registry["records"]:

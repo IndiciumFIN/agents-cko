@@ -6,7 +6,10 @@ def records(root):
     registry = Path(root) / "management/repository-reorganization.json"
     if not registry.is_file():
         return []
-    return json.loads(registry.read_text(encoding="utf-8")).get("bulk_reorganization", {}).get("records", [])
+    data = json.loads(registry.read_text(encoding="utf-8"))
+    original = data.get("bulk_reorganization", {}).get("records", [])
+    overlay = {r["source"]: r for r in data.get("audit_final_cleanup", {}).get("moves", [])}
+    return [dict(r, destination=overlay[r["source"]]["destination"]) if r["source"] in overlay else r for r in original]
 
 def resolve(root, original):
     name = str(original)

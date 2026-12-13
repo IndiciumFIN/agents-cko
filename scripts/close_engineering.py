@@ -104,7 +104,7 @@ def array_count(value):
 
 def candidate_results(directory, commit, status):
     try:
-        config=json.loads((ROOT/"audit/container-remediation.json").read_text())
+        config=json.loads((ROOT/"templates/container-remediation.json").read_text())
         if set(config["images"])!=set(KEYS):
             raise ValueError("candidate configuration population")
         refs={k:config["images"][k]["tag"]+"@"+config["images"][k]["digest"] for k in KEYS}

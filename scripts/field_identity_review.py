@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-REGISTER = Path(__file__).resolve().parents[1] / "audit/field-identity-review-rc94.json"
+REGISTER = Path(__file__).resolve().parents[1] / "templates/field-identity-review-rc94.json"
 
 
 def require(ok, reason):

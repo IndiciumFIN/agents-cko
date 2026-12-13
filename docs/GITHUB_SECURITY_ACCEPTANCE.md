@@ -23,4 +23,4 @@ Official reference:
 
 ## Matriz de encerramento
 
-Consultar [ENGINEERING_ACCEPTANCE.md](ENGINEERING_ACCEPTANCE.md) e audit/engineering-acceptance.json. A consulta da main na rc.24 confirmou protected=false; nenhuma ativação administrativa foi realizada. Os estados PASS_SCOPE não equivalem a certificação.
+Consultar [ENGINEERING_ACCEPTANCE.md](ENGINEERING_ACCEPTANCE.md) e [registro histórico de aceite](https://github.com/IndiciumFIN/agents-cko/blob/fd5c4337929f6da29a0843c26cbd87db993c3452/audit/engineering-acceptance.json). A consulta da main na rc.24 confirmou protected=false; nenhuma ativação administrativa foi realizada. Os estados PASS_SCOPE não equivalem a certificação.

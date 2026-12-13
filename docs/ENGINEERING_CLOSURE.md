@@ -32,7 +32,7 @@ A observação de cada imagem baseline e o relatório de encerramento passam a r
 
 ## E09 — auditoria consolidada de encerramento (13/12/2026)
 
-Observação fixada no commit `a1a3fb1f6747970870c818fe49807e4e18d614a9`, CI [49105431673](https://github.com/IndiciumFIN/agents-cko/actions/runs/49105431673). As três últimas execuções observadas apresentam 16/17 jobs aprovados; os oito macrolotes estáticos passam com conclusão HOLD. A única falha de job continua sendo engineering-closure. A matriz [E09](../audit/engineering-closure-e09.json) registra os nove gates, evidências e critérios de saída por categoria; não substitui o gate dinâmico.
+Observação fixada no commit `a1a3fb1f6747970870c818fe49807e4e18d614a9`, CI [49105431673](https://github.com/IndiciumFIN/agents-cko/actions/runs/49105431673). As três últimas execuções observadas apresentam 16/17 jobs aprovados; os oito macrolotes estáticos passam com conclusão HOLD. A única falha de job continua sendo engineering-closure. A matriz [E09](https://github.com/IndiciumFIN/agents-cko/blob/fd5c4337929f6da29a0843c26cbd87db993c3452/audit/engineering-closure-e09.json) registra os nove gates, evidências e critérios de saída por categoria; não substitui o gate dinâmico.
 
 | Gate | Dependência principal | Situação |
 |---|---|---|
