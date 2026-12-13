@@ -8,7 +8,7 @@ Escopo inicial: três ações remotas utilizadas pelo workflow de engenharia. Os
 - Pendentes: digest das imagens PostgreSQL/OPA/devcontainer, resolução de dependências transitivas Python com hashes, SBOM em formato interoperável, attestations e verificação independente de vulnerabilidades.
 - A proteção da main e rulesets seguem como bloqueantes administrativos. O guard não substitui configurações administrativas, revisão de PR ou proteção contra alterações maliciosas do próprio workflow.
 
-A evidência da rc.11 consta em `audit/engineering-evidence/run-47612750935.json`. O arquivo registra metadados observados do artefato expirável, não incorpora o ZIP nem prova criptograficamente sua assinatura.
+A evidência da rc.11 consta em [registro histórico rc.11](https://github.com/IndiciumFIN/agents-cko/blob/18c1435d1bc3b44184cb69b959616a46feec05e6/audit/engineering-evidence/run-47612750935.json). O arquivo registra metadados observados do artefato expirável, não incorpora o ZIP nem prova criptograficamente sua assinatura.
 
 ## SBOM Python — candidato rc.16
 

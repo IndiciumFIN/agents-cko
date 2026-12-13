@@ -11252,5 +11252,209 @@
     "reference_census": "PARTIAL_GITHUB_SEARCH_INCOMPLETE_FULL_CONSUMER_RECONCILIATION_PENDING",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "audit_semantic_cleanup": {
+    "scope": "ORG02.04_FIRST_PASS_HISTORICAL_EXECUTION_OBSERVATIONS_NOT_HOMOLOGATION",
+    "source_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6",
+    "source_tree": "141b083e2564812eb3ee29121e2a28f9e8d2b8cc",
+    "records": [
+      {
+        "path": "audit/engineering-evidence/devcontainer-run-49108048472.json",
+        "git_blob": "f4c827b30ffb467f815ef41fb2ccbd712db83b2c",
+        "bytes": 706,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47612750935.json",
+        "git_blob": "a5768464df1b41ec5a479dc2d5183dccec3b1a59",
+        "bytes": 748,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47613366694.json",
+        "git_blob": "1070179db04387236d9ce7526a564861ccd2e22f",
+        "bytes": 1755,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47613670241.json",
+        "git_blob": "c9e75c099fcfcf86fbc2d8f8a8a5169b4b528dac",
+        "bytes": 1766,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47613887351.json",
+        "git_blob": "22db204a4fd4bdc735be65ebb292969c5c5ab1d5",
+        "bytes": 779,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47614102413.json",
+        "git_blob": "6b31a19f4ca339dc337fd24dd7a09f306fc51e21",
+        "bytes": 680,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47614371708.json",
+        "git_blob": "f04878829800f181352a91aa1a59828919351838",
+        "bytes": 2422,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47614633725.json",
+        "git_blob": "a463cb14772927ad1d945ffc7e10a6c53395163a",
+        "bytes": 856,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47614870733.json",
+        "git_blob": "af362a1c4aa299983f60f6ec5fcc2d337ea3d938",
+        "bytes": 381,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47615154241.json",
+        "git_blob": "22e865abc068e70e621f7a1274e8e6e1af5624f8",
+        "bytes": 919,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47615402806.json",
+        "git_blob": "6f8d19a22854d2b060b171eae33e7b19f67edc61",
+        "bytes": 509,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47615670496.json",
+        "git_blob": "0dffd36a86cc3fea5183fae2210ddd13fca15e89",
+        "bytes": 1029,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47615958919.json",
+        "git_blob": "ae12d89e9ce335426983c17220169e5ca9fe1030",
+        "bytes": 457,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47616226652.json",
+        "git_blob": "c78493b28ed42befa79f491fa51030f93e904c3b",
+        "bytes": 777,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47616528975.json",
+        "git_blob": "edf921d5a586a71bc7862eb2e54b91a9ddd1840a",
+        "bytes": 1071,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47616807562.json",
+        "git_blob": "b083598deddd2b6981422931bb0b24de327e3041",
+        "bytes": 558,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47617409271.json",
+        "git_blob": "1ebffdabfd0ea06df717305b9f7b5e269148985b",
+        "bytes": 1126,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47617825521.json",
+        "git_blob": "13a4510bee38c114768a91c3b425ba8e45bf98d4",
+        "bytes": 781,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47618511112.json",
+        "git_blob": "437b0fb321833f75a55527f83ade90c6437666b8",
+        "bytes": 2747,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47618845916.json",
+        "git_blob": "9c8b08d408ebf5e204d9e6cdd839b14929a19401",
+        "bytes": 1993,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-47619265556.json",
+        "git_blob": "870bd239acc31b72ee719e361bbca83b90abe6fd",
+        "bytes": 524,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-49103827332.json",
+        "git_blob": "eff21730a3f67f170bef4bac29aa81b9fbc35b14",
+        "bytes": 2040,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      },
+      {
+        "path": "audit/engineering-evidence/run-49104738802.json",
+        "git_blob": "cff84764e429e5d2c927f55f7e33aa39d44bfad5",
+        "bytes": 1790,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "18c1435d1bc3b44184cb69b959616a46feec05e6"
+      }
+    ],
+    "population": {
+      "before": 101,
+      "retired": 23,
+      "remaining": 78,
+      "legacy_census_retained": 15,
+      "legacy_review_retained": 43,
+      "other_retained": 20
+    },
+    "hold_consumers": {
+      "audit/legacy-census/": [
+        "scripts/verify_legacy_census.py",
+        "scripts/verify_legacy_rights.py",
+        "scripts/orchestrate_legacy.py",
+        "scripts/preflight_legacy.py"
+      ],
+      "audit/legacy-review/": [
+        "scripts/verify_legacy.py",
+        "scripts/orchestrate_legacy.py"
+      ],
+      "audit/container-remediation.json": [
+        "scripts/close_engineering.py"
+      ],
+      "audit/f01-technical-closure.json": [
+        "scripts/master_execution_evidence.py"
+      ],
+      "audit/field-identity-review-rc94.json": [
+        "scripts/field_identity_review.py"
+      ],
+      "audit/semantic-reconciliation-rc62.json": [
+        "scripts/verify_semantic_reconciliation.py"
+      ]
+    },
+    "retention_limit": "Git preserves tracked observation JSON at the fixed parent commit; this is not a claim of permanent custody or recovery of expired Actions artifact bytes. No external artifact or provider data deleted.",
+    "reference_census": "PARTIAL_KNOWN_CONSUMERS_REVIEWED_FULL_REFERENCE_AND_FUNCTIONAL_VALIDATION_PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }
