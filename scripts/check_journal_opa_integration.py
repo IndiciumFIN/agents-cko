@@ -7,7 +7,8 @@ from pathlib import Path
 import sqlite3
 import subprocess
 from candidate_agent_journal import initialize, digest, context_digest, snapshot
-from candidate_authenticated_gateway import AUDIENCE, signed_bytes, submit
+from candidate_authenticated_gateway import AUDIENCE, signed_bytes
+from candidate_observation_transport import handle
 from policy_bound_evidence import rule_contracts, fixture as rule_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +55,12 @@ def authenticated_submit(conn,args,negative=False):
     envelope,keyring=envelope_fixture(request)
     if negative:
         keyring[envelope["key_id"]]["enabled"]=False
-    return submit(conn,envelope,keyring,100,trusted,instance,catalog,child)
+    body=json.dumps(envelope,sort_keys=True,separators=(",",":")).encode("utf-8")
+    status,result=handle(conn,body,"application/json",keyring,100,
+                         lambda _: (trusted,instance,catalog,child))
+    expected={"RECORDED_HOLD":200,"HOLD_REPLAY":409,"HOLD_AUTHENTICATION":401}
+    require(status==expected.get(result["outcome"]),"native transport status mismatch")
+    return result
 
 
 def verify_authentication_boundary(conn,args):

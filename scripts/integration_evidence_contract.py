@@ -4,7 +4,7 @@ import re
 FILES = ("scripts/check_journal_opa_integration.py","scripts/check_native_receipt_integration.py",
          "scripts/integration_evidence.py","scripts/integration_evidence_contract.py","scripts/candidate_agent_journal.py",
          "scripts/check_candidate_agent_boundary.py","scripts/check_candidate_orchestration.py",
-         "scripts/candidate_authenticated_gateway.py","scripts/policy_bound_evidence.py",
+         "scripts/candidate_authenticated_gateway.py","scripts/candidate_observation_transport.py","scripts/policy_bound_evidence.py",
          "scripts/verify_candidate_policy_register.py","canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json",
          "scripts/logical_restore_rehearsal.py","canonical/AGCKO-DAT-005_DDL_INICIAL.sql",
          "tests/physical/source_identity_candidate.sql","canonical/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",

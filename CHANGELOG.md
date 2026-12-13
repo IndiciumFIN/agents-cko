@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.1.0-alpha.1 — 2026-12-13 (evolução candidata)
+
+- Introduzir transporte JSON/WSGI limitado e autenticação anterior à resolução de contexto; integrar as duas suítes nativas ao mesmo adaptador. Treze métodos de regressão; CI pendente. Preservar a referência congelada da versão zero e os gates de produção.
+
 ## Versão Zero (v0.0.0) — 2026-12-13 (baseline documental)
 
 - Decisão do proprietário: congelar a rc.158 como fundação definitiva do projeto e diferir B02 fora do caminho crítico da baseline. Preservar histórico, versões internas, exceções de direitos e gates de produção. Referência exata em `audit/version-zero.json`; nenhuma tag ou release publicada.

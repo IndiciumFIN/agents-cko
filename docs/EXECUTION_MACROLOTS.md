@@ -214,3 +214,7 @@ Os dois ensaios nativos existentes agora utilizam o contrato documental SUP-01 c
 ## Versão Zero — decisão de encerramento da fundação
 
 A rc.158 é a baseline v0.0.0 definida pelo proprietário. Ver [VERSION_ZERO.md](VERSION_ZERO.md). B02 está diferido para trabalho histórico posterior, não condiciona a fundação. A matriz histórica de 14 itens mantém os resultados e gates reais; nove frentes de evolução operacional/governança e uma histórica diferida não são uma migração física incompleta. Não realizar novas migrações ou releases automáticas, nem presumir aprovação de produção.
+
+## v0.1.0-alpha.1 — evolução após a versão zero
+
+O adaptador de observação JSON/WSGI utiliza a referência exata da regra, janela de chave, resolução de contexto confiável e recibo v2, e é exercitado pelas duas suítes nativas existentes. Os aliases antigos não são aceitos pela interface. A origem v0.0.0 permanece congelada. Ver [EVOLUTION_V01.md](EVOLUTION_V01.md). B02 diferido; controles de produção permanecem HOLD.
