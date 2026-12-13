@@ -13,7 +13,7 @@ class R14Tests(unittest.TestCase):
             externalRefs=[dict(referenceType="purl",referenceLocator="pkg:apk/alpine/"+r["name"]+"@"+r["version"]+"?arch="+r["architecture"])]) for i,r in enumerate(rows)]
         installed=dict(installed_database_sha256=sha(raw),installed_inventory=dict(installed_packages=rows,status="PASS_SCOPE"))
         b=[dict(rows[0],state="HOLD_UNAVAILABLE",sha256=None),dict(rows[1],state="PASS_APK_SIGNATURE_NAME_VERSION_ONLY",sha256="a"*64)]
-        return raw,json.dumps(dict(packages=pkgs)).encode(),installed,b
+        return raw,json.dumps(dict(packages=pkgs,relationships=[dict(spdxElementId="SPDXRef-1",relatedSpdxElement="SPDXRef-0",relationshipType="DEPENDENCY_OF")])).encode(),installed,b
     def test_virtual_not_binary(self):
         d=derive(*self.fixture())
         self.assertEqual((d["binary_hash_observations"],d["reconciled_components"]),(1,2))
@@ -36,6 +36,14 @@ class R14Tests(unittest.TestCase):
         raw=raw.replace(b"D:so:libx.so",b"D:so:libx.so>=2")
         i["installed_database_sha256"]=sha(raw)
         self.assertEqual(derive(raw,s,i,b)["status"],"HOLD")
+    def test_missing_or_extra_spdx_relation_hold(self):
+        raw,s,i,b=self.fixture()
+        d=json.loads(s)
+        d["relationships"]=[]
+        self.assertEqual(derive(raw,json.dumps(d).encode(),i,b)["status"],"HOLD")
+        d=json.loads(s)
+        d["relationships"].append(dict(spdxElementId="SPDXRef-extra",relatedSpdxElement="SPDXRef-0",relationshipType="DEPENDENCY_OF"))
+        self.assertEqual(derive(raw,json.dumps(d).encode(),i,b)["status"],"HOLD")
     def test_gates(self):
         for codes in (dict(master=None,secondary=1),dict(master=0,secondary=1),dict(master=1,secondary=0),dict(master=False,secondary=0)):
             self.assertEqual(compare(codes)["status"],"FAIL")

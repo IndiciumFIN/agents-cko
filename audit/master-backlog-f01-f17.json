@@ -1127,6 +1127,8 @@
     "two_gates": "IMPLEMENTED_CI_PENDING",
     "formal_approval": false,
     "production_authorized": false,
-    "promotion_authorized": false
+    "promotion_authorized": false,
+    "historical_spdx_direct_dependency_count": 21,
+    "historical_spdx_dependency_binary_observations": 21
   }
 }
