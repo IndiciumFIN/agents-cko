@@ -15,6 +15,27 @@ def require(condition, message):
     if not condition:
         raise ValueError(message)
 
+AUTHORITY_GROUPS = {
+    "AGCKO-GOV-001": ("AUD-003", "CHG-002", "EVL-002"),
+    "AGCKO-AGT-003": ("HUM-002", "IAM-003"),
+    "AGCKO-GOV-002": ("INC-001", "MDL-002", "OBS-004", "PMT-002"),
+    "AGCKO-DAT-021": ("MEM-001", "PRI-004"),
+    "AGCKO-DAT-015": ("RET-004",),
+    "AGCKO-RSK-002": ("SEC-003", "SUP-001"),
+}
+AUTHORITIES = {"AGCKO-"+i: a for a, ids in AUTHORITY_GROUPS.items() for i in ids}
+
+def verify_authority(root, doc, identity):
+    require(set(AUTHORITIES) == EXPECTED, "authority population")
+    expected = AUTHORITIES.get(identity)
+    require(expected is not None and doc["profile_content"].get("authority_ref") == expected,
+            "candidate policy authority mismatch")
+    require(expected in doc.get("dependencies", []), "authority dependency missing")
+    matches = list((root/"policies").glob(expected+"_*.md"))
+    require(len(matches) == 1 and matches[0].is_file() and not matches[0].is_symlink()
+            and not (root/"policies").is_symlink(), "authority path absent or ambiguous")
+    return expected
+
 def derive_policy(d, identity):
     require(d["artifact_id"]==identity and d["document_profile"]=="POL"
             and d["approval"]=="PENDING" and d["effective"]=="NOT_EFFECTIVE","policy state or identity")
@@ -41,6 +62,7 @@ def derive(root):
         path="canonical/"+r["name"]
         require(Path(r["name"]).name==r["name"],"invalid policy path")
         d=json.loads(resolve(root, path).read_text(encoding="utf-8-sig"))
+        verify_authority(root, d, r["artifact_id"])
         rows.append({"artifact_id":r["artifact_id"],"path":path,"rules":derive_policy(d,r["artifact_id"])})
     return {"scope":"STRUCTURAL_TRACEABILITY_ONLY","formal_approval":False,"production_authorized":False,
             "policies":len(rows),"rules":sum(len(r["rules"]) for r in rows),"rows":rows}
