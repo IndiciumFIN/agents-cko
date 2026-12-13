@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
-  "version": "R1.2",
+  "version": "R1.3",
   "scope": "MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL",
-  "base_commit": "c7015533ae106b852322114623590ccec578cb5e",
+  "base_commit": "fe8822b577388658e85ddaf1368990e62296f50f",
   "prior_ci": {
     "P01_P12": "49117082073",
     "T01_T12": "49117563927",
-    "F01": "49120136748"
+    "F01": "49120136748",
+    "R12": "49123212563"
   },
   "baseline_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
   "formal_approval": false,
@@ -83,13 +84,17 @@
       "id": "ENG-012",
       "title": "Corrigir recuperação APT",
       "lot": "F02",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563",
+      "scope_limit": "current repository binary observation; not original build lock"
     },
     {
       "id": "ENG-013",
       "title": "Observar hashes de 130 APT",
       "lot": "F02",
-      "status": "TOTAL"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563",
+      "scope_limit": "current repository binary observation; not original build lock"
     },
     {
       "id": "ENG-014",
@@ -293,7 +298,9 @@
       "id": "GOV-001",
       "title": "Corrigir execução ssh-keygen",
       "lot": "F01",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563",
+      "scope_limit": "CI host cryptographic verification and portable bootstrap"
     },
     {
       "id": "GOV-002",
@@ -607,7 +614,7 @@
       "id": "F01",
       "title": "Estabilização CI",
       "dependencies": [],
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "TECHNICALLY_CLOSED_SCOPE",
       "approval": false
     },
     {
@@ -997,51 +1004,63 @@
   "f01_criteria": [
     {
       "id": "F01.01",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.02",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.03",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.04",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.05",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.06",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.07",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.08",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.09",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.10",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.11",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     },
     {
       "id": "F01.12",
-      "status": "IMPLEMENTED_CI_PENDING"
+      "status": "TECHNICALLY_CLOSED_SCOPE",
+      "evidence_run": "49123212563"
     }
   ],
   "r12": {
@@ -1060,5 +1079,36 @@
       "F17 remains deferred",
       "No formal gate closure"
     ]
+  },
+  "r13": {
+    "observed_commit": "fe8822b577388658e85ddaf1368990e62296f50f",
+    "run_id": "49123212563",
+    "technical_jobs": {
+      "passed": 19,
+      "total": 19
+    },
+    "formal_closure": "FAIL",
+    "f01": "TECHNICALLY_CLOSED_SCOPE",
+    "binary_observations": {
+      "apt": {
+        "observed": 130,
+        "total": 130,
+        "permission_warning": true
+      },
+      "apk": {
+        "observed": 45,
+        "total": 46
+      },
+      "original_build_inputs_verified": false
+    },
+    "medium_matches": 255,
+    "licenses_approved": 0,
+    "identical_rebuilds": 0,
+    "master_evidence": {
+      "observed_partial": 13,
+      "hold_no_source": 2,
+      "deferred": 1
+    },
+    "new_changes": "CI_PENDING"
   }
 }

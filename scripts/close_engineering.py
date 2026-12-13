@@ -55,7 +55,7 @@ def summarize_scan(raw, key, ref, commit):
             "scanner_version":version,"counts":counts,"high_critical_fix_states":fix_states,
             "result":"FAIL" if counts["Critical"]+counts["High"] else "PASS",
             "scope":"reported_matches_not_unique_CVEs", "vulnerability_triage":triage(raw),
-            "result_scope":"LEGACY_HIGH_CRITICAL_DIAGNOSTIC_ONLY", "medium_plus":observe_medium(raw)}
+            "result_scope":"LEGACY_HIGH_CRITICAL_DIAGNOSTIC_ONLY", "promotion_authorized":False, "medium_plus":observe_medium(raw)}
 
 def query(endpoint, pages=False):
     args=["gh","api","--method","GET",endpoint]
@@ -82,7 +82,8 @@ def closure_observations(row):
         fields = ("image_key", "evidence_status", "package_records", "declared_unresolved",
                   "concluded_unresolved", "license_approval", "restore_scope", "archive_bytes_retained", "promotion_authorized", "source_publication_review", "source_publication_records", "installed_inventory")
         queue = evidence.get("license_queue", {})
-        return {"status": evidence.get("status", "HOLD"),
+        return {"status": evidence.get("status", "HOLD"), # compatibility: package evidence only
+                 "gate_status":row.get("status","HOLD"),"package_evidence_status":evidence.get("status","HOLD"),"promotion_authorized":False,
                  "baseline_status": row.get("baseline_status", "HOLD"),
                  "candidate_remediation": row.get("candidate_remediation", {"status": "HOLD"}),
                  "candidate_security_status":row.get("candidate_security_status","HOLD"),
@@ -102,11 +103,18 @@ def array_count(value):
     return sum(len(x) for x in value)
 
 def candidate_results(directory, commit, status):
-    config=json.loads((ROOT/"audit/container-remediation.json").read_text())
+    try:
+        config=json.loads((ROOT/"audit/container-remediation.json").read_text())
+        if set(config["images"])!=set(KEYS):
+            raise ValueError("candidate configuration population")
+        refs={k:config["images"][k]["tag"]+"@"+config["images"][k]["digest"] for k in KEYS}
+        if not all(re.fullmatch(r"[^\s@]+@sha256:[a-f0-9]{64}",x) for x in refs.values()):
+            raise ValueError("candidate configuration reference")
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):
+        return {"job_status":"failure","rows":[{"image_key":k,"disposition":"HOLD","reason":"missing or invalid candidate configuration"} for k in KEYS],"automatic_promotion":False}
     rows=[]
     for key in KEYS:
-        item=config["images"][key]
-        ref=item["tag"]+"@"+item["digest"]
+        ref=refs[key]
         try:
             run=os.environ["GITHUB_RUN_ID"]
             attempt=os.environ["GITHUB_RUN_ATTEMPT"]
@@ -223,7 +231,7 @@ def candidate_remediation(scan, scan_status, remediation, rebuilt):
             "promotion_authorized": False}
 
 
-def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown", package_dir=None, lifecycle_dir=None, lifecycle_status="unknown"):
+def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown", package_dir=None, lifecycle_dir=None, lifecycle_status="unknown", provenance_status=None):
     prefix="repos/"+REPO
     repo=get(prefix)
     branch=get(prefix+"/branches/main")
@@ -251,7 +259,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
             if (x["image_key"]!=key or x["image"]!=ref or x["commit"]!=commit
                     or x["run_id"]!=os.environ.get("GITHUB_RUN_ID")
                     or x["run_attempt"]!=os.environ.get("GITHUB_RUN_ATTEMPT")
-                    or x.get("scanner")!="Grype"
+                    or x.get("scanner")!="Grype" or x.get("promotion_authorized") is not False
                     or not isinstance(x.get("scanner_version"),str)
                     or x["scanner_version"].lstrip("v")!="0.110.0"
                     or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
@@ -284,8 +292,9 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
             candidate_security.append({"method":label,"result":"FAIL" if batch["job_status"]=="failure" else "HOLD","reason":"candidate job not successful"})
     candidate_status=("FAIL" if any(x["result"]=="FAIL" for x in candidate_security) else
                       "HOLD" if not candidate_security or any(x["result"]=="HOLD" for x in candidate_security) else "PASS_SCOPE")
-    security_status=("FAIL" if "FAIL" in (scan_result,candidate_status) else
-                     "HOLD" if scan_result=="HOLD" or (candidate_security and candidate_status=="HOLD") else scan_result)
+    provenance_gate="PASS_SCOPE" if provenance_status=="success" else "FAIL" if provenance_status=="failure" else "HOLD"
+    security_status=("FAIL" if "FAIL" in (scan_result,candidate_status) or (provenance_status is not None and provenance_gate=="FAIL") else
+                     "HOLD" if scan_result=="HOLD" or (candidate_security and candidate_status=="HOLD") or (provenance_status is not None and provenance_gate!="PASS_SCOPE") else scan_result)
     rows=[
       {"id":"P0-01","area":"CodeQL","status":"FAIL" if core_status=="failure" else "HOLD",
        "scan_and_package_status":core_status,"open_alerts":alerts,
@@ -293,6 +302,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
        "remaining":"independent alert triage"},
       {"id":"P0-02","area":"Container vulnerabilities","status":security_status,"images":scan,
        "blocking_severities":["Critical","High","Medium"],"candidate_security_status":candidate_status,
+       "scan_provenance_status":provenance_gate,
        "candidate_security":candidate_security,
        "remediation":rem_results,
        "second_wave":reb_results,
@@ -347,6 +357,7 @@ def main():
     p.add_argument("--commit",default=os.environ.get("GITHUB_SHA",""))
     p.add_argument("--core-status",default="unknown")
     p.add_argument("--scan-status",default="unknown")
+    p.add_argument("--provenance-status",default="unknown",choices=("unknown","success","failure","skipped","cancelled"))
     a=p.parse_args()
     if a.image:
         print(images()[a.image])
@@ -366,7 +377,7 @@ def main():
         result=audit(a.scan_dir,a.commit,a.core_status,a.scan_status,
                      remediation_dir=a.remediation_dir,remediation_status=a.remediation_status,
                      rebuild_dir=a.rebuild_dir,rebuild_status=a.rebuild_status,package_dir=a.package_dir,
-                     lifecycle_dir=a.lifecycle_dir,lifecycle_status=a.lifecycle_status)
+                     lifecycle_dir=a.lifecycle_dir,lifecycle_status=a.lifecycle_status,provenance_status=a.provenance_status)
     with target.open("x",encoding="utf-8") as f:
         json.dump(result,f,indent=2)
         f.write("\n")

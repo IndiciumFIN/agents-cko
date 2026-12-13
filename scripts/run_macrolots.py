@@ -54,6 +54,7 @@ CHECKS = {
         ("f01_portable_tests", [PY, "scripts/test_f01_stabilizer.py"]),
         ("master_backlog", [PY, "scripts/verify_master_backlog.py"]),
         ("r12_evidence_tests", [PY, "scripts/test_r12_evidence.py"]),
+        ("r13_scan_and_journal_tests", [PY, "scripts/test_r13.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),

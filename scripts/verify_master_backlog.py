@@ -19,7 +19,7 @@ def main():
     rows=m["items"]
     expected={"ENG":22,"LIC":10,"NOR":14,"GOV":12,"ADM":18,"DOC":10,"DAT":12}
     require(len(rows)==98 and {r["id"] for r in rows}=={f"{g}-{i:03d}" for g,n in expected.items() for i in range(1,n+1)},"98 item identity")
-    require(all(r["lot"] in lots and r["status"] in {"TOTAL","PARTIAL","HOLD_ADMIN","HOLD_REVIEW","DEFERRED","IMPLEMENTED_CI_PENDING"} for r in rows),"item status")
+    require(all(r["lot"] in lots and r["status"] in {"TOTAL","PARTIAL","HOLD_ADMIN","HOLD_REVIEW","DEFERRED","IMPLEMENTED_CI_PENDING","TECHNICALLY_CLOSED_SCOPE"} for r in rows),"item status")
     official=read("execution-backlog.json")["rows"]
     require({r["id"]:r["status"] for r in m["official"]}=={r["id"]:r["status"] for r in official} and len(m["official"])==14,"official coverage")
     require(all(set(r["lots"])<=set(lots) for r in m["official"]),"official routes")
@@ -28,5 +28,9 @@ def main():
     require(all(r["lot"] in lots for r in m["modules"]),"module routes")
     require(m["baseline_commit"]==read("version-zero.json")["source"]["commit"],"zero boundary")
     require({r["id"] for r in m["f01_criteria"]}=={f"F01.{i:02d}" for i in range(1,13)},"F01 criteria")
+    if m["version"]=="R1.3":
+        require(m["r13"]["observed_commit"]=="fe8822b577388658e85ddaf1368990e62296f50f" and m["r13"]["run_id"]=="49123212563","R1.2 source")
+        require({r["id"] for r in rows if r["status"]=="TECHNICALLY_CLOSED_SCOPE"}=={"GOV-001","ENG-012","ENG-013"},"unsupported closure")
+        require(m["r13"]["formal_closure"]=="FAIL" and m["r13"]["binary_observations"]["original_build_inputs_verified"] is False,"historical scope")
     print("Master backlog: 98 items, 15 modules, 14 official fronts, 17 lots; no approval")
 if __name__=="__main__":main()
