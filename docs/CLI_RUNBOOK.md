@@ -47,3 +47,23 @@ O Dev Container usa `python scripts/bootstrap_dev.py` no postCreateCommand. O bo
 ## Imagem de desenvolvimento fixada — rc.25
 
 O digest foi obtido do pull aprovado na CI 47616226652. A configuração Dev Container e os comandos de pull/run do smoke usam a mesma referência imutável. O guard valida concordância e comando de bootstrap; a nova CI ainda precisa passar. A feature github-cli e o lifecycle completo não foram testados; não confundir smoke da imagem-base com Codespace operacional.
+
+## Diagnóstico operacional sem alterações — 2026-12-13
+
+Executar no clone autorizado, sem imprimir tokens, sem autenticar por conta alheia e sem provisionar Codespaces. Os comandos abaixo são instruções, não evidência de execução local:
+
+```bash
+git --version
+gh --version
+python --version
+git status --short
+git rev-parse HEAD
+gh auth status --hostname github.com
+gh repo view IndiciumFIN/agents-cko --json nameWithOwner,defaultBranchRef,visibility,viewerPermission
+gh run list -R IndiciumFIN/agents-cko --limit 5
+gh release list -R IndiciumFIN/agents-cko --limit 10
+git ls-remote --tags origin
+gh codespace list -R IndiciumFIN/agents-cko
+```
+
+A ausência de autorização, autenticação, quota ou evidência é HOLD, não PASS. Não executar gh auth token, não persistir segredos e não usar --force. Conferir a origem antes de executar qualquer bootstrap. Para verificações locais, usar o bootstrap com lock revisado e os macrolotes estáticos; testes nativos e evidências de CI continuam obrigatórios quando aplicáveis. A CLI de Dev Containers e gh foram ensaiadas em runner hospedado conforme docs/ENGINEERING_DEVCONTAINER_LIFECYCLE.md; isso não valida o computador do usuário nem um Codespace real. A criação de tag, release, Codespace, Packages e ambiente de staging exige decisão separada; não executar exemplos históricos de escrita sem autorização. Versão zero permanece 0.0.0, commit 0e1740017bb2634ca1842a8eec35d220211dd056, conforme audit/version-zero.json; não alterar esse registro.

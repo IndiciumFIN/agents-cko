@@ -51,3 +51,25 @@ https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets
 https://docs.github.com/en/code-security/getting-started/github-security-features
 https://docs.github.com/en/codespaces/developing-in-a-codespace/using-github-codespaces-with-github-cli
+
+## Atualização operacional — 2026-12-13
+
+Observação da main e74d562d9e3809951bf67839de1dba65ae1b6728; o quadro de 2026-12-06 acima é histórico. O repositório continua público, main canônica, permissões de administração e push observadas. Issues e Projects habilitados como capacidades do repositório; não comprova projetos criados. Auto-merge desativado. Ruleset ativo 29394333 (bloqueio de exclusão e force push), não equivale a checks obrigatórios nem revisão independente. Releases retornadas pela API: zero; consulta de tags indisponível pelo conector. Secret scanning e push protection não confirmados. CI 49145102272: integrity, ddl-smoke, opa-native, CodeQL, devcontainer-lifecycle-candidate, evidence e F03 runtime concluídos com sucesso no momento da consulta; a execução completa ainda em andamento. Nenhum resultado parcial autoriza homologação.
+
+| Capacidade | Próxima entrega | Gate / lote |
+|---|---|---|
+| Git e gh CLI | Executar diagnóstico local, conferir versão, origem, autenticação, SHA e permissões sem gravar segredos | F07; runbook CLI |
+| CI e evidências | Revalidar conclusão de todos os jobs e ambos os portões; preservar IDs, pins, Medium+ | F02/F03/F04/F08 |
+| Dependabot | Confirmar resolução real de Actions, pip e devcontainers, sem merge automático; validar locks | F02/F04/F07 |
+| Dev Container | Verificar lock e proveniência das Features, revisão independente e adoção | ADM-013 |
+| Codespaces | Aprovar quota, realizar ensaio real descartável, confirmar bootstrap e encerramento; ou justificar N/A | ADM-014/F14 |
+| SemVer e tags | Manter versão zero imutável; definir autoridade e assinatura de tags; não criar tag sem decisão específica | ADM-016/017/F16 |
+| Release | Empacotamento determinístico, atestações, custódia, revisão e aprovação | ADM-018/F16 |
+| Proteção de main | Verificar cinco checks estritos, revisão independente, bypass e publicadores | ADM-005/006/007 |
+| Segurança GitHub | Confirmar secret scanning, push protection, alertas e revisão de CodeQL | ADM-001 a ADM-004 |
+| Projects | Inventariar projetos reais e mapear backlog sem duplicar registro mestre | ADM-008 |
+| Packages/GHCR | Inventariar, validar direitos, SBOM, digest, retenção e custo antes de publicar | ADM-009/F08 |
+| Environments e CD | Aprovar staging, segregação, credenciais, rollback e proteção antes de deploy | ADM-010 a ADM-012/F14 |
+| Custódia de evidências | Definir armazenamento autorizado e teste de recuperação | ADM-015/F08 |
+
+Não introduzir nova hierarquia de diretórios apenas por capacidade: workflows em .github/workflows/, Dev Container em .devcontainer/, executores em scripts/, guias em docs/, evidências em audit/ e modelos manuais em templates/. Nenhuma modificação administrativa, provisão de recursos, tag, release ou deploy é autorizada por este registro. O registro mestre permanece audit/master-backlog-f01-f17.json; esta matriz não altera seus estados.
