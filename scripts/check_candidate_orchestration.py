@@ -18,7 +18,8 @@ def delegation(parent, child, visited):
         return "HOLD_SCOPE"
     if not isinstance(parent.get("remaining_hops"),int) or isinstance(parent["remaining_hops"],bool) or parent["remaining_hops"]<=0:
         return "HOLD_LIMIT"
-    if child.get("remaining_hops")!=parent["remaining_hops"]-1 or not child.get("agent_version"):
+    if (type(child.get("remaining_hops")) is not int or child["remaining_hops"]!=parent["remaining_hops"]-1
+        or not isinstance(child.get("agent_version"),str) or not child["agent_version"].strip()):
         return "HOLD_LIMIT"
     if child["agent_version"] in visited:
         return "HOLD_CYCLE"
@@ -46,10 +47,14 @@ def main():
     verify("hop_inflation",delegation(parent,dict(child,remaining_hops=2),{"a1"}),"HOLD_LIMIT")
     verify("unverified_parent",delegation(dict(parent,verified=False),child,{"a1"}),"HOLD_EVIDENCE")
     verify("unverified_child",delegation(parent,dict(child,verified=False),{"a1"}),"HOLD_EVIDENCE")
-    require(len(cases)==40,"case population")
+    verify("boolean_child_hops",delegation(parent,dict(child,remaining_hops=True),{"a1"}),"HOLD_LIMIT")
+    verify("floating_child_hops",delegation(parent,dict(child,remaining_hops=1.0),{"a1"}),"HOLD_LIMIT")
+    verify("unhashable_child_agent",delegation(parent,dict(child,agent_version=["a2"]),{"a1"}),"HOLD_LIMIT")
+    verify("blank_child_agent",delegation(parent,dict(child,agent_version=" "),{"a1"}),"HOLD_LIMIT")
+    require(len(cases)==44,"case population")
     print(json.dumps({"scope":"SYNTHETIC_ORCHESTRATION_ONLY","passed":len(cases),
                       "cases":cases,"formal_approval":False,"production_authorized":False}))
-    print("PASS: 40 orchestration transition and delegation scenarios; no dispatch")
+    print("PASS: 44 orchestration transition and delegation scenarios; no dispatch")
 
 if __name__=="__main__":
     main()

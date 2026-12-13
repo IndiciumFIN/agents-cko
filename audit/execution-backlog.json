@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.74 physical CI 122/122 confirmed; rc.75 adds 14 run/rule/decision linkage scenarios; canonical 19/77 unchanged.",
+      "evidence": "rc.75 physical CI 136/136 confirmed; rc.76 adds twelve exact operation and immutable agent identity tests; canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -99,7 +99,7 @@
       "priority": "P1",
       "title": "Agentes",
       "status": "PARTIAL",
-      "evidence": "rc.75 adds candidate run and decision evidence with no ALLOW state; 40 synthetic transition and delegation scenarios, no operational dispatch.",
+      "evidence": "rc.75 confirms 13 boundary and 40 orchestration scenarios; rc.76 adds 14 malformed-input scenarios, without dispatch or authorization.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {

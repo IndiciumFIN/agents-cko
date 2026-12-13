@@ -14,17 +14,21 @@ def require(ok, message):
 
 def check(request, trusted, seen):
     # Only synthetic immutable data, no runtime execution or side effects.
-    if trusted["stopped"] is not False:
+    if not isinstance(request,dict) or not isinstance(trusted,dict) or not isinstance(seen,(set,frozenset)):
+        return "HOLD_SCOPE"
+    if trusted.get("stopped") is not False:
         return "HOLD_STOPPED"
-    if not all(request.get(k)==trusted[k] for k in ("tenant","agent","version","resource","operation")):
+    if not all(isinstance(request.get(k),str) and request[k].strip()
+               and request[k]==trusted.get(k) for k in ("tenant","agent","version","resource","operation")):
         return "HOLD_SCOPE"
     if request.get("operation") not in ("read","draft"):
         return "HOLD_SCOPE"
-    if request.get("id") in seen or not isinstance(request.get("id"),str) or not request["id"]:
+    if not isinstance(request.get("id"),str) or not request["id"].strip() or request["id"] in seen:
         return "HOLD_REPLAY"
-    if request.get("policy_ref")!=trusted["policy_ref"] or trusted["evidence"] is not True:
+    if (not isinstance(request.get("policy_ref"),str) or not request["policy_ref"].strip()
+        or request["policy_ref"]!=trusted.get("policy_ref") or trusted.get("evidence") is not True):
         return "HOLD_EVIDENCE"
-    if trusted["remaining_hops"]<=0:
+    if type(trusted.get("remaining_hops")) is not int or trusted["remaining_hops"]<=0:
         return "HOLD_LIMIT"
     return "PASS_SCOPE_ONLY"
 
@@ -58,9 +62,20 @@ def main():
     verify("stop",request,dict(trusted,stopped=True),set(),"HOLD_STOPPED")
     verify("hop_exhausted",request,dict(trusted,remaining_hops=0),set(),"HOLD_LIMIT")
     verify("effectful_operation",dict(request,operation="execute"),dict(trusted,operation="execute"),set(),"HOLD_SCOPE")
+    verify("unhashable_id",dict(request,id=[]),trusted,set(),"HOLD_REPLAY")
+    verify("blank_id",dict(request,id=" "),trusted,set(),"HOLD_REPLAY")
+    verify("missing_stop",request,{k:v for k,v in trusted.items() if k!="stopped"},set(),"HOLD_STOPPED")
+    verify("missing_scope",{},trusted,set(),"HOLD_SCOPE")
+    verify("blank_scope",dict(request,tenant=" "),dict(trusted,tenant=" "),set(),"HOLD_SCOPE")
+    verify("missing_policy",dict(request,policy_ref=None),dict(trusted,policy_ref=None),set(),"HOLD_EVIDENCE")
+    verify("bool_hops",request,dict(trusted,remaining_hops=True),set(),"HOLD_LIMIT")
+    verify("float_hops",request,dict(trusted,remaining_hops=1.0),set(),"HOLD_LIMIT")
+    verify("missing_hops",request,{k:v for k,v in trusted.items() if k!="remaining_hops"},set(),"HOLD_LIMIT")
+    verify("invalid_seen",request,trusted,[],"HOLD_SCOPE")
+    require(len(cases)==23,"case population")
     print(json.dumps({"scope":"SYNTHETIC_BOUNDARY_ONLY","contracts":contracts,"cases":cases,
                       "passed":len(cases),"production_authorized":False,"formal_approval":False},indent=2))
-    print("PASS: 5 agent contracts; 13 synthetic boundary scenarios; no execution")
+    print("PASS: 5 agent contracts; 23 synthetic boundary scenarios; no execution")
 
 if __name__=="__main__":
     main()

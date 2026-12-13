@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.76 — 2026-12-13 (candidate)
+
+- B04/B06: exact operation binding from request to run, rule and decision; immutable agent version fixtures, twelve additional PostgreSQL cases T137–T148. Existing candidate read rows reconciled within the rollback-only fixture.
+- L06: reject malformed or missing scope, replay identifiers, policy and hop limits, including boolean and floating point counters. Boundary 23 and orchestration 44 scenarios.
+- No canonical DDL modification, real dispatch or approval. All existing engineering gates remain in force.
+
 ## v0.38.0-rc.75 — 2026-12-13 (candidate)
 
 - B04/B06: three rollback-only structures for candidate rules, orchestration runs and immutable decision observations; 14 physical cases T123–T136. No ALLOW or dispatch.

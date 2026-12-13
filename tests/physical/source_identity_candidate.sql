@@ -1448,6 +1448,93 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.76: exact operation identity across request, run and decision, plus immutable agent versions.
+-- Defaults apply only to the previously constructed read-only synthetic rows.
+ALTER TABLE agent_candidate.action_requests ADD COLUMN operation text NOT NULL DEFAULT 'read' CHECK(operation IN ('read','draft'));
+ALTER TABLE agent_candidate.runs ADD COLUMN operation text NOT NULL DEFAULT 'read' CHECK(operation IN ('read','draft'));
+ALTER TABLE agent_candidate.decision_observations ADD COLUMN operation text NOT NULL DEFAULT 'read' CHECK(operation IN ('read','draft'));
+ALTER TABLE agent_candidate.action_requests ADD UNIQUE(tenant_id,request_id,agent_version_id,resource_ref,action_digest,operation);
+ALTER TABLE agent_candidate.runs ADD UNIQUE(tenant_id,run_id,agent_version_id,resource_ref,action_digest,operation);
+ALTER TABLE agent_candidate.agent_action_rules ADD UNIQUE(tenant_id,rule_id,agent_version_id,resource_ref,policy_ref,operation);
+ALTER TABLE agent_candidate.runs ADD FOREIGN KEY(tenant_id,request_id,agent_version_id,resource_ref,action_digest,operation)
+ REFERENCES agent_candidate.action_requests(tenant_id,request_id,agent_version_id,resource_ref,action_digest,operation);
+ALTER TABLE agent_candidate.decision_observations ADD FOREIGN KEY(tenant_id,run_id,agent_version_id,resource_ref,action_digest,operation)
+ REFERENCES agent_candidate.runs(tenant_id,run_id,agent_version_id,resource_ref,action_digest,operation);
+ALTER TABLE agent_candidate.decision_observations ADD FOREIGN KEY(tenant_id,rule_id,agent_version_id,resource_ref,policy_ref,operation)
+ REFERENCES agent_candidate.agent_action_rules(tenant_id,rule_id,agent_version_id,resource_ref,policy_ref,operation);
+ALTER TABLE agent_candidate.action_requests ALTER COLUMN operation DROP DEFAULT;
+ALTER TABLE agent_candidate.runs ALTER COLUMN operation DROP DEFAULT;
+ALTER TABLE agent_candidate.decision_observations ALTER COLUMN operation DROP DEFAULT;
+CREATE TRIGGER agent_version_no_mutation BEFORE UPDATE OR DELETE ON agent_candidate.agent_versions
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER agent_version_no_truncate BEFORE TRUNCATE ON agent_candidate.agent_versions
+ FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ av uuid;
+ req uuid;
+ run uuid;
+ r uuid;
+ draft_rule uuid:=gen_random_uuid();
+ draft_req uuid:=gen_random_uuid();
+ draft_run uuid:=gen_random_uuid();
+ stamp timestamptz:=statement_timestamp();
+BEGIN
+ SELECT agent_version_id,request_id,run_id INTO STRICT av,req,run FROM agent_candidate.runs WHERE tenant_id=a;
+ SELECT rule_id INTO STRICT r FROM agent_candidate.agent_action_rules WHERE tenant_id=a AND resource_ref='fixture-resource';
+ INSERT INTO agent_candidate.agent_action_rules VALUES(a,draft_rule,av,'fixture-resource','policy-v1','draft');
+ IF (SELECT count(*) FROM agent_candidate.decision_observations WHERE tenant_id=a AND operation='read')<>2
+ THEN RAISE EXCEPTION 'read fixture binding lost'; END IF;
+ RAISE NOTICE 'PASS T137 existing observations linked to exact read operation';
+ BEGIN
+ INSERT INTO agent_candidate.runs VALUES(a,gen_random_uuid(),req,av,'fixture-resource',repeat('b',64),'fixture','draft');
+ RAISE EXCEPTION 'request operation widened';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T138 run operation must match request'; END;
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),run,draft_rule,av,'fixture-resource',repeat('b',64),'policy-v1',stamp,'HOLD','read');
+ RAISE EXCEPTION 'rule operation mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T139 decision operation must match rule'; END;
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),run,draft_rule,av,'fixture-resource',repeat('b',64),'policy-v1',stamp,'HOLD','draft');
+ RAISE EXCEPTION 'run operation mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T140 decision operation must match run'; END;
+ BEGIN
+ INSERT INTO agent_candidate.action_requests VALUES(a,gen_random_uuid(),av,repeat('b',64),'fixture-resource',stamp,'execute');
+ RAISE EXCEPTION 'effectful request accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T141 effectful operations rejected'; END;
+ BEGIN
+ INSERT INTO agent_candidate.action_requests(tenant_id,request_id,agent_version_id,action_digest,resource_ref,requested_at)
+ VALUES(a,gen_random_uuid(),av,repeat('b',64),'fixture-resource',stamp);
+ RAISE EXCEPTION 'implicit operation accepted';
+ EXCEPTION WHEN not_null_violation THEN RAISE NOTICE 'PASS T142 operation required explicitly'; END;
+ BEGIN
+ UPDATE agent_candidate.agent_versions SET manifest_sha256=repeat('c',64) WHERE tenant_id=a AND agent_version_id=av;
+ RAISE EXCEPTION 'manifest changed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T143 agent manifest immutable'; END;
+ BEGIN
+ UPDATE agent_candidate.agent_versions SET version_ref='2.0' WHERE tenant_id=a AND agent_version_id=av;
+ RAISE EXCEPTION 'version changed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T144 agent version cannot be rewritten'; END;
+ BEGIN
+ TRUNCATE agent_candidate.agent_versions,agent_candidate.action_requests,agent_candidate.agent_action_rules,agent_candidate.runs,agent_candidate.decision_observations;
+ RAISE EXCEPTION 'bulk removal accepted';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T145 agent lineage cannot be truncated'; END;
+ INSERT INTO agent_candidate.action_requests VALUES(a,draft_req,av,repeat('d',64),'fixture-resource',stamp,'draft');
+ INSERT INTO agent_candidate.runs VALUES(a,draft_run,draft_req,av,'fixture-resource',repeat('d',64),'fixture-draft','draft');
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),draft_run,draft_rule,av,'fixture-resource',repeat('d',64),'policy-v1',stamp,'HOLD','draft');
+ RAISE NOTICE 'PASS T146 exact draft lineage recorded without dispatch';
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),draft_run,r,av,'fixture-resource',repeat('d',64),'policy-v1',stamp,'HOLD','draft');
+ RAISE EXCEPTION 'read rule applied to draft';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T147 read rule cannot substitute for draft'; END;
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),draft_run,draft_rule,av,'fixture-resource',repeat('d',64),'policy-v1',stamp,'ALLOW','draft');
+ RAISE EXCEPTION 'authorization issued';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T148 draft lineage cannot authorize action'; END;
+END
+$test$;
 ROLLBACK;
 DO $test$
 BEGIN
