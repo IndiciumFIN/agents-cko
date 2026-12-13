@@ -1,6 +1,6 @@
 import unittest
 from inspect_installed_package_rights import copyright_summary
-from seed_missing_license_review import possible_names, review, sha
+from observe_common_license_evidence import possible_names, review, sha
 
 
 class MissingLicenseTests(unittest.TestCase):

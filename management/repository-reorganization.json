@@ -13156,5 +13156,44 @@
         "reference_commit": "b209c1d5bf9b178b7fe10cbfb72cc985fdb4fa48"
       }
     ]
+  },
+  "script_license_consolidation": {
+    "scope": "ORG02.05_COMMON_LICENSE_OBSERVATION_AND_DIAGNOSTICS_NOT_APPROVAL",
+    "source_commit": "54c3a0f4afa956ee1360b25853fa7c3d4de32e86",
+    "source_tree": "acb7065cde3d4aa18d5040ca1ee4f60044059e3a",
+    "retired": [
+      {
+        "path": "scripts/seed_common_license_evidence.py",
+        "git_blob": "80b6f6d19e992f2d28d80edd55d966f92b16ef22",
+        "mode": "100644",
+        "reference_commit": "54c3a0f4afa956ee1360b25853fa7c3d4de32e86",
+        "merged_into": "scripts/observe_common_license_evidence.py"
+      },
+      {
+        "path": "scripts/seed_missing_license_review.py",
+        "git_blob": "56cff606b3e16dd3220808edc2ba8e7792124e50",
+        "mode": "100644",
+        "reference_commit": "54c3a0f4afa956ee1360b25853fa7c3d4de32e86",
+        "merged_into": "scripts/observe_common_license_evidence.py"
+      }
+    ],
+    "entrypoint": "scripts/observe_common_license_evidence.py",
+    "modes": [
+      "observe",
+      "diagnose-missing"
+    ],
+    "preserved": [
+      "separate evidence outputs",
+      "explicit filename references",
+      "no legal equivalence or substitution",
+      "exact image identity",
+      "network-none inventory",
+      "exclusive output creation",
+      "approval HOLD"
+    ],
+    "reference_census": "known consumers reviewed; full reference scan pending",
+    "functional_validation": "PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

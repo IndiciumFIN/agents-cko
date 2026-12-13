@@ -964,12 +964,12 @@ jobs:
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_common_license_evidence.py
-          python3 scripts/seed_common_license_evidence.py --manifest seed-manifest.json --installed seed-installed-rights.json --matrix seed-distribution-review.json --output seed-common-license-evidence.json
+          python3 scripts/observe_common_license_evidence.py observe --manifest seed-manifest.json --installed seed-installed-rights.json --matrix seed-distribution-review.json --output seed-common-license-evidence.json
       - name: Investigate missing common-license filenames
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_missing_license_review.py
-          python3 scripts/seed_missing_license_review.py --manifest seed-manifest.json --common seed-common-license-evidence.json --installed seed-installed-rights.json --output seed-missing-license-review.json
+          python3 scripts/observe_common_license_evidence.py diagnose-missing --manifest seed-manifest.json --common seed-common-license-evidence.json --installed seed-installed-rights.json --output seed-missing-license-review.json
       - name: Reconcile alternative residual findings
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         env:
