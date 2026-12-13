@@ -58,7 +58,7 @@ def registry_index(reg):
     require(not out or (reg["enrollment_status"]=="OWNER_ENROLLED" and bool(excluded)),"owner enrollment and exclusions required")
     return out
 
-def verify_signature(payload,signature,signer):
+def verify_signature(payload,signature,signer,namespace=NAMESPACE):
     require(isinstance(signature,str) and len(signature)<16000,"signature size")
     raw=base64.b64decode(signature,validate=True)
     require(raw.startswith(b"-----BEGIN SSH SIGNATURE-----"),"signature encoding")
@@ -66,7 +66,7 @@ def verify_signature(payload,signature,signer):
         p=Path(tmp); allowed=p/"allowed"; sig=p/"signature"
         allowed.write_text(signer["principal"]+" "+signer["public_key"]+"\n",encoding="ascii")
         sig.write_bytes(raw)
-        result=subprocess.run(["ssh-keygen","-Y","verify","-f",str(allowed),"-I",signer["principal"],"-n",NAMESPACE,"-s",str(sig)],
+        result=subprocess.run(["ssh-keygen","-Y","verify","-f",str(allowed),"-I",signer["principal"],"-n",namespace,"-s",str(sig)],
                               input=canonical(payload),capture_output=True,timeout=10,check=False)
         require(result.returncode==0,"invalid review signature")
 

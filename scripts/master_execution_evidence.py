@@ -20,7 +20,7 @@ ZERO="0e1740017bb2634ca1842a8eec35d220211dd056"
 ZERO_TREE="77627e77731fb75665d79c4773f325a5461e0bfb"
 SOURCES={"closure":"engineering-closure.json","corrective":"corrective-macrolot-evidence.json",
          "global":"global-execution-evidence.json","queues":"medium-review-queues.json",
-         "triage":"triage-governance.json"}
+         "triage":"triage-governance.json","license":"license-governance.json"}
 SCOPES=("F02_SUPPLY_CHAIN_REPRODUCTION","F03_NORMATIVE_INTEGRATION","F04_MEDIUM_PLUS_REMEDIATION","F05_LICENSE_REVIEW",
         "F06_GOVERNANCE_DECISIONS","F07_ADMIN_SECURITY","F08_ADOPTION_AND_CLOSURE","F09_DATA_AND_POLICIES",
         "F10_BACKEND_IAM_KERNEL","F11_AGENTS_ORCHESTRATION","F12_AI_KNOWLEDGE_CONNECTORS","F13_ADMIN_PORTAL_TELEMETRY",
@@ -98,7 +98,14 @@ def project(d,h,ident,z,backlog):
     require(q["per_image"]==medium and count(q["medium_matches"])==sum(medium.values())==count(t["medium_matches"]),"Medium population")
     require(sum(count(n) for n in q["action_counts"].values())==sum(count(n) for n in q["dependency_counts"].values())==q["medium_matches"],"queue totals")
     require(not q["medium_matches"] or gates["P0-02"]=="FAIL","Medium+ cannot pass")
+    license=d["license"]
+    bind(license,ident,"LICENSE_GOVERNANCE_OBSERVATIONS_NOT_RELEASE_AUTHORITY")
+    require(type(license["schema_version"]) is int and license["schema_version"]==1 and license["evidence_status"]=="PASS_SCOPE" and license["review_status"]=="HOLD" and all(license[k] is False for k in ("formal_approval","production_authorized","promotion_authorized","distribution_authorized")),"license boundary")
+    require(count(license["events"])==len(license["history"]) and len({e["event_id"] for e in license["history"]})==license["events"],"license history")
     lic=l["L03"]; require(count(lic["approved"])==0 and sum(count(n) for n in lic["priorities"].values())==count(lic["records"]),"license population")
+    require(count(license["records"])==lic["records"] and canonical(license["priorities"])==canonical(lic["priorities"]),"license queue reconciliation")
+    require(all(count(license[k])<=license["records"] for k in ("owner_approvals_current","independent_approvals_current")),"license decision population")
+    count(license["trusted_identities"])
     require(t["scanner_suppression_authorized"] is False and t["esm_purchase_authorized"] is False,"governance authority")
     require(backlog["scope"]=="MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL" and backlog["baseline_commit"]==ZERO and all(backlog[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"backlog boundary")
     ids=[x["id"] for x in backlog["items"]]; require(len(ids)==len(set(ids))==98,"master population")
@@ -109,8 +116,8 @@ def project(d,h,ident,z,backlog):
       row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
       row(3,{"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status")} for k in norm}},["corrective"]),
       row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"p0_02":gates["P0-02"]},["closure","corrective","queues"]),
-      row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"]},["corrective"]),
-      row(6,{"trusted_identities":count(t["trusted_identities"]),"events":count(t["events"]),"review_status":t["review_status"]},["triage"]),
+      row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"],"owner_approvals_current":license["owner_approvals_current"],"independent_approvals_current":license["independent_approvals_current"]},["corrective","license"]),
+      row(6,{"trusted_identities":count(t["trusted_identities"]),"events":count(t["events"]),"review_status":t["review_status"],"license_trusted_identities":license["trusted_identities"],"license_events":license["events"]},["triage","license"]),
       row(7,{"gates":{k:gates[k] for k in ("P0-01","P0-03","P0-04","P1-01")},"scorecard":l["L05"]["score"]},["closure","corrective"]),
       row(8,{"candidate_registry_manifest_digests":{k:adopt[k]["candidate_registry_manifest_digest"] for k in adopt},"closure":c["status"]},["closure","corrective"]),
       row(9,{"native_entities":count(g["physical_evidence"]["native_entities"]),"native_tables":count(g["physical_evidence"]["native_tables"]),"identity_contracts":count(g["physical_evidence"]["identity_contracts"]),"operational_restore":g["physical_evidence"]["operational_restore"]},["global"]),

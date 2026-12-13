@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "scope": "LICENSE_IDENTITIES",
+  "identities": [],
+  "automatic_enrollment": false,
+  "production_authorized": false
+}

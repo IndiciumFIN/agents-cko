@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "event_id": "LIC-AAAAMMDD-NNNN",
+  "packet_sha256": "REPLACE_WITH_PACKET_HASH",
+  "component_ids": [
+    "COMPONENT_ID"
+  ],
+  "previous_event_sha256": {
+    "COMPONENT_ID": null
+  },
+  "principal": "IndiciumFIN",
+  "issued_at": "UTC",
+  "expires_at": "UTC",
+  "decision": "HOLD",
+  "justification": "REPLACE_WITH_ACTUAL_REASON",
+  "evidence": {},
+  "issue_number": null,
+  "promotion_authorized": false,
+  "distribution_authorized": false
+}

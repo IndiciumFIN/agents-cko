@@ -1,0 +1,11 @@
+# R1.5 — REG-LIC-001
+Engineering reconstitutes the canonical queue and attests license-review-packet.json and license-governance.json. No automatic distribution or release.
+
+1. Download the exact attested packet; preserve its original bytes in audit/license-packets/<SHA256>.json. The verifier checks the source workflow and commit.
+2. Voluntary owner enrollment in audit/license-reviewer-registry.json: principal IndiciumFIN, role owner, public SSH Ed25519 key, UTC validity, revoked boolean, enrollment evidence SHA-256. Independent reviewers must be distinct. A registry entry alone does not prove independence.
+3. Select exact component IDs; batch only equivalent components. For APROVADO, record the three public evidence texts in audit/license-evidence/<SHA256>.txt: upstream license/copyright, obligations, source/notice delivery or documented inapplicability. Never publish restricted material, personal information or private keys. Private evidence custody remains HOLD.
+4. Fill the event payload, including reason, optional public issue number, UTC issuance/expiry (max 90 days), and predecessor per component/role. Canonical JSON per master_execution_evidence.canonical. Sign locally: ssh-keygen -Y sign -f <private-key> -n agents-cko-license-v1 payload.json. Base64 encode the SSH signature and append the envelope to audit/license-decision-events.json. Commit; do not overwrite. REVOKE is a new signed event.
+5. Actions > License Approval Flow > Run workflow: enter only the committed signed event ID. Validation receipt retained 30 days; issue creation is manual, no automatic public attachment or issue-writing permission. Git history is checked for append-only snapshots; not external immutable custody.
+6. Both evidence gates consume the attested governance report. Owner decisions remain distinct from independent review. No authorization of distribution, risk acceptance, production or promotion. Decisions cannot transfer to a changed archive or SBOM.
+
+R1.4 actual: 179 licenses (72 P0, 107 P1), 255 Medium findings, 46/46 APK components reconciled (45 binary observations, 22 verified dependency expressions), 0/2 reproducible images. No legal clearance or human approvals inferred. Inspired by supplied ISO record, not ISO certification.

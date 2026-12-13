@@ -1148,6 +1148,38 @@
         ]
       }
     },
-    "installed_database_comparison": "IMPLEMENTED_CI_PENDING"
+    "installed_database_comparison": "IMPLEMENTED_CI_PENDING",
+    "final_run": {
+      "run_id": "49128853751",
+      "commit": "38bc7db8be50d0d429c3f470cb6e47a67d18c830",
+      "jobs_passed": 19,
+      "jobs_total": 20,
+      "master": "PASS_SCOPE",
+      "two_gates": "PASS_SCOPE",
+      "closure": "FAIL",
+      "apk_identities_reconciled": 46,
+      "apk_binary_observations": 45,
+      "apk_direct_expressions_verified": 22,
+      "original_inputs_verified": false,
+      "identical_rebuilds": 0,
+      "package_database_bytes_equal": {
+        "postgres": true,
+        "development": true
+      }
+    }
+  },
+  "r15": {
+    "status": "IMPLEMENTED_CI_PENDING",
+    "license_population_baseline": 179,
+    "priorities": {
+      "P0": 72,
+      "P1": 107
+    },
+    "owner_approvals": 0,
+    "independent_approvals": 0,
+    "identity_enrollment": "HOLD",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }

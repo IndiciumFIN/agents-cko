@@ -56,6 +56,7 @@ CHECKS = {
         ("r12_evidence_tests", [PY, "scripts/test_r12_evidence.py"]),
         ("r13_scan_and_journal_tests", [PY, "scripts/test_r13.py"]),
         ("r14_virtual_and_dual_gate_tests", [PY, "scripts/test_r14_evidence.py"]),
+        ("r15_license_governance_tests", [PY, "scripts/test_license_governance.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),

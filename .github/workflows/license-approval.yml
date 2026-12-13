@@ -1,0 +1,32 @@
+name: License Approval Flow
+on:
+  workflow_dispatch:
+    inputs:
+      event_id:
+        description: 'ID da decisão assinada e commitada (não uma aprovação automática)'
+        required: true
+        type: string
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  validate-signed-decision:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate signed ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LICENSE_EVENT_ID: ${{ inputs.event_id }}
+        run: python3 scripts/license_governance.py --event-id "$LICENSE_EVENT_ID" --output license-validation.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: license-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: license-validation.json
+          retention-days: 30
+          if-no-files-found: error
