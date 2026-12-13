@@ -112,6 +112,9 @@ def classify(row,compare=compare_debian):
 def check(residual,pub,get=fetch):
     require(residual["image_key"]==pub["image_key"]=="development","only Ubuntu candidate")
     require(residual["commit"]==pub["commit"],"commit mismatch")
+    for key in ("run_id","run_attempt"):
+        require(isinstance(residual.get(key),str) and re.fullmatch(r"[1-9][0-9]*",residual[key])
+                and residual[key]==pub.get(key),"CI identity mismatch: "+key)
     require(isinstance(residual.get("local_image_id"),str) and residual["local_image_id"]==pub.get("local_image_id"),"local image identity mismatch")
     require(residual["promotion_authorized"] is False and pub["promotion_authorized"] is False,"promotion boundary")
     require(residual["risk_accepted"]==0,"unexpected risk acceptance")
@@ -151,7 +154,8 @@ def check(residual,pub,get=fetch):
         status_counts["+".join(labels) if labels else r["state"]]+=r["match_count"]
         applicability_counts[r["version_applicability"]["state"]]+=r["match_count"]
     return {"scope":"VENDOR_STATUS_OBSERVATION_NOT_APPLICABILITY_OR_RISK_ACCEPTANCE",
-            "commit":residual["commit"],"scan_sha256":residual["scan_sha256"],
+            "commit":residual["commit"],"run_id":residual["run_id"],"run_attempt":residual["run_attempt"],
+            "scan_sha256":residual["scan_sha256"],
             "local_image_id":residual["local_image_id"],
             "source_sbom_sha256":pub["sbom_sha256"],"image_key":"development",
             "unique_cve_ids":len(cves),"observed_cve_documents":sum(doc is not None for doc,_ in docs.values()),

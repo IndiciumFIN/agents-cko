@@ -12,6 +12,8 @@ class VendorReviewTests(unittest.TestCase):
         pub={"image_key":"development","commit":"test","sbom_sha256":"test","local_image_id":"fixture-image","promotion_authorized":False,
              "groups":[{"kind":"UBUNTU_EXACT_SOURCE_VERSION","source_package":"x","source_version":"1",
                         "publication_evidence":{"verified":True},"members":[{"name":"libx","version":"1"}]}]}
+        for obj in (residual,pub):
+            obj.update(run_id="123",run_attempt="1")
         return residual,pub
 
     def test_exact_source_release(self):
@@ -101,6 +103,17 @@ class VendorReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(a,b,lambda cve:self.fail("unexpected lookup"))
 
+    def test_cross_run_or_attempt_rejected_before_network(self):
+        for key in ("run_id","run_attempt"):
+            with self.subTest(key=key):
+                a,b=self.fixture()
+                b[key]="2"
+                with self.assertRaises(ValueError):
+                    check(a,b,lambda cve:self.fail("unexpected lookup"))
+                a,b=self.fixture()
+                del a[key]
+                with self.assertRaises(ValueError):
+                    check(a,b,lambda cve:self.fail("unexpected lookup"))
     def test_wrong_commit_rejected(self):
         a,b=self.fixture()
         b["commit"]="other"

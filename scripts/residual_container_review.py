@@ -47,7 +47,8 @@ def residual(scan_bytes, report):
     ignored=raw.get("ignoredMatches") or []
     require(isinstance(ignored,list),"invalid ignored population")
     return {"scope":"SCANNER_EVIDENCE_NOT_RISK_ACCEPTANCE","image_key":report["image_key"],
-            "commit":report["commit"],"scan_sha256":report["scan_json_sha256"],
+            "commit":report["commit"],"run_id":report["run_id"],"run_attempt":report["run_attempt"],
+            "scan_sha256":report["scan_json_sha256"],
             "local_image_id":report["local_image_id"],"counts":actual,
             "distinct_observations":len(grouped),"incomplete_identity_matches":incomplete,
             "ignored_matches":len(ignored),"findings":sorted(grouped.values(),key=lambda x:(SEVERITIES.index(x["severity"]),json.dumps(x,sort_keys=True))),

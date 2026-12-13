@@ -13,7 +13,8 @@ class ResidualReviewTests(unittest.TestCase):
         counts={s:0 for s in SEVERITIES}
         counts.update(Medium=2,Unknown=1)
         report={"scan_json_sha256":hashlib.sha256(raw).hexdigest(),"counts":counts,
-                "promotion_authorized":False,"image_key":"development","commit":"fixture","local_image_id":"fixture"}
+                "promotion_authorized":False,"image_key":"development","commit":"fixture","local_image_id":"fixture",
+                "run_id":"123","run_attempt":"1"}
         return raw,report
 
     def test_preserves_medium_unknown_and_duplicates(self):
@@ -25,6 +26,7 @@ class ResidualReviewTests(unittest.TestCase):
         self.assertEqual(result["distinct_observations"],2)
         self.assertEqual(sum(r["match_count"] for r in result["findings"]),3)
         self.assertEqual(result["risk_accepted"],0)
+        self.assertEqual((result["run_id"],result["run_attempt"]),("123","1"))
 
     def test_rejects_digest_or_count_drift(self):
         raw,report=self.fixture()

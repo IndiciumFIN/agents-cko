@@ -75,7 +75,7 @@ def closure_observations(row):
     if row["id"] == "P0-02":
         evidence = row.get("retained_package_evidence") or {}
         fields = ("image_key", "evidence_status", "package_records", "declared_unresolved",
-                  "concluded_unresolved", "license_approval", "restore_scope", "archive_bytes_retained", "promotion_authorized", "source_publication_review", "source_publication_records")
+                  "concluded_unresolved", "license_approval", "restore_scope", "archive_bytes_retained", "promotion_authorized", "source_publication_review", "source_publication_records", "installed_inventory")
         queue = evidence.get("license_queue", {})
         return {"status": evidence.get("status", "HOLD"),
                 "license_queue": {k: queue.get(k) for k in ("complete","verified_records","flags","reviewed_approved","investigation")},

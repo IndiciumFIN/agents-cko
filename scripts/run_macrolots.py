@@ -41,6 +41,7 @@ CHECKS = {
         ("installed_package_rights_tests", [PY, "scripts/test_installed_package_rights.py"]),
         ("residual_container_review_tests", [PY, "scripts/test_residual_container_review.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
+        ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),
         ("ubuntu_vendor_review_tests", [PY, "scripts/test_ubuntu_residual_vendor_review.py"]),
         ("pip_seed_experiment_tests", [PY, "scripts/test_pip_seed_experiment.py"]),
