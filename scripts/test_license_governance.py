@@ -50,10 +50,22 @@ class Tests(unittest.TestCase):
             root=Path(tmp)
             def git(*a):subprocess.run(["git","-C",str(root),*a],check=True,capture_output=True)
             git("init");git("config","user.email","test@example.invalid");git("config","user.name","Synthetic CI")
-            p=root/"audit/license-decision-events.json";p.parent.mkdir()
+            p=root/"administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json";p.parent.mkdir(parents=True)
             def commit(rows):
                 p.write_text(json.dumps(ledger(*rows)));git("add",str(p));git("commit","-m","fixture")
             commit([]);commit([{"fixture":1}]);verify_history(root)
             commit([{"fixture":2}])
+            with self.assertRaises(ValueError):verify_history(root)
+    def test_history_path_migration_preserves_chain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def git(*a):subprocess.run(["git","-C",str(root),*a],check=True,capture_output=True)
+            git("init");git("config","user.email","test@example.invalid");git("config","user.name","Synthetic CI")
+            old=root/"audit/license-decision-events.json";old.parent.mkdir(parents=True)
+            old.write_text(json.dumps(ledger({"fixture":1})));git("add",".");git("commit","-m","old ledger")
+            new=root/"administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json";new.parent.mkdir(parents=True)
+            old.rename(new);git("add","-A");git("commit","-m","move ledger");verify_history(root)
+            new.write_text(json.dumps(ledger({"fixture":1},{"fixture":2})));git("add",".");git("commit","-m","append");verify_history(root)
+            new.write_text(json.dumps(ledger({"fixture":2})));git("add",".");git("commit","-m","rewrite")
             with self.assertRaises(ValueError):verify_history(root)
 if __name__=="__main__":unittest.main()

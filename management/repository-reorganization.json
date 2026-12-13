@@ -4114,21 +4114,39 @@
         "current_path": "history/legacy/AGCKO-HIS-004_OBSERVACAO_DIREITOS_LEGADO.json",
         "decision": "MOVED_CI_PENDING",
         "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/license-decision-events.json",
+        "blob": "512470c43d6e49d8495555383f74765c3269f2f9",
+        "artifact_id": "AGCKO-LIC-004",
+        "classification": "ADMINISTRATIVE_SIGNED_LEDGER",
+        "basis": "Registro administrativo real, atualmente vazio de eventos/identidades; não é modelo. Preservação da cadeia assinada, ausência de aprovação e restrições de autorização.",
+        "current_path": "administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/license-reviewer-registry.json",
+        "blob": "d3e92a34adf5ad7cb6848b01c876d3ae6b31a122",
+        "artifact_id": "AGCKO-LIC-005",
+        "classification": "ADMINISTRATIVE_IDENTITY_REGISTER",
+        "basis": "Registro administrativo real, atualmente vazio de eventos/identidades; não é modelo. Preservação da cadeia assinada, ausência de aprovação e restrições de autorização.",
+        "current_path": "administration/licensing/AGCKO-LIC-005_REGISTRO_IDENTIDADES_REVISORES.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
       }
     ],
-    "next_path": "audit/license-decision-events.json",
+    "next_path": "audit/lote02-revision-metadata-rc103.json",
     "reference_census": {
       "status": "PASS_STATIC_SCOPE",
-      "purpose": "read-only consumer census before manual physical moves; no relocation or approval by CI",
-      "commit": "b3a4acc09b87f3b601add44d9c677c6e124f1b8a",
-      "run_id": 49154425278,
-      "artifact_id": 16692971678,
-      "archive_sha256": "963a92332405ceccc52cdd76d3149800c9173e5284c917a121cb96835ce069f9",
-      "files": 128,
+      "commit": "e8ef06c2eb211ab8ec04388496cdd11f3c4ac539",
+      "run_id": 49159009213,
+      "artifact_id": 16695331142,
+      "archive_sha256": "102d2a90716f27019454cdbae6c059e5c9a9f056db1418e4fd1bea0de1057db2",
       "dynamic_references_require_review": true
     },
-    "last_reviewed_commit": "f805a2003d0fcaed61c7f18e987026a9c902acdd",
-    "physical_moves": 7,
+    "last_reviewed_commit": "e8ef06c2eb211ab8ec04388496cdd11f3c4ac539",
+    "physical_moves": 9,
     "github_administrative_naming": {
       "namespace": "AGCKO-GH",
       "scope": "GitHub infrastructure administrative documents, distinct from GH-01…GH-14 control IDs",

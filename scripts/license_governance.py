@@ -14,8 +14,8 @@ from triage_governance import timestamp, verify_signature, canonical, PRINCIPAL,
 ROOT=Path(__file__).resolve().parents[1]
 NAMESPACE="agents-cko-license-v1"
 OWNER="IndiciumFIN"
-LEDGER="audit/license-decision-events.json"
-REGISTRY="audit/license-reviewer-registry.json"
+LEDGER="administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json"
+REGISTRY="administration/licensing/AGCKO-LIC-005_REGISTRO_IDENTIDADES_REVISORES.json"
 SCOPE="LICENSE_REVIEW_PACKET_NOT_APPROVAL"
 SEED_SCOPE="ISOLATED_SEED_LICENSE_REVIEW_PACKET_NOT_APPROVAL"
 AUTH={"promotion_authorized":False,"distribution_authorized":False,"production_authorized":False,"formal_approval":False}
@@ -139,12 +139,21 @@ def evaluate(reg,ledger,now,load_packet,check_evidence,verify=verify_signature):
 def verify_history(root):
     def git(*args):return subprocess.check_output(["git","-C",str(root),*args],timeout=90)
     require(git("rev-parse","--is-shallow-repository").strip()==b"false","full history")
-    commits=git("log","--first-parent","--full-history","--format=%H","--",LEDGER).decode().splitlines()
+    historical_ledger="audit/license-decision-events.json"
+    commits=git("log","--first-parent","--full-history","--format=%H","--",historical_ledger,LEDGER).decode().splitlines()
     old=[]
+    migrated=False
     for c in reversed(commits):
-        new=parse(git("show",c+":"+LEDGER))["events"]
+        paths=set(git("ls-tree","-r","--name-only",c,"--",historical_ledger,LEDGER).decode().splitlines())
+        require(len(paths)==1,"ledger missing or duplicated")
+        path=next(iter(paths))
+        require(not migrated or path==LEDGER,"ledger path rollback")
+        new=parse(git("show",c+":"+path))["events"]
         require(isinstance(new,list) and len(new)>=len(old) and canonical(new[:len(old)])==canonical(old),"ledger rewrite")
+        if path==LEDGER:
+            migrated=True
         old=new
+    require(migrated,"ledger current path missing")
     require(canonical(read(root/LEDGER)["events"])==canonical(old),"ledger not committed")
 def report(packet,ident,people,active,history):
     rows=packet_index(packet) if packet else {}
