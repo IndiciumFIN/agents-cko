@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "version": "0.0.0",
+  "label": "Versão Zero",
+  "scope": "OWNER_DESIGNATED_FOUNDATION_BASELINE_NOT_PRODUCTION_RELEASE",
+  "status": "BASELINE_FINALIZED",
+  "decision_date": "2026-12-13",
+  "source": {
+    "repository": "IndiciumFIN/agents-cko",
+    "branch": "main",
+    "candidate": "v0.38.0-rc.158",
+    "commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
+    "tree": "77627e77731fb75665d79c4773f325a5461e0bfb"
+  },
+  "ci": {
+    "run_id": "49101312947",
+    "run_attempt": "1",
+    "technical_jobs": [
+      {
+        "name": "opa-native",
+        "id": "151039854421",
+        "conclusion": "success"
+      },
+      {
+        "name": "codeql-python",
+        "id": "151039854566",
+        "conclusion": "success"
+      },
+      {
+        "name": "remediation-candidates (postgres)",
+        "id": "151039854590",
+        "conclusion": "success"
+      },
+      {
+        "name": "ddl-smoke",
+        "id": "151039854592",
+        "conclusion": "success"
+      },
+      {
+        "name": "remediation-candidates (development)",
+        "id": "151039854617",
+        "conclusion": "success"
+      },
+      {
+        "name": "integrity",
+        "id": "151039854651",
+        "conclusion": "success"
+      },
+      {
+        "name": "container-vulnerabilities (postgres)",
+        "id": "151039854666",
+        "conclusion": "success"
+      },
+      {
+        "name": "remediation-candidates (opa)",
+        "id": "151039854711",
+        "conclusion": "success"
+      },
+      {
+        "name": "container-vulnerabilities (development)",
+        "id": "151039854748",
+        "conclusion": "success"
+      },
+      {
+        "name": "container-vulnerabilities (opa)",
+        "id": "151039854771",
+        "conclusion": "success"
+      },
+      {
+        "name": "remediation-rebuilds (postgres)",
+        "id": "151039854873",
+        "conclusion": "success"
+      },
+      {
+        "name": "development-pip-seed-experiment",
+        "id": "151039854881",
+        "conclusion": "success"
+      },
+      {
+        "name": "remediation-rebuilds (development)",
+        "id": "151039854969",
+        "conclusion": "success"
+      },
+      {
+        "name": "evidence",
+        "id": "151040261632",
+        "conclusion": "success"
+      },
+      {
+        "name": "provenance",
+        "id": "151040292700",
+        "conclusion": "success"
+      },
+      {
+        "name": "candidate-package",
+        "id": "151040431237",
+        "conclusion": "success"
+      }
+    ],
+    "technical_macrolots": {
+      "passed": 8,
+      "total": 8
+    },
+    "gateway_tests": {
+      "passed": 28,
+      "total": 28
+    },
+    "native_integration_cases": {
+      "passed": 15,
+      "total": 15
+    },
+    "engineering_closure": "FAIL"
+  },
+  "migration": {
+    "authorized_current_files": 892,
+    "migrated": 892,
+    "canonical": 119,
+    "legacy": 773,
+    "excluded_rights_hold": 5,
+    "source_files_deleted": 0
+  },
+  "history": {
+    "total": 252,
+    "text_recovered": 167,
+    "pending": 85,
+    "exact_original_hashes_verified": 0,
+    "baseline_requirement": "DEFERRED_BY_OWNER",
+    "source_retention": "PRESERVE_EXISTING_ORIGINALS",
+    "deletion_authorized": false
+  },
+  "baseline_scope": {
+    "included": [
+      "authorized current repository content",
+      "documented architecture and contracts",
+      "synthetic and disposable native engineering integrations",
+      "retained technical CI evidence"
+    ],
+    "excluded": [
+      "historical recovery as baseline prerequisite",
+      "five rights-restricted source objects",
+      "production deployment",
+      "formal independent homologation",
+      "production identity, transport and key custody",
+      "container distribution and adoption without independent review"
+    ]
+  },
+  "future_work": {
+    "technically_closed": [
+      "A01",
+      "A02",
+      "A03",
+      "A04"
+    ],
+    "deferred_history": [
+      "B02"
+    ],
+    "open_operational_and_governance": [
+      "A05",
+      "A06",
+      "B01",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "C01",
+      "C02"
+    ]
+  },
+  "formal_approval": false,
+  "production_authorized": false,
+  "distribution_of_restricted_material_authorized": false,
+  "git_tag_created": false,
+  "release_published": false
+}

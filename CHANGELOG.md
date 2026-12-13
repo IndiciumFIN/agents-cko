@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## Versão Zero (v0.0.0) — 2026-12-13 (baseline documental)
+
+- Decisão do proprietário: congelar a rc.158 como fundação definitiva do projeto e diferir B02 fora do caminho crítico da baseline. Preservar histórico, versões internas, exceções de direitos e gates de produção. Referência exata em `audit/version-zero.json`; nenhuma tag ou release publicada.
+
 ## v0.38.0-rc.158 — 2026-12-13 (candidate)
 
 - Replace the legacy native-integration alias with the frozen rule-bound authenticated v2 receipt in both existing SQLite/OPA and PostgreSQL/SQLite/OPA suites. Reconstruct the expected receipt digest from fixture inputs, preserve the canonical OPA policy version separately, require the new receipt evidence in both suites. Existing 15 native cases and rollback boundaries preserved. CI pending; no approval or production dispatch.

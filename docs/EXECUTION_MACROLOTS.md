@@ -210,3 +210,7 @@ O fluxo candidato de regras exige validade da chave em contexto confiável e que
 ## rc.158 — fluxo nativo com recibo autenticado v2
 
 Os dois ensaios nativos existentes agora utilizam o contrato documental SUP-01 congelado, em vez do alias anterior. O digest esperado inclui os membros de evidência e a autenticação, reconstruídos a partir da fixture; PostgreSQL persiste os mesmos digests, e OPA permanece no contrato canônico 0.1.0, distinto da referência documental. A matriz exige a observação do recibo v2 nos dois ensaios. Isso não demonstra equivalência semântica entre a regra documental e a política OPA nem autorização operacional.
+
+## Versão Zero — decisão de encerramento da fundação
+
+A rc.158 é a baseline v0.0.0 definida pelo proprietário. Ver [VERSION_ZERO.md](VERSION_ZERO.md). B02 está diferido para trabalho histórico posterior, não condiciona a fundação. A matriz histórica de 14 itens mantém os resultados e gates reais; nove frentes de evolução operacional/governança e uma histórica diferida não são uma migração física incompleta. Não realizar novas migrações ou releases automáticas, nem presumir aprovação de produção.

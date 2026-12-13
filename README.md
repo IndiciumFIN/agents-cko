@@ -2,6 +2,10 @@
 
 Biblioteca e ambiente de engenharia independentes para projetos com agentes de IA.
 
+## Versão Zero — v0.0.0
+
+A fundação do projeto foi congelada por decisão do proprietário em 13/12/2026, a partir da rc.158 (`0e174001`). Migração física autorizada concluída (892/892); recuperação histórica diferida, sem exclusão dos originais. Consulte [Versão Zero](docs/VERSION_ZERO.md) e [registro estruturado](audit/version-zero.json). A baseline finalizada não representa homologação independente ou produção autorizada.
+
 ## Decisão de arquitetura
 
 - Destino canônico único: `IndiciumFIN/agents-cko`, branch `main`, repositório público por decisão do solicitante.
@@ -10,7 +14,7 @@ Biblioteca e ambiente de engenharia independentes para projetos com agentes de I
 - Após reconciliação integral, recuperação comprovada, decisão sobre histórico e resolução das exceções, retirar os originais do Drive conforme o plano de desativação. Nenhuma exclusão antecipada.
 - Sem dependências operacionais do CE/CKO/NCOS ou WU-TRIB; sem deploy de produção.
 
-A migração e os testes operacionais ainda não estão concluídos. A criação de arquivos e a aprovação de testes estruturais não implicam conformidade normativa.
+A migração física autorizada está concluída. Os testes técnicos e nativos candidatos foram aprovados no commit de referência; a implantação operacional e homologação independente permanecem pendentes. A criação de arquivos e a aprovação de testes estruturais não implicam conformidade normativa.
 
 ## Plano de execução
 
