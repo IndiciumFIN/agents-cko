@@ -1,0 +1,879 @@
+{
+  "artifact_id": "AGCKO-NOR-009",
+  "schema_version": 1,
+  "scope": "NORMATIVE_REFERENCE_RECONCILIATION_NOT_APPROVAL",
+  "source_manifest_blob": "fdf52e94675d98c5816336785d2761f076adc433",
+  "source_catalog": "AGCKO-SRC-002",
+  "rights_registry": "AGCKO-LIC-003",
+  "historical_claims_are_not_current_permissions": true,
+  "formal_approval": false,
+  "production_authorized": false,
+  "groups": [
+    {
+      "normative_id": "FRAME-COBIT",
+      "identity": {
+        "normative_id": "FRAME-COBIT",
+        "canonical_name": "COBIT",
+        "record_class": "FRAMEWORK",
+        "authority": "ISACA",
+        "domain": "IT governance",
+        "priority": "P3",
+        "candidate_status": "CURRENT_EXISTING",
+        "front_id": "F1",
+        "front_item_id": "F1-N031",
+        "checkpoint_anchor": "R130",
+        "checkpoint_anchor_legacy": "R130",
+        "origin": "BASE_160",
+        "rebase_lineage": "CURRENT_182_PRESERVED"
+      },
+      "catalog_source_ids": [
+        "SRC-026",
+        "SRC-073"
+      ],
+      "catalog_status": "IDENTITY_LINKED_METADATA_ONLY",
+      "rights_status": "HOLD_RIGHTS",
+      "normative_approval": false,
+      "implementation_status": "NOT_DEMONSTRATED",
+      "source_records": [
+        {
+          "path": "legacy/FRAME-COBIT/00_identity.json",
+          "source_size": 398,
+          "sha256": "4198fa84080b1353cc4e7106f1e552a76fa50c694123f25671dab07cdf9311e9",
+          "git_blob": "207e664f076e9d7eaba27bc9cd894ddb6efd602e",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"canonical_name\": \"COBIT\",\n  \"record_class\": \"FRAMEWORK\",\n  \"authority\": \"ISACA\",\n  \"domain\": \"IT governance\",\n  \"priority\": \"P3\",\n  \"candidate_status\": \"CURRENT_EXISTING\",\n  \"front_id\": \"F1\",\n  \"front_item_id\": \"F1-N031\",\n  \"checkpoint_anchor\": \"R130\",\n  \"checkpoint_anchor_legacy\": \"R130\",\n  \"origin\": \"BASE_160\",\n  \"rebase_lineage\": \"CURRENT_182_PRESERVED\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/01_source_registry.json",
+          "source_size": 74,
+          "sha256": "23d7c8fb1917842d01f184f0ac5ca82cb1b99b8f1b672563308c341e5516d5c1",
+          "git_blob": "ab8e9cd14f03de33bd31d72d474916d9a6bac28b",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"sources\": [],\n  \"state\": \"UNKNOWN\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/02_version_snapshot.json",
+          "source_size": 115,
+          "sha256": "b9a44fbad8f628b573218b19fb606a5d4cfa15206c10e1baf216fc03c75a340b",
+          "git_blob": "8b7d7beffedb9201eebecc61e8f0edfa1b7c4d1c",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"target_version\": \"\",\n  \"verification_state\": \"TO_VERIFY\",\n  \"snapshots\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/03_population.json",
+          "source_size": 107,
+          "sha256": "b669595a31cdc8fc9fd891d4ad6a537ea23002ffc41d62641834ffb83c869f64",
+          "git_blob": "e233d07d0c27ff0404746c64bb507fcefd2f3c26",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"populations\": [],\n  \"rule\": \"Never merge overlapping denominators.\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/05_applicability.json",
+          "source_size": 102,
+          "sha256": "ee16ecf1782b1514fc864043fdaca1de7cd026c2e400f0f5a6aab0b879bd6e82",
+          "git_blob": "7dbc1dc684b5be4071db31f3a7af8004c2e5c489",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"decision\": \"VERIFY_PENDING\",\n  \"trigger\": \"\",\n  \"evidence\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/06_crosswalks.csv",
+          "source_size": 86,
+          "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+          "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+          "content": "source_normative_id,target_normative_id,relationship,scope,evidence_tier,status,notes\n"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/08_caat.json",
+          "source_size": 79,
+          "sha256": "0b69e9789006e358bd769131d312d1f50e63b95a27a2ab3706f5f22bcf2243d0",
+          "git_blob": "268f4bc62e51251c00552762b52d04696aae4396",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"status\": \"NOT_EXECUTED\",\n  \"checks\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/09_ipe.json",
+          "source_size": 78,
+          "sha256": "9902e6263554f21b9103affb3388ecff9cff5607508bc9056347427750a064b5",
+          "git_blob": "418659750bb50269917a4a2129b552aabd414b82",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"status\": \"NOT_EXECUTED\",\n  \"items\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/12_exposure.json",
+          "source_size": 157,
+          "sha256": "91cd298dd30767dac7fbeaab4e90648d4bbcde27590627713df49b9466afc362",
+          "git_blob": "174b0c8b37471667e851b1faea0e5ec4b3532a79",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"exactTextVerified\": false,\n  \"publicExposureAllowed\": null,\n  \"internalUseAllowed\": true,\n  \"state\": \"VERIFY_PENDING\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/13_progress.json",
+          "source_size": 331,
+          "sha256": "922f41380b590afc60eda8fa5f165b0fb9a69c3df5aed9a825e9a9a118ca3dc5",
+          "git_blob": "8d63ed691c166ec7af896fa39bb78f7e8784d65b",
+          "content": "{\n  \"normative_id\": \"FRAME-COBIT\",\n  \"checkpoint_anchor\": \"R130\",\n  \"stages\": {\n    \"source\": \"NOT_STARTED\",\n    \"version\": \"NOT_STARTED\",\n    \"population\": \"NOT_STARTED\",\n    \"extraction\": \"NOT_STARTED\",\n    \"applicability\": \"NOT_STARTED\",\n    \"CAAT\": \"NOT_STARTED\",\n    \"IPE\": \"NOT_STARTED\",\n    \"downstream\": \"NOT_STARTED\"\n  }\n}"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/14_local_manifest.csv",
+          "source_size": 27,
+          "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+          "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+          "content": "relative_path,bytes,sha256\n"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/README.md",
+          "source_size": 84,
+          "sha256": "3875db40eb54ef4808a816dd59dcd57221a7e081acba52461e404c62fc885d1c",
+          "git_blob": "9ed7f21da955b994fd861475517f50d3d14863d7",
+          "content": "# FRAME-COBIT\n\nCOBIT\n\nOwner: F1\nCheckpoint: R130\nCandidate status: CURRENT_EXISTING\n"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/sources/README.md",
+          "source_size": 92,
+          "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+          "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+          "content": "Raw source bytes only when terms/license allow. Otherwise store provenance references only.\n"
+        },
+        {
+          "path": "legacy/FRAME-COBIT/evidence/README.md",
+          "source_size": 55,
+          "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+          "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+          "content": "Permitted evidence snapshots/metadata/provenance only.\n"
+        }
+      ]
+    },
+    {
+      "normative_id": "FRAME-COPSOQ3",
+      "identity": {
+        "normative_id": "FRAME-COPSOQ3",
+        "canonical_name": "COPSOQ III",
+        "record_class": "ASSESSMENT_FRAMEWORK",
+        "authority": "COPSOQ International Network",
+        "domain": "Psychosocial risk",
+        "priority": "P3",
+        "candidate_status": "CURRENT_EXISTING",
+        "front_id": "F1",
+        "front_item_id": "F1-N032",
+        "checkpoint_anchor": "R131",
+        "checkpoint_anchor_legacy": "R131",
+        "origin": "BASE_160",
+        "rebase_lineage": "CURRENT_182_PRESERVED"
+      },
+      "catalog_source_ids": [],
+      "catalog_status": "CANDIDATE_SOURCE_REGISTRATION_PENDING",
+      "rights_status": "HOLD_RIGHTS",
+      "normative_approval": false,
+      "implementation_status": "NOT_DEMONSTRATED",
+      "source_records": [
+        {
+          "path": "legacy/FRAME-COPSOQ3/00_identity.json",
+          "source_size": 443,
+          "sha256": "d2481743a9cf625808cae92be4c591e5b1ab557fedb423dc203122d74e019050",
+          "git_blob": "47237f8440ae1d60b65b2687fd1819964bc47908",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"canonical_name\": \"COPSOQ III\",\n  \"record_class\": \"ASSESSMENT_FRAMEWORK\",\n  \"authority\": \"COPSOQ International Network\",\n  \"domain\": \"Psychosocial risk\",\n  \"priority\": \"P3\",\n  \"candidate_status\": \"CURRENT_EXISTING\",\n  \"front_id\": \"F1\",\n  \"front_item_id\": \"F1-N032\",\n  \"checkpoint_anchor\": \"R131\",\n  \"checkpoint_anchor_legacy\": \"R131\",\n  \"origin\": \"BASE_160\",\n  \"rebase_lineage\": \"CURRENT_182_PRESERVED\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/01_source_registry.json",
+          "source_size": 76,
+          "sha256": "30c2872e335e7f2c044e439d59ba2c43508f798a40d38a8a7fdf8b933899665e",
+          "git_blob": "a10e08c496d023b28bc732f8a257bce307000d31",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"sources\": [],\n  \"state\": \"UNKNOWN\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/02_version_snapshot.json",
+          "source_size": 117,
+          "sha256": "3817f189888eccd5b0c01f3757eb6809c4f2e21f1ab107a2aa1067d6248643a3",
+          "git_blob": "f84b07661b9ca82d30daa3161e307b867de7775d",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"target_version\": \"\",\n  \"verification_state\": \"TO_VERIFY\",\n  \"snapshots\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/03_population.json",
+          "source_size": 109,
+          "sha256": "3f84bd505bac05f0745b1bf638102a66930684b37be3d6f1b5d5ce3c5739d4a9",
+          "git_blob": "6ceea70d15c674b30b246871f019153e6c99d401",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"populations\": [],\n  \"rule\": \"Never merge overlapping denominators.\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/05_applicability.json",
+          "source_size": 104,
+          "sha256": "8b76ea1809f59ec5293aed07cd5ff6e2c3f3b2ca4a1110d21425d8fc64db8db0",
+          "git_blob": "71656cc11b20887b9979cb7a56ebf486395457f5",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"decision\": \"VERIFY_PENDING\",\n  \"trigger\": \"\",\n  \"evidence\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/08_caat.json",
+          "source_size": 81,
+          "sha256": "4e9a40a62c0d0d1b6468132aaf9b14322c32a590f7dd5973a04a0932c6aa65ff",
+          "git_blob": "f2fa7a8e638da77cab988f2eb50ce0aca02862fa",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"status\": \"NOT_EXECUTED\",\n  \"checks\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/09_ipe.json",
+          "source_size": 80,
+          "sha256": "d794558fcbce93bdbc65ef56be24579e27b3d32b0ea4d7962b87a3ff054caa6f",
+          "git_blob": "e6de411c3f61117d0aaa1f64b89704d1611792a3",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"status\": \"NOT_EXECUTED\",\n  \"items\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/12_exposure.json",
+          "source_size": 159,
+          "sha256": "f8bc7305685b79199e7859fa7f369d81bd354becf6ca636335160e9995bef4c5",
+          "git_blob": "fff2f1e86a44c6352cf710a13bab27e5386233be",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"exactTextVerified\": false,\n  \"publicExposureAllowed\": null,\n  \"internalUseAllowed\": true,\n  \"state\": \"VERIFY_PENDING\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/13_progress.json",
+          "source_size": 333,
+          "sha256": "d718b66da9bba7fafbfbb78f8a9e9a7e18cea39429f796d1dd7e552685ed9759",
+          "git_blob": "288d33c198fa7d064e40e9be4378e91ed2fad28c",
+          "content": "{\n  \"normative_id\": \"FRAME-COPSOQ3\",\n  \"checkpoint_anchor\": \"R131\",\n  \"stages\": {\n    \"source\": \"NOT_STARTED\",\n    \"version\": \"NOT_STARTED\",\n    \"population\": \"NOT_STARTED\",\n    \"extraction\": \"NOT_STARTED\",\n    \"applicability\": \"NOT_STARTED\",\n    \"CAAT\": \"NOT_STARTED\",\n    \"IPE\": \"NOT_STARTED\",\n    \"downstream\": \"NOT_STARTED\"\n  }\n}"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/README.md",
+          "source_size": 91,
+          "sha256": "ceb2de2858788922fbb92c681374ea6d2a43948dc5db2918603d3ece1bbde326",
+          "git_blob": "0ac84f16ad15cd34edd8dff67eb7292a05b96b1e",
+          "content": "# FRAME-COPSOQ3\n\nCOPSOQ III\n\nOwner: F1\nCheckpoint: R131\nCandidate status: CURRENT_EXISTING\n"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/06_crosswalks.csv",
+          "source_size": 86,
+          "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+          "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+          "content": "source_normative_id,target_normative_id,relationship,scope,evidence_tier,status,notes\n"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/14_local_manifest.csv",
+          "source_size": 27,
+          "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+          "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+          "content": "relative_path,bytes,sha256\n"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/evidence/README.md",
+          "source_size": 55,
+          "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+          "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+          "content": "Permitted evidence snapshots/metadata/provenance only.\n"
+        },
+        {
+          "path": "legacy/FRAME-COPSOQ3/sources/README.md",
+          "source_size": 92,
+          "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+          "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+          "content": "Raw source bytes only when terms/license allow. Otherwise store provenance references only.\n"
+        }
+      ]
+    },
+    {
+      "normative_id": "FRAME-COSO-ERM",
+      "identity": {
+        "normative_id": "FRAME-COSO-ERM",
+        "canonical_name": "COSO ERM",
+        "record_class": "FRAMEWORK",
+        "authority": "COSO",
+        "domain": "Enterprise risk",
+        "priority": "P2",
+        "candidate_status": "CURRENT_EXISTING",
+        "front_id": "F1",
+        "front_item_id": "F1-N027",
+        "checkpoint_anchor": "R126",
+        "checkpoint_anchor_legacy": "R126",
+        "origin": "BASE_160",
+        "rebase_lineage": "CURRENT_182_PRESERVED"
+      },
+      "catalog_source_ids": [
+        "SRC-027"
+      ],
+      "catalog_status": "IDENTITY_LINKED_METADATA_ONLY",
+      "rights_status": "HOLD_RIGHTS",
+      "normative_approval": false,
+      "implementation_status": "NOT_DEMONSTRATED",
+      "source_records": [
+        {
+          "path": "legacy/FRAME-COSO-ERM/00_identity.json",
+          "source_size": 405,
+          "sha256": "07293f7df9eae51378a11ed6483916645bb73068cfb566f674f0487b60c96f22",
+          "git_blob": "983609f752c4d28d398bc55a7aef10c108494b75",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"canonical_name\": \"COSO ERM\",\n  \"record_class\": \"FRAMEWORK\",\n  \"authority\": \"COSO\",\n  \"domain\": \"Enterprise risk\",\n  \"priority\": \"P2\",\n  \"candidate_status\": \"CURRENT_EXISTING\",\n  \"front_id\": \"F1\",\n  \"front_item_id\": \"F1-N027\",\n  \"checkpoint_anchor\": \"R126\",\n  \"checkpoint_anchor_legacy\": \"R126\",\n  \"origin\": \"BASE_160\",\n  \"rebase_lineage\": \"CURRENT_182_PRESERVED\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/01_source_registry.json",
+          "source_size": 77,
+          "sha256": "858b42f82cde25bc302d9529d4878d74c7a7cf13071a22bd8aaa8e3f4a4766ae",
+          "git_blob": "89f038cf836f21d8bce938ad4434d2455641884e",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"sources\": [],\n  \"state\": \"UNKNOWN\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/02_version_snapshot.json",
+          "source_size": 118,
+          "sha256": "8ac23462341c6cc91867c806772c4e8ae861dba6b6cb2b8c794a82b7c4d07988",
+          "git_blob": "61c9c07bf4e60323b810dee7e94fc8d07c5f646e",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"target_version\": \"\",\n  \"verification_state\": \"TO_VERIFY\",\n  \"snapshots\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/03_population.json",
+          "source_size": 110,
+          "sha256": "77d505f7609845b33fbc16a0ff457eca2bda3b9ee61c1075fec94d6f5bfa7e62",
+          "git_blob": "f27d5370ce50deea66a992ef8fe1d15d145c44d2",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"populations\": [],\n  \"rule\": \"Never merge overlapping denominators.\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/05_applicability.json",
+          "source_size": 105,
+          "sha256": "434a539d633eb38ad0222388c5e8cea773bca0430f2c77d8fdca8368258c9317",
+          "git_blob": "ace6add9722bb5a121161b94553ebe650add0865",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"decision\": \"VERIFY_PENDING\",\n  \"trigger\": \"\",\n  \"evidence\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/06_crosswalks.csv",
+          "source_size": 86,
+          "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+          "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+          "content": "source_normative_id,target_normative_id,relationship,scope,evidence_tier,status,notes\n"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/08_caat.json",
+          "source_size": 82,
+          "sha256": "5f5a5a14f4248d12ed128b0e6ffe23891fd830f50f68fecb716cab972e4720e6",
+          "git_blob": "030a944f02c924a58bcc8c060e286c7f8488c65c",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"status\": \"NOT_EXECUTED\",\n  \"checks\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/09_ipe.json",
+          "source_size": 81,
+          "sha256": "b1d769a282f57bf94cb2a738c4d47f36e462405ece693a755476c983963f1276",
+          "git_blob": "c1aaa5b7d4af48f6551d0162efa87ed55a664d65",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"status\": \"NOT_EXECUTED\",\n  \"items\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/12_exposure.json",
+          "source_size": 160,
+          "sha256": "c9e5dd84dadfa70ce9c3e2dc83db07794ddc19bfcc5569dbdead4a11c67c3126",
+          "git_blob": "eb58cb7567a67797fae08561c76b4106591c9c4a",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"exactTextVerified\": false,\n  \"publicExposureAllowed\": null,\n  \"internalUseAllowed\": true,\n  \"state\": \"VERIFY_PENDING\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/13_progress.json",
+          "source_size": 334,
+          "sha256": "8b9d23bce5eda0108c6716e6ca7b2c7787db427d82b4c9e3581c81959216480f",
+          "git_blob": "f7ede49db7ce0eb2164371252072cec8a66f16a8",
+          "content": "{\n  \"normative_id\": \"FRAME-COSO-ERM\",\n  \"checkpoint_anchor\": \"R126\",\n  \"stages\": {\n    \"source\": \"NOT_STARTED\",\n    \"version\": \"NOT_STARTED\",\n    \"population\": \"NOT_STARTED\",\n    \"extraction\": \"NOT_STARTED\",\n    \"applicability\": \"NOT_STARTED\",\n    \"CAAT\": \"NOT_STARTED\",\n    \"IPE\": \"NOT_STARTED\",\n    \"downstream\": \"NOT_STARTED\"\n  }\n}"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/14_local_manifest.csv",
+          "source_size": 27,
+          "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+          "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+          "content": "relative_path,bytes,sha256\n"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/README.md",
+          "source_size": 90,
+          "sha256": "467fee84934283744ad31604081aa80a9edda1217069b613e65959185afe7657",
+          "git_blob": "b0275ab2198a80e17f6a55311e0ecca8366094fe",
+          "content": "# FRAME-COSO-ERM\n\nCOSO ERM\n\nOwner: F1\nCheckpoint: R126\nCandidate status: CURRENT_EXISTING\n"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/evidence/README.md",
+          "source_size": 55,
+          "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+          "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+          "content": "Permitted evidence snapshots/metadata/provenance only.\n"
+        },
+        {
+          "path": "legacy/FRAME-COSO-ERM/sources/README.md",
+          "source_size": 92,
+          "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+          "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+          "content": "Raw source bytes only when terms/license allow. Otherwise store provenance references only.\n"
+        }
+      ]
+    },
+    {
+      "normative_id": "FRAME-ITIL",
+      "identity": {
+        "normative_id": "FRAME-ITIL",
+        "canonical_name": "ITIL",
+        "record_class": "FRAMEWORK",
+        "authority": "PeopleCert / AXELOS lineage",
+        "domain": "Service management",
+        "priority": "P3",
+        "candidate_status": "CURRENT_EXISTING",
+        "front_id": "F1",
+        "front_item_id": "F1-N033",
+        "checkpoint_anchor": "R132",
+        "checkpoint_anchor_legacy": "R132",
+        "origin": "BASE_160",
+        "rebase_lineage": "CURRENT_182_PRESERVED"
+      },
+      "catalog_source_ids": [],
+      "catalog_status": "CANDIDATE_SOURCE_REGISTRATION_PENDING",
+      "rights_status": "HOLD_RIGHTS",
+      "normative_approval": false,
+      "implementation_status": "NOT_DEMONSTRATED",
+      "source_records": [
+        {
+          "path": "legacy/FRAME-ITIL/00_identity.json",
+          "source_size": 423,
+          "sha256": "8af710e720d3ba16543941f04ba918dfd93337522d735e95ebf9e03b79cddfe4",
+          "git_blob": "58ac7ff8a41d985ca27c09bd665e5154a3e4c6f5",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"canonical_name\": \"ITIL\",\n  \"record_class\": \"FRAMEWORK\",\n  \"authority\": \"PeopleCert / AXELOS lineage\",\n  \"domain\": \"Service management\",\n  \"priority\": \"P3\",\n  \"candidate_status\": \"CURRENT_EXISTING\",\n  \"front_id\": \"F1\",\n  \"front_item_id\": \"F1-N033\",\n  \"checkpoint_anchor\": \"R132\",\n  \"checkpoint_anchor_legacy\": \"R132\",\n  \"origin\": \"BASE_160\",\n  \"rebase_lineage\": \"CURRENT_182_PRESERVED\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/01_source_registry.json",
+          "source_size": 73,
+          "sha256": "f4d23e0521a49fc7245ef9fb0c8b21c9aeb51d174b311d0a20c5e506455a1c54",
+          "git_blob": "d0c62fbcb0936e265ddfdcd839acc5b68c514c5c",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"sources\": [],\n  \"state\": \"UNKNOWN\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/02_version_snapshot.json",
+          "source_size": 114,
+          "sha256": "d54530dad6297d2f9cead25b6bd79caf0e6bd34f413cafbf0f5d32543d2b929b",
+          "git_blob": "542460e91c12d701ce4054e0bc817e379bc9e595",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"target_version\": \"\",\n  \"verification_state\": \"TO_VERIFY\",\n  \"snapshots\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/03_population.json",
+          "source_size": 106,
+          "sha256": "7276e1daf423119933d818e7845e742ed1b7606e0f4748484aaf53bcd20462a2",
+          "git_blob": "317bd7c1af473137e7529a796a684938134f0f20",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"populations\": [],\n  \"rule\": \"Never merge overlapping denominators.\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/05_applicability.json",
+          "source_size": 101,
+          "sha256": "9be6ea7a713922eb28c8a2ad7d339cfffb3e0437fef586dff1a0a78ba5cd457d",
+          "git_blob": "ee86e781d085dd32a9ea9413fc738007a93175d1",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"decision\": \"VERIFY_PENDING\",\n  \"trigger\": \"\",\n  \"evidence\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/06_crosswalks.csv",
+          "source_size": 86,
+          "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+          "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+          "content": "source_normative_id,target_normative_id,relationship,scope,evidence_tier,status,notes\n"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/08_caat.json",
+          "source_size": 78,
+          "sha256": "57e64fc8a7fb44873d800a3e531d4bf2fc7b947204af15406ca11825d6f6542f",
+          "git_blob": "fc134ba7b38c64666270a7736c37aaaede25465f",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"status\": \"NOT_EXECUTED\",\n  \"checks\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/09_ipe.json",
+          "source_size": 77,
+          "sha256": "8bcdc9fe19d36afb20e107986bd0cc5721ad46680e928fd92eab47ac8fb70be6",
+          "git_blob": "9f40a8f235514bd2231c8c6f054c60718911752d",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"status\": \"NOT_EXECUTED\",\n  \"items\": []\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/12_exposure.json",
+          "source_size": 156,
+          "sha256": "f400a52d422b93a1d940d205d4f8c7d70cd585ee4922b590298e36a0b3427e9b",
+          "git_blob": "43cbf37b833a7289254448d3c0b0186bb5a6b1bb",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"exactTextVerified\": false,\n  \"publicExposureAllowed\": null,\n  \"internalUseAllowed\": true,\n  \"state\": \"VERIFY_PENDING\"\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/13_progress.json",
+          "source_size": 330,
+          "sha256": "85703d511a74966f416c4ab12ed0b616df4a5b924bf0e2c6a7af24372e2cb461",
+          "git_blob": "d1ee59b476b069850b4dd4b4385d9fa54918cbb9",
+          "content": "{\n  \"normative_id\": \"FRAME-ITIL\",\n  \"checkpoint_anchor\": \"R132\",\n  \"stages\": {\n    \"source\": \"NOT_STARTED\",\n    \"version\": \"NOT_STARTED\",\n    \"population\": \"NOT_STARTED\",\n    \"extraction\": \"NOT_STARTED\",\n    \"applicability\": \"NOT_STARTED\",\n    \"CAAT\": \"NOT_STARTED\",\n    \"IPE\": \"NOT_STARTED\",\n    \"downstream\": \"NOT_STARTED\"\n  }\n}"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/14_local_manifest.csv",
+          "source_size": 27,
+          "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+          "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+          "content": "relative_path,bytes,sha256\n"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/README.md",
+          "source_size": 82,
+          "sha256": "e494b816993649cf8613bc91568bb009eb7442a294f4ac54bd769df799853cef",
+          "git_blob": "301b80e2b5cc54904478355aa1dece22c6600da1",
+          "content": "# FRAME-ITIL\n\nITIL\n\nOwner: F1\nCheckpoint: R132\nCandidate status: CURRENT_EXISTING\n"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/evidence/README.md",
+          "source_size": 55,
+          "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+          "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+          "content": "Permitted evidence snapshots/metadata/provenance only.\n"
+        },
+        {
+          "path": "legacy/FRAME-ITIL/sources/README.md",
+          "source_size": 92,
+          "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+          "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+          "content": "Raw source bytes only when terms/license allow. Otherwise store provenance references only.\n"
+        }
+      ]
+    },
+    {
+      "normative_id": "STD-ARCHIMATE",
+      "identity": {
+        "normative_id": "STD-ARCHIMATE",
+        "canonical_name": "ArchiMate",
+        "record_class": "STANDARD_NOTATION",
+        "authority": "The Open Group",
+        "domain": "Architecture notation",
+        "priority": "P3",
+        "candidate_status": "CURRENT_EXISTING",
+        "front_id": "F1",
+        "front_item_id": "F1-N034",
+        "checkpoint_anchor": "R133",
+        "checkpoint_anchor_legacy": "R133",
+        "origin": "BASE_160",
+        "rebase_lineage": "CURRENT_182_PRESERVED"
+      },
+      "catalog_source_ids": [],
+      "catalog_status": "CANDIDATE_SOURCE_REGISTRATION_PENDING",
+      "rights_status": "HOLD_RIGHTS",
+      "normative_approval": false,
+      "implementation_status": "NOT_DEMONSTRATED",
+      "source_records": [
+        {
+          "path": "legacy/STD-ARCHIMATE/00_identity.json",
+          "source_size": 429,
+          "sha256": "6f7a0858a33e3aed295518b00496e14bfb00fd50f375191ec4641234829def5d",
+          "git_blob": "f69d4d5356f78a68b29bbaeda24c9d70fc715d00",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"canonical_name\": \"ArchiMate\",\n  \"record_class\": \"STANDARD_NOTATION\",\n  \"authority\": \"The Open Group\",\n  \"domain\": \"Architecture notation\",\n  \"priority\": \"P3\",\n  \"candidate_status\": \"CURRENT_EXISTING\",\n  \"front_id\": \"F1\",\n  \"front_item_id\": \"F1-N034\",\n  \"checkpoint_anchor\": \"R133\",\n  \"checkpoint_anchor_legacy\": \"R133\",\n  \"origin\": \"BASE_160\",\n  \"rebase_lineage\": \"CURRENT_182_PRESERVED\"\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/01_source_registry.json",
+          "source_size": 76,
+          "sha256": "112357183f3275324d6866dc6f9634d4962f5202e85d5463928c3235eb68f658",
+          "git_blob": "40b884db4cef10965258c3ce358710b3d8800a58",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"sources\": [],\n  \"state\": \"UNKNOWN\"\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/02_version_snapshot.json",
+          "source_size": 117,
+          "sha256": "49f33874d829d14ce3b6d9571f62b8b79e7ed0f6dc11ead03735f7ec6fd4df76",
+          "git_blob": "2d47b026f03df71633f47515bbb74203fc405c5f",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"target_version\": \"\",\n  \"verification_state\": \"TO_VERIFY\",\n  \"snapshots\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/03_population.json",
+          "source_size": 109,
+          "sha256": "cc63ba4193e04c2e076cb15a2e4a077c148b60d0c20f4cdfca396b22d953823d",
+          "git_blob": "a77014e04412bae6d2736e0e0cfb3fda454e597f",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"populations\": [],\n  \"rule\": \"Never merge overlapping denominators.\"\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/05_applicability.json",
+          "source_size": 104,
+          "sha256": "81b53190890e7b70b31217be6bf3a969a30bcf8c1325f834cf95e4a8a15ba5f4",
+          "git_blob": "1d454c10a0a5fa409265945fe4a579b16f88dff5",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"decision\": \"VERIFY_PENDING\",\n  \"trigger\": \"\",\n  \"evidence\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/08_caat.json",
+          "source_size": 81,
+          "sha256": "4991102974205d3653b37aba9ee91838f3864624f41fb8a1941dec24a6de77f4",
+          "git_blob": "79566333361202b2cbbc4532e760bb0c54ab5da1",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"status\": \"NOT_EXECUTED\",\n  \"checks\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/09_ipe.json",
+          "source_size": 80,
+          "sha256": "f9a53da2acb57dc0561ab0fce21672aa616f003980e70eb6a6cc69a66e50e336",
+          "git_blob": "0657deb8ff20062e9061982b0a8e69df8b19c142",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"status\": \"NOT_EXECUTED\",\n  \"items\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/12_exposure.json",
+          "source_size": 159,
+          "sha256": "644088cc658f32745af6d38f79a400224f8c3847bf75be3d6d808981d8734c44",
+          "git_blob": "54cc3f364e855af16bc0ef39b60caa8575e68e4f",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"exactTextVerified\": false,\n  \"publicExposureAllowed\": null,\n  \"internalUseAllowed\": true,\n  \"state\": \"VERIFY_PENDING\"\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/13_progress.json",
+          "source_size": 333,
+          "sha256": "acf1f56222ef22dedae1e8c4a6874eb9096fcabcda41327d9244a21ea5266ea1",
+          "git_blob": "2039f2d46373640112c13b085109e769f47f1151",
+          "content": "{\n  \"normative_id\": \"STD-ARCHIMATE\",\n  \"checkpoint_anchor\": \"R133\",\n  \"stages\": {\n    \"source\": \"NOT_STARTED\",\n    \"version\": \"NOT_STARTED\",\n    \"population\": \"NOT_STARTED\",\n    \"extraction\": \"NOT_STARTED\",\n    \"applicability\": \"NOT_STARTED\",\n    \"CAAT\": \"NOT_STARTED\",\n    \"IPE\": \"NOT_STARTED\",\n    \"downstream\": \"NOT_STARTED\"\n  }\n}"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/README.md",
+          "source_size": 90,
+          "sha256": "7fe94a5f53c0b120b27ec9035898ba7dcad99fbe9a80f3196e9d68b80759873b",
+          "git_blob": "13f164d0f936cb2be78f131122a283bb635ab15a",
+          "content": "# STD-ARCHIMATE\n\nArchiMate\n\nOwner: F1\nCheckpoint: R133\nCandidate status: CURRENT_EXISTING\n"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/06_crosswalks.csv",
+          "source_size": 86,
+          "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+          "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+          "content": "source_normative_id,target_normative_id,relationship,scope,evidence_tier,status,notes\n"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/14_local_manifest.csv",
+          "source_size": 27,
+          "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+          "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+          "content": "relative_path,bytes,sha256\n"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/evidence/README.md",
+          "source_size": 55,
+          "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+          "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+          "content": "Permitted evidence snapshots/metadata/provenance only.\n"
+        },
+        {
+          "path": "legacy/STD-ARCHIMATE/sources/README.md",
+          "source_size": 92,
+          "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+          "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+          "content": "Raw source bytes only when terms/license allow. Otherwise store provenance references only.\n"
+        }
+      ]
+    },
+    {
+      "normative_id": "STD-TOGAF",
+      "identity": {
+        "normative_id": "STD-TOGAF",
+        "canonical_name": "TOGAF",
+        "record_class": "FRAMEWORK",
+        "authority": "The Open Group",
+        "domain": "Enterprise architecture",
+        "priority": "P3",
+        "candidate_status": "CURRENT_EXISTING",
+        "front_id": "F1",
+        "front_item_id": "F1-N035",
+        "checkpoint_anchor": "R134",
+        "checkpoint_anchor_legacy": "R134",
+        "origin": "BASE_160",
+        "rebase_lineage": "CURRENT_182_PRESERVED"
+      },
+      "catalog_source_ids": [],
+      "catalog_status": "CANDIDATE_SOURCE_REGISTRATION_PENDING",
+      "rights_status": "HOLD_RIGHTS",
+      "normative_approval": false,
+      "implementation_status": "NOT_DEMONSTRATED",
+      "source_records": [
+        {
+          "path": "legacy/STD-TOGAF/README.md",
+          "source_size": 82,
+          "sha256": "ab1fc8a2f7637d4d4bf79356c87b1eba16e155efad003c0ae960c66268e724f9",
+          "git_blob": "bc7757e24878a1e7e4c832f3fcb861eb1b328c1b",
+          "content": "# STD-TOGAF\n\nTOGAF\n\nOwner: F1\nCheckpoint: R134\nCandidate status: CURRENT_EXISTING\n"
+        },
+        {
+          "path": "legacy/STD-TOGAF/14_local_manifest.csv",
+          "source_size": 27,
+          "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+          "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+          "content": "relative_path,bytes,sha256\n"
+        },
+        {
+          "path": "legacy/STD-TOGAF/13_progress.json",
+          "source_size": 329,
+          "sha256": "47cf0ce69ccd47483888951a63661a14e688b7ffad2a9d44af4b45a0db5ef67a",
+          "git_blob": "694e159c4ab7d429b5975801ededbe44eba06963",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"checkpoint_anchor\": \"R134\",\n  \"stages\": {\n    \"source\": \"NOT_STARTED\",\n    \"version\": \"NOT_STARTED\",\n    \"population\": \"NOT_STARTED\",\n    \"extraction\": \"NOT_STARTED\",\n    \"applicability\": \"NOT_STARTED\",\n    \"CAAT\": \"NOT_STARTED\",\n    \"IPE\": \"NOT_STARTED\",\n    \"downstream\": \"NOT_STARTED\"\n  }\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/12_exposure.json",
+          "source_size": 155,
+          "sha256": "9b81571df8e038fbe708f737e6073565c6ecbba7e41b25a8d8e2dd31afe41889",
+          "git_blob": "e230b02d538c1f0c24d4dc5dc7221b38968d05ca",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"exactTextVerified\": false,\n  \"publicExposureAllowed\": null,\n  \"internalUseAllowed\": true,\n  \"state\": \"VERIFY_PENDING\"\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/09_ipe.json",
+          "source_size": 76,
+          "sha256": "276795a05fed70409eb80b3f335e7f72bedc1381ea6c66126818f41c5a12491d",
+          "git_blob": "d363c4143f523f21dba555c1518211b7870da906",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"status\": \"NOT_EXECUTED\",\n  \"items\": []\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/08_caat.json",
+          "source_size": 77,
+          "sha256": "ce5f40a7131b5dd4275657dd505eb55c57d4d17b117a7e15488a356d358493ba",
+          "git_blob": "38e0ad066edeed1fe8bf5159c511d6994e5927a6",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"status\": \"NOT_EXECUTED\",\n  \"checks\": []\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/06_crosswalks.csv",
+          "source_size": 86,
+          "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+          "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+          "content": "source_normative_id,target_normative_id,relationship,scope,evidence_tier,status,notes\n"
+        },
+        {
+          "path": "legacy/STD-TOGAF/05_applicability.json",
+          "source_size": 100,
+          "sha256": "19fd6c2a1fed63f13c110d256cd784046dcf393dc6f11c731403612878949ca0",
+          "git_blob": "f17c90ac803c97018243b12659e1629e4fbb225a",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"decision\": \"VERIFY_PENDING\",\n  \"trigger\": \"\",\n  \"evidence\": []\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/00_identity.json",
+          "source_size": 415,
+          "sha256": "899ab8a3a9e88d8c2c81125dfb62a0571aa23c11d43577a545cff9cd2a770486",
+          "git_blob": "4fa1c7ed0d08663a018bb087e90432fac0879cfb",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"canonical_name\": \"TOGAF\",\n  \"record_class\": \"FRAMEWORK\",\n  \"authority\": \"The Open Group\",\n  \"domain\": \"Enterprise architecture\",\n  \"priority\": \"P3\",\n  \"candidate_status\": \"CURRENT_EXISTING\",\n  \"front_id\": \"F1\",\n  \"front_item_id\": \"F1-N035\",\n  \"checkpoint_anchor\": \"R134\",\n  \"checkpoint_anchor_legacy\": \"R134\",\n  \"origin\": \"BASE_160\",\n  \"rebase_lineage\": \"CURRENT_182_PRESERVED\"\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/02_version_snapshot.json",
+          "source_size": 113,
+          "sha256": "94dba89f0b36549ae38bb1f61adffd71b245c26b2c32e7fd820544703dfa6a86",
+          "git_blob": "98502fefb32fa6d12c57b3ebe6a55747c0ed63d8",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"target_version\": \"\",\n  \"verification_state\": \"TO_VERIFY\",\n  \"snapshots\": []\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/01_source_registry.json",
+          "source_size": 72,
+          "sha256": "593cb045cebe7f0234392ddd6a79af7900c1ccc991859b95bcad45844b3a1712",
+          "git_blob": "8ed8ad419ff1db8c19ae9e3a891a8c1d32ac411f",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"sources\": [],\n  \"state\": \"UNKNOWN\"\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/03_population.json",
+          "source_size": 105,
+          "sha256": "6c649feb2bba3aa3d6e23a28df5b17086655c863c9a6068003b32c012d3aac0e",
+          "git_blob": "c5ea0dadf3e35529b75466237c92e0e4c1d7736c",
+          "content": "{\n  \"normative_id\": \"STD-TOGAF\",\n  \"populations\": [],\n  \"rule\": \"Never merge overlapping denominators.\"\n}"
+        },
+        {
+          "path": "legacy/STD-TOGAF/sources/README.md",
+          "source_size": 92,
+          "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+          "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+          "content": "Raw source bytes only when terms/license allow. Otherwise store provenance references only.\n"
+        },
+        {
+          "path": "legacy/STD-TOGAF/evidence/README.md",
+          "source_size": 55,
+          "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+          "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+          "content": "Permitted evidence snapshots/metadata/provenance only.\n"
+        }
+      ]
+    },
+    {
+      "normative_id": "STD-ZACHMAN",
+      "identity": {
+        "normative_id": "STD-ZACHMAN",
+        "canonical_name": "Zachman Framework",
+        "record_class": "FRAMEWORK",
+        "authority": "Zachman International",
+        "domain": "Enterprise architecture",
+        "priority": "P3",
+        "candidate_status": "CURRENT_EXISTING",
+        "front_id": "F1",
+        "front_item_id": "F1-N036",
+        "checkpoint_anchor": "R135",
+        "checkpoint_anchor_legacy": "R135",
+        "origin": "BASE_160",
+        "rebase_lineage": "CURRENT_182_PRESERVED"
+      },
+      "catalog_source_ids": [],
+      "catalog_status": "CANDIDATE_SOURCE_REGISTRATION_PENDING",
+      "rights_status": "HOLD_RIGHTS",
+      "normative_approval": false,
+      "implementation_status": "NOT_DEMONSTRATED",
+      "source_records": [
+        {
+          "path": "legacy/STD-ZACHMAN/README.md",
+          "source_size": 96,
+          "sha256": "7fd6c709a6cb5d3af0a8c0a0d1a6e9884e15b5cd55c1c5e868dfd04f2b053ad4",
+          "git_blob": "b64893969b077ead8497b598890e52a1963c7c18",
+          "content": "# STD-ZACHMAN\n\nZachman Framework\n\nOwner: F1\nCheckpoint: R135\nCandidate status: CURRENT_EXISTING\n"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/14_local_manifest.csv",
+          "source_size": 27,
+          "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+          "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+          "content": "relative_path,bytes,sha256\n"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/13_progress.json",
+          "source_size": 331,
+          "sha256": "54e911a5c53cdf498a8074f8ec811ce3266586a7e05100e13b4fdbcf6bd4bb54",
+          "git_blob": "14b66d4f328fd559ec0301a8d811edfd3090d2f4",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"checkpoint_anchor\": \"R135\",\n  \"stages\": {\n    \"source\": \"NOT_STARTED\",\n    \"version\": \"NOT_STARTED\",\n    \"population\": \"NOT_STARTED\",\n    \"extraction\": \"NOT_STARTED\",\n    \"applicability\": \"NOT_STARTED\",\n    \"CAAT\": \"NOT_STARTED\",\n    \"IPE\": \"NOT_STARTED\",\n    \"downstream\": \"NOT_STARTED\"\n  }\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/12_exposure.json",
+          "source_size": 157,
+          "sha256": "a0131f12e98b96f277b3369f418a30b2dffff0685c6072414d762a86d2dec3d5",
+          "git_blob": "8473373e1b2f3c3129d604084ecb48940bcd5113",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"exactTextVerified\": false,\n  \"publicExposureAllowed\": null,\n  \"internalUseAllowed\": true,\n  \"state\": \"VERIFY_PENDING\"\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/09_ipe.json",
+          "source_size": 78,
+          "sha256": "08c5d94fe3d9c0d6057c775432c83587bee12e7665b0164b546d15effd3ee050",
+          "git_blob": "b81a2d5e7edf43311a720a8e9968ff219280b8a3",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"status\": \"NOT_EXECUTED\",\n  \"items\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/06_crosswalks.csv",
+          "source_size": 86,
+          "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+          "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+          "content": "source_normative_id,target_normative_id,relationship,scope,evidence_tier,status,notes\n"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/08_caat.json",
+          "source_size": 79,
+          "sha256": "8c0d14bb664869361299288b411e61ed251c6ed65e105e9da08099fa98c0b8d6",
+          "git_blob": "69d93ca70be466b96d6dd2484975f02a698faae0",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"status\": \"NOT_EXECUTED\",\n  \"checks\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/05_applicability.json",
+          "source_size": 102,
+          "sha256": "c8840c583f0988e29200f2be22b8fddbd55351f2f8a6a8628936f162b74c0a0c",
+          "git_blob": "c44faa7105764cb8c88747d0718624dcfe57d574",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"decision\": \"VERIFY_PENDING\",\n  \"trigger\": \"\",\n  \"evidence\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/01_source_registry.json",
+          "source_size": 74,
+          "sha256": "88dae065f91d5784ec8c72ac13ab7b70ef40bd3c2246fb13963193438682f67a",
+          "git_blob": "75419f6694397145fadf0dc017574d1e7698320b",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"sources\": [],\n  \"state\": \"UNKNOWN\"\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/03_population.json",
+          "source_size": 107,
+          "sha256": "5bb79de2d2783606ebea3c6d8a6f47937dcac3b9ebcf8bedddfb0b7c07a4c9cd",
+          "git_blob": "95739e36cb615df1307259833ea25c9bbb7941f7",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"populations\": [],\n  \"rule\": \"Never merge overlapping denominators.\"\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/00_identity.json",
+          "source_size": 436,
+          "sha256": "69022422e1bf4e42a2dee76d4c30dff784d067c343e114532e15688c953853a1",
+          "git_blob": "9555012901a1d7c54b2c86d2468089075ff50174",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"canonical_name\": \"Zachman Framework\",\n  \"record_class\": \"FRAMEWORK\",\n  \"authority\": \"Zachman International\",\n  \"domain\": \"Enterprise architecture\",\n  \"priority\": \"P3\",\n  \"candidate_status\": \"CURRENT_EXISTING\",\n  \"front_id\": \"F1\",\n  \"front_item_id\": \"F1-N036\",\n  \"checkpoint_anchor\": \"R135\",\n  \"checkpoint_anchor_legacy\": \"R135\",\n  \"origin\": \"BASE_160\",\n  \"rebase_lineage\": \"CURRENT_182_PRESERVED\"\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/02_version_snapshot.json",
+          "source_size": 115,
+          "sha256": "3f6e54cdf55f55f9bd64f20f1b317fa9523a82cbbdd37a3a07fcc3bf78637b62",
+          "git_blob": "60acd7846f91db08eaa0a4f6957de4063d3ee991",
+          "content": "{\n  \"normative_id\": \"STD-ZACHMAN\",\n  \"target_version\": \"\",\n  \"verification_state\": \"TO_VERIFY\",\n  \"snapshots\": []\n}"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/sources/README.md",
+          "source_size": 92,
+          "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+          "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+          "content": "Raw source bytes only when terms/license allow. Otherwise store provenance references only.\n"
+        },
+        {
+          "path": "legacy/STD-ZACHMAN/evidence/README.md",
+          "source_size": 55,
+          "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+          "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+          "content": "Permitted evidence snapshots/metadata/provenance only.\n"
+        }
+      ]
+    }
+  ]
+}
