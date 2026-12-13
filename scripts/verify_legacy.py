@@ -69,4 +69,4 @@ for x in rows:
     expected.add(x["path"])
 actual={p.relative_to(root).as_posix() for p in (root/"legacy").rglob("*") if p.is_file() and p.relative_to(root).as_posix()!="legacy/README.md"}
 assert actual==expected
-print(f"PASS: {len(rows)}/{m['source_total']} legacy files, {m['empty_migrated']} empty; external sources excluded")
+print(f"PASS: {len(rows)}/{m['source_total']} historically migrated; {len(expected)} retained; {len(retired)} empty paths retired; external sources excluded")
