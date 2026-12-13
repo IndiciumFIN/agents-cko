@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.88 — 2026-12-13 (candidate)
+
+- N05: isolated candidate journal with exact request/evidence scope, tenant-scoped identity, atomic replay protection, immutable observations and constrained delegation; 19 regression tests including eight concurrent attempts and reopen.
+- Revalidate prior native OPA and dependency observations. No production storage, authenticated gateway, operational dispatch or authorization.
+- Preserve canonical DDL and independent closure gates.
+
 ## v0.38.0-rc.87 — 2026-12-13 (candidate)
 
 - N03: native candidate OPA adapter composes frozen authorization with restrictive HOLD/DENY observations; 17 synthetic native tests.

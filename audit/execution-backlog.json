@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "3a41bfbbd5e8afdfb9b1f3bb1db7d6c656915bc2",
-  "observed_run": 49065383119,
+  "observed_commit": "4670f55d20217f8152b97dfa52a45e080cb2cfc7",
+  "observed_run": 49066129439,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.86 confirmed 276/276 native tests; rc.87 adds dependency-based forward/reverse review waves from native FK metadata. Canonical 19/77 unchanged; no executable migration.",
+      "evidence": "rc.87 confirmed 276 native tests and 83 tables, 94 FK edges, seven review waves; canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -91,7 +91,7 @@
       "priority": "P1",
       "title": "Políticas restantes",
       "status": "PARTIAL",
-      "evidence": "56 candidate rule links and 572 synthetic reference scenarios; rc.87 adds 17 native OPA candidate adapter scenarios with HOLD/DENY only.",
+      "evidence": "rc.87 native OPA 52/52 PASS including 17 candidate gateway scenarios; operational enforcement HOLD.",
       "remaining": "B03, contratos, testes de autorização"
     },
     {
@@ -99,7 +99,7 @@
       "priority": "P1",
       "title": "Agentes",
       "status": "PARTIAL",
-      "evidence": "rc.77 confirms 84 synthetic scenarios; rc.79 adds scoped identity evidence linked to agent versions, no dispatch or authority.",
+      "evidence": "rc.88 adds isolated SQLite candidate journal with tenant-scoped replay, bound evidence, immutable observations and concurrent reexecution tests; no dispatch or authenticated production store.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {
