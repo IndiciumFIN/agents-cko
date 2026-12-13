@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "27f0e52bdc601231fa62f5510b991496828dafd5",
-  "observed_run": 49042732633,
+  "observed_commit": "52aa76d2c06fac6b5def1bac63ec219805bcb531",
+  "observed_run": 49043334121,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -59,8 +59,8 @@
       "priority": "P1",
       "title": "Recuperação de auxiliares",
       "status": "PARTIAL",
-      "evidence": "406/610 não vazios; 204 pendentes; quatro externos separados.",
-      "remaining": "29/43 grupos completos; M01 físico completo, M02 28/70; revisão independente e CI."
+      "evidence": "448/610 não vazios; 162 pendentes; quatro externos separados.",
+      "remaining": "32/43 grupos completos; M01 e M02 físicos completos (140/140); M03–M04, revisão independente e CI."
     },
     {
       "id": "B02",

@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-10007",
+  "canonical_name": "ISO 10007:2017 — Configuration management",
+  "record_class": "STANDARD",
+  "authority": "ISO",
+  "domain": "Configuration management",
+  "priority": "P1",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N018",
+  "checkpoint_anchor": "R117",
+  "checkpoint_anchor_legacy": "R117",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

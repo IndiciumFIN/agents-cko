@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-12207",
+  "canonical_name": "ISO/IEC/IEEE 12207:2026 — Software life cycle processes",
+  "record_class": "STANDARD",
+  "authority": "ISO/IEC/IEEE",
+  "domain": "Software lifecycle",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N006",
+  "checkpoint_anchor": "R105",
+  "checkpoint_anchor_legacy": "R105",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}
