@@ -12,19 +12,6 @@ def fixture(key):
     return p,reg,e
 def ledger(*events):return {"schema_version":1,"scope":"SIGNED_LICENSE_DECISIONS","events":list(events)}
 class Tests(unittest.TestCase):
-    def test_real_signature(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            key=Path(tmp)/"key";subprocess.run(["ssh-keygen","-q","-t","ed25519","-N","","-f",str(key)],check=True)
-            p,r,e=fixture(" ".join(key.with_suffix(".pub").read_text().split()[:2]))
-            e["justification"]="Revisão de licença e documentação pública confirmada"
-            payload=Path(tmp)/"payload";payload.write_bytes(canonical(e))
-            subprocess.run(["ssh-keygen","-Y","sign","-f",str(key),"-n",NAMESPACE,str(payload)],check=True,capture_output=True)
-            signed={"payload":e,"signature":base64.b64encode(Path(str(payload)+".sig").read_bytes()).decode()}
-            people,active,history=evaluate(r,ledger(signed),NOW,lambda h:p,lambda h:None)
-            out=report(p,("c"*40,"1","1"),people,active,history)
-            self.assertEqual(out["owner_approvals_current"],1);self.assertEqual(out["independent_approvals_current"],0);self.assertFalse(out["distribution_authorized"])
-            mutated=copy.deepcopy(signed);mutated["payload"]["justification"]="Altered justification after signature"
-            with self.assertRaises(ValueError):evaluate(r,ledger(mutated),NOW,lambda h:p,lambda h:None)
     def test_owner_segregation(self):
         _,r,_=fixture("ssh-ed25519 AAAA");r["identities"][0]["role"]="independent_reviewer"
         with self.assertRaises(ValueError):people_index(r)

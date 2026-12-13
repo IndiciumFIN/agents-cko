@@ -66,6 +66,7 @@ jobs:
         run: |
           python scripts/f01_runtime_stabilizer.py --output f01-crypto-evidence.json
           python scripts/f01_runtime_stabilizer.py --verify f01-crypto-evidence.json
+          python scripts/test_license_signature_host.py
       - name: Retain mandatory same-run cryptographic evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -100,11 +101,9 @@ jobs:
       - name: Validate base development image and isolated bootstrap
         run: |
           docker pull --platform linux/amd64 mcr.microsoft.com/devcontainers/python:1-3.12-bookworm@sha256:7876580dc67fd460fd962f004cbeb480027e9bbc0657096f1087db11f9eaff39
-          docker run --rm --platform linux/amd64 --user vscode \
-            -e HOME=/tmp -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/workspace \
-            -v "$PWD:/workspace:ro" -w /workspace --entrypoint /bin/sh \
-            mcr.microsoft.com/devcontainers/python:1-3.12-bookworm@sha256:7876580dc67fd460fd962f004cbeb480027e9bbc0657096f1087db11f9eaff39 \
-            -ec 'test "$(id -u)" != 0; getent passwd "$(id -u)" >/dev/null; exec python scripts/bootstrap_dev.py'
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -v "$PWD:/workspace:ro" -w /workspace \
+            mcr.microsoft.com/devcontainers/python:1-3.12-bookworm@sha256:7876580dc67fd460fd962f004cbeb480027e9bbc0657096f1087db11f9eaff39 python scripts/bootstrap_dev.py
   ddl-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 10

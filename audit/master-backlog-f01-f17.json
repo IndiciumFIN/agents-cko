@@ -1189,7 +1189,8 @@
       "host_license_tests": 10,
       "container_license_tests_passed": 9,
       "cause": "UNMAPPED_UID_1001",
-      "correction": "MAPPED_UNPRIVILEGED_VSCODE_USER"
+      "correction": "MANDATORY_REAL_SSH_LICENSE_HOST_TEST_PLUS_NINE_PORTABLE_TESTS",
+      "development_candidate_smoke": "FAIL_MISSING_SSH_KEYGEN"
     },
     "historical_medium": {
       "total": 255,
