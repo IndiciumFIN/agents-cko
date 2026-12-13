@@ -4,7 +4,7 @@ Biblioteca e ambiente de engenharia independentes para projetos com agentes de I
 
 ## Versão Zero — v0.0.0
 
-A fundação do projeto foi congelada por decisão do proprietário em 13/12/2026, a partir da rc.158 (`0e174001`). Migração física autorizada concluída (892/892); recuperação histórica diferida, sem exclusão dos originais. Consulte [Versão Zero](docs/VERSION_ZERO.md) e [registro estruturado](audit/version-zero.json). A baseline finalizada não representa homologação independente ou produção autorizada.
+A fundação do projeto foi congelada por decisão do proprietário em 13/12/2026, a partir da rc.158 (`0e174001`). Migração física autorizada concluída (892/892); recuperação histórica diferida, sem exclusão dos originais. Consulte [Versão Zero](docs/VERSION_ZERO.md) e [registro estruturado](versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json). A baseline finalizada não representa homologação independente ou produção autorizada.
 
 ## Evolução funcional — v0.1.0-alpha.1
 
@@ -12,7 +12,7 @@ Interface candidata JSON/WSGI de observações, ligada aos ensaios nativos e à 
 
 ## Arquitetura do produto — desenho v1.0.0
 
-[Arquitetura instanciada](docs/architecture/PRODUCT_ARCHITECTURE.md) · [Decisões](docs/architecture/ADR_REGISTER.md) · [Interfaces](docs/architecture/RUNTIME_CONTRACTS.md) · [Aceite e operação](docs/architecture/ACCEPTANCE_AND_OPERATIONS.md) · [Matriz rastreável](audit/architecture-product-v1.json). Cobertura de desenho dos 15 módulos, sem homologação ou implantação. A versão zero e os contratos canônicos continuam congelados.
+[Arquitetura instanciada](docs/architecture/PRODUCT_ARCHITECTURE.md) · [Decisões](docs/architecture/ADR_REGISTER.md) · [Interfaces](docs/architecture/RUNTIME_CONTRACTS.md) · [Aceite e operação](docs/architecture/ACCEPTANCE_AND_OPERATIONS.md) · [Matriz rastreável](templates/architecture-product-v1.json). Cobertura de desenho dos 15 módulos, sem homologação ou implantação. A versão zero e os contratos canônicos continuam congelados.
 
 ## Decisão de arquitetura
 
@@ -27,6 +27,10 @@ A migração física autorizada está concluída. Os testes técnicos e nativos 
 ## Plano de execução
 
 Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano diretor](docs/EXECUTION_MACROLOTS.md) e [diagnóstico de engenharia](.github/administration/AGCKO-GH-001_BASELINE_ENGENHARIA_GITHUB.json).
+
+## Organização da biblioteca
+
+[Políticas internas](policies/README.md) · [Referenciais normativos](normative/README.md) · [Templates](templates/) · [Planejamento](management/). Registros históricos de rodadas de engenharia não são novas fontes de requisitos; consultar o Git para recuperar versões anteriores. A reorganização da main permanece em andamento, sem homologação ou autorização produtiva.
 
 ## Direitos e revisão documental
 

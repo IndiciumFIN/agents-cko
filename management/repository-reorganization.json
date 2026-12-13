@@ -11119,5 +11119,138 @@
       "main_physical_application_authorized": true,
       "version_zero_blob": "c3ef9d28b84f3fcf46aa57609885d6c2eed1d78f"
     }
+  },
+  "documentation_semantic_cleanup": {
+    "scope": "ORG02.03_FIRST_PASS_NOT_HOMOLOGATION",
+    "source_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+    "source_tree": "aec8e32e5cb907d05ca287a56395eaca5bf2c451",
+    "records": [
+      {
+        "path": "docs/ENGINEERING_MEDIUM_PLUS.md",
+        "git_blob": "58dfba59ad3ed7617efdd491a13c3a1ac97cb1de",
+        "bytes": 1743,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_TRIAGE_GOVERNANCE.md",
+        "git_blob": "6f9863c290b2385372fe05958f60bb1fe80d1813",
+        "bytes": 2029,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_NORMATIVE_PROFILES.md",
+        "git_blob": "3295937194f01455a8cb3f2f0ca268c9a8f6998f",
+        "bytes": 1783,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "normative/AGCKO-NOR-001_REFERENCIAL_TECNICO.md",
+          "templates/vex-interoperability-contract.json"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_VEX_INTEROPERABILITY.md",
+        "git_blob": "82e6ee5ffbb2b7d42239867af1e810e04b08cd69",
+        "bytes": 1848,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "normative/AGCKO-NOR-001_REFERENCIAL_TECNICO.md",
+          "templates/vex-interoperability-contract.json"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_ATTESTATION_AND_VEX.md",
+        "git_blob": "193b2012dffd08789ebc1911ca19c9babb3f076b",
+        "bytes": 1570,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "normative/AGCKO-NOR-001_REFERENCIAL_TECNICO.md",
+          "templates/vex-interoperability-contract.json"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_OPENVEX_SCORECARD.md",
+        "git_blob": "64ee0d15ccad073fd2a1731985e105c86279cbf4",
+        "bytes": 1504,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "normative/AGCKO-NOR-001_REFERENCIAL_TECNICO.md",
+          "templates/vex-interoperability-contract.json"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_NORMATIVE_REMEDIATION.md",
+        "git_blob": "f5c1163ef700a108c5d79ff289d28aba84b5eaa5",
+        "bytes": 2147,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "normative/AGCKO-NOR-001_REFERENCIAL_TECNICO.md",
+          "templates/vex-interoperability-contract.json"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_F01_R1.1.md",
+        "git_blob": "101313138961cf030862288f332b4f0f8b1b04f1",
+        "bytes": 2405,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json",
+          "docs/F01_TECHNICAL_CLOSURE.md"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_F01_F17_R1.2.md",
+        "git_blob": "dc9713337fdc9d6a6b2402d054b24adf909003ff",
+        "bytes": 2195,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json",
+          "docs/F01_TECHNICAL_CLOSURE.md"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      },
+      {
+        "path": "docs/ENGINEERING_F01_F17_R1.3.md",
+        "git_blob": "845d8a94fa91278606aff044e71e615a700e83e9",
+        "bytes": 1756,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "1d8ee9a4ad714fe6ac2f933d7b334f64d458e594",
+        "current_reference_documents": [
+          "management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json",
+          "docs/F01_TECHNICAL_CLOSURE.md"
+        ],
+        "note": "Historical source remains in Git; current references are not byte-identical replacements."
+      }
+    ],
+    "history_directory_owner_removal": {
+      "commit": "65af0d1a1c1d0aec6dde86c0035666c28b37cc80",
+      "removed_files": 112,
+      "recreation_authorized": false
+    },
+    "reference_census": "PARTIAL_GITHUB_SEARCH_INCOMPLETE_FULL_CONSUMER_RECONCILIATION_PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

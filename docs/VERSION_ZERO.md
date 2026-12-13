@@ -8,7 +8,7 @@
 - Código e conteúdo de referência: commit `0e1740017bb2634ca1842a8eec35d220211dd056`, tree `77627e77731fb75665d79c4773f325a5461e0bfb`.
 - Versão candidata de origem: `v0.38.0-rc.158`.
 - CI: [49101312947](https://github.com/IndiciumFIN/agents-cko/actions/runs/49101312947), 16/16 jobs técnicos, 8/8 macrolotes, 28/28 testes do gateway e 15/15 casos de integração nativa aprovados. Job de encerramento FAIL.
-- Registro estruturado: [version-zero.json](../audit/version-zero.json).
+- Registro estruturado: [AGCKO-VER-003](../versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json).
 
 A versão zero é uma identificação documental da árvore já testada, não uma alteração retroativa das versões internas dos artefatos, uma tag Git, uma release publicada, uma homologação formal ou autorização de produção.
 
