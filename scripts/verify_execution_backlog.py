@@ -9,7 +9,7 @@ def main():
     l=load("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
     i=load("history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
     c=load("audit/cutover.json")
-    b=load("audit/execution-backlog.json")
+    b=load("management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json")
     n=len(l["records"])
     empty=sum(r["source_size"]==0 for r in l["records"])
     assert n==l["migrated"]==i["migrated_files"]==c["legacy_library"]["migrated_files"]==c["expanded_physical_scope"]["migrated_legacy_files"]
