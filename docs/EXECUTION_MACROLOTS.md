@@ -198,3 +198,7 @@ A01–A04 encerrados em escopo técnico com evidência da rc.152; somente regres
 ## rc.155 — correção de regressão e reaproveitamento de evidência
 
 Corrige a dependência ausente na fixture histórica do teste de migração; não executa migração real. Reutiliza o relatório de publicações de origem já produzido nos rebuilds, com identidade da execução e composição dos grupos, mantendo aprovação de licença, custódia e adoção em HOLD. Não produz uma nova fila duplicada.
+
+## rc.156 — integração de regras e gateway
+
+O ponto de entrada `submit_rule_bound` usa os 56 contratos congelados existentes e a validação de evidências já implementada, antes de registrar no journal autenticado. A referência exata vincula política, versão, regra e SHA-256. Cada campo recebe um digest de todos os membros de evidência, inclusive escopo e validade. O fluxo não concede autorização ou despacho. O gateway anterior permanece como fixture de regressão; o novo fluxo não é IdP, transporte ou aplicação semântica produtiva.

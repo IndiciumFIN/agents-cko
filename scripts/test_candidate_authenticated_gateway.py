@@ -4,8 +4,8 @@ import hashlib
 import hmac
 import sqlite3
 import unittest
-from candidate_agent_journal import initialize
-from candidate_authenticated_gateway import AUDIENCE, signed_bytes, submit
+from candidate_agent_journal import initialize, digest
+from candidate_authenticated_gateway import AUDIENCE, signed_bytes, submit, submit_rule_bound
 from test_candidate_agent_journal import fixture
 
 # Synthetic deterministic test material only; not a deployed credential.
@@ -100,6 +100,94 @@ class GatewayTests(unittest.TestCase):
     def test_authentication_failure_cannot_reserve_identity(self):
         self.rejected(dict(self.envelope(),signature="0"*64))
         self.invoke(self.envelope(),"RECORDED_HOLD")
+
+
+class ExactRuleGatewayTests(unittest.TestCase):
+    def setUp(self):
+        from policy_bound_evidence import rule_contracts, fixture as evidence_fixture
+        self.conn=sqlite3.connect(":memory:")
+        initialize(self.conn)
+        self.req,self.trusted,_,_,self.child=fixture()
+        self.ref,self.contract=next((k,v) for k,v in rule_contracts().items()
+                                    if v["policy_id"]=="AGCKO-SUP-001" and v["rule_id"]=="SUP-01")
+        self.req["policy_ref"]=self.ref
+        self.trusted.update(policy_ref=self.ref,request_sha256=digest(self.req),
+                            required_fields=self.contract["fields"])
+        self.child["policy"]=self.ref
+        self.scope={k:v for k,v in self.contract.items() if k!="fields"}
+        self.scope.update(tenant=self.req["tenant"],resource=self.req["resource"],request_sha256=digest(self.req))
+        self.instance,self.catalog=evidence_fixture(self.contract["fields"],self.scope)
+        self.keys={"k1":dict(self.req,principal="fixture-user",secret=TEST_BYTES,enabled=True)}
+        self.now=20
+
+    def tearDown(self):
+        self.conn.close()
+
+    def envelope(self):
+        claims={"key_id":"k1","principal":"fixture-user","audience":AUDIENCE,
+                "issued_at":10,"expires_at":40,"request":dict(self.req)}
+        return dict(claims,signature=hmac.new(TEST_BYTES,signed_bytes(claims),hashlib.sha256).hexdigest())
+
+    def invoke(self,expected):
+        result=submit_rule_bound(self.conn,self.envelope(),self.keys,self.now,self.trusted,
+                                 self.instance,self.catalog,self.child)
+        self.assertEqual(result["outcome"],expected)
+        self.assertIs(result["authorization"],False)
+        self.assertIs(result["dispatch"],False)
+        return result
+
+    def assert_empty(self):
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM journal").fetchone()[0],0)
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM journal_receipt").fetchone()[0],0)
+
+    def test_rule_receipt_and_replay(self):
+        first=self.invoke("RECORDED_HOLD")
+        self.invoke("HOLD_REPLAY")
+        self.assertEqual(self.conn.execute("SELECT context_sha256 FROM journal_receipt").fetchone()[0],
+                         first["context_sha256"])
+
+    def test_wrong_rule_evidence(self):
+        self.catalog[next(iter(self.catalog))]["rule_id"]="different"
+        self.invoke("HOLD_UNVERIFIED")
+        self.assert_empty()
+
+    def test_expired_evidence(self):
+        self.now=30
+        self.invoke("HOLD_EXPIRED")
+        self.assert_empty()
+
+    def test_untrusted_field_selection(self):
+        self.trusted["required_fields"]=self.contract["fields"][:1]
+        self.invoke("HOLD_EVIDENCE")
+        self.assert_empty()
+
+    def test_wrong_policy_ref(self):
+        self.req["policy_ref"]="unknown"
+        self.keys["k1"]["policy_ref"]="unknown"
+        self.invoke("HOLD_EVIDENCE")
+        self.assert_empty()
+
+    def test_invalid_authentication(self):
+        self.keys["k1"]["enabled"]=False
+        self.invoke("HOLD_AUTHENTICATION")
+        self.assert_empty()
+
+    def test_multiple_evidence_members(self):
+        field=self.contract["fields"][0]
+        ref=self.instance[field]
+        self.catalog["additional"]=dict(self.catalog[ref],evidence_sha256="b"*64)
+        self.instance[field]=[ref,"additional"]
+        first=self.invoke("RECORDED_HOLD")
+        self.assertIn("context_sha256",first)
+        self.instance[field]=["additional",ref]
+        self.invoke("HOLD_REPLAY")
+
+    def test_duplicate_evidence_members(self):
+        field=self.contract["fields"][0]
+        ref=self.instance[field]
+        self.instance[field]=[ref,ref]
+        self.invoke("HOLD_DUPLICATE")
+        self.assert_empty()
 
 
 if __name__=="__main__":

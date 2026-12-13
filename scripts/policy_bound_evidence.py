@@ -46,6 +46,29 @@ def fixture(fields,scope):
                       verified=True,valid_from=10,valid_until=30) for field,ref in instance.items()}
     return instance,catalog
 
+def rule_contracts():
+    """Load the exact frozen candidate rule population; no caller-defined fields."""
+    manifest=json.loads((ROOT/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
+    artifacts={a["artifact_id"]:a for a in manifest["artifacts"]}
+    contracts={}
+    for policy in derive(ROOT)["rows"]:
+        raw=(ROOT/policy["path"]).read_bytes()
+        doc=json.loads(raw)
+        artifact=artifacts[policy["artifact_id"]]
+        digest=hashlib.sha256(raw).hexdigest()
+        require(digest==artifact["sha256"] and doc["version"]==artifact["semantic_version"],"policy source drift")
+        for rule in policy["rules"]:
+            ref=policy["artifact_id"]+"@"+doc["version"]+"#"+rule["rule_id"]+":"+digest
+            require(ref not in contracts,"duplicate policy reference")
+            fields=tuple(rule["target_fields"])
+            require(fields and len(set(fields))==len(fields),"invalid target fields")
+            contracts[ref]={"policy_id":policy["artifact_id"],"policy_version":doc["version"],
+                            "policy_sha256":digest,"rule_id":rule["rule_id"],
+                            "test_ref":rule["test_ref"],"fields":fields}
+    require(len(contracts)==56,"rule population")
+    return contracts
+
+
 def run():
     manifest=json.loads((ROOT/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
     artifacts={a["artifact_id"]:a for a in manifest["artifacts"]}

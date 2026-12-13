@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.156 — 2026-12-13 (candidate)
+
+- Connect existing rule-bound evidence to the authenticated candidate journal, using exact frozen policy references, derived field populations, validity and complete multi-reference receipt digests. Eight integrated regressions. No production identity, policy authorization or dispatch. CI pending.
+
 ## v0.38.0-rc.155 — 2026-12-13 (candidate)
 
 - Repair historical migration test fixture after rc.154: include routing module and allow historical pre-closure baselines while current queue requires all four technical closures. Reuse existing exact source-publication evidence in the container license queue with commit/run/attempt and membership binding; no license clearance, upstream source-byte proof or image promotion. CI pending.
