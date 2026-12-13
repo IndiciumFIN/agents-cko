@@ -190,3 +190,7 @@ A evidência global exige os relatórios de modelo nativo e restauração da mes
 ## rc.153 — evidência vinculada à regra
 
 O L05 valida referências sintéticas de evidência em 56 regras candidatas com vínculo ao hash e versão da política, regra/teste, campo, tenant, recurso, solicitação e validade. Rejeita mutações e duplicidades. O apoio DOC-20 é ampliado; aplicação semântica real e homologação permanecem HOLD.
+
+## rc.154 — encerrar redundâncias e dependências
+
+A01–A04 encerrados em escopo técnico com evidência da rc.152; somente regressão automática, não reabrir sem falha material. Migração autorizada 892/892 encerrada. Cinco objetos HOLD de direitos e 85 revisões históricas são escopos distintos. A atualização dos pins e inventário da PR #6 preserva o guard de assinatura, os gates e a ausência de promoção. Dez itens ativos; homologação e produção HOLD.

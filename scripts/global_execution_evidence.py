@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 from run_macrolots import CHECKS, ORDER
-from pending_front_routes import ROUTES
+from pending_front_routes import ROUTES,TECHNICAL_CLOSURES
 from document_requirement_ci_links import link as link_document_requirements
 from physical_ci_evidence import verify as verify_physical
 
@@ -65,15 +65,18 @@ def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
                 ("formal_approval","production_authorized","dispatch","durability_verified")),"native boundary")
     require(backlog["formal_approval"] is False and backlog["production_authorized"] is False
             and len(backlog["rows"])==14 and {r["id"] for r in backlog["rows"]}==set(ROUTES),"backlog boundary")
+    closed={r["id"] for r in backlog["rows"] if r["status"]=="TECHNICALLY_CLOSED"}
+    require(closed<=TECHNICAL_CLOSURES,"unsupported technical closure")
     items=[{"id":r["id"],"lot":ROUTES[r["id"]][0],"next_action_class":ROUTES[r["id"]][1],
             "remaining":r["remaining"],"source_status":r["status"],
             "technical_validation":"PASS_SCOPE_AVAILABLE_CHECKS_ONLY",
-            "item_completion":"FAIL" if r["status"]=="FAIL" else "HOLD",
-            "acceptance":"HOLD"} for r in backlog["rows"]]
+            "item_completion":"TECHNICALLY_CLOSED" if r["id"] in closed else ("FAIL" if r["status"]=="FAIL" else "HOLD"),
+            "active":r["id"] not in closed,"acceptance":"HOLD"} for r in backlog["rows"]]
     return {"scope":"GLOBAL_EXECUTION_EVIDENCE_NOT_HOMOLOGATION","commit":commit,"run_id":run,"run_attempt":attempt,
             "input_sha256":hashes,"technical_evidence_status":"PASS_SCOPE","macrolots":8,
             "static_checks":sum(len(r["checks"]) for r in static["lots"]),
             "core_jobs":core["jobs"],"native_integration_cases":15,"native_authentication_verified":True,"backlog_items":items,
+            "active_backlog_items":sum(r["active"] for r in items),"technically_closed_items":len(closed),
             "document_requirement_support":link_document_requirements(static,core),
             "closure_status":closure["status"],"closure_gates":gates,
             "formal_approval":False,"production_authorized":False,"release_authorized":False}

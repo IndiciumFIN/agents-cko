@@ -1,9 +1,11 @@
 """Shared pending-front routing; no approval."""
+TECHNICAL_CLOSURES={"A01","A02","A03","A04"}
+
 ROUTES={
- "A01":("L07","NATIVE_CI","scanner identity and smoke"),
- "A02":("L04","NATIVE_CI","disposable PostgreSQL readiness"),
- "A03":("L01","STATIC_CI","manifest and inventory reconciliation"),
- "A04":("L07","STATIC_CI","exact backlog reconciliation"),
+ "A01":("L07","REGRESSION_ONLY","scanner identity and smoke"),
+ "A02":("L04","REGRESSION_ONLY","disposable PostgreSQL readiness"),
+ "A03":("L01","REGRESSION_ONLY","manifest and inventory reconciliation"),
+ "A04":("L07","REGRESSION_ONLY","exact backlog reconciliation"),
  "A05":("L07","EXTERNAL_REVIEW","private custody, license and risk decisions, verified adoption"),
  "A06":("L07","ADMIN_AUTHORIZATION","strict checks, independent review and security settings"),
  "B01":("L01","EXTERNAL_REVIEW","five held source objects; rights and retention"),

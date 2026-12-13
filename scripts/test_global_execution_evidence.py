@@ -40,6 +40,23 @@ class GlobalTests(unittest.TestCase):
         self.assertTrue(all(x["item_completion"]=="HOLD" for x in r["backlog_items"]))
         self.assertFalse(r["release_authorized"])
 
+    def test_technical_closure_is_not_approval(self):
+        x=fixture()
+        for row in x[4]["rows"]:
+            if row["id"] in {"A01","A02","A03","A04"}:
+                row["status"]="TECHNICALLY_CLOSED"
+        report=reconcile(*x)
+        self.assertEqual(report["active_backlog_items"],10)
+        self.assertEqual(report["technically_closed_items"],4)
+        self.assertFalse(report["release_authorized"])
+        self.assertTrue(all(row["acceptance"]=="HOLD" for row in report["backlog_items"]))
+
+    def test_unsupported_technical_closure(self):
+        x=fixture()
+        next(row for row in x[4]["rows"] if row["id"]=="A05")["status"]="TECHNICALLY_CLOSED"
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
     def test_failed_backlog_not_promoted(self):
         x=fixture()
         next(r for r in x[4]["rows"] if r["id"]=="A05")["status"]="FAIL"
