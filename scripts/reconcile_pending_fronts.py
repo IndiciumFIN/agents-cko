@@ -45,7 +45,7 @@ def reconcile(backlog,queue,residual):
 
 def main():
     cross_register()
-    raw=(ROOT/"audit/execution-backlog.json").read_bytes()
+    raw=(ROOT/"management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json").read_bytes()
     result=reconcile(json.loads(raw),derive(),residual_load(REGISTER))
     result["backlog_sha256"]=hashlib.sha256(raw).hexdigest()
     print(json.dumps(result,indent=2,ensure_ascii=False))

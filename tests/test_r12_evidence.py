@@ -29,6 +29,6 @@ class Tests(unittest.TestCase):
             p=root/next(iter(SOURCES.values()));p.unlink();p.symlink_to(root/"other")
             with self.assertRaises(ValueError):exact_paths(root)
     def test_apt_mode_before_ownership(self):
-        s=(Path(__file__).resolve().parent/"observe_package_binaries.sh").read_text()
+        s=(Path(__file__).resolve().parents[1]/"scripts/observe_package_binaries.sh").read_text()
         self.assertLess(s.index('chmod 0755 "$work/pkg"'),s.index('chown _apt "$work/pkg"'))
 if __name__=="__main__":unittest.main()

@@ -8,7 +8,7 @@ def main():
     m=load("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")
     l=load("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
     i=load("history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
-    c=load("audit/cutover.json")
+    c=load("history/AGCKO-HIS-007_REGISTRO_TRANSICAO_CANONICA.json")
     b=load("management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json")
     n=len(l["records"])
     empty=sum(r["source_size"]==0 for r in l["records"])

@@ -66,7 +66,7 @@ def git(*args):
 def zero_boundary(ident):
     require(git("rev-parse","HEAD").decode().strip()==ident[0],"checkout identity")
     require(git("rev-parse",ZERO+"^{tree}").decode().strip()==ZERO_TREE,"zero tree")
-    paths=("audit/version-zero.json","audit/action-dependencies.json","scripts/medium_plus_policy.py")
+    paths=("versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json",".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json","scripts/medium_plus_policy.py")
     for p in paths:
         require(git("show",BASE+":"+p)==(ROOT/p).read_bytes(),"frozen security reference drift "+p)
     z=parse((ROOT/paths[0]).read_bytes())
@@ -126,7 +126,7 @@ def project(d,h,ident,z,backlog):
     require(seed["archive_sha256"]==alt["alternative_archive_sha256"] and all(re.fullmatch(r"[a-f0-9]{64}",seed[k]) for k in ("packet_sha256","archive_sha256","sbom_sha256")),"seed license identity")
     require(t["scanner_suppression_authorized"] is False and t["esm_purchase_authorized"] is False,"governance authority")
     require(backlog["scope"]=="MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL" and backlog["baseline_commit"]==ZERO and all(backlog[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"backlog boundary")
-    policy=parse((ROOT/"audit/prospective-acceptance-scope.json").read_bytes())
+    policy=parse((ROOT/"templates/prospective-acceptance-scope.json").read_bytes())
     require(policy==backlog["scope_revision"] and policy["baseline_commit"]==ZERO and policy["historical_custody_is_release_dependency"] is False and all(policy[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"prospective scope")
     ids=[x["id"] for x in backlog["items"]]; require(len(ids)==len(set(ids))==98,"master population")
     mods=backlog["modules"]; require(len(mods)==15 and {x["id"] for x in mods}=={f"P{i:02d}" for i in range(1,16)},"module population")
@@ -141,7 +141,7 @@ def project(d,h,ident,z,backlog):
         return {"scope":SCOPES[i-1],"status":status,"facts":fields,"source_sha256":{k:h[k] for k in refs},"completion":"TECHNICALLY_CLOSED_SCOPE" if i==1 else "DEFERRED" if i==17 else "HOLD"}
     rows=[
       row(1,{"positive_verified":True,"tampering_rejected":True,"wrong_principal_rejected":True,"scope_limit":"CI host signature and portable bootstrap; not platform approval","technical_closure_record_sha256":sha((ROOT/"audit/f01-technical-closure.json").read_bytes())},["f01"],"PASS_SCOPE"),
-      row(2,{"acceptance_scope":"PROSPECTIVE_CURRENT_BUILD","criteria_sha256":sha((ROOT/"audit/prospective-acceptance-scope.json").read_bytes()),"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"layer_diagnostics":{k:repeats[k]["layer_diagnostics"] for k in repeats},"prospective_locks":{k:repeats[k]["prospective_lock"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
+      row(2,{"acceptance_scope":"PROSPECTIVE_CURRENT_BUILD","criteria_sha256":sha((ROOT/"templates/prospective-acceptance-scope.json").read_bytes()),"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"layer_diagnostics":{k:repeats[k]["layer_diagnostics"] for k in repeats},"prospective_locks":{k:repeats[k]["prospective_lock"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
       row(3,{"local_reference_evidence":f03_local,"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status","f03_extension")} for k in norm}},["corrective","f03"]),
       row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"f04_base_diagnostics":f04,"isolated_alternative":{k:alt[k] for k in ("candidate_medium","alternative_medium","common_medium","not_redetected_matches","new_matches","not_redetected_by_package","alternative_rescan_population_identical","alternative_repeated_medium","alternative_adoption_status")},"p0_02":gates["P0-02"]},["closure","corrective","queues","alternative"]),
       row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"],"owner_approvals_current":license["owner_approvals_current"],"independent_approvals_current":license["independent_approvals_current"],"isolated_seed":seed},["corrective","license","alternative"]),

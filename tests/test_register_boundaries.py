@@ -10,9 +10,9 @@ class RegisterTests(unittest.TestCase):
     def setUpClass(cls):
         cls.sources=read_csv("AGCKO-SRC-002_INVENTARIO_FONTES.csv")
         cls.rights=read_csv("AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv")
-        cls.history=read("audit/cutover.json")
+        cls.history=read("history/AGCKO-HIS-007_REGISTRO_TRANSICAO_CANONICA.json")
         cls.report=read("versioning/AGCKO-VER-002_METADADOS_REVISOES_PENDENTES.json")
-        cls.manifest=read("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json")
+        cls.manifest=read("releases/AGCKO-REL-001_MANIFESTO_RELEASE.json")
 
     def test_exact_source_actions(self):
         self.assertEqual(reconcile_sources(self.sources,self.rights),(73,730))

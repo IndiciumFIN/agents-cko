@@ -4,14 +4,16 @@ import json
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1] / "canonical"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tests"))
+from reorganization_layout import resolve
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
 
 def read_csv(name):
-    with (ROOT/name).open(encoding="utf-8-sig", newline="") as f:
+    with resolve(ROOT,"canonical/"+name).open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 ACTIONS = {"CATALOG_METADATA","READ","QUOTE","STORE_CACHE","INDEX_EMBED_RAG",
@@ -56,7 +58,7 @@ def agents():
     ]
     ids = set()
     for name in names:
-        doc = json.loads((ROOT/name).read_text(encoding="utf-8-sig"))
+        doc = json.loads(resolve(ROOT,"canonical/"+name).read_text(encoding="utf-8-sig"))
         identity = name.split("_",1)[0]
         require(doc["artifact_id"] == identity and identity not in ids, "contract identity mismatch")
         require(doc["approval"] == "PENDING" and doc["effective"] == "NOT_EFFECTIVE",

@@ -31,9 +31,24 @@ def main():
         rows.append({"path": path, "literal_path_consumers": [x for x in exact if x != path],
                      "basename_consumers": [x for x in by_name if x != path]})
     # Template population is separate from the historical audit path census.
-    registry = json.loads((ROOT / "management/repository-reorganization.json").read_text(encoding="utf-8"))["template_identity_reconciliation"]
+    inventory = json.loads((ROOT / "management/repository-reorganization.json").read_text(encoding="utf-8"))
+    registry = inventory["template_identity_reconciliation"]
+    bulk = inventory["bulk_reorganization"]
+    changes = [r for r in bulk["records"] if r["source"] != r["destination"]]
+    # Historical manifest data is not rewritten. Track consumers for explicit correction.
+    bulk_rows = []
+    for r in changes:
+        old, new = r["source"], r["destination"]
+        if old in files or new not in files:
+            raise ValueError("staged move missing or duplicated: "+old)
+        actual_blob = git("rev-parse", "HEAD:"+new).decode().strip()
+        bulk_rows.append({"source":old,"destination":new,"source_blob":r["git_blob"],
+                          "current_blob":actual_blob,"byte_identical":actual_blob==r["git_blob"],
+                          "literal_consumers":[p for p in consumers(old) if p!="management/repository-reorganization.json"],
+                          "basename_consumers":[p for p in consumers(Path(old).name) if p!=new and p!="management/repository-reorganization.json"]})
+
     observed = {p for p in files if p.startswith("templates/")}
-    expected = {r["path"] for r in registry["records"]}
+    expected = {r["destination"] for r in bulk["records"] if r["destination"].startswith("templates/")}
     if observed != expected:
         raise ValueError("template population drift")
     for r in registry["records"]:
@@ -42,7 +57,7 @@ def main():
                 raise ValueError("obsolete template path: "+obsolete)
             # Historical aliases may be retained only in the transition register itself.
             remaining = [p for p in consumers(obsolete) if p != "management/repository-reorganization.json"]
-            if remaining:
+            if remaining and obsolete not in {r["source"] for r in changes}:
                 raise ValueError("obsolete template references: "+str(remaining))
     template_rows = []
     ids = set()
@@ -61,7 +76,7 @@ def main():
     result = {"scope": "STATIC_REFERENCE_CENSUS_NOT_MIGRATION_OR_APPROVAL",
               "commit": git("rev-parse", "HEAD").decode().strip(), "files": len(audit),
               "directory_consumers": {g: consumers(g) for g in groups},
-              "records": rows, "template_identity_records": template_rows, "dynamic_references_require_manual_review": True,
+              "records": rows, "template_identity_records": template_rows, "bulk_move_consumers": bulk_rows, "dynamic_references_require_manual_review": True,
               "promotion_authorized": False}
     with args.output.open("x", encoding="utf-8") as out:
         json.dump(result, out, ensure_ascii=False, indent=2)

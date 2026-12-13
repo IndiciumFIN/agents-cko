@@ -57,5 +57,5 @@ def verify(report, cutover, manifest):
 
 
 if __name__=="__main__":
-    result=verify(read("versioning/AGCKO-VER-002_METADADOS_REVISOES_PENDENTES.json"),read("audit/cutover.json"),read("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"))
+    result=verify(read("versioning/AGCKO-VER-002_METADADOS_REVISOES_PENDENTES.json"),read("history/AGCKO-HIS-007_REGISTRO_TRANSICAO_CANONICA.json"),read("releases/AGCKO-REL-001_MANIFESTO_RELEASE.json"))
     print("PASS: 85 pending revision metadata records reconciled across 20 documents; 75 format HOLD, 10 screening HOLD; zero bytes recovered")

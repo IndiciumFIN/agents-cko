@@ -46,7 +46,7 @@ def resolve(key):
     return ref
 def smoke(key,ref):
     if key=="opa":
-        run("docker","run","--rm","--network","none","-v",str(ROOT/"canonical")+":/work:ro",ref,
+        run("docker","run","--rm","--network","none","-v",str(ROOT/"tests/authorization")+":/work:ro",ref,
             "test","-v","/work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
             "/work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego")
     elif key=="development":
@@ -76,7 +76,7 @@ def smoke(key,ref):
                 'test "$(cat /proc/1/comm)" = postgres; '
                 'awk -v u="$u" -v g="$g" \'$1=="Uid:" {a=($2==u && $3==u && $4==u && $5==u)} '
                 '$1=="Gid:" {b=($2==g && $3==g && $4==g && $5==g)} END {exit !(a && b)}\' /proc/1/status')
-            for path in ("canonical/AGCKO-DAT-005_DDL_INICIAL.sql","tests/physical/ddl_constraints.sql"):
+            for path in ("tests/physical/AGCKO-DAT-005_DDL_INICIAL.sql","tests/physical/ddl_constraints.sql"):
                 with (ROOT/path).open("rb") as f:
                     run("docker","exec","-i","-e","PGPASSWORD=synthetic-ci-only",name,"psql","-h","127.0.0.1","-U","postgres","-d","agcko_test","-v","ON_ERROR_STOP=1",stdin=f)
             x=run("docker","exec","-e","PGPASSWORD=synthetic-ci-only",name,"psql","-h","127.0.0.1","-U","postgres","-d","agcko_test","-Atc",

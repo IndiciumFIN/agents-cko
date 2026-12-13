@@ -48,7 +48,7 @@ def fixture(fields,scope):
 
 def rule_contracts():
     """Load the exact frozen candidate rule population; no caller-defined fields."""
-    manifest=json.loads((ROOT/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
+    manifest=json.loads((ROOT/"releases/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
     artifacts={a["artifact_id"]:a for a in manifest["artifacts"]}
     contracts={}
     for policy in derive(ROOT)["rows"]:
@@ -70,7 +70,7 @@ def rule_contracts():
 
 
 def run():
-    manifest=json.loads((ROOT/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
+    manifest=json.loads((ROOT/"releases/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
     artifacts={a["artifact_id"]:a for a in manifest["artifacts"]}
     rows=[]
     for policy in derive(ROOT)["rows"]:

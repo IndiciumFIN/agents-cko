@@ -90,7 +90,7 @@ def main():
     commit,run,attempt=(os.environ[k] for k in ("GITHUB_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT"))
     try:
         paths={k:getattr(a,k) for k in ("static","core","closure","packet","model","restore")}
-        paths["backlog"]=ROOT/"audit/execution-backlog.json"
+        paths["backlog"]=ROOT/"management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json"
         raw={k:v.read_bytes() for k,v in paths.items()}
         result=reconcile(*(json.loads(raw[k]) for k in ("static","core","closure","packet","backlog")),
                          {k:sha(v) for k,v in raw.items()},commit,run,attempt)

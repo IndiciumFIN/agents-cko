@@ -2,15 +2,18 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tests"))
+from reorganization_layout import resolve
 
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
 
 def load(name):
-    return json.loads((ROOT/name).read_text(encoding="utf-8"))
+    return json.loads(resolve(ROOT,name).read_text(encoding="utf-8"))
 
 def derive():
     migration=load("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")
@@ -22,8 +25,8 @@ def derive():
             and set(source)==set(migrated),"population drift")
     rows=[]
     for path,item in sorted(source.items()):
-        p=ROOT/path
-        require(p.resolve().is_relative_to(ROOT/"canonical") and p.is_file() and not p.is_symlink(),"invalid path")
+        p=resolve(ROOT,path)
+        require(path.startswith("canonical/") and p.resolve().is_relative_to(ROOT) and p.is_file() and not p.is_symlink(),"invalid path")
         digest=hashlib.sha256(p.read_bytes()).hexdigest()
         require(digest==migrated[path]["sha256"],"digest mismatch")
         require(item.get("sha256") in (None,digest),"source digest mismatch")

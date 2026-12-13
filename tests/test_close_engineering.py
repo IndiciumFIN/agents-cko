@@ -427,7 +427,7 @@ class ClosureTests(unittest.TestCase):
     def test_rule_template_matches_required_checks(self):
         from main_rules import coverage, CHECKS
         root = Path(__file__).resolve().parents[1]
-        template = json.loads((root/"templates/github/AGCKO-GH-003_MODELO_RULESET_MAIN.json").read_text())
+        template = json.loads((root/"templates/AGCKO-GH-003_MODELO_RULESET_MAIN.json").read_text())
         self.assertEqual(template["conditions"]["ref_name"],{"include":["refs/heads/main"],"exclude":[]})
         self.assertEqual(template["bypass_actors"],[])
         self.assertEqual(template["target"],"branch")

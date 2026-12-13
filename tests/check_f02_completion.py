@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 ROOT=Path(__file__).resolve().parents[1]
 def assess(master,gate):
-    policy=json.loads((ROOT/"audit/prospective-acceptance-scope.json").read_bytes())
+    policy=json.loads((ROOT/"templates/prospective-acceptance-scope.json").read_bytes())
     outcomes=[False]*8;facts={}
     good=gate.get("status")=="PASS_SCOPE" and set(gate.get("gate_exit_codes",{}))=={"master","secondary"} and all(type(x) is int and x==0 for x in gate["gate_exit_codes"].values())
     if good and master is not None:

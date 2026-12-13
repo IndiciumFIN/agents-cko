@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
+from reorganization_layout import resolve, canonical_paths
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
@@ -178,7 +179,7 @@ def prefix_candidate(old, new, strict):
 def audit():
     paths = git("ls-tree", "-r", "--name-only", "-z", "HEAD").decode("utf-8").split("\0")
     physical = {p for p in paths if p.startswith("history/drive-text/")}
-    cut = json.loads(git("show", "HEAD:audit/cutover.json"))
+    cut = json.loads(git("show", "HEAD:"+resolve(ROOT,"audit/cutover.json").relative_to(ROOT).as_posix()))
     recoveries = cut["revisions"]["text_recoveries"]
     manifest = {r["path"]: r for r in recoveries}
     retired = load_retirements(ROOT, recoveries)
@@ -189,11 +190,11 @@ def audit():
     for path in historical:
         source = manifest[path]
         aid = PurePosixPath(path).parts[2]
-        candidates = [p for p in paths if p.startswith("canonical/" + aid + "_") and len(PurePosixPath(p).parts) == 2]
+        candidates = [p for p in canonical_paths(ROOT) if p.startswith("canonical/" + aid + "_")]
         if len(candidates) != 1 or source["artifact_id"] != aid:
             raise ValueError("ambiguous identity " + aid)
         current = candidates[0]
-        new = git("show", "HEAD:" + current)
+        new = git("show", "HEAD:" + resolve(ROOT,current).relative_to(ROOT).as_posix())
         if path in retired:
             if retired[path]["canonical_path"] != current:
                 raise ValueError("retirement canonical identity mismatch")

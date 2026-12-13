@@ -2,9 +2,12 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-REGISTER="audit/architecture-product-v1.json"
+sys.path.insert(0,str(ROOT/"tests"))
+from reorganization_layout import resolve
+REGISTER="templates/architecture-product-v1.json"
 
 def require(ok,message):
     if not ok:
@@ -17,10 +20,10 @@ def validate(register,root=ROOT):
     require(register["scope"]=="PRODUCT_ARCHITECTURE_DESIGN_NOT_IMPLEMENTATION_OR_APPROVAL"
             and register["formal_approval"] is False and register["production_authorized"] is False
             and register["history_required_for_baseline"] is False,"scope or approval drift")
-    zero=json.loads((root/"audit/version-zero.json").read_text(encoding="utf-8"))
+    zero=json.loads((root/"versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json").read_text(encoding="utf-8"))
     require(register["baseline_commit"]==zero["source"]["commit"]
             and register["baseline_version"]==zero["version"],"version zero drift")
-    manifest=json.loads((root/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
+    manifest=json.loads((root/"releases/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
     canonical={a["artifact_id"]:a for a in manifest["artifacts"]}
     modules=register["modules"]
     require(len(modules)==15 and {m["id"] for m in modules}=={f"P{i:02d}" for i in range(1,16)},"module population")
@@ -38,7 +41,7 @@ def validate(register,root=ROOT):
         a=canonical[s["artifact_id"]]
         expected="canonical/"+a["name"]
         require(s["path"]==expected and s["semantic_version"]==a["semantic_version"],"source identity")
-        p=root/expected
+        p=resolve(root,expected)
         require(p.is_file() and not p.is_symlink() and git_blob(p.read_bytes())==s["git_blob_sha"],"source blob drift")
     docs=register["documents"]
     expected_docs={"docs/architecture/"+name for name in ("PRODUCT_ARCHITECTURE.md","ADR_REGISTER.md","RUNTIME_CONTRACTS.md","ACCEPTANCE_AND_OPERATIONS.md")}

@@ -49,7 +49,7 @@ if register_path.exists():
     assert register["source_catalog"]=="AGCKO-SRC-002" and register["rights_registry"]=="AGCKO-LIC-003"
     assert register["historical_claims_are_not_current_permissions"] is True
     assert register["formal_approval"] is False and register["production_authorized"] is False
-    with (root/"canonical/AGCKO-SRC-002_INVENTARIO_FONTES.csv").open(encoding="utf-8-sig",newline="") as f:
+    with (root/"normative/AGCKO-SRC-002_INVENTARIO_FONTES.csv").open(encoding="utf-8-sig",newline="") as f:
         catalog={x["source_id"] for x in csv.DictReader(f)}
     group_ids=set()
     for group in register["groups"]:

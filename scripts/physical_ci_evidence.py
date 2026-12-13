@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FILES=("scripts/identity_migration_candidates.py","scripts/prepare_model_migration_review.py",
        "scripts/reconcile_native_model.py","scripts/logical_restore_rehearsal.py",
        "scripts/physical_ci_evidence.py","tests/physical/source_identity_candidate.sql",
-       "canonical/AGCKO-DAT-005_DDL_INICIAL.sql")
+       "tests/physical/AGCKO-DAT-005_DDL_INICIAL.sql")
 
 
 def require(ok,message):

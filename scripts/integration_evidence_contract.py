@@ -1,13 +1,13 @@
 """Dependency-free verification of native integration evidence, never approval."""
 import re
 
-FILES = ("scripts/check_journal_opa_integration.py","scripts/check_native_receipt_integration.py",
-         "scripts/integration_evidence.py","scripts/integration_evidence_contract.py","scripts/candidate_agent_journal.py",
-         "scripts/check_candidate_agent_boundary.py","scripts/check_candidate_orchestration.py",
-         "scripts/candidate_authenticated_gateway.py","scripts/candidate_observation_transport.py","scripts/policy_bound_evidence.py",
-         "scripts/verify_candidate_policy_register.py","canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json",
-         "scripts/logical_restore_rehearsal.py","canonical/AGCKO-DAT-005_DDL_INICIAL.sql",
-         "tests/physical/source_identity_candidate.sql","canonical/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+FILES = ("tests/check_journal_opa_integration.py","tests/check_native_receipt_integration.py",
+         "scripts/integration_evidence.py","scripts/integration_evidence_contract.py","tests/candidate_agent_journal.py",
+         "tests/check_candidate_agent_boundary.py","tests/check_candidate_orchestration.py",
+         "tests/candidate_authenticated_gateway.py","tests/candidate_observation_transport.py","scripts/policy_bound_evidence.py",
+         "scripts/verify_candidate_policy_register.py","releases/AGCKO-REL-001_MANIFESTO_RELEASE.json",
+         "scripts/logical_restore_rehearsal.py","tests/physical/AGCKO-DAT-005_DDL_INICIAL.sql",
+         "tests/physical/source_identity_candidate.sql","tests/authorization/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
          "tests/authorization/candidate_gateway.rego","tests/authorization/receipt_gateway_candidate.rego")
 EXPECTED = {
     "sqlite_opa":{"read":"HOLD","draft":"HOLD","context_hash":"DENY","request_hash":"DENY",

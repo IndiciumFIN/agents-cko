@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-CATALOG="canonical/AGCKO-DAT-006_CATALOGO_SCHEMAS_ENTIDADES.csv"
-DDL="canonical/AGCKO-DAT-005_DDL_INICIAL.sql"
+CATALOG="templates/AGCKO-DAT-006_CATALOGO_SCHEMAS_ENTIDADES.csv"
+DDL="tests/physical/AGCKO-DAT-005_DDL_INICIAL.sql"
 FIXTURE="tests/physical/source_identity_candidate.sql"
 
 # Candidate correspondences are deliberately narrower than semantic equivalence.

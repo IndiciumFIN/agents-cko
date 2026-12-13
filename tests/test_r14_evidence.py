@@ -108,7 +108,7 @@ class R14Tests(unittest.TestCase):
     def test_comparator_cli_fails_when_sources_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);output=root/"result.json"
-            script=Path(__file__).with_name("compare_evidence_gates.py")
+            script=Path(__file__).resolve().parents[1]/"scripts/compare_evidence_gates.py"
             proc=subprocess.run([sys.executable,str(script),"--sources",str(root/"absent"),
                                  "--verify",str(root/"absent.json"),"--output",str(output)],
                                 capture_output=True,timeout=30)

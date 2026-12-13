@@ -116,7 +116,7 @@ def main():
     require(not out.exists() and not any(out.is_relative_to(ROOT/d)
             for d in ("canonical","legacy",".git")), "unsafe or existing output")
     try:
-        inv = json.loads((ROOT/"audit/action-dependencies.json").read_text())
+        inv = json.loads((ROOT/".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json").read_text())
         lock = parse_lock((ROOT/"requirements/ci-python312-linux-x86_64.txt").read_text())
         report = audit(json.loads(a.sbom.read_text()),inv["cyclonedx_schema_source"],lock)
     except Exception as exc:

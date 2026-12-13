@@ -4,8 +4,11 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tests"))
+from reorganization_layout import resolve
 REQ="canonical/AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv"
 SRC="canonical/AGCKO-SRC-002_INVENTARIO_FONTES.csv"
 MANIFEST="canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"
@@ -18,7 +21,7 @@ def require(ok,message):
 
 
 def read_csv(root,path):
-    with (root/path).open(encoding="utf-8-sig",newline="") as f:
+    with resolve(root,path).open(encoding="utf-8-sig",newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -82,15 +85,15 @@ def reconcile(requirements,sources,manifest,migration):
 
 
 def derive(root=ROOT):
-    manifest=json.loads((root/MANIFEST).read_text(encoding="utf-8-sig"))
-    migration=json.loads((root/MIGRATION).read_text(encoding="utf-8"))
+    manifest=json.loads(resolve(root,MANIFEST).read_text(encoding="utf-8-sig"))
+    migration=json.loads(resolve(root,MIGRATION).read_text(encoding="utf-8"))
     report=reconcile(read_csv(root,REQ),read_csv(root,SRC),manifest,migration)
-    report["input_sha256"]={p:hashlib.sha256((root/p).read_bytes()).hexdigest()
+    report["input_sha256"]={p:hashlib.sha256(resolve(root,p).read_bytes()).hexdigest()
                             for p in (REQ,SRC,MANIFEST,MIGRATION)}
     for item in report["records"]:
         for doc in item["artifacts"]:
-            p=root/doc["path"]
-            require(p.resolve().is_relative_to(root/"canonical") and p.is_file() and not p.is_symlink(),
+            p=resolve(root,doc["path"])
+            require(doc["path"].startswith("canonical/") and p.resolve().is_relative_to(root) and p.is_file() and not p.is_symlink(),
                     "invalid artifact path")
             require(hashlib.sha256(p.read_bytes()).hexdigest()==doc["sha256"],"artifact bytes drift")
     return report

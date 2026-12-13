@@ -10,6 +10,7 @@ def pin_sources(root=ROOT):
     paths=set()
     for folder, patterns in ((root/".github/workflows",("*.yml","*.yaml")),
                              (root/"scripts",("*.py","*.sh")),
+                             (root/"tests",("*.py","*.sh")),
                              (root/".devcontainer",("*.json","*.sh","Dockerfile*"))):
         for pattern in patterns:
             paths.update(p for p in folder.rglob(pattern) if p.is_file() and not p.name.startswith("test_"))
@@ -36,10 +37,12 @@ def verify_consumers(inventory,sources):
 def verify_required_consumers(inventory,sources,policy):
     if policy["scope"]!="ACCEPTED_PIN_STATIC_AND_CANDIDATE_RUNTIME_EVIDENCE" or policy["automatic_pin_change"] is not False:
         raise ValueError("pin policy authority")
-    required={"scripts/check_journal_opa_integration.py":["openpolicyagent/opa"],
-              "scripts/check_native_receipt_integration.py":["postgres"],
+    required={"tests/check_journal_opa_integration.py":["openpolicyagent/opa"],
+              "tests/check_native_receipt_integration.py":["postgres"],
               "scripts/seed_independent_review_packet.py":["postgres","openpolicyagent/opa"]}
-    if policy["required_consumers"]!=required:
+    # The source contract records the historical paths; compare against the mapped locations.
+    declared={k.replace("scripts/check_journal_opa_integration.py","tests/check_journal_opa_integration.py").replace("scripts/check_native_receipt_integration.py","tests/check_native_receipt_integration.py"):v for k,v in policy["required_consumers"].items()}
+    if declared!=required:
         raise ValueError("required consumer drift")
     refs={r["name"]:r["name"]+":"+r["tag"]+"@"+r["digest"] for r in inventory["ci_container_images"]+[inventory["development_image"]]}
     for path,names in required.items():
@@ -99,14 +102,14 @@ def verify_development_boundary(config):
     return True
 
 def main():
-    inv = json.loads((ROOT/"audit/action-dependencies.json").read_text())
+    inv = json.loads((ROOT/".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json").read_text())
     count = verify(inv, (ROOT/".github/workflows/engineering.yml").read_text(),
                    (ROOT/"scripts/run_macrolots.py").read_text())
     count += verify_development(inv, (ROOT/".github/workflows/engineering.yml").read_text(),
                                 json.loads((ROOT/".devcontainer/devcontainer.json").read_text()))
     sources=pin_sources()
     verify_consumers(inv,sources)
-    policy=json.loads((ROOT/"audit/container-pin-policy.json").read_text())
+    policy=json.loads((ROOT/"templates/container-pin-policy.json").read_text())
     verify_required_consumers(inv,sources,policy)
     print(f"PASS: {count} observed images pinned across scoped execution configurations")
 

@@ -73,7 +73,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(oval.evaluate(raw,"oval:x:def:1",[["foo","1:9.0","amd64"]],False)["result"],"UNKNOWN")
     def test_schema_files(self):
         from jsonschema import Draft202012Validator
-        root=Path(__file__).resolve().parents[1]/"schemas/normative"
+        root=Path(__file__).resolve().parents[1]/"templates"
         names=list(root.glob("*.schema.json"));self.assertEqual(len(names),4)
         for p in names:Draft202012Validator.check_schema(json.loads(p.read_bytes()))
 if __name__=="__main__":unittest.main()

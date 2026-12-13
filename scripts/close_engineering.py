@@ -22,7 +22,7 @@ KEYS=("postgres","opa","development")
 SEVERITIES=("Critical","High","Medium","Low","Negligible","Unknown")
 
 def images():
-    inv=json.loads((ROOT/"audit/action-dependencies.json").read_text())
+    inv=json.loads((ROOT/".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json").read_text())
     rows=inv["ci_container_images"]+[inv["development_image"]]
     out=dict(zip(KEYS,rows))
     for row in out.values():

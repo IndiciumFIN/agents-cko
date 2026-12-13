@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
-def read(n): return json.loads((ROOT/"audit"/n).read_bytes())
+def read(n):
+    paths = {"execution-backlog.json": "management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json", "architecture-product-v1.json": "templates/architecture-product-v1.json", "version-zero.json": "versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json", "prospective-acceptance-scope.json": "templates/prospective-acceptance-scope.json"}
+    return json.loads((ROOT/paths.get(n, "audit/"+n)).read_bytes())
 def require(ok,why):
     if not ok:raise ValueError(why)
 def main():

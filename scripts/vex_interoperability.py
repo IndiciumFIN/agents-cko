@@ -10,7 +10,7 @@ from normative_security_evidence import cdx, validate_cdx, CDX_COMMIT, CDX_BLOBS
 from medium_residual_plan import derive
 
 ROOT=Path(__file__).resolve().parents[1]
-CONTRACT=ROOT/"audit/vex-interoperability-contract.json"
+CONTRACT=ROOT/"templates/vex-interoperability-contract.json"
 CVE=re.compile(r"CVE-[0-9]{4}-[0-9]{4,}")
 FILES=("candidate-image-manifest.json","candidate-sbom.spdx.json","residual-vulnerability-review.json",
        "medium-remediation-plan.json","candidate-openvex.json","candidate-openvex-evidence.json",

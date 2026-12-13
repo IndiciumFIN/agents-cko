@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = "audit/semantic-contracts-rc63.json"
+REGISTER = "templates/semantic-contracts-rc63.json"
 
 
 def require(ok, reason):
