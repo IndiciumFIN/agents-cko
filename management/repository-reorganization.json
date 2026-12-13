@@ -4255,7 +4255,8 @@
       "Document profile is independent from identity family; existing TPL profile artifacts use AGT, PRI and RSK domains.",
       "Do not introduce mandatory TPL-GH namespace or reuse GH-003.",
       "Preserve explicit manual collaboration filename convention; reserve separate identity in registry.",
-      "Frozen manifest is historical authority; prospective candidates are registered here pending catalog migration."
+      "Frozen manifest is historical authority; prospective candidates are registered here pending catalog migration.",
+      "R17 staging: two new derived artifacts registered against actual Git blobs; candidate identifiers do not alter frozen baseline or authorize promotion."
     ],
     "records": [
       {
@@ -4330,6 +4331,34 @@
           "templates/registro-aprovacao-iso.md"
         ],
         "byte_identity_preserved": true
+      },
+      {
+        "path": "templates/normative-r17/handoff.json",
+        "artifact_id": "AGCKO-NRM-HOF-001",
+        "profile": "REG",
+        "basis": "Manifesto de handoff e custódia da baseline normativa R17; não é autorização de aquisição ou publicação.",
+        "identity_state": "PROPOSED_NEW",
+        "git_blob": "b64234faa9bf019f2146d26b825f638a7c0cee73",
+        "disposition": "STAGING_R17_CI_PENDING",
+        "proposed_path": "templates/normative-r17/handoff.json",
+        "approval": false,
+        "production_authorized": false,
+        "assignment_authority": "CANDIDATE_ID_BRANCH_STAGING_NOT_FORMAL_HOMOLOGATION",
+        "source_commit": "45f9075c805e06baf3b8f6680672b7f6c990598f"
+      },
+      {
+        "path": "templates/normative-r17/sheet-projection.schema.json",
+        "artifact_id": "AGCKO-NRM-CON-001",
+        "profile": "CON",
+        "basis": "Contrato candidato JSON Schema para projeção de planilhas com proveniência; sem homologação.",
+        "identity_state": "PROPOSED_NEW",
+        "git_blob": "21a8a29c762c836cb51cf67e6c86e7673826d04d",
+        "disposition": "STAGING_R17_CI_PENDING",
+        "proposed_path": "templates/normative-r17/sheet-projection.schema.json",
+        "approval": false,
+        "production_authorized": false,
+        "assignment_authority": "CANDIDATE_ID_BRANCH_STAGING_NOT_FORMAL_HOMOLOGATION",
+        "source_commit": "45f9075c805e06baf3b8f6680672b7f6c990598f"
       }
     ],
     "frozen_related_records": [
@@ -4382,7 +4411,7 @@
     "formal_approval": false,
     "production_authorized": false,
     "physical_renames": 2,
-    "reference_census_state": "PASS_STATIC_SCOPE_RENAME_CONSUMERS_RECONCILED_CI_PENDING",
+    "reference_census_state": "R17_TEMPLATE_POPULATION_RECONCILED_CI_PENDING",
     "reference_census": {
       "commit": "22a5cf0668ad8de6fd383c0a60a19f2b0bc7b42b",
       "run_id": 49160739645,
@@ -4392,6 +4421,15 @@
         "management/repository-reorganization.json"
       ],
       "dynamic_references_not_exhaustively_proven": true
+    },
+    "r17_staging_reconciliation": {
+      "source_commit": "45f9075c805e06baf3b8f6680672b7f6c990598f",
+      "observed_templates": 7,
+      "prior_templates": 5,
+      "new_templates": 2,
+      "all_paths_and_blobs_match": true,
+      "ci_status": "PENDING",
+      "promotion_authorized": false
     }
   }
 }
