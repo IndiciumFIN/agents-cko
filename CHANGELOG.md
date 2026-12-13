@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.135 — 2026-12-13 (candidate)
+
+- B04/B06: native PostgreSQL disposable receipt/request binding experiment, seven added cases T288–T294. Exact tenant/request/hash identity, foreign-key isolation, duplicate/orphan rejection, digest constraint and subtransaction rollback. Existing 83-table native catalog census and 85-table restore scope unchanged; no canonical DDL or production authorization. CI expects 294 distinct physical cases. rc.134 CI running at implementation.
+
 ## v0.38.0-rc.134 — 2026-12-13 (candidate)
 
 - rc.133 integrity PASS confirms 26 journal tests; full closure pending at implementation.
