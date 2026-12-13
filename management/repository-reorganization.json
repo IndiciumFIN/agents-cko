@@ -12,8 +12,8 @@
   ],
   "counts": {
     "CONTENT_PROFILE_REVIEWED": 107,
-    "CONTENT_REVIEWED": 39,
-    "PENDING_CONTENT_REVIEW": 136,
+    "CONTENT_REVIEWED": 46,
+    "PENDING_CONTENT_REVIEW": 129,
     "PATH_HINT_REVIEW_REQUIRED": 67
   },
   "total": 349,
@@ -1414,10 +1414,10 @@
       "git_blob": "c7db3f9984efb169f0c58ce06a56ff6e6adab6ca",
       "mode": "100644",
       "bytes": 3374,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/pilots/",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Projeção administrativa local, somente leitura, sem IAM de produção. Destino proposto; consumidores, imports e homologação ainda pendentes.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1425,10 +1425,10 @@
       "git_blob": "e4b47ee73c92bea9523f3ca856123a29586d7fe4",
       "mode": "100644",
       "bytes": 12155,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/pilots/",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Journal SQLite sintético isolado, sem gateway de produção ou dispatch. Destino proposto; consumidores, imports e homologação ainda pendentes.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1436,10 +1436,10 @@
       "git_blob": "16214034bb7499b30e999c0da4f4032983cccdb4",
       "mode": "100644",
       "bytes": 5719,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/pilots/",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Envelope autenticado candidato, entradas de fixture e sem chaves de produção. Destino proposto; consumidores, imports e homologação ainda pendentes.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1447,10 +1447,10 @@
       "git_blob": "782bbe09f9b5f545846265c560db027370ded3c0",
       "mode": "100644",
       "bytes": 2298,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/pilots/",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Leitura de journal candidato por tenant, contexto de fixture, sem IAM de produção. Destino proposto; consumidores, imports e homologação ainda pendentes.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1458,10 +1458,10 @@
       "git_blob": "4a127ddce78ca91d07a03cb79117b9ef905ef500",
       "mode": "100644",
       "bytes": 3157,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/pilots/",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Seleção local de modelos e conhecimento candidato, sem inferência ou dispatch autorizado. Destino proposto; consumidores, imports e homologação ainda pendentes.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1469,10 +1469,10 @@
       "git_blob": "0c78f9951fd4f1d893511194e65e1a930f913ae9",
       "mode": "100644",
       "bytes": 4864,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/pilots/",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Adaptador de observação JSON/WSGI candidato, sem listener ou credenciais de produção. Destino proposto; consumidores, imports e homologação ainda pendentes.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1480,10 +1480,10 @@
       "git_blob": "9241dc8e840ebe5fc0f972b4bdb5f96c556f8c88",
       "mode": "100644",
       "bytes": 4125,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/pilots/",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Observação diagnóstica de identidade de runtime em ambiente descartável, sem adoção de imagem. Destino proposto; consumidores, imports e homologação ainda pendentes.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -3876,7 +3876,7 @@
     "QA_REPORT": 5,
     "POLICY_TEMPLATE_PENDING_AUTHORITY": 14,
     "INTERNAL_STANDARD": 2,
-    "PILOT_CODE": 7,
+    "PILOT_CODE": 14,
     "VERSION_RECORD": 1,
     "INTERNAL_GOVERNANCE_AUTHORITY": 1,
     "ADMIN_REGISTER": 1,
@@ -3887,9 +3887,9 @@
     "DERIVED_TEMPLATE_CONTRACT": 1,
     "TEST_CODE": 29,
     "MIGRATION_README": 1,
-    "UNCLASSIFIED": 136,
+    "UNCLASSIFIED": 129,
     "TEST_CANDIDATE": 61,
     "EXISTING_TEST_TREE": 6
   },
-  "last_reviewed_commit": "f654db868e462824f57cd4e5417f1a05f9be68c4"
+  "last_reviewed_commit": "132652d4dc7c5cc171e14501417f175abdcf7789"
 }
