@@ -77,28 +77,36 @@ def assess_bound(request, request_hash, trusted, instance, catalog):
             return "HOLD_UNVERIFIED"
     return "PASS_SCOPE"
 
-def context_digest(request, request_hash, trusted, instance, catalog, child):
+def context_digest(request, request_hash, trusted, instance, catalog, child, authentication_sha256=None):
     """Digest the validated fixture evidence and delegation, never grant authority."""
     fields=trusted["required_fields"]
     evidence=[{"field":field,"ref":instance[field],
                "evidence_sha256":catalog[instance[field]]["evidence_sha256"]}
               for field in sorted(fields)]
-    return digest({"schema_version":1,"scope":"SYNTHETIC_RECEIPT_NOT_AUTHORIZATION",
+    context={"schema_version":1,"scope":"SYNTHETIC_RECEIPT_NOT_AUTHORIZATION",
                    "request_sha256":request_hash,"tenant":request["tenant"],
                    "policy_ref":request["policy_ref"],"evidence":evidence,
                    "remaining_hops":trusted["remaining_hops"],
                    "visited":list(trusted["visited"]),
                    "allowed_delegate_versions":sorted(set(trusted["allowed_delegate_versions"])),
                    "delegate":{k:child[k] for k in ("tenant","resource","policy","operation",
-                       "agent_version","remaining_hops","verified")}})
+                       "agent_version","remaining_hops","verified")}}
+    if authentication_sha256 is not None:
+        if not valid_digest(authentication_sha256):
+            raise ValueError("invalid authentication evidence digest")
+        context["schema_version"]=2
+        context["authentication_sha256"]=authentication_sha256
+    return digest(context)
 
 
-def process(conn, request, trusted, instance, catalog, child):
+def process(conn, request, trusted, instance, catalog, child, authentication_sha256=None):
     """Trusted context/catalog are fixture-owned inputs, not authenticated production stores."""
     if (not isinstance(request,dict) or set(request)!=REQUEST_KEYS
         or not all(valid_text(v) for v in request.values()) or not isinstance(trusted,dict)):
         return observation("HOLD_SCOPE")
     request_hash=digest(request)
+    if authentication_sha256 is not None and not valid_digest(authentication_sha256):
+        return observation("HOLD_EVIDENCE",request_hash)
     boundary=check(request,trusted,set())
     if boundary!="PASS_SCOPE_ONLY":
         return observation(boundary,request_hash)
@@ -142,7 +150,7 @@ def process(conn, request, trusted, instance, catalog, child):
                      (request["tenant"],request["id"],request_hash,result))
         receipt_hash=None
         if result=="RECORDED_HOLD":
-            receipt_hash=context_digest(request,request_hash,trusted,instance,catalog,child)
+            receipt_hash=context_digest(request,request_hash,trusted,instance,catalog,child,authentication_sha256)
             conn.execute("INSERT INTO journal_receipt VALUES(?,?,?,?)",
                          (request["tenant"],request["id"],request_hash,receipt_hash))
         conn.commit()

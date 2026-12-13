@@ -202,3 +202,7 @@ Corrige a dependência ausente na fixture histórica do teste de migração; nã
 ## rc.156 — integração de regras e gateway
 
 O ponto de entrada `submit_rule_bound` usa os 56 contratos congelados existentes e a validação de evidências já implementada, antes de registrar no journal autenticado. A referência exata vincula política, versão, regra e SHA-256. Cada campo recebe um digest de todos os membros de evidência, inclusive escopo e validade. O fluxo não concede autorização ou despacho. O gateway anterior permanece como fixture de regressão; o novo fluxo não é IdP, transporte ou aplicação semântica produtiva.
+
+## rc.157 — ciclo de chave e vínculo do recibo
+
+O fluxo candidato de regras exige validade da chave em contexto confiável e que toda a janela do envelope esteja contida nessa validade. O recibo versão 2 incorpora o digest da autenticação verificada; os recibos de aliases sintéticos anteriores preservam sua representação versão 1. Referências canônicas iniciadas por AGCKO- passam pelo fluxo de regras também no ponto de entrada genérico. Nenhuma credencial produtiva é criada ou persistida. O mecanismo de identidade, transporte e custódia real ainda depende de homologação e ambiente autorizado.

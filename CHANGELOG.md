@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.157 — 2026-12-13 (candidate)
+
+- Bind exact-rule authenticated envelopes and trusted key validity to the existing immutable journal receipt. Route canonical rule references through the exact evidence boundary even at the generic entrypoint. Six integrated regression methods; no production key custody, IdP, dispatch or approval. CI pending.
+
 ## v0.38.0-rc.156 — 2026-12-13 (candidate)
 
 - Connect existing rule-bound evidence to the authenticated candidate journal, using exact frozen policy references, derived field populations, validity and complete multi-reference receipt digests. Eight integrated regressions. No production identity, policy authorization or dispatch. CI pending.

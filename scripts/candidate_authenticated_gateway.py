@@ -51,7 +51,19 @@ def submit(conn,envelope,keyring,now,trusted,instance,catalog,child):
     """
     if not verify(envelope,keyring,now):
         return observation("HOLD_AUTHENTICATION")
-    return process(conn,envelope["request"],trusted,instance,catalog,child)
+    request=envelope["request"]
+    if request["policy_ref"].startswith("AGCKO-"):
+        return submit_rule_bound(conn,envelope,keyring,now,trusted,instance,catalog,child)
+    # Unversioned synthetic aliases are retained only for legacy regression fixtures.
+    return process(conn,request,trusted,instance,catalog,child)
+
+
+def key_window(envelope,keyring,now):
+    """A rule-bound envelope must fit completely within the trusted key lifetime."""
+    key=keyring[envelope["key_id"]]
+    start,end=key.get("valid_from"),key.get("valid_until")
+    return (type(start) is int and type(end) is int and
+            0<=start<=envelope["issued_at"]<=now<envelope["expires_at"]<=end)
 
 
 def submit_rule_bound(conn,envelope,keyring,now,trusted,instance,catalog,child):
@@ -62,7 +74,7 @@ def submit_rule_bound(conn,envelope,keyring,now,trusted,instance,catalog,child):
     No real identity provider, execution or production authorization is implied.
     """
     from policy_bound_evidence import rule_contracts, assess_bound
-    if not verify(envelope,keyring,now):
+    if not verify(envelope,keyring,now) or not key_window(envelope,keyring,now):
         return observation("HOLD_AUTHENTICATION")
     request=envelope["request"]
     request_hash=digest(request)
@@ -94,4 +106,8 @@ def submit_rule_bound(conn,envelope,keyring,now,trusted,instance,catalog,child):
         journal_catalog[ref]={"tenant":request["tenant"],"verified":True,
                               "resource":request["resource"],"policy_ref":request["policy_ref"],
                               "field":field,"request_sha256":request_hash,"evidence_sha256":proof}
-    return process(conn,request,trusted,journal_instance,journal_catalog,child)
+    proof=digest({"scope":"VERIFIED_CANDIDATE_ENVELOPE_V1","envelope":envelope,
+                  "key_valid_from":keyring[envelope["key_id"]]["valid_from"],
+                  "key_valid_until":keyring[envelope["key_id"]]["valid_until"]})
+    return process(conn,request,trusted,journal_instance,journal_catalog,child,
+                   authentication_sha256=proof)

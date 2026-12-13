@@ -117,7 +117,8 @@ class ExactRuleGatewayTests(unittest.TestCase):
         self.scope={k:v for k,v in self.contract.items() if k!="fields"}
         self.scope.update(tenant=self.req["tenant"],resource=self.req["resource"],request_sha256=digest(self.req))
         self.instance,self.catalog=evidence_fixture(self.contract["fields"],self.scope)
-        self.keys={"k1":dict(self.req,principal="fixture-user",secret=TEST_BYTES,enabled=True)}
+        self.keys={"k1":dict(self.req,principal="fixture-user",secret=TEST_BYTES,enabled=True,
+                             valid_from=0,valid_until=50)}
         self.now=20
 
     def tearDown(self):
@@ -181,6 +182,52 @@ class ExactRuleGatewayTests(unittest.TestCase):
         self.assertIn("context_sha256",first)
         self.instance[field]=["additional",ref]
         self.invoke("HOLD_REPLAY")
+
+    def test_key_window_required(self):
+        self.keys["k1"].pop("valid_from")
+        self.invoke("HOLD_AUTHENTICATION")
+        self.assert_empty()
+
+    def test_key_not_yet_valid(self):
+        self.keys["k1"]["valid_from"]=21
+        self.invoke("HOLD_AUTHENTICATION")
+        self.assert_empty()
+
+    def test_envelope_outlives_key(self):
+        self.keys["k1"]["valid_until"]=39
+        self.invoke("HOLD_AUTHENTICATION")
+        self.assert_empty()
+
+    def test_key_validity_boolean_rejected(self):
+        self.keys["k1"]["valid_from"]=False
+        self.invoke("HOLD_AUTHENTICATION")
+        self.assert_empty()
+
+    def test_generic_entrypoint_cannot_skip_rule_binding(self):
+        self.catalog[next(iter(self.catalog))]["rule_id"]="different"
+        result=submit(self.conn,self.envelope(),self.keys,self.now,self.trusted,
+                      self.instance,self.catalog,self.child)
+        self.assertEqual(result["outcome"],"HOLD_UNVERIFIED")
+        self.assert_empty()
+
+    def test_signer_changes_receipt_in_fresh_journal(self):
+        first=self.invoke("RECORDED_HOLD")["context_sha256"]
+        self.conn.close()
+        self.conn=sqlite3.connect(":memory:")
+        initialize(self.conn)
+        claims={k:v for k,v in self.envelope().items() if k!="signature"}
+        claims["key_id"]="k2"
+        claims["principal"]="fixture-rotated"
+        rotated=bytes(reversed(range(32)))
+        self.keys["k2"]=dict(self.keys["k1"],principal=claims["principal"],secret=rotated)
+        self.keys["k1"]["enabled"]=False
+        signature=hmac.new(rotated,signed_bytes(claims),hashlib.sha256).hexdigest()
+        result=submit_rule_bound(self.conn,dict(claims,signature=signature),self.keys,self.now,
+                                 self.trusted,self.instance,self.catalog,self.child)
+        self.assertEqual(result["outcome"],"RECORDED_HOLD")
+        self.assertNotEqual(first,result["context_sha256"])
+        self.assertFalse(result["authorization"])
+        self.assertFalse(result["dispatch"])
 
     def test_duplicate_evidence_members(self):
         field=self.contract["fields"][0]
