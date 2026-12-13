@@ -1181,5 +1181,28 @@
     "formal_approval": false,
     "production_authorized": false,
     "promotion_authorized": false
+  },
+  "r16": {
+    "status": "IMPLEMENTED_CI_PENDING",
+    "r15_regression": {
+      "run_id": "49130976988",
+      "host_license_tests": 10,
+      "container_license_tests_passed": 9,
+      "cause": "UNMAPPED_UID_1001",
+      "correction": "MAPPED_UNPRIVILEGED_VSCODE_USER"
+    },
+    "historical_medium": {
+      "total": 255,
+      "development": 252,
+      "postgres": 3,
+      "paths": 227,
+      "gaps": 28,
+      "verified_replacement_investigations": 0
+    },
+    "f04": "ATTESTED_DIAGNOSTICS_PENDING_CI",
+    "remediation_verified": 0,
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }

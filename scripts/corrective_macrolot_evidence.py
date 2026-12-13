@@ -16,6 +16,7 @@ from medium_plus_policy import summary as medium_summary
 from verify_container_pins import pin_sources, reference_files
 from complementary_sbom_scan import verify as verify_complementary
 from medium_residual_plan import derive as derive_medium_plan
+from f04_next_step import verify as verify_f04
 from normative_security_evidence import verify_retained as verify_normative
 KEYS=("postgres","development")
 ROOT=Path(__file__).resolve().parents[1]
@@ -48,7 +49,7 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
     require(packages["status"]=="PASS_SCOPE" and packages["license_queue"]["complete"] and packages["license_queue"]["reviewed_approved"]==0,"license queue")
     require(scorecard["scope"]=="OFFICIAL_SCORECARD_CLI_OBSERVATION_NOT_CERTIFICATION" and scorecard["repository"]==REPO and scorecard["requested_cli_version"]==VERSION and scorecard["promotion_authorized"] is False,"scorecard scope")
     require(len(scorecard["checks"])>0 and len({c["name"] for c in scorecard["checks"]})==len(scorecard["checks"]),"scorecard checks")
-    binaries=[]; repeats=[]; proposals=[]; vex=[]; medium_plans=[]; normative=[]
+    binaries=[]; repeats=[]; proposals=[]; vex=[]; medium_plans=[]; normative=[]; f04=[]
     for key in KEYS:
         p=root/f"candidate-image-evidence-{key}-{ident[1]}-{ident[2]}"
         m=read(p/"candidate-image-manifest.json")
@@ -87,6 +88,7 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         vex.append({"image_key":key,"statements":len(d["statements"]),"status":"PASS_SCOPE"})
         plan=derive_medium_plan(p,rebuilds/f"rebuilt-{key}-{ident[1]}-{ident[2]}"/"rebuild-result.json")
         require(plan==read(p/"medium-remediation-plan.json"),"Medium plan reconstitution drift")
+        f04.append(verify_f04(p,rebuilds/f"rebuilt-{key}-{ident[1]}-{ident[2]}"/"rebuild-result.json",ident))
         observation=verify_normative(p,plan,m)
         bridge=read(p/"vex-interoperability-evidence.json")
         identity(bridge,ident)
@@ -109,7 +111,7 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         require(p0["status"]=="FAIL" and closure["status"]=="FAIL","Medium+ closure drift")
     return {"scope":"CORRECTIVE_MACROLOT_EVIDENCE_NOT_HOMOLOGATION","commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],
             "status":"PASS_SCOPE","lots":{"L01":binaries,"L02":repeats,"L03":{"records":packages["license_queue"]["verified_records"],"priorities":packages["license_queue"]["priorities"],"approved":0},"L04":proposals,"L05":{"score":scorecard["score"],"checks":scorecard["checks"],"corrective_queue":scorecard["corrective_queue"]},"L06":vex,"L07":{"closure_status":closure["status"],"global_status":global_report["technical_evidence_status"]}},
-            "normative_macrolot":{"scope":"OBSERVATIONS_NOT_APPROVAL","images":normative},"medium_macrolot":{"scope":"RECONCILED_NOT_REMEDIATED","plans":medium_plans,"recipe_change_authorized":False,"independent_review":"HOLD"},
+            "normative_macrolot":{"scope":"OBSERVATIONS_NOT_APPROVAL","images":normative},"medium_macrolot":{"scope":"RECONCILED_NOT_REMEDIATED","plans":medium_plans,"f04":f04,"recipe_change_authorized":False,"independent_review":"HOLD"},
             "formal_approval":False,"production_authorized":False,"promotion_authorized":False}
 
 def main():

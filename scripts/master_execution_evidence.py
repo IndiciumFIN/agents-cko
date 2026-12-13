@@ -95,6 +95,11 @@ def project(d,h,ident,z,backlog):
         require(set(repeats[key]["equal"])=={"config_json_sha256","config_sha256","diff_ids","local_image_id"} and all(type(x) is bool for x in repeats[key]["equal"].values()),"rebuild equality fields")
         require(adopt[key]["status"]=="HOLD" and adopt[key]["promotion_authorized"] is False,"adoption")
     medium={k:count(v["medium_matches"]) for k,v in plans.items()}
+    f04=by_image(r["medium_macrolot"]["f04"])
+    for key,x in f04.items():
+        require(count(x["medium_matches"])==medium[key] and count(x["dependency_path_matches"])==count(plans[key]["dependency_path_matches"]) and count(x["dependency_gap_matches"])==medium[key]-x["dependency_path_matches"],"F04 population")
+        require(sum(count(n) for n in x["base_gap_counts"].values())==x["dependency_gap_matches"] and sum(count(n) for n in x["action_counts"].values())==medium[key],"F04 totals")
+        require(count(x["remediation_verified_matches"])==0 and x["remediation_status"]=="HOLD","F04 authority")
     require(q["per_image"]==medium and count(q["medium_matches"])==sum(medium.values())==count(t["medium_matches"]),"Medium population")
     require(sum(count(n) for n in q["action_counts"].values())==sum(count(n) for n in q["dependency_counts"].values())==q["medium_matches"],"queue totals")
     require(not q["medium_matches"] or gates["P0-02"]=="FAIL","Medium+ cannot pass")
@@ -115,7 +120,7 @@ def project(d,h,ident,z,backlog):
     rows=[
       row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
       row(3,{"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status")} for k in norm}},["corrective"]),
-      row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"p0_02":gates["P0-02"]},["closure","corrective","queues"]),
+      row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"f04_base_diagnostics":f04,"p0_02":gates["P0-02"]},["closure","corrective","queues"]),
       row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"],"owner_approvals_current":license["owner_approvals_current"],"independent_approvals_current":license["independent_approvals_current"]},["corrective","license"]),
       row(6,{"trusted_identities":count(t["trusted_identities"]),"events":count(t["events"]),"review_status":t["review_status"],"license_trusted_identities":license["trusted_identities"],"license_events":license["events"]},["triage","license"]),
       row(7,{"gates":{k:gates[k] for k in ("P0-01","P0-03","P0-04","P1-01")},"scorecard":l["L05"]["score"]},["closure","corrective"]),
