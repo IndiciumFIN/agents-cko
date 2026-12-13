@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-LIC-001 |
-| Versão | 0.6.0 |
+| Versão | 0.7.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 10N6WWOG4LakXw29oiNQFEPYiEIIcq3-p |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |
+| Motivo da revisão | Consolidação do fluxo de decisão de licenciamento de engenharia |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Perfil controlado de política: autoridade, estados, vigência e incidência por regra/campo |
@@ -166,3 +166,16 @@ Operações classificam os pontos de controle, **não concedem autorização**. 
 
 ### Revisão 0.6.0 — 2026-12-05
 Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes. DRAFT; sem aprovação ou vigência.
+
+## Governança de decisões de licenciamento de engenharia — REG-LIC-001
+
+- A decisão deve referenciar o pacote atestado original, workflow, commit, tentativa e componente exatos. Lotes apenas de componentes equivalentes. O fluxo isolado de seed pip tem escopo próprio e não transfere decisões entre populações, arquivos ou SBOMs.
+- Identidades cadastradas voluntariamente pelo proprietário, com chave pública SSH Ed25519, papel, validade UTC, revogação e hash da evidência de cadastro. Proprietário e revisor independente são distintos; cadastro não prova independência.
+- APROVADO requer evidências públicas de licença/direitos upstream, obrigações, entrega de fonte/notice ou inaplicabilidade fundamentada. Evidência privada permanece HOLD até custódia autorizada. Não publicar material restrito, dados pessoais ou chaves privadas.
+- Eventos assinados no namespace agents-cko-license-v1, com justificativa, emissão e expiração UTC (máximo 90 dias), predecessor por componente/papel e vínculo aos bytes exatos. REVOKE é novo evento, sem sobrescrita. Substituição de signatário exige procedimento separado.
+- Validação técnica e atestação não autorizam distribuição, aceite de risco, adoção, promoção ou produção. A retenção temporária de recibos no Actions não equivale a custódia permanente. A criação de issue permanece manual.
+
+Registros: [decisões assinadas](../.github/administration/AGCKO-GH-004_REGISTRO_DECISOES_ASSINADAS.json) e [identidades](../.github/administration/AGCKO-GH-005_REGISTRO_IDENTIDADES_REVISORES.json). Templates GH-008 e GH-009 permanecem distintos de decisões preenchidas. Fonte de reconciliação: [LICENSE_APPROVAL_FLOW.md no commit 65af0d1a](https://github.com/IndiciumFIN/agents-cko/blob/65af0d1a1c1d0aec6dde86c0035666c28b37cc80/docs/LICENSE_APPROVAL_FLOW.md). Incidência POL adicional e caminhos de custódia ainda a reconciliar; sem alteração do protocolo executável.
+
+### Revisão 0.7.0 — 2026-12-13
+Consolidação do fluxo de decisão de licenciamento de engenharia. Revisão de trabalho no Git, sem alteração comprovada da representação histórica no Drive ou do manifesto de release de 2026-12-05. DRAFT; aprovação independente, vigência institucional e reconciliação dos contratos/manifestos pendentes. A versão zero não é alterada.

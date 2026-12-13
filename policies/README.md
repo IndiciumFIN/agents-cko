@@ -1,3 +1,19 @@
-# OPA/Rego
+# Políticas internas
 
-Sete artefatos candidatos OPA migrados para canonical/. OPA 1.23.0-static fixado por digest; CI 47618845916 aprovou 35/35 testes Rego e zero ocorrências Grype no escopo analisado. Nenhuma autorização efetiva ou implantação. 7/21 grupos de políticas integrados à matriz canônica.
+Fonte documental de regras internas, padrões e governança. Estado formal de cada documento consta no próprio cabeçalho; rascunho não equivale a vigência ou homologação. Referenciais externos ficam em [normative/](../normative/README.md), modelos derivados em [templates/](../templates/), arquitetura e manuais em [docs/](../docs/).
+
+| Tema | Fonte |
+|---|---|
+| Identidade, versionamento e classificação física | [AGCKO-GOV-001](AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md) |
+| IA | [AGCKO-GOV-002](AGCKO-GOV-002_POLITICA_IA.md) |
+| Charter AIMS | [AGCKO-GOV-003](AGCKO-GOV-003_CHARTER_AIMS.md) |
+| Autonomia de agentes | [AGCKO-AGT-003](AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md) |
+| Estrutura de dados | [AGCKO-DAT-001](AGCKO-DAT-001_PADRAO_ESTRUTURAL.md) |
+| Retenção | [AGCKO-DAT-015](AGCKO-DAT-015_POLITICA_RETENCAO.md) |
+| Governança de dados | [AGCKO-DAT-021](AGCKO-DAT-021_POLITICA_GOVERNANCA_DADOS.md) |
+| Direitos e licenciamento | [AGCKO-LIC-001](AGCKO-LIC-001_POLITICA_DIREITOS.md) |
+| Riscos, Medium+ e triagem | [AGCKO-RSK-002](AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md) |
+| Fontes | [AGCKO-SRC-001](AGCKO-SRC-001_POLITICA_FONTES.md) |
+| Padrão documental e templates | [AGCKO-TPL-STD-001](AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md) |
+
+O código Rego candidato e seus testes permanecem em [tests/authorization/](../tests/authorization/). Resultados históricos não são políticas vigentes. O README anterior é recuperável no [commit de origem](https://github.com/IndiciumFIN/agents-cko/blob/65af0d1a1c1d0aec6dde86c0035666c28b37cc80/policies/README.md).

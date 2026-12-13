@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-RSK-002 |
-| Versão | 0.4.0 |
+| Versão | 0.5.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | Anual ou por mudança material / gate |
 | Identidade Drive | 1LkY3XSpIAz1KdlM8zv6rQF3jISixaPlM |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |
+| Motivo da revisão | Consolidação dos controles técnicos Medium+ e governança de triagem |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação humana; não vigente |
 | Contexto — motivo anterior | Proposta inicial de artefato, não homologada para conclusão da fase |
@@ -138,3 +138,17 @@ Operações classificam os pontos de controle, **não concedem autorização**. 
 
 ### Revisão 0.4.0 — 2026-12-05
 Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes. DRAFT; sem aprovação ou vigência.
+
+## Consolidação de engenharia — Medium+ e triagem
+
+Esta seção registra o controle técnico de engenharia já adotado no repositório; não aprova institucionalmente a política de risco nem concede autorização de produção.
+
+- O gate P0-02 bloqueia ocorrências Critical, High e Medium em baseline e candidatos observados. Dados ausentes ou inválidos, ocorrências ignoradas Medium+ ou ignoradas com severidade desconhecida não permitem PASS. Low, Negligible e Unknown observados permanecem sujeitos à revisão residual. O resultado legado High/Critical é diagnóstico, não gate de adoção.
+- A população deve derivar de scanner real, reconciliar contagens por severidade e vincular o hash do documento. A execução bem-sucedida do scanner não equivale a aprovação de segurança. Nenhuma dispensa automática, alteração de scanner, aceite de risco ou promoção decorre do resultado.
+- Recomendações PROPOSE_FIXED e PROPOSE_NOT_AFFECTED exigem vinculação ao finding, pacote e tentativa exatos; documentos associados por hash; assinatura SSH Ed25519 com namespace agents-cko-triage-v1; registro autorizado de revisores e verificação de independência. Sem autoridade cadastrada, permanece HOLD. Não transferir decisões entre builds. Recomendações não são conclusões nem suprimem findings.
+- Eventos devem preservar predecessores, expiração e revogação; autorização administrativa de revisão ESM não concede compra, acesso ou aplicação. A cadeia local não prova custódia externa imutável. Evidência retida mesmo em falha; sem segredos ou chaves privadas no Git.
+
+Implementações de referência: [medium_plus_policy.py](../scripts/medium_plus_policy.py), [triage_governance.py](../scripts/triage_governance.py). Fontes de reconciliação congeladas no commit [65af0d1a](https://github.com/IndiciumFIN/agents-cko/tree/65af0d1a1c1d0aec6dde86c0035666c28b37cc80/docs): ENGINEERING_MEDIUM_PLUS.md e ENGINEERING_TRIAGE_GOVERNANCE.md. Incidência POL adicional e cobertura de testes ainda a reconciliar; a projeção existente permanece intacta.
+
+### Revisão 0.5.0 — 2026-12-13
+Consolidação dos controles técnicos Medium+ e governança de triagem. Revisão de trabalho no Git, sem alteração comprovada da representação histórica no Drive ou do manifesto de release de 2026-12-05. DRAFT; aprovação independente, vigência institucional e reconciliação dos contratos/manifestos pendentes. A versão zero não é alterada.

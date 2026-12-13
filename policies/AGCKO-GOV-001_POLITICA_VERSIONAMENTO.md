@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-GOV-001 |
-| Versão | 0.6.0 |
+| Versão | 0.7.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1Q0HP1ydjMxTGw06OQB_gG4mmp-XVDVl5 |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |
+| Motivo da revisão | Classificação física e fonte única dos artefatos no Git |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Ampliação controlada da fundação; escopo interno E5; sem homologação |
@@ -144,3 +144,27 @@ Operações classificam os pontos de controle, **não concedem autorização**. 
 
 ### Revisão 0.6.0 — 2026-12-05
 Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes. DRAFT; sem aprovação ou vigência.
+
+## Organização física do repositório Git
+
+A orientação do proprietário para a reorganização da main é separar os artefatos por finalidade. Manter identificadores estáveis; não criar cópias concorrentes ou alterar a versão zero.
+
+| Natureza | Destino |
+|---|---|
+| Política interna, padrão e regra de governança | policies/ |
+| Referencial, estudo e requisitos normativos externos | normative/ |
+| Artefatos derivados de políticas, modelos e contratos não executáveis | templates/ |
+| Arquitetura e manuais técnicos vigentes | docs/ |
+| Planejamento e gestão | management/ |
+| Automação operacional aprovada | scripts/ |
+| Código piloto, experimento vigente, testes e fixtures | tests/ |
+| Código aprovado de banco de dados | database/ |
+| Administração específica do GitHub | .github/administration/ |
+| Manifestos de publicação e controle formal de versões | releases/ e versioning/ |
+
+A pasta history/ não integra a árvore ativa e não deve ser recriada nem substituída por arquivo histórico paralelo. Git conserva revisões e commits; a remoção de evidências obrigatórias exige análise de dependências, retenção, legal hold e possibilidade de recuperação. Evidência de execução temporária não equivale a custódia permanente. A reorganização não revoga direitos, controles de segurança ou requisitos de homologação. Não excluir código por nome ou extensão sem verificar seus consumidores. Documentos mistos devem ser reconciliados por conteúdo, e registros históricos superados não devem tornar-se novas fontes de verdade.
+
+Referência de decisão física: [exclusão de history/ pelo proprietário](https://github.com/IndiciumFIN/agents-cko/commit/65af0d1a1c1d0aec6dde86c0035666c28b37cc80). Esta seção não altera os requisitos de retenção do Drive ou a identidade dos artefatos. Incidência POL complementar pendente.
+
+### Revisão 0.7.0 — 2026-12-13
+Classificação física e fonte única dos artefatos no Git. Revisão de trabalho no Git, sem alteração comprovada da representação histórica no Drive ou do manifesto de release de 2026-12-05. DRAFT; aprovação independente, vigência institucional e reconciliação dos contratos/manifestos pendentes. A versão zero não é alterada.

@@ -12,7 +12,7 @@ Critérios propostos para staging e homologação; nenhum indicador abaixo é re
 | Integridade | 100% das execuções aceitas com eventos correlacionáveis | Reconciliação por tenant/run/step/digest; bloquear promoção se faltar |
 | Isolamento | Zero acesso indevido em suíte negativa | Dois tenants, RLS, storage, cache, índice, exportação; incidente se falhar |
 | Limites | Zero efeito não autorizado nos testes negativos | Bypass, kill switch, quota, expiração e revogação; bloquear release |
-| Vulnerabilidades | Zero crítico/alto sem tratamento autorizado | SBOM e scan exato de imagens; risco residual e licenças revisados |
+| Vulnerabilidades | Gate técnico Medium+: zero Critical, High e Medium; evidência ausente/inválida ou ocorrências ignoradas Medium+/desconhecidas não permitem PASS | SBOM e scan exato de imagens; [AGCKO-RSK-002](../../policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md); risco residual e licenças revisados separadamente |
 | Continuidade | RPO <= 24 h; RTO <= 4 h, alvos provisórios | Backup criptografado e restore cronometrado em staging |
 | Acessibilidade | WCAG 2.2 AA como alvo de projeto | Auditoria automatizada e manual de teclado/leitor/contraste |
 | Custos | Limites por tenant e execução, sem valor monetário presumido | Orçamento obrigatório configurado; negar se não houver limite ou medição |
