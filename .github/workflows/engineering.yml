@@ -511,6 +511,17 @@ jobs:
           SCAN_JSON: ${{ steps.scan.outputs.json }}
           SMOKE_STATUS: ${{ steps.smoke.outcome }}
         run: python3 scripts/rebuild_candidate_images.py report --key "$IMAGE_KEY" --meta rebuild-meta.json --scan "$SCAN_JSON" --smoke-status "$SMOKE_STATUS" --output rebuild-result.json
+      - name: Reconcile residual vulnerability evidence
+        env:
+          SCAN_JSON: ${{ steps.scan.outputs.json }}
+        run: python3 scripts/residual_container_review.py --scan "$SCAN_JSON" --report rebuild-result.json --output residual-vulnerability-review.json
+      - name: Retain residual review evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: residual-review-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: residual-vulnerability-review.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Export exact passing candidate archive
         id: package
         env:

@@ -36,6 +36,7 @@ CHECKS = {
         ("remediation_candidate_tests", [PY, "scripts/test_candidate_images.py"]),
         ("rebuild_candidate_tests", [PY, "scripts/test_rebuild_candidate_images.py"]),
         ("installed_package_rights_tests", [PY, "scripts/test_installed_package_rights.py"]),
+        ("residual_container_review_tests", [PY, "scripts/test_residual_container_review.py"]),
         ("execution_backlog", [PY, "scripts/verify_execution_backlog.py"]),
     ],
     "L01": [

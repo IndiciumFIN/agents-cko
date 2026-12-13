@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.106 — 2026-12-13 (candidate)
+
+- Owner-directed roadmap: close L02 operational scope, keep archival recovery and rights separate and open; L01 remains complete, no source deletion or production authorization. Start L03 only; do not confuse roadmap IDs with historical runner IDs.
+- Record rc.105 live scan baseline and rebuild evidence, add scan-digest-bound residual triage for all severities, including unknown, in both isolated rebuilds. Three regressions. No candidate adoption, risk waiver, legal approval or administrative changes.
+
 ## v0.38.0-rc.105 — 2026-12-13 (candidate)
 
 - Lote 02 only: reconcile current Git tree against 892 physical migration identities and 167 historical text identities/sizes (4,490,986 bytes); no exact held paths/blobs in HEAD.
