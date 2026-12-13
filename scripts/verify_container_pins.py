@@ -35,13 +35,12 @@ def verify_consumers(inventory,sources):
     return len(rows)
 
 def verify_required_consumers(inventory,sources,policy):
-    if policy["scope"]!="ACCEPTED_PIN_STATIC_AND_CANDIDATE_RUNTIME_EVIDENCE" or policy["automatic_pin_change"] is not False:
+    if policy["scope"]!="ACCEPTED_PIN_STATIC_AND_CANDIDATE_RUNTIME_EVIDENCE" or policy["automatic_pin_change"] is not False or policy.get("source") != ".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json":
         raise ValueError("pin policy authority")
     required={"tests/check_journal_opa_integration.py":["openpolicyagent/opa"],
               "tests/check_native_receipt_integration.py":["postgres"],
-              "scripts/seed_independent_review_packet.py":["postgres","openpolicyagent/opa"]}
-    # The source contract records the historical paths; compare against the mapped locations.
-    declared={k.replace("scripts/check_journal_opa_integration.py","tests/check_journal_opa_integration.py").replace("scripts/check_native_receipt_integration.py","tests/check_native_receipt_integration.py"):v for k,v in policy["required_consumers"].items()}
+              "scripts/generate_independent_review_packet.py":["postgres","openpolicyagent/opa"]}
+    declared=policy["required_consumers"]
     if declared!=required:
         raise ValueError("required consumer drift")
     refs={r["name"]:r["name"]+":"+r["tag"]+"@"+r["digest"] for r in inventory["ci_container_images"]+[inventory["development_image"]]}

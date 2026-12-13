@@ -1,5 +1,5 @@
 import unittest
-from verify_container_pins import verify, verify_development
+from verify_container_pins import verify, verify_development, verify_required_consumers
 
 class ContainerTests(unittest.TestCase):
     def setUp(self):
@@ -61,6 +61,27 @@ class DevelopmentImageTests(unittest.TestCase):
         self.config["postCreateCommand"] = "unexpected"
         with self.assertRaises(ValueError):
             verify_development(self.inv,self.workflow,self.config)
+
+class RequiredConsumerTests(unittest.TestCase):
+    def test_current_paths_and_exact_pins(self):
+        rows=[{"name":"postgres","tag":"17","digest":"sha256:"+"a"*64},
+              {"name":"openpolicyagent/opa","tag":"1.23.0-static","digest":"sha256:"+"b"*64}]
+        inv={"ci_container_images":rows,"development_image":{"name":"dev","tag":"1","digest":"sha256:"+"c"*64}}
+        refs={r["name"]:r["name"]+":"+r["tag"]+"@"+r["digest"] for r in rows}
+        required={"tests/check_journal_opa_integration.py":["openpolicyagent/opa"],
+                  "tests/check_native_receipt_integration.py":["postgres"],
+                  "scripts/generate_independent_review_packet.py":["postgres","openpolicyagent/opa"]}
+        sources={p:" ".join(refs[n] for n in names) for p,names in required.items()}
+        policy={"scope":"ACCEPTED_PIN_STATIC_AND_CANDIDATE_RUNTIME_EVIDENCE",
+                "automatic_pin_change":False,"source":".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json",
+                "required_consumers":required}
+        self.assertEqual(verify_required_consumers(inv,sources,policy),3)
+        for bad in (dict(policy,source="audit/action-dependencies.json"),
+                    dict(policy,required_consumers={**required,"scripts/seed_independent_review_packet.py":["postgres"]})):
+            with self.assertRaises(ValueError):
+                verify_required_consumers(inv,sources,bad)
+        with self.assertRaises(ValueError):
+            verify_required_consumers(inv,dict(sources,**{"scripts/generate_independent_review_packet.py":refs["postgres"]}),policy)
 
 if __name__ == "__main__":
     unittest.main()

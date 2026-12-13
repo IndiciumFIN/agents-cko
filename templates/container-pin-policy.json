@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "scope": "ACCEPTED_PIN_STATIC_AND_CANDIDATE_RUNTIME_EVIDENCE",
-  "source": "audit/action-dependencies.json",
+  "source": ".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json",
   "required_consumers": {
-    "scripts/check_journal_opa_integration.py": [
+    "tests/check_journal_opa_integration.py": [
       "openpolicyagent/opa"
     ],
-    "scripts/check_native_receipt_integration.py": [
+    "tests/check_native_receipt_integration.py": [
       "postgres"
     ],
-    "scripts/seed_independent_review_packet.py": [
+    "scripts/generate_independent_review_packet.py": [
       "postgres",
       "openpolicyagent/opa"
     ]
