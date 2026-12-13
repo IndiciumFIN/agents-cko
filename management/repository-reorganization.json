@@ -16647,5 +16647,86 @@
     "retired_directory": "vendor/",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "external_reference_purpose_separation": {
+    "scope": "OWNER_CLASSIFICATION_CODE_AND_ADMINISTRATION_NOT_NEW_LICENSE_OR_HOMOLOGATION",
+    "source_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b",
+    "moves": [
+      {
+        "source": "normative/cvss4/LICENSE",
+        "destination": ".github/administration/cvss4/LICENSE",
+        "git_blob": "2414303531f03f8f1ecb6e3217e7303ee376f0b0",
+        "mode": "100644",
+        "bytes": 1307,
+        "state": "RECLASSIFIED_BYTE_IDENTICAL",
+        "reference_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b"
+      },
+      {
+        "source": "normative/cvss4/PROVENANCE.json",
+        "destination": ".github/administration/cvss4/PROVENANCE.json",
+        "git_blob": "360276d832cab89993e961fd303e51019d9f2c5d",
+        "mode": "100644",
+        "bytes": 678,
+        "state": "RECLASSIFIED_BYTE_IDENTICAL",
+        "reference_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b"
+      },
+      {
+        "source": "normative/cvss4/cvss_lookup.js",
+        "destination": "scripts/cvss4/cvss_lookup.js",
+        "git_blob": "aecacfc340aac0061308903d07ea60624d81f55a",
+        "mode": "100644",
+        "bytes": 4638,
+        "state": "RECLASSIFIED_BYTE_IDENTICAL",
+        "reference_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b"
+      },
+      {
+        "source": "normative/cvss4/cvss_score.js",
+        "destination": "scripts/cvss4/cvss_score.js",
+        "git_blob": "80ba4bade603324eec196f1fac1c736e22dd63a5",
+        "mode": "100644",
+        "bytes": 16097,
+        "state": "RECLASSIFIED_BYTE_IDENTICAL",
+        "reference_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b"
+      },
+      {
+        "source": "normative/cvss4/max_composed.js",
+        "destination": "scripts/cvss4/max_composed.js",
+        "git_blob": "fc62609dcfa5bac5a74bc3d7fd908cf491d4817b",
+        "mode": "100644",
+        "bytes": 968,
+        "state": "RECLASSIFIED_BYTE_IDENTICAL",
+        "reference_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b"
+      },
+      {
+        "source": "normative/cvss4/max_severity.js",
+        "destination": "scripts/cvss4/max_severity.js",
+        "git_blob": "f96f4076ef911542b0765232f05978e3874d7205",
+        "mode": "100644",
+        "bytes": 371,
+        "state": "RECLASSIFIED_BYTE_IDENTICAL",
+        "reference_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b"
+      },
+      {
+        "source": "normative/cvss4/metrics.js",
+        "destination": "scripts/cvss4/metrics.js",
+        "git_blob": "2c0f237525d542cad32b8ab405b91a512321ab0b",
+        "mode": "100644",
+        "bytes": 1263,
+        "state": "RECLASSIFIED_BYTE_IDENTICAL",
+        "reference_commit": "4d5b572e7146757b7f1171e6d5381210f9c5732b"
+      }
+    ],
+    "consumers": [
+      "README.md",
+      "normative/README.md",
+      "scripts/normative_cvss.py",
+      "scripts/generate_normative_runtime_evidence.py",
+      "tests/test_normative_integration.py",
+      "tests/reorganization_layout.py"
+    ],
+    "reference_census": "KNOWN_CONSUMERS_RECONCILED_INDEX_SEARCH_PREVIOUSLY_INCOMPLETE",
+    "functional_validation": "PENDING_CI_REORGANIZATION_HOLD",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

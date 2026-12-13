@@ -36,18 +36,21 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):cvss.score_base(vectors[0][0]+"/AV:N")
     def test_cvss4_reference_layout_and_provenance(self):
         root=Path(__file__).resolve().parents[1]
-        self.assertEqual(cvss.V4_ROOT,root/"normative/cvss4")
+        self.assertEqual(cvss.V4_ROOT,root/"scripts/cvss4")
+        self.assertEqual(cvss.V4_ADMIN_ROOT,root/".github/administration/cvss4")
+        self.assertFalse((root/"normative/cvss4").exists())
         self.assertFalse((root/"vendor").exists())
         self.assertFalse((root/"vendor").is_symlink())
-        provenance=json.loads((cvss.V4_ROOT/"PROVENANCE.json").read_bytes())
+        provenance=json.loads((cvss.V4_ADMIN_ROOT/"PROVENANCE.json").read_bytes())
         expected={**cvss.V4_FILES,"LICENSE":"2414303531f03f8f1ecb6e3217e7303ee376f0b0"}
         self.assertEqual(provenance["git_blobs"],expected)
         self.assertEqual(provenance["commit"],"c5b0d409ae9f57c44264c6ce5f27d89298e1d32a")
         self.assertFalse(provenance["production_authorized"])
         self.assertFalse(provenance["distribution_authorized"])
-        self.assertEqual({p.name for p in cvss.V4_ROOT.iterdir()},set(expected)|{"PROVENANCE.json"})
+        self.assertEqual({p.name for p in cvss.V4_ROOT.iterdir()},set(cvss.V4_FILES))
+        self.assertEqual({p.name for p in cvss.V4_ADMIN_ROOT.iterdir()},{"LICENSE","PROVENANCE.json"})
         for name,digest in expected.items():
-            p=cvss.V4_ROOT/name
+            p=(cvss.V4_ADMIN_ROOT if name=="LICENSE" else cvss.V4_ROOT)/name
             self.assertTrue(p.is_file() and not p.is_symlink())
             raw=p.read_bytes()
             self.assertEqual(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest(),digest)

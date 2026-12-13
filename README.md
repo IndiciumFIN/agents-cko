@@ -37,4 +37,4 @@ A visibilidade pública do repositório não constitui por si só concessão de 
 
 ## Referências externas de cálculo
 
-O calculador de referência CVSS 4.0 da FIRST está em [normative/cvss4/](normative/cvss4/), junto aos referenciais normativos. Os módulos originais, LICENSE e [PROVENANCE.json](normative/cvss4/PROVENANCE.json) são preservados byte a byte; `scripts/normative_cvss.py` é o adaptador próprio e verifica os blobs fixados. A pasta vendor/ foi retirada da árvore ativa conforme a organização por finalidade. Uso diagnóstico, sem homologação ou nova autorização de distribuição/produção.
+Os cinco módulos originais do calculador CVSS 4.0 da FIRST estão em [scripts/cvss4/](scripts/cvss4/). A [licença](.github/administration/cvss4/LICENSE) e o [registro de proveniência](.github/administration/cvss4/PROVENANCE.json) estão na administração de engenharia, preservados byte a byte e vinculados à mesma dependência. O adaptador [normative_cvss.py](scripts/normative_cvss.py) verifica os blobs fixados. A pasta normative/ concentra referenciais documentais. Uso diagnóstico, sem homologação ou nova autorização de distribuição/produção.

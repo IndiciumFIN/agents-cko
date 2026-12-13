@@ -13,7 +13,9 @@ def records(root):
     current_moves = {r["source"]: r["destination"] for r in data.get("global_naming_review", {}).get("moves", [])}
     current = [dict(r, destination=current_moves.get(r["destination"], r["destination"])) for r in first]
     reference_moves = {r["source"]: r["destination"] for r in data.get("external_reference_reorganization", {}).get("moves", [])}
-    return [dict(r, destination=reference_moves.get(r["destination"], r["destination"])) for r in current]
+    references = [dict(r, destination=reference_moves.get(r["destination"], r["destination"])) for r in current]
+    purpose_moves = {r["source"]: r["destination"] for r in data.get("external_reference_purpose_separation", {}).get("moves", [])}
+    return [dict(r, destination=purpose_moves.get(r["destination"], r["destination"])) for r in references]
 
 def resolve(root, original):
     name = str(original)

@@ -6,7 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-V4_ROOT=ROOT/"normative/cvss4"
+V4_ROOT=ROOT/"scripts/cvss4"
+V4_ADMIN_ROOT=ROOT/".github/administration/cvss4"
 V4_FILES={"cvss_lookup.js":"aecacfc340aac0061308903d07ea60624d81f55a","max_composed.js":"fc62609dcfa5bac5a74bc3d7fd908cf491d4817b","max_severity.js":"f96f4076ef911542b0765232f05978e3874d7205","metrics.js":"2c0f237525d542cad32b8ab405b91a512321ab0b","cvss_score.js":"80ba4bade603324eec196f1fac1c736e22dd63a5"}
 V4_BASE={"AV":"NALP","AC":"LH","AT":"NP","PR":"NLH","UI":"NPA","VC":"HLN","VI":"HLN","VA":"HLN","SC":"HLN","SI":"HLN","SA":"HLN"}
 def require(ok,why):
