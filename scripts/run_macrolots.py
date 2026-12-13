@@ -36,7 +36,7 @@ CHECKS = {
         ("devcontainer_feature_lock_observation", [PY, "scripts/devcontainer_feature_lock.py"]),
         ("devcontainer_feature_lock_tests", [PY, "scripts/test_devcontainer_feature_lock.py"]),
         ("collaboration_templates", [PY, "scripts/verify_collaboration_templates.py"]),
-        ("collaboration_templates_tests", [PY, "scripts/test_verify_collaboration_templates.py"]),
+        ("collaboration_templates_tests", [PY, "tests/test_verify_collaboration_templates.py"]),
         ("lifecycle_closure_evidence_tests", [PY, "scripts/test_lifecycle_closure_evidence.py"]),
         ("closure_tests", [PY, "scripts/test_close_engineering.py"]),
         ("remediation_candidate_tests", [PY, "scripts/test_candidate_images.py"]),

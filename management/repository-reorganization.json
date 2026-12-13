@@ -11,9 +11,10 @@
     "tests/"
   ],
   "counts": {
-    "PENDING_CONTENT_REVIEW": 243,
-    "CONTENT_REVIEWED": 13,
-    "PATH_HINT_REVIEW_REQUIRED": 93
+    "CONTENT_PROFILE_REVIEWED": 107,
+    "CONTENT_REVIEWED": 14,
+    "PENDING_CONTENT_REVIEW": 136,
+    "PATH_HINT_REVIEW_REQUIRED": 92
   },
   "total": 349,
   "baseline_protection": {
@@ -27,10 +28,10 @@
       "git_blob": "7cf34888fab1a7f431eaa9a113c626834c20df9e",
       "mode": "100644",
       "bytes": 30187,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Especificação/matriz candidata; perfil SPC ou TPL, sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -38,10 +39,10 @@
       "git_blob": "27c9318c6f7d75d464a2143f67e4c1182071f131",
       "mode": "100644",
       "bytes": 6143,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Especificação/matriz candidata; perfil SPC ou TPL, sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -49,10 +50,10 @@
       "git_blob": "aceb16658eb19a5138b14d1ee9c6fedefcb3fed8",
       "mode": "100644",
       "bytes": 12714,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY",
+      "destination_directory": "policies/internal/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL em documento de autoridade interna; aprovação pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -60,10 +61,10 @@
       "git_blob": "45fa3a051d55dfbff1da0c20ec6509db016e2524",
       "mode": "100644",
       "bytes": 21706,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/architecture/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Arquitetura de sistema; template ARC sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -71,10 +72,10 @@
       "git_blob": "d5ff1a0ff5e867a92be75fde90d618b44582188e",
       "mode": "100644",
       "bytes": 24216,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "QA_REPORT",
+      "destination_directory": "quality-repository (HOLD)/audit/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Relatório de auditoria/validação do desenvolvimento, não funcionalidade do produto.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -82,10 +83,10 @@
       "git_blob": "6833a4ddd2c9d224dd6d02e89427c186b8ed2008",
       "mode": "100644",
       "bytes": 26602,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/audit/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Programa de auditoria; PLN reutilizável sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -93,10 +94,10 @@
       "git_blob": "b06fa0982470a85e5ef5a676cfa33ee4c657ff9b",
       "mode": "100644",
       "bytes": 17357,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/audit/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL estruturado com instance_schema e exemplo sintético; reconciliar política de autoridade separadamente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -104,10 +105,10 @@
       "git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
       "mode": "100644",
       "bytes": 30227,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "QA_REPORT",
+      "destination_directory": "quality-repository (HOLD)/audit/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Relatório de auditoria/validação do desenvolvimento, não funcionalidade do produto.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -115,10 +116,10 @@
       "git_blob": "0e33fb8bed8ec6a45038b9dade8f550d4182d18c",
       "mode": "100644",
       "bytes": 6497,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "QA_REPORT",
+      "destination_directory": "quality-repository (HOLD)/audit/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Relatório de auditoria/validação do desenvolvimento, não funcionalidade do produto.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -126,10 +127,10 @@
       "git_blob": "5c2ba3b9338a95daab44783cd60c1da08b971d95",
       "mode": "100644",
       "bytes": 6133,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/continuity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano candidato de continuidade/recuperação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -137,10 +138,10 @@
       "git_blob": "01fa130ac6109229f191ddecb128c7c2b511d756",
       "mode": "100644",
       "bytes": 17713,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/versioning/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de registro de mudança; sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -148,10 +149,10 @@
       "git_blob": "8ec45c8881b2abb1f2012578045df93f885dfbb8",
       "mode": "100644",
       "bytes": 17580,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/versioning/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL estruturado, schema e exemplo; autoridade a reconciliar.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -159,10 +160,10 @@
       "git_blob": "ef08542a4bb4c1dbe1d14d7bbc08d895323e500c",
       "mode": "100644",
       "bytes": 71717,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/compliance/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Matriz de ciclo de vida ou decisão candidata de aplicabilidade, não homologação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -170,10 +171,10 @@
       "git_blob": "79f0ada9376936dc53c912970bbb12822d19da96",
       "mode": "100644",
       "bytes": 109403,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/compliance/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Matriz de ciclo de vida ou decisão candidata de aplicabilidade, não homologação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -181,10 +182,10 @@
       "git_blob": "6faf2c15d7ca556d204fc1b8f290a902710f7c9c",
       "mode": "100644",
       "bytes": 4953,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/compliance/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Matriz de ciclo de vida ou decisão candidata de aplicabilidade, não homologação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -192,10 +193,10 @@
       "git_blob": "bdc900a0936ac3fab6a0a2a4c870488ea78102fe",
       "mode": "100644",
       "bytes": 30044,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "INTERNAL_STANDARD",
+      "destination_directory": "policies/internal/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil STD; padrão de autoridade interna.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -203,10 +204,10 @@
       "git_blob": "9f568b85bb92e88520d87afc3719662104d978ae",
       "mode": "100644",
       "bytes": 13801,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -214,10 +215,10 @@
       "git_blob": "0c69d7e5bad74d9c0d8f27299c5f7d2c8c12f759",
       "mode": "100644",
       "bytes": 27648,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -225,10 +226,10 @@
       "git_blob": "4dfed391bcbc9665ad9705d401629b466fb37467",
       "mode": "100644",
       "bytes": 353807,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -236,10 +237,10 @@
       "git_blob": "074082019fd49d65335fd425533f5f884a016482",
       "mode": "100644",
       "bytes": 11224,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Código SQL/Python candidato, DRAFT_INTERNAL, não homologado.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -247,10 +248,10 @@
       "git_blob": "0d4e7fd3ab7735706c3df84b8c6901d839e4ea8c",
       "mode": "100644",
       "bytes": 47535,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -258,10 +259,10 @@
       "git_blob": "3575f245713ce46444c20272561251beae3553b5",
       "mode": "100644",
       "bytes": 118308,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -269,10 +270,10 @@
       "git_blob": "728d8d81b2bf0923c518d356ac1acd6f2f3e4e6a",
       "mode": "100644",
       "bytes": 98492,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -280,10 +281,10 @@
       "git_blob": "46bb6da6e7f4131576335de98c287bdcf6bfbdd3",
       "mode": "100644",
       "bytes": 48002,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -291,10 +292,10 @@
       "git_blob": "fbd2f3a060729f9a3dbb6a0c6186635e202368fe",
       "mode": "100644",
       "bytes": 11343,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -302,10 +303,10 @@
       "git_blob": "6fccd47d7016c619211f63ecc5a7a8e4bfe073a7",
       "mode": "100644",
       "bytes": 24125,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -313,10 +314,10 @@
       "git_blob": "55693eb3db236768061947c399dc8bb555ef39ab",
       "mode": "100644",
       "bytes": 1110766,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -324,10 +325,10 @@
       "git_blob": "22aad9f97428707728097d85f85f6ae9d3efb0f1",
       "mode": "100644",
       "bytes": 1170248,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -335,10 +336,10 @@
       "git_blob": "ca1707c85c02906f3d09f4fc767fed6eb86e6288",
       "mode": "100644",
       "bytes": 5392,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Código SQL/Python candidato, DRAFT_INTERNAL, não homologado.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -346,10 +347,10 @@
       "git_blob": "26251ac52184aacb5a90ee2476ddee459c3964e4",
       "mode": "100644",
       "bytes": 16195,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY",
+      "destination_directory": "policies/internal/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL em documento de autoridade interna; aprovação pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -357,10 +358,10 @@
       "git_blob": "9d8926548579674b095d8c3120421db83ff68e1e",
       "mode": "100644",
       "bytes": 10051,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Código SQL/Python candidato, DRAFT_INTERNAL, não homologado.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -368,10 +369,10 @@
       "git_blob": "c398d0cc4cd81ae2824f45df99b5c5f3e17787ba",
       "mode": "100644",
       "bytes": 370302,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -379,10 +380,10 @@
       "git_blob": "377fe8e0bd05ee2f209e9f2e51d65965444d241c",
       "mode": "100644",
       "bytes": 263664,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -390,10 +391,10 @@
       "git_blob": "c14226d103fa7ca586de178815b9badb9d0a58f8",
       "mode": "100644",
       "bytes": 170827,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "VERSION_RECORD",
+      "destination_directory": "versioning/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Registro de mudanças estruturais com histórico e auditoria de contrato; não formulário vazio.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -401,10 +402,10 @@
       "git_blob": "9ed1a3f9ad99c4b82f399541db0b2c7207d9f372",
       "mode": "100644",
       "bytes": 8667,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "QA_REPORT",
+      "destination_directory": "quality-repository (HOLD)/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Parecer técnico candidato, contém checks, test_evidence e decisão; não aprovação operacional.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -412,10 +413,10 @@
       "git_blob": "9dd312c47011be12cf221937143030c55fc57c26",
       "mode": "100644",
       "bytes": 11254,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY",
+      "destination_directory": "policies/internal/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL em documento de autoridade interna; aprovação pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -423,10 +424,10 @@
       "git_blob": "69897ec0c800ca5a7c9a3076fe4bb3e6a5bf8ad7",
       "mode": "100644",
       "bytes": 5741,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, modelo, catálogo, matriz, inventário de design ou especificação candidata.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -434,10 +435,10 @@
       "git_blob": "fe31bd7458e2900ef4f5ecfc0921b3d17fccefdd",
       "mode": "100644",
       "bytes": 2665,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/database/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Código SQL/Python candidato, DRAFT_INTERNAL, não homologado.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -445,10 +446,10 @@
       "git_blob": "d13d2b68f83a46bb1b5c7cdb1f358a7db948fb42",
       "mode": "100644",
       "bytes": 11320,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "QA_REPORT",
+      "destination_directory": "quality-repository (HOLD)/audit/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Relatório de auditoria/validação do desenvolvimento, não funcionalidade do produto.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -456,10 +457,10 @@
       "git_blob": "8103f3398b7a7b09a44e69e4bfee56730860b58a",
       "mode": "100644",
       "bytes": 5740,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/audit/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Especificação de estrutura, custódia e validação de evidências.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -467,10 +468,10 @@
       "git_blob": "00675f7d787717ec667d0b54b754dbbcdc355fa7",
       "mode": "100644",
       "bytes": 20871,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/testing/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano de avaliação/red team sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -478,10 +479,10 @@
       "git_blob": "0b5cf771ea233b17c58e83f8a75d02eebf05e125",
       "mode": "100644",
       "bytes": 17216,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/testing/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de avaliação com schema e exemplo sintético.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -555,10 +556,10 @@
       "git_blob": "b5af151473584f0682914a5c8ffa749aeb9176d7",
       "mode": "100644",
       "bytes": 25859,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/governance/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano de supervisão humana sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -566,10 +567,10 @@
       "git_blob": "9578ca297307cbc4c7cd224453860ff19175b867",
       "mode": "100644",
       "bytes": 17604,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/governance/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de supervisão humana com schema e exemplo sintético.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -577,10 +578,10 @@
       "git_blob": "36675b21b451b2a19fa3a2c9553ef28159213af4",
       "mode": "100644",
       "bytes": 24156,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/identity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de identidade/autorização; ARC/SPC reutilizável.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -588,10 +589,10 @@
       "git_blob": "167cc29f503de799c818bd8f6d49ee52e9482b9c",
       "mode": "100644",
       "bytes": 28451,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/identity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de identidade/autorização; ARC/SPC reutilizável.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -599,10 +600,10 @@
       "git_blob": "e91fadb53f40cc4e08e55485d6dfca3caec71410",
       "mode": "100644",
       "bytes": 17455,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/identity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de identidade com schema e exemplo sintético.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -610,10 +611,10 @@
       "git_blob": "fe6c9f4fc7099e30dff87f91719b54ef418b1dad",
       "mode": "100644",
       "bytes": 27120,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/risk/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de avaliação de impacto ou riscos, sem instância real; perfis RPT, RSK, TPL.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -621,10 +622,10 @@
       "git_blob": "c2c988515e7b671a399c173459e1762074912794",
       "mode": "100644",
       "bytes": 25322,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/continuity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de incidentes declarado reutilizável.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -632,10 +633,10 @@
       "git_blob": "b25bd81c55a1776ed6d3905d11a5af44e82a52ac",
       "mode": "100644",
       "bytes": 18957,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/continuity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Playbook PRC reutilizável, sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -643,10 +644,10 @@
       "git_blob": "9e22d8c9c7c97539901a1e9bfa019db05ab06f6c",
       "mode": "100644",
       "bytes": 29575,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Especificação de kernel/topologia e contrato A2A sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -654,10 +655,10 @@
       "git_blob": "246e3c2ca2acc1c5a54208144244dcd291bb6a2e",
       "mode": "100644",
       "bytes": 22843,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY",
+      "destination_directory": "policies/internal/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL em documento de autoridade interna; aprovação pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -665,10 +666,10 @@
       "git_blob": "622963e1339f06f16da6616d9a9bcd42e4767436",
       "mode": "100644",
       "bytes": 408373,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "ADMIN_REGISTER",
+      "destination_directory": "administration/licensing/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Registro preenchido de avaliação de direitos por fonte, não template vazio; preservar HOLD.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -676,10 +677,10 @@
       "git_blob": "3845919d448a9b06d903d93057d6a248668f0955",
       "mode": "100644",
       "bytes": 26133,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Especificação de kernel/topologia e contrato A2A sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -687,10 +688,10 @@
       "git_blob": "713b53a8cd5910696abdf558b5579734993072e0",
       "mode": "100644",
       "bytes": 24627,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Especificação de kernel/topologia e contrato A2A sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -698,10 +699,10 @@
       "git_blob": "45a81857ebff920a558cdba474b552b8d33e453e",
       "mode": "100644",
       "bytes": 24656,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/models/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de registro de modelos sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -709,10 +710,10 @@
       "git_blob": "b4bf3d17fd900cc07779dcf68c340b71d249c6a4",
       "mode": "100644",
       "bytes": 17349,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/models/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de gestão de modelos com schema e exemplo.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -720,10 +721,10 @@
       "git_blob": "4572c6e39a605307d7e1642c64c39a164b2d98e9",
       "mode": "100644",
       "bytes": 28994,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/knowledge/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de memória declarado reutilizável.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -731,10 +732,10 @@
       "git_blob": "aaf4a7b35adec772bbcde5b6b6e128b2a7e2e51c",
       "mode": "100644",
       "bytes": 22539,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -742,10 +743,10 @@
       "git_blob": "3f20096f0fc7f4bccf5bae331ed8bc134d0f5f75",
       "mode": "100644",
       "bytes": 4735,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -753,10 +754,10 @@
       "git_blob": "5e02afb320b768bdb89a68ab85d0c6e254190257",
       "mode": "100644",
       "bytes": 5008,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -764,10 +765,10 @@
       "git_blob": "b376f1bede2aff668d4aa18e696fce165490e199",
       "mode": "100644",
       "bytes": 5098,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -775,10 +776,10 @@
       "git_blob": "91c9f255880bd33efdf06fa085355df3c95fd39a",
       "mode": "100644",
       "bytes": 5048,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -786,10 +787,10 @@
       "git_blob": "5d2f749804dfe2ec04fc409dd0aca9d8f66dc5c1",
       "mode": "100644",
       "bytes": 4913,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -797,10 +798,10 @@
       "git_blob": "63df515f581a1aa894ad4fb6652d59d90d8dc8a5",
       "mode": "100644",
       "bytes": 4970,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -808,10 +809,10 @@
       "git_blob": "66d99f1afe3206701f089cfcb47ceb944ac258d9",
       "mode": "100644",
       "bytes": 5193,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "REFERENCE_ANALYSIS",
+      "destination_directory": "sources/references/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Referencial técnico/estudo temático, perfil RPT; não texto normativo integral nem política.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -819,10 +820,10 @@
       "git_blob": "24a2b29050eb8a35a2fb631a56c20840858d9dac",
       "mode": "100644",
       "bytes": 28027,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/observability/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, catálogo ou plano de observabilidade sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -830,10 +831,10 @@
       "git_blob": "61fd6976e5b9303f83216fcafc47fd60dd7c575b",
       "mode": "100644",
       "bytes": 18141,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/observability/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, catálogo ou plano de observabilidade sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -841,10 +842,10 @@
       "git_blob": "c8aef688492d5974cf10b7f9240c5d1b2c39f698",
       "mode": "100644",
       "bytes": 20031,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/observability/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato, catálogo ou plano de observabilidade sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -852,10 +853,10 @@
       "git_blob": "d707bfa4540053ae0ab802d469272c9f022884ce",
       "mode": "100644",
       "bytes": 17459,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/observability/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de observabilidade com schema e exemplo.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -863,10 +864,10 @@
       "git_blob": "e3604d038feab0309f9a730426ee308c5aa31340",
       "mode": "100644",
       "bytes": 24802,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/authorization/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato ou especificação de autorização, schema derivado.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -874,10 +875,10 @@
       "git_blob": "e743b23f88565ba6bfe9d95fbf49063c85f749e0",
       "mode": "100644",
       "bytes": 7048,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/authorization/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato ou especificação de autorização, schema derivado.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -885,10 +886,10 @@
       "git_blob": "5cabe70c3786d8e0d2ceafb278d11b3274492a52",
       "mode": "100644",
       "bytes": 2933,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/authorization/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Código Rego/Python DRAFT_INTERNAL, sem homologação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -896,10 +897,10 @@
       "git_blob": "821fdb2472a0e6766a3ec7237b6900b74700bd1c",
       "mode": "100644",
       "bytes": 8208,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/authorization/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contrato ou especificação de autorização, schema derivado.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -907,10 +908,10 @@
       "git_blob": "1570ecf811cfb33a9399d3c6a6a40cca798631f5",
       "mode": "100644",
       "bytes": 861,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "PILOT_CODE",
+      "destination_directory": "tests/authorization/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Código Rego/Python DRAFT_INTERNAL, sem homologação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -918,10 +919,10 @@
       "git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
       "mode": "100644",
       "bytes": 68411,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "MANAGEMENT_RECORD",
+      "destination_directory": "management/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano diretor do projeto, perfil PLN, planejamento efetivo de escopo e gates.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -929,10 +930,10 @@
       "git_blob": "845dc550a5199ffb689267779e4bff8ca7d4b6a9",
       "mode": "100644",
       "bytes": 24691,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/prompts/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Catálogo de prompts sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -940,10 +941,10 @@
       "git_blob": "64431f92d48b6cce2db06de52f51ef6356582284",
       "mode": "100644",
       "bytes": 17177,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/prompts/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de prompts com schema e exemplo.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -951,10 +952,10 @@
       "git_blob": "8f4e40a0c4fbc3e0f3f41271686d8e0d7f34f179",
       "mode": "100644",
       "bytes": 19246,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Runbook PRC declarado reutilizável, não executável.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -962,10 +963,10 @@
       "git_blob": "e59c062c43cfdfbee865f4f54c74b648c4d5ec42",
       "mode": "100644",
       "bytes": 8389,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/privacy/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo RIPD/DPIA/RoPA; sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -973,10 +974,10 @@
       "git_blob": "72ff2d3c72a621d62f68f13e902b2fb337d41eda",
       "mode": "100644",
       "bytes": 17608,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/privacy/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo RIPD/DPIA/RoPA; sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -984,10 +985,10 @@
       "git_blob": "47f51402af77dd2f147fa6f8c7d4c246949e50fe",
       "mode": "100644",
       "bytes": 16799,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/privacy/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo RIPD/DPIA/RoPA; sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -995,10 +996,10 @@
       "git_blob": "e1cf77c203d1101a26c24c618007c40cc10d34c1",
       "mode": "100644",
       "bytes": 17850,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/privacy/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de proteção de dados com schema e exemplo.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1006,10 +1007,10 @@
       "git_blob": "22c3324497c069dfb5d7de5b71101f32161c750a",
       "mode": "100644",
       "bytes": 20988,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/testing/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano de avaliação/red team sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1017,10 +1018,10 @@
       "git_blob": "2b8dea2fecad30fda2866308eff3473a1ce8806c",
       "mode": "100644",
       "bytes": 371321,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "RELEASE_RECORD",
+      "destination_directory": "releases/manifests/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Manifesto real da migração 119 itens, versão 0.37.0 congelada; não template.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1028,10 +1029,10 @@
       "git_blob": "9198ef51db39f2652330b8b7fd52572b0c8232fb",
       "mode": "100644",
       "bytes": 20783,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/releases/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de dossiê de aceite, OPN reutilizável sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1039,10 +1040,10 @@
       "git_blob": "0eeb7e3755b7a01a1ae1a4afba374a8a6b727539",
       "mode": "100644",
       "bytes": 999131,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/requirements/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Registro/matriz de requisitos candidatos e design documental; não aprovação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1050,10 +1051,10 @@
       "git_blob": "53b15e29c653db37291b86b3f3a587727b5e420c",
       "mode": "100644",
       "bytes": 15642,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/requirements/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Registro/matriz de requisitos candidatos e design documental; não aprovação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1061,10 +1062,10 @@
       "git_blob": "585cfcbc05906987e743a1fcd63a9db9e4023e1b",
       "mode": "100644",
       "bytes": 6155,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/continuity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano candidato de desativação ou modelo de evidência/relatório de encerramento sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1072,10 +1073,10 @@
       "git_blob": "3ae3b0ded91b995e6343cf460c92447e83a3bf63",
       "mode": "100644",
       "bytes": 18312,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/continuity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano candidato de desativação ou modelo de evidência/relatório de encerramento sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1083,10 +1084,10 @@
       "git_blob": "e3e1ea1cc200bbd86307c18d2801a0adcfad6b73",
       "mode": "100644",
       "bytes": 19202,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/continuity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Plano candidato de desativação ou modelo de evidência/relatório de encerramento sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1094,10 +1095,10 @@
       "git_blob": "51e90f92b1941f82b86d8e930478c8a544f14dcb",
       "mode": "100644",
       "bytes": 17449,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/continuity/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de descomissionamento com schema e exemplo.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1105,10 +1106,10 @@
       "git_blob": "acbd233b222179cc9a11590ce7cd88646e4404d6",
       "mode": "100644",
       "bytes": 22906,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/risk/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de avaliação de impacto ou riscos, sem instância real; perfis RPT, RSK, TPL.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1116,10 +1117,10 @@
       "git_blob": "51aa0c56fe03d75956baef094cb43f6778ff0ebe",
       "mode": "100644",
       "bytes": 12618,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY",
+      "destination_directory": "policies/internal/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL em documento de autoridade interna; aprovação pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1127,10 +1128,10 @@
       "git_blob": "4a4bdf268b0145ead6340b01a143f2ac495db51f",
       "mode": "100644",
       "bytes": 7934,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/risk/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de avaliação de impacto ou riscos, sem instância real; perfis RPT, RSK, TPL.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1138,10 +1139,10 @@
       "git_blob": "f85d86445c209644d40416a5e73c912e56721623",
       "mode": "100644",
       "bytes": 8413,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/risk/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de avaliação de impacto ou riscos, sem instância real; perfis RPT, RSK, TPL.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1149,10 +1150,10 @@
       "git_blob": "b6db506fdf32af3c9820e395b729730b0d44bfa2",
       "mode": "100644",
       "bytes": 19832,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/security/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de ameaças ou plano de desenvolvimento seguro sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1160,10 +1161,10 @@
       "git_blob": "7702800d666da8e8a160a866306fcd85c561a8e4",
       "mode": "100644",
       "bytes": 20437,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/security/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de ameaças ou plano de desenvolvimento seguro sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1171,10 +1172,10 @@
       "git_blob": "ea152db2432608db1e13d9094fb2c1596378b81b",
       "mode": "100644",
       "bytes": 17462,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/security/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de segurança com schema e exemplo.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1182,10 +1183,10 @@
       "git_blob": "cf5c17ab5ba9676855812966c9ea8a247419017f",
       "mode": "100644",
       "bytes": 21944,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY",
+      "destination_directory": "policies/internal/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Perfil POL em documento de autoridade interna; aprovação pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1193,10 +1194,10 @@
       "git_blob": "ce204af4adf5d2525808175619cfdb6f48312891",
       "mode": "100644",
       "bytes": 44575,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "SOURCE_REGISTER",
+      "destination_directory": "sources/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Inventário preenchido de fontes e metadados, não template vazio.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1204,10 +1205,10 @@
       "git_blob": "ee74f1055ecd071b6b4d02ea29c14c57adbb64ad",
       "mode": "100644",
       "bytes": 21359,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/management/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo de business case sem instância real.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1215,10 +1216,10 @@
       "git_blob": "524648eda32244da50c7b91728653b0438498fe6",
       "mode": "100644",
       "bytes": 26633,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "POLICY_TEMPLATE_PENDING_AUTHORITY",
+      "destination_directory": "templates/licensing/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Modelo POL de fornecedores declarado reutilizável.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1226,10 +1227,10 @@
       "git_blob": "3150550ee94865ce770ff99a8cf40f66febb9d2d",
       "mode": "100644",
       "bytes": 18618,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/licensing/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Dossiê de fornecedor reutilizável.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1237,10 +1238,10 @@
       "git_blob": "139658e593f4872904071b4469b27f842b2f8ddb",
       "mode": "100644",
       "bytes": 25040,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contratos de ferramentas e perfil MCP reutilizáveis.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1248,10 +1249,10 @@
       "git_blob": "9b28564d313c6c6756aab72a13e991a2f6f8333b",
       "mode": "100644",
       "bytes": 26147,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "DERIVED_TEMPLATE",
+      "destination_directory": "templates/agents/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "Contratos de ferramentas e perfil MCP reutilizáveis.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -1336,10 +1337,10 @@
       "git_blob": "890a9cac0d6b20eab8595afda7dca097f8b035c2",
       "mode": "100644",
       "bytes": 211,
-      "classification": "UNCLASSIFIED",
-      "destination_directory": null,
-      "review_state": "PENDING_CONTENT_REVIEW",
-      "basis": null,
+      "classification": "MIGRATION_README",
+      "destination_directory": "docs/",
+      "review_state": "CONTENT_PROFILE_REVIEWED",
+      "basis": "README de migração byte a byte; preservar contexto histórico.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -3481,11 +3482,12 @@
       "git_blob": "e1317dd7321a6e8d917579436ddab84ad9d77079",
       "mode": "100644",
       "bytes": 1256,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
-      "migration_state": "NOT_MOVED"
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de modelos manuais; importa validador operacional de engenharia. Mantidos os três casos e ajustada a resolução de import.",
+      "migration_state": "MOVED_CI_PENDING",
+      "current_path": "tests/test_verify_collaboration_templates.py"
     },
     {
       "path": "scripts/test_verify_scorecard_observation.py",
@@ -3863,8 +3865,31 @@
     }
   ],
   "limitations": [
-    "Classificação por conteúdo de 13 arquivos anteriormente examinados; demais entradas são inventário e indicação por caminho, não homologação.",
-    "Nenhuma migração física realizada.",
-    "Destino em nível de diretório; colisões, dependências, direitos e consumidores a revisar."
-  ]
+    "119 artefatos congelados e README de canonical/ classificados por finalidade declarada/perfil/estrutura; não significa revisão semântica integral nem confirmação de política efetiva.",
+    "JSON POL com schema e exemplo permanece modelo estruturado candidato; autoridade documental a reconciliar, sem inventar políticas ou vigência.",
+    "Testes restantes e scripts exigem exame de conteúdo, imports e consumidores. Destinos quality-repository (HOLD) são lógicos; nenhum novo repositório criado.",
+    "Migração dos artefatos congelados depende da reconciliação do manifesto, dos verificadores e de todos os consumidores; nenhuma duplicação ou relaxamento de controle."
+  ],
+  "classification_summary": {
+    "DERIVED_TEMPLATE": 65,
+    "POLICY": 8,
+    "QA_REPORT": 5,
+    "POLICY_TEMPLATE_PENDING_AUTHORITY": 14,
+    "INTERNAL_STANDARD": 2,
+    "PILOT_CODE": 7,
+    "VERSION_RECORD": 1,
+    "INTERNAL_GOVERNANCE_AUTHORITY": 1,
+    "ADMIN_REGISTER": 1,
+    "REFERENCE_ANALYSIS": 8,
+    "MANAGEMENT_RECORD": 1,
+    "RELEASE_RECORD": 1,
+    "SOURCE_REGISTER": 1,
+    "DERIVED_TEMPLATE_CONTRACT": 1,
+    "TEST_CODE": 4,
+    "MIGRATION_README": 1,
+    "UNCLASSIFIED": 136,
+    "TEST_CANDIDATE": 86,
+    "EXISTING_TEST_TREE": 6
+  },
+  "last_reviewed_commit": "4cac0dd6b7d2be4726e2d53e88f25480849ad9f9"
 }
