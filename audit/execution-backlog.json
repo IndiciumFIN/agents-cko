@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "5ed7cdcfafc3b5166af65be44f494bedd8e4095c",
-  "observed_run": 49079796990,
+  "observed_commit": "3e2bd59ca24c24d58c8ebcd50fc1330ea0b9d0f2",
+  "observed_run": 49080016129,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.113 experimental upstream pip image actual scan: 0 critical/high, 206 medium, 9 low, 2 negligible; bootstrap PASS, 217 matches vs prior 265. rc.114 integrity 14 vendor tests PASS. rc.115 separate exact experiment archive export/temporary restore, SPDX inventory, installed package identity, source publication and residual vendor evidence pipeline. Packaging gate regression added. No archive publication, durable custody, promotion or license/risk approval.",
+      "evidence": "rc.115 inventory pipeline started; full SBOM result not observed yet. rc.116 extracts conservative DEP5 file-scope license declarations from exact installed copyright files (not inferred SPDX conclusions), preserves unstructured and ambiguous records; verifies pinned pip wheel metadata and license file hashes against exact installed image, including vendored notices and matching SBOM records. Seven new fixture tests. No license approval, risk acceptance, durable archive custody or promotion.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {

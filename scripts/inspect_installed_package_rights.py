@@ -95,6 +95,32 @@ def read_file(container,path,optional=False):
         require(stream is not None,"missing regular file")
         return stream.read()
 
+def copyright_summary(raw):
+    """Observe declared file-scope license labels, not SPDX conclusions."""
+    result={"format":"UNSTRUCTURED_OR_UNRECOGNIZED","file_stanzas":0,
+            "file_stanzas_with_label":0,"labels":[],"unparsed_file_stanzas":0}
+    try:
+        data=raw.decode("utf-8")
+    except UnicodeError:
+        return result
+    if not re.search(r"(?m)^Format:\s*https?://www\.debian\.org/doc/packaging-manuals/copyright-format/1\.0/?\s*$",data.split("\n\n",1)[0]):
+        return result
+    result["format"]="DEP5_1_0_DECLARATIONS_ONLY"
+    labels=set()
+    for block in re.split(r"\n[ \t]*\n",data):
+        if not re.search(r"(?m)^Files:",block):
+            continue
+        result["file_stanzas"]+=1
+        declarations=re.findall(r"(?m)^License:[ \t]*([^\r\n]*)",block)
+        if len(declarations)==1 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .+_,()/:-]{0,239}",declarations[0].strip()):
+            labels.add(declarations[0].strip())
+            result["file_stanzas_with_label"]+=1
+        else:
+            result["unparsed_file_stanzas"]+=1
+    result["labels"]=sorted(labels)
+    return result
+
+
 def reconcile(sbom,manifest,register,installed,kind,read_copyright):
     calculated=review(sbom,manifest)
     require(calculated==register,"license register mismatch")
@@ -115,6 +141,7 @@ def reconcile(sbom,manifest,register,installed,kind,read_copyright):
                     raw=read_copyright(name)
                     if raw is not None:
                         row["copyright_sha256"]=sha(raw)
+                        row["copyright_declarations"]=copyright_summary(raw)
                 else:
                     row["declaration_matches_sbom"]=(found["installed_license_declaration"]==pkg.get("licenseDeclared"))
         rows.append(row)
@@ -127,6 +154,8 @@ def reconcile(sbom,manifest,register,installed,kind,read_copyright):
             "installed_identity_matches":sum(r["state"]=="PASS_INSTALLED_IDENTITY_ONLY" for r in rows),
             "copyright_files_hashed":sum(r["copyright_sha256"] is not None for r in rows),
             "installed_license_declarations":sum(bool(r.get("installed_license_declaration")) for r in rows),
+            "dep5_records":sum(r.get("copyright_declarations",{}).get("format")=="DEP5_1_0_DECLARATIONS_ONLY" for r in rows),
+            "dep5_records_with_labels":sum(bool(r.get("copyright_declarations",{}).get("labels")) for r in rows),
             "upstream_verified":0,"reviewed_approved":0,"promotion_authorized":False}
 
 def main():

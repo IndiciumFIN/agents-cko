@@ -1,7 +1,7 @@
 import hashlib
 import json
 import unittest
-from inspect_installed_package_rights import locator,parse_db,reconcile
+from inspect_installed_package_rights import locator,parse_db,reconcile,copyright_summary
 from review_container_licenses import review
 
 class InstalledRightsTests(unittest.TestCase):
@@ -35,6 +35,23 @@ class InstalledRightsTests(unittest.TestCase):
             locator(p)
     def test_non_distro(self):
         self.assertIsNone(locator({"name":"x","externalRefs":[{"referenceType":"purl","referenceLocator":"pkg:oci/x@1"}]}))
+    def test_dep5_file_scopes(self):
+        raw=b"Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\nFiles: *\nCopyright: fixture\nLicense: MIT\n\nFiles: vendor/*\nLicense: GPL-2+\n\nLicense: unrelated-definition\n text\n"
+        result=copyright_summary(raw)
+        self.assertEqual(result["labels"],["GPL-2+","MIT"])
+        self.assertEqual(result["file_stanzas_with_label"],2)
+        self.assertEqual(result["unparsed_file_stanzas"],0)
+
+    def test_unstructured_not_inferred(self):
+        self.assertEqual(copyright_summary(b"License: MIT\n")["labels"],[])
+        self.assertEqual(copyright_summary(b"\xff")["format"],"UNSTRUCTURED_OR_UNRECOGNIZED")
+
+    def test_missing_and_ambiguous_file_license(self):
+        raw=b"Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\nFiles: a\nCopyright: fixture\n\nFiles: b\nLicense: MIT\nLicense: GPL-2+\n"
+        result=copyright_summary(raw)
+        self.assertEqual(result["unparsed_file_stanzas"],2)
+        self.assertEqual(result["labels"],[])
+
     def test_reconcile(self):
         pkg={"name":"x","SPDXID":"SPDXRef-x","versionInfo":"2","licenseDeclared":"NOASSERTION",
              "licenseConcluded":"NOASSERTION","filesAnalyzed":True,

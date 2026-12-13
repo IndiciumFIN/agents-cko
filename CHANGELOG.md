@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.116 — 2026-12-13 (candidate)
+
+- L03 only: derive conservative Debian DEP5 file-scope license declarations from installed copyright evidence and keep unstructured/ambiguous material unresolved. Bind pinned pip wheel metadata and license files, including vendored notices, to installed image bytes and SBOM records. Seven new fixture tests and CI evidence only.
+- rc.115 full experimental inventory pipeline not yet observed at authoring; no archive distribution, durable custody, legal approval, risk acceptance or promotion.
+
 ## v0.38.0-rc.115 — 2026-12-13 (candidate)
 
 - L03 only: consolidate experimental upstream pip image evidence. rc.113 observed 217 residual matches versus 265; zero critical/high, bootstrap PASS. rc.114 integrity 14 vendor tests PASS.

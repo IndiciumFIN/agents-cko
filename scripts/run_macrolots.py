@@ -41,6 +41,7 @@ CHECKS = {
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),
         ("ubuntu_vendor_review_tests", [PY, "scripts/test_ubuntu_residual_vendor_review.py"]),
         ("pip_seed_experiment_tests", [PY, "scripts/test_pip_seed_experiment.py"]),
+        ("pip_seed_license_tests", [PY, "scripts/test_pip_seed_license_evidence.py"]),
         ("execution_backlog", [PY, "scripts/verify_execution_backlog.py"]),
     ],
     "L01": [
