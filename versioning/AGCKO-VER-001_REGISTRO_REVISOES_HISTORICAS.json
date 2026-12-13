@@ -1,0 +1,61 @@
+{
+  "artifact_id": "AGCKO-VER-001",
+  "schema_version": 1,
+  "scope": "EXACT_RECOVERED_TEXT_DEDUPLICATION_ONLY",
+  "historical_manifest": "audit/cutover.json",
+  "source_commit": "62bc1831b7a8be94ac01adfe57effaafab0a5462",
+  "original_drive_deleted": false,
+  "formal_approval": false,
+  "records": [
+    {
+      "path": "history/drive-text/AGCKO-DAT-003/0B1NnC8Uinv0BM1RML09vYm9EOUhVRnNzdFYySmovald4TUlRPQ.md",
+      "artifact_id": "AGCKO-DAT-003",
+      "revision_id": "0B1NnC8Uinv0BM1RML09vYm9EOUhVRnNzdFYySmovald4TUlRPQ",
+      "original_commit": "62bc1831b7a8be94ac01adfe57effaafab0a5462",
+      "historical_git_blob": "184964e8d47d5da4e620b9ae3a55ecf50cfe6eec",
+      "historical_sha256": "07850f2e66a3b524e8228ab931a97df49b066047be7d90ccce889790f9146d6a",
+      "historical_size": 23814,
+      "canonical_path": "canonical/AGCKO-DAT-003_MODELO_CONCEITUAL.md",
+      "canonical_git_blob": "0c69d7e5bad74d9c0d8f27299c5f7d2c8c12f759",
+      "canonical_sha256": "5a22b205686f743981d9caafc32c20f12b5f2dd00d8047890195cb87180bc31b",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.1.0 |",
+          "canonical_line": "| Versão | 0.3.0 |"
+        }
+      ],
+      "prefix_bytes": 23814,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    },
+    {
+      "path": "history/drive-text/AGCKO-DAT-003/0B1NnC8Uinv0BdS9PbU9FVmZTMEZqbyt1akJ2bHB2bUlTYSt3PQ.md",
+      "artifact_id": "AGCKO-DAT-003",
+      "revision_id": "0B1NnC8Uinv0BdS9PbU9FVmZTMEZqbyt1akJ2bHB2bUlTYSt3PQ",
+      "original_commit": "62bc1831b7a8be94ac01adfe57effaafab0a5462",
+      "historical_git_blob": "96c874286d45e16dcc2aca74017e002ec982088d",
+      "historical_sha256": "c2a5016a375733eaa3d09cf4817aee2e4b9565b797dfb756c83b7bf41000dabb",
+      "historical_size": 25252,
+      "canonical_path": "canonical/AGCKO-DAT-003_MODELO_CONCEITUAL.md",
+      "canonical_git_blob": "0c69d7e5bad74d9c0d8f27299c5f7d2c8c12f759",
+      "canonical_sha256": "5a22b205686f743981d9caafc32c20f12b5f2dd00d8047890195cb87180bc31b",
+      "method": "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1",
+      "header_substitutions": [
+        {
+          "field": "Versão",
+          "historical_line": "| Versão | 0.2.0 |",
+          "canonical_line": "| Versão | 0.3.0 |"
+        }
+      ],
+      "prefix_bytes": 25252,
+      "state": "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE",
+      "original_drive_binary_verified": false,
+      "semantic_approval": false,
+      "original_drive_deleted": false
+    }
+  ]
+}

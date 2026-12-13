@@ -94,12 +94,96 @@ def strict_header_comparison(old, new):
             "canonical_insertions_require_context_review": pos != len(bb),
             "deletion_authorized": False}
 
+
+REVISION_REGISTER = "versioning/AGCKO-VER-001_REGISTRO_REVISOES_HISTORICAS.json"
+
+def git_blob(data):
+    return hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+
+def load_retirements(root, recoveries):
+    path = root / REVISION_REGISTER
+    if not path.exists():
+        return {}
+    reg = json.loads(path.read_text(encoding="utf-8"))
+    if (reg["artifact_id"], reg["schema_version"], reg["scope"]) != ("AGCKO-VER-001", 1, "EXACT_RECOVERED_TEXT_DEDUPLICATION_ONLY"):
+        raise ValueError("revision register identity")
+    if reg["original_drive_deleted"] is not False or reg["formal_approval"] is not False or reg["historical_manifest"] != "audit/cutover.json":
+        raise ValueError("revision register authority")
+    source = {r["path"]:r for r in recoveries}
+    result = {}
+    for row in reg["records"]:
+        p = row["path"]
+        if p in result or p not in source:
+            raise ValueError("duplicate or unknown retirement")
+        original = source[p]
+        if any(row[k] != original[k] for k in ("artifact_id", "revision_id")) or row["historical_git_blob"] != original["git_blob"] or row["historical_size"] != original["utf8_size"]:
+            raise ValueError("retirement disagrees with recovery manifest")
+        if (row["state"] != "EXACT_RECOVERED_TEXT_RECONSTRUCTIBLE" or row["method"] != "EXACT_PREFIX_WITH_HEADER_SUBSTITUTION_V1"
+                or row["original_drive_binary_verified"] is not False or row["semantic_approval"] is not False
+                or row["original_drive_deleted"] is not False or not re.fullmatch(r"[0-9a-f]{40}", row["original_commit"])):
+            raise ValueError("unsupported retirement claim")
+        target = PurePosixPath(row["canonical_path"])
+        if len(target.parts) != 2 or target.parts[0] != "canonical" or not target.name.startswith(row["artifact_id"]+"_") or ".." in target.parts:
+            raise ValueError("unsafe canonical target")
+        result[p] = row
+    return result
+
+def reconstruct_prefix(canonical, recipe):
+    if digest(canonical) != recipe["canonical_sha256"] or git_blob(canonical) != recipe["canonical_git_blob"]:
+        raise ValueError("canonical baseline drift; update reconstruction reference before migration")
+    header = split_control_header(canonical.decode("utf-8"))
+    if header is None:
+        raise ValueError("unrecognized canonical header")
+    current = {x["field"]:x["exact_line"] for x in header[0]}
+    data = canonical
+    fields = set()
+    for item in recipe["header_substitutions"]:
+        key = item["field"]
+        if key not in HEADER_KEYS or key in fields or current.get(key) != item["canonical_line"]:
+            raise ValueError("invalid header substitution")
+        fields.add(key)
+        before, after = item["canonical_line"], item["historical_line"]
+        if not re.fullmatch(r"\| "+re.escape(key)+r" \| [^\r\n]+ \|", after):
+            raise ValueError("unsafe historical metadata")
+        a, b = before.encode("utf-8"), after.encode("utf-8")
+        if data.count(a) != 1:
+            raise ValueError("ambiguous header substitution")
+        data = data.replace(a, b, 1)
+    size = recipe["prefix_bytes"]
+    if type(size) is not int or size <= 0 or size != recipe["historical_size"] or size > len(data):
+        raise ValueError("invalid reconstructed size")
+    old = data[:size]
+    if digest(old) != recipe["historical_sha256"] or git_blob(old) != recipe["historical_git_blob"]:
+        raise ValueError("historical byte reconstruction mismatch")
+    return old
+
+def prefix_candidate(old, new, strict):
+    if strict.get("state") != "ORDERED_SUBSTANTIVE_TEXT_PRESERVED":
+        return {"state":"HOLD_NOT_ORDERED"}
+    am = {x["field"]:x["exact_line"] for x in strict["historical_metadata"]}
+    bm = {x["field"]:x["exact_line"] for x in strict["canonical_metadata"]}
+    if set(am) != set(bm):
+        return {"state":"HOLD_HEADER_FIELDS_DIFFER"}
+    substitutions = [{"field":k,"historical_line":am[k],"canonical_line":bm[k]} for k in am if am[k] != bm[k]]
+    recipe = {"canonical_sha256":digest(new),"canonical_git_blob":git_blob(new),
+              "historical_sha256":digest(old),"historical_git_blob":git_blob(old),
+              "historical_size":len(old),"prefix_bytes":len(old),"header_substitutions":substitutions}
+    try:
+        if reconstruct_prefix(new, recipe) == old:
+            return {"state":"EXACT_BYTE_RECONSTRUCTION_CONFIRMED","recipe":recipe,"deletion_authorized":False}
+    except ValueError:
+        pass
+    return {"state":"HOLD_NOT_EXACT_PREFIX","deletion_authorized":False}
+
 def audit():
     paths = git("ls-tree", "-r", "--name-only", "-z", "HEAD").decode("utf-8").split("\0")
-    historical = sorted(p for p in paths if p.startswith("history/drive-text/"))
+    physical = {p for p in paths if p.startswith("history/drive-text/")}
     cut = json.loads(git("show", "HEAD:audit/cutover.json"))
-    manifest = {r["path"]: r for r in cut["revisions"]["text_recoveries"]}
-    if set(historical) != set(manifest) or len(historical) != len(cut["revisions"]["text_recoveries"]):
+    recoveries = cut["revisions"]["text_recoveries"]
+    manifest = {r["path"]: r for r in recoveries}
+    retired = load_retirements(ROOT, recoveries)
+    historical = sorted(manifest)
+    if physical != set(manifest)-set(retired) or len(historical) != len(recoveries):
         raise ValueError("history inventory mismatch")
     rows = []
     for path in historical:
@@ -109,23 +193,35 @@ def audit():
         if len(candidates) != 1 or source["artifact_id"] != aid:
             raise ValueError("ambiguous identity " + aid)
         current = candidates[0]
-        old, new = git("show", "HEAD:" + path), git("show", "HEAD:" + current)
-        blob = git("rev-parse", "HEAD:" + path).decode().strip()
+        new = git("show", "HEAD:" + current)
+        if path in retired:
+            if retired[path]["canonical_path"] != current:
+                raise ValueError("retirement canonical identity mismatch")
+            old = reconstruct_prefix(new, retired[path])
+            blob = git_blob(old)
+        else:
+            old = git("show", "HEAD:" + path)
+            blob = git("rev-parse", "HEAD:" + path).decode().strip()
         if blob != source["git_blob"] or len(old) != source["utf8_size"]:
             raise ValueError("historic blob mismatch " + aid)
         state, n, m, matched, unmatched = classify(old.decode("utf-8"), new.decode("utf-8"))
+        strict = strict_header_comparison(old.decode("utf-8"), new.decode("utf-8")) if path.endswith(".md") and n-matched <= 2 else {"state":"HOLD_OUTSIDE_PRIORITY_SCOPE","deletion_authorized":False}
         rows.append({"artifact_id": aid, "path": path, "canonical_path": current,
+                     "storage_state": "RECONSTRUCTED_EXACT" if path in retired else "PHYSICAL",
+                     "prefix_reconstruction": prefix_candidate(old, new, strict),
                      "historical_sha256": digest(old), "canonical_sha256": digest(new),
                      "historical_blob": blob, "state": state, "historical_lines": n,
                      "canonical_lines": m, "matched_lines": matched,
                      "unmatched_lines": n-matched,
                      "unmatched_line_digests": [{"sha256": digest(line.encode("utf-8")), "count": count} for line, count in sorted(unmatched.items())],
-                     "strict_header_review": strict_header_comparison(old.decode("utf-8"), new.decode("utf-8")) if path.endswith(".md") and n-matched <= 2 else {"state": "HOLD_OUTSIDE_PRIORITY_SCOPE", "deletion_authorized": False},
+                     "strict_header_review": strict,
                      "semantic_equivalence_confirmed": False, "deletion_authorized": False})
     return {"scope": "READ_ONLY_TEXT_COMPARISON_NOT_SEMANTIC_APPROVAL", "commit": git("rev-parse", "HEAD").decode().strip(),
             "population": len(rows), "groups": len({r["artifact_id"] for r in rows}),
             "counts": dict(Counter(r["state"] for r in rows)),
-            "priority_review_counts": dict(Counter(r["strict_header_review"]["state"] for r in rows if r["unmatched_lines"] <= 2)), "records": rows,
+            "priority_review_counts": dict(Counter(r["strict_header_review"]["state"] for r in rows if r["unmatched_lines"] <= 2)),
+            "priority_exact_reconstruction_counts": dict(Counter(r["prefix_reconstruction"]["state"] for r in rows if r["unmatched_lines"] <= 2)),
+            "physical_count":len(physical), "retired_count":len(retired), "records": rows,
             "deletion_authorized": False}
 
 def self_test():
@@ -152,7 +248,7 @@ if __name__ == "__main__":
     with args.output.open("x", encoding="utf-8") as out:
         json.dump(report, out, ensure_ascii=False, indent=2)
         out.write("\n")
-    print(json.dumps({k: report[k] for k in ("scope", "commit", "population", "groups", "counts", "priority_review_counts", "deletion_authorized")}, ensure_ascii=False))
+    print(json.dumps({k: report[k] for k in ("scope", "commit", "population", "groups", "counts", "priority_review_counts", "priority_exact_reconstruction_counts", "physical_count", "retired_count", "deletion_authorized")}, ensure_ascii=False))
     for aid in sorted({r["artifact_id"] for r in report["records"]}):
         group = [r for r in report["records"] if r["artifact_id"] == aid]
         print(aid, len(group), dict(Counter(r["state"] for r in group)), "unmatched_lines", sum(r["unmatched_lines"] for r in group))
