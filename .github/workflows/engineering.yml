@@ -546,6 +546,11 @@ jobs:
         run: |
           python3 scripts/residual_container_review.py --scan "$SCAN_JSON" --report seed-result.json --output seed-residual.json
           python3 scripts/ubuntu_residual_vendor_review.py --residual seed-residual.json --publications seed-publications.json --output seed-vendor-review.json
+      - name: Consolidate alternative homologation work queue
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_homologation_queue.py
+          python3 scripts/seed_homologation_queue.py --manifest seed-manifest.json --licenses seed-distribution-review.json --residual seed-residual.json --vendor seed-vendor-review.json --output seed-homologation-queue.json
       - name: Retain alternative inventory evidence only
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -561,6 +566,7 @@ jobs:
             seed-vendor-review.json
             seed-wheel-rights.json
             seed-distribution-review.json
+            seed-homologation-queue.json
           retention-days: 30
           if-no-files-found: error
       - name: Retain experiment evidence only

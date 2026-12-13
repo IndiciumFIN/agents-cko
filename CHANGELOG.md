@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.120 — 2026-12-13 (candidate)
+
+- L03 only: rc.118 CI 16/16 technical PASS, 14/14 DEP5 diagnostics, 217/217 vendor observations; engineering closure FAIL. rc.119 CI still running at start of this batch.
+- Consolidate license and scanner/vendor work queues by exact image, SBOM, scan and component source identity; retain unlinked findings and distinguish rescan, applicability, authorized update and unresolved exposure work. Validate counts and approval boundaries; six regression tests. No risk acceptance, legal approval, durable custody or image adoption.
+
 ## v0.38.0-rc.119 — 2026-12-13 (candidate)
 
 - L03 only: cross-bind SPDX, installed evidence, exact source publications, wheel and launcher records into a per-component distribution review queue. Preserve unresolved DEP5 diagnostics and input digests; reject mismatched populations and approval injection.

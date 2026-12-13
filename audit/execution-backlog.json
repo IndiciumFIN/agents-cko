@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "7b41a1449b5d9393754296d44241da6cbaaeaf8c",
-  "observed_run": 49080911036,
+  "observed_commit": "c505184a9ae8e663cf27b796357e8d3079af6c91",
+  "observed_run": 49081303295,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.117 CI 16/16 technical PASS; seed inventory artifact 16662221373, 135 records, 127 distro identities, 87/87 source groups, 42/42 wheel notices, 6/6 vendored launcher identities, 217/217 vendor status observations and 93/93 CVE documents. 27 declarations and 115 conclusions unresolved. Temporary restore only. rc.118 adds hash-bound diagnostics for each unresolved DEP5 file stanza and three regression tests. No legal approval, durable custody, risk acceptance or promotion. rc.119 joins the exact-image inventories into a component distribution review queue with input digests, unresolved DEP5 diagnostics and five regression tests; CI confirmation pending.",
+      "evidence": "rc.117 CI 16/16 technical PASS; seed inventory artifact 16662221373, 135 records, 127 distro identities, 87/87 source groups, 42/42 wheel notices, 6/6 vendored launcher identities, 217/217 vendor status observations and 93/93 CVE documents. 27 declarations and 115 conclusions unresolved. Temporary restore only. rc.118 adds hash-bound diagnostics for each unresolved DEP5 file stanza and three regression tests. No legal approval, durable custody, risk acceptance or promotion. rc.119 joins the exact-image inventories into a component distribution review queue with input digests, unresolved DEP5 diagnostics and five regression tests; CI confirmation pending. rc.118 CI 16/16 technical PASS, 14/14 DEP5 diagnostic occurrences; rc.120 adds exact-image consolidated license and security work queues, multiplicity checks and six regression tests. rc.119/120 CI confirmation pending.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {
