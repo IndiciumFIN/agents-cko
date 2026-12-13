@@ -140,13 +140,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Initialize Python security analysis
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           languages: python
           build-mode: none
           tools: linked
       - name: Analyze Python and upload results to code scanning
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           category: /language:python
           upload-database: false
@@ -219,12 +219,12 @@ jobs:
       attestations: write
     steps:
       - name: Retrieve scoped macrolot evidence from this run
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: macrolot-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: signed-evidence
       - name: Retrieve aggregate evidence from this run
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: signed-evidence
@@ -286,11 +286,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: macrolot-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: release-evidence
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: release-evidence
@@ -343,7 +343,7 @@ jobs:
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - name: Scan reviewed image
         id: scan
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ steps.image.outputs.ref }}
           output-format: json
@@ -380,65 +380,65 @@ jobs:
           persist-credentials: false
       - name: Retrieve container scan summaries
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: closure-scan-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: closure-scans
           merge-multiple: true
       - name: Retrieve candidate remediation summaries
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: remediation-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: remediation-results
           merge-multiple: false
       - name: Retrieve second-wave build summaries
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: rebuilt-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: rebuilt-results
           merge-multiple: false
       - name: Retrieve retained candidate package evidence
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: candidate-image-evidence-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: candidate-package-evidence
           merge-multiple: false
       - name: Retrieve same-run alternative evidence
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: development-pip-seed-inventory-${{ github.run_id }}-${{ github.run_attempt }}
           path: alternative-evidence
       - name: Retrieve same-run native integration evidence
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: native-integration-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: native-integration-review
       - name: Retrieve same-run macrolot report
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: macrolot-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: global-static-evidence
       - name: Retrieve same-run core evidence
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: global-core-evidence
       - name: Retrieve same-run native model review
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: native-model-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: global-model-evidence
       - name: Retrieve same-run logical restore review
         continue-on-error: true
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: logical-restore-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: global-restore-evidence
@@ -505,7 +505,7 @@ jobs:
         run: python3 scripts/evaluate_container_candidates.py resolve --key "$IMAGE_KEY"
       - name: Scan resolved candidate
         id: scan
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ steps.candidate.outputs.ref }}
           output-format: json
@@ -553,7 +553,7 @@ jobs:
         run: python3 scripts/development_pip_seed_experiment.py build --meta seed-meta.json --wheel seed-wheel/pip-26.3.1-py3-none-any.whl
       - name: Scan exact alternative image
         id: scan
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ steps.build.outputs.tag }}
           output-format: json
@@ -582,7 +582,7 @@ jobs:
           fi
       - name: Generate alternative SPDX SBOM
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
-        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: docker-archive:seed-image.tar
           syft-version: 'v1.57.2'
@@ -631,7 +631,7 @@ jobs:
       - name: Rescan exact alternative archive
         id: seed_archive_rescan
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: docker-archive:seed-image.tar
           output-format: json
@@ -661,7 +661,7 @@ jobs:
       - name: Scan isolated verified update experiment
         id: seed_verified_scan
         if: ${{ steps.seed_verified_update.outputs.built == 'true' }}
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ steps.seed_verified_update.outputs.tag }}
           output-format: json
@@ -692,7 +692,7 @@ jobs:
       - name: Scan isolated optional dependency experiment
         id: seed_optional_scan
         if: ${{ steps.seed_optional_dependency.outputs.built == 'true' }}
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ steps.seed_optional_dependency.outputs.tag }}
           output-format: json
@@ -769,7 +769,7 @@ jobs:
         run: python3 scripts/rebuild_candidate_images.py build --key "$IMAGE_KEY" --meta rebuild-meta.json
       - name: Scan exact local image
         id: scan
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ steps.rebuild.outputs.tag }}
           output-format: json
@@ -814,7 +814,7 @@ jobs:
           fi
       - name: Generate SPDX SBOM from exact archive
         if: ${{ steps.package.outputs.eligible == 'true' }}
-        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: docker-archive:candidate-image.tar
           syft-version: 'v1.57.2'
