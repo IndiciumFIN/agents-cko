@@ -33,6 +33,20 @@ def verify_consumers(inventory,sources):
             raise ValueError("missing accepted image consumer")
     return len(rows)
 
+def verify_required_consumers(inventory,sources,policy):
+    if policy["scope"]!="ACCEPTED_PIN_STATIC_AND_CANDIDATE_RUNTIME_EVIDENCE" or policy["automatic_pin_change"] is not False:
+        raise ValueError("pin policy authority")
+    required={"scripts/check_journal_opa_integration.py":["openpolicyagent/opa"],
+              "scripts/check_native_receipt_integration.py":["postgres"],
+              "scripts/seed_independent_review_packet.py":["postgres","openpolicyagent/opa"]}
+    if policy["required_consumers"]!=required:
+        raise ValueError("required consumer drift")
+    refs={r["name"]:r["name"]+":"+r["tag"]+"@"+r["digest"] for r in inventory["ci_container_images"]+[inventory["development_image"]]}
+    for path,names in required.items():
+        if path not in sources or any(refs[n] not in sources[path] for n in names):
+            raise ValueError(path+": required pin absent")
+    return len(required)
+
 def verify(inventory, workflow, runner):
     rows = inventory["ci_container_images"]
     if len(rows) != len(EXPECTED) or {x["name"]:x["tag"] for x in rows} != EXPECTED:
@@ -90,7 +104,10 @@ def main():
                    (ROOT/"scripts/run_macrolots.py").read_text())
     count += verify_development(inv, (ROOT/".github/workflows/engineering.yml").read_text(),
                                 json.loads((ROOT/".devcontainer/devcontainer.json").read_text()))
-    verify_consumers(inv,pin_sources())
+    sources=pin_sources()
+    verify_consumers(inv,sources)
+    policy=json.loads((ROOT/"audit/container-pin-policy.json").read_text())
+    verify_required_consumers(inv,sources,policy)
     print(f"PASS: {count} observed images pinned across scoped execution configurations")
 
 if __name__ == "__main__":

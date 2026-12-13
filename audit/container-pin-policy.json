@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scope": "ACCEPTED_PIN_STATIC_AND_CANDIDATE_RUNTIME_EVIDENCE",
+  "source": "audit/action-dependencies.json",
+  "required_consumers": {
+    "scripts/check_journal_opa_integration.py": [
+      "openpolicyagent/opa"
+    ],
+    "scripts/check_native_receipt_integration.py": [
+      "postgres"
+    ],
+    "scripts/seed_independent_review_packet.py": [
+      "postgres",
+      "openpolicyagent/opa"
+    ]
+  },
+  "candidate_refs_separate": true,
+  "dynamic_reference_coverage": false,
+  "automatic_pin_change": false,
+  "production_authorized": false
+}

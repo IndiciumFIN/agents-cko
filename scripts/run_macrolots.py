@@ -50,6 +50,7 @@ CHECKS = {
         ("normative_security_tests", [PY, "scripts/test_normative_security_evidence.py"]),
         ("vex_interoperability_tests", [PY, "scripts/test_vex_interoperability.py"]),
         ("p002_corrective_tests", [PY, "scripts/test_p002_corrective.py"]),
+        ("triage_governance_tests", [PY, "scripts/test_triage_governance.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),
