@@ -241,103 +241,103 @@
       "path": "STD-ABNT-NBR5891/00_identity.json",
       "source_size": 491,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/01_source_registry.json",
       "source_size": 1258,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/02_version_snapshot.json",
       "source_size": 1067,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/03_population.json",
       "source_size": 321,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/04_extraction.jsonl",
       "source_size": 2764,
       "mime": "application/jsonl",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/05_applicability.json",
       "source_size": 576,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/06_crosswalks.csv",
       "source_size": 86,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/07_derived_cko_controls.jsonl",
       "source_size": 1296,
       "mime": "application/jsonl",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/08_caat.json",
       "source_size": 987,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/09_ipe.json",
       "source_size": 1021,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/10_test_plans.jsonl",
       "source_size": 606,
       "mime": "application/jsonl",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/11_test_execution.jsonl",
       "source_size": 460,
       "mime": "application/jsonl",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/12_exposure.json",
       "source_size": 437,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/13_progress.json",
       "source_size": 568,
       "mime": "application/json",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/14_local_manifest.csv",
       "source_size": 1758,
       "mime": "text/csv",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/evidence/README.md",
       "source_size": 55,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/README.md",
       "source_size": 944,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     },
     {
       "path": "STD-ABNT-NBR5891/sources/abnt-catalog-search-nbr5891-20260911.html",
@@ -349,7 +349,7 @@
       "path": "STD-ABNT-NBR5891/sources/README.md",
       "source_size": 92,
       "mime": "text/markdown",
-      "publication_status": "HOLD_CONTENT_REVIEW"
+      "publication_status": "MIGRATED_PROJECT_ARTIFACT"
     }
   ]
 }

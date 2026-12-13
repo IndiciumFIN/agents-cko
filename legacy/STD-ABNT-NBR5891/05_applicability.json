@@ -1,0 +1,17 @@
+{
+  "normative_id": "STD-ABNT-NBR5891",
+  "decision": "APPLICABLE_CONDITIONAL",
+  "applicability_class": "CONDITIONAL",
+  "trigger": "NUMERIC_OUTPUT_WITH_DECIMAL_ROUNDING",
+  "evidence": [
+    {
+      "clause_id": "NBR5891-CAT-02",
+      "fact": "Official catalog abstract: standard establishes rounding rules for decimal numerals"
+    },
+    {
+      "source": "FRONT_NORMATIVE_REGISTRY notes",
+      "fact": "Registry prior: deterministic rounding governance for calculators and numeric results; BCB 2024 references NBR 5891:2014"
+    }
+  ],
+  "decision_date": "2026-09-11"
+}

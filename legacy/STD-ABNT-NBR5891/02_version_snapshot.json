@@ -1,0 +1,23 @@
+{
+  "normative_id": "STD-ABNT-NBR5891",
+  "target_version": "2014 edition",
+  "verification_state": "WEB_VERIFIED_CATALOG",
+  "web_verified_as_of": "2026-09-11",
+  "snapshots": [
+    {
+      "version": "ABNT NBR 5891:2014",
+      "title": "Regras de arredondamento na numeração decimal",
+      "record_class": "Norma Técnica",
+      "authority": "ABNT",
+      "official_abstract_public": "Esta Norma estabelece as regras de arredondamento na numeração decimal.",
+      "catalog_price": "R$31,60 (public commercial metadata)",
+      "catalog_result_count": 1,
+      "official_url": "https://www.abntcatalogo.com.br/",
+      "captured_artifact": "sources/abnt-catalog-search-nbr5891-20260911.html",
+      "sha256": "6d0432916fcfec243437c341d210f145acb47e1aa9788dcc0b9fcb553cf53ad3",
+      "capture_date": "2026-09-11",
+      "exact_text_of_standard_verified": false
+    }
+  ],
+  "note": "Exact standard text is restricted; version identification verified against official catalog, not against the document body. Exact-text clause promotion: DENY_UNTIL_VERIFIED."
+}

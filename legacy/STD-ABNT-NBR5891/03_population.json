@@ -1,0 +1,7 @@
+{
+  "normative_id": "STD-ABNT-NBR5891",
+  "populations": [],
+  "state": "VERIFY_PENDING / NON-BLOCKING",
+  "rule": "Never merge overlapping denominators.",
+  "note": "Internal structure (clauses/tables) of the restricted document cannot be counted without licensed access. Population deferred; no denominator invented."
+}

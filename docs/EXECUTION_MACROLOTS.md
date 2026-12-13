@@ -106,3 +106,5 @@ rc.56: ISO 15489-1 and ISO/IEC 11179-1/-3/-31 56/56 nonempty operational artifac
 rc.57: ISO 10015 and IEEE 754 28/28 nonempty operational artifacts recovered; 815/897 physical, 78 eligible pending, four external HOLD. M04 28/106; independent review and CI pending.
 
 rc.58: ASTM E29, ALCOA++ and COPSOQ III 42/42 recovered; 857/897 physical, 36 pending content review, four external HOLD. M04 70/106; ABNT/UCUM specific review pending.
+
+rc.59: ABNT 18/18 operational records preserved, external catalog HTML HOLD. 875/897 physical, 18 UCUM pending and four external HOLD. Historical local manifest self-entry stale, preserved. Independent review and CI pending.

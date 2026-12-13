@@ -1,0 +1,20 @@
+{
+  "normative_id": "STD-ABNT-NBR5891",
+  "checkpoint_anchor": "R101",
+  "stages": {
+    "source": "DONE_OFFICIAL_CATALOG",
+    "version": "DONE_CATALOG_VERIFIED",
+    "population": "VERIFY_PENDING_NON_BLOCKING",
+    "extraction": "DONE_PUBLIC_METADATA_ONLY",
+    "applicability": "DONE_CONDITIONAL",
+    "CAAT": "DONE_EXECUTED_PASS",
+    "IPE": "DONE_EXECUTED",
+    "downstream": "READY_FOR_DOWNSTREAM_CONSUMPTION"
+  },
+  "coverage": {
+    "extraction_records": 4,
+    "derived_controls": 3,
+    "restricted_bytes_stored": false
+  },
+  "executed_date": "2026-09-11"
+}

@@ -1,0 +1,30 @@
+{
+  "normative_id": "STD-ABNT-NBR5891",
+  "status": "EXECUTED",
+  "execution_date": "2026-09-11",
+  "items": [
+    {
+      "item_id": "IPE-1",
+      "evidence": "Official ABNT catalog search result page (postback query 'NBR 5891')",
+      "artifact": "sources/abnt-catalog-search-nbr5891-20260911.html",
+      "sha256": "6d0432916fcfec243437c341d210f145acb47e1aa9788dcc0b9fcb553cf53ad3",
+      "official_url": "https://www.abntcatalogo.com.br/",
+      "inspected_date": "2026-09-11",
+      "outcome": "CAPTURED"
+    },
+    {
+      "item_id": "IPE-2",
+      "evidence": "4 public-metadata extraction records, substring-verified against captured catalog page",
+      "artifact": "04_extraction.jsonl",
+      "inspected_date": "2026-09-11",
+      "outcome": "VERIFIED"
+    },
+    {
+      "item_id": "IPE-3",
+      "evidence": "Governance check: no restricted prose reconstructed, no raw standard bytes stored",
+      "artifact": "sources/ inventory",
+      "inspected_date": "2026-09-11",
+      "outcome": "PASS"
+    }
+  ]
+}

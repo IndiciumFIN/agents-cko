@@ -1,0 +1,3 @@
+{"test_id": "T-R101-1", "executed_date": "2026-09-11", "result": "PASS", "evidence": "sha256 recorded in manifest; 3/3 catalog records substring-verified"}
+{"test_id": "T-R101-2", "executed_date": "2026-09-11", "result": "PASS", "evidence": "ABNT NBR 5891:2014 == registry canonical_name"}
+{"test_id": "T-R101-3", "executed_date": "2026-09-11", "result": "PASS", "evidence": "only public catalog page bytes stored (allowed metadata); standard text untouched"}

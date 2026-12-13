@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ABNT-NBR5891",
+  "canonical_name": "ABNT NBR 5891:2014 — Regras de arredondamento na numeração decimal",
+  "record_class": "STANDARD",
+  "authority": "ABNT",
+  "domain": "NUMERIC_COMPUTATION_ROUNDING",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N002",
+  "checkpoint_anchor": "R101",
+  "checkpoint_anchor_legacy": "R101",
+  "origin": "ADDITIVE_CANDIDATE",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

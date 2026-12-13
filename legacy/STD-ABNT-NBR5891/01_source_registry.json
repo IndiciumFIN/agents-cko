@@ -1,0 +1,31 @@
+{
+  "normative_id": "STD-ABNT-NBR5891",
+  "sources": [
+    {
+      "source_id": "ABNT-CATALOGO-NBR5891",
+      "role": "OFFICIAL_CATALOG_ENTRY",
+      "official_url": "https://www.abntcatalogo.com.br/ (catalog search: NBR 5891)",
+      "captured_artifact": "sources/abnt-catalog-search-nbr5891-20260911.html",
+      "captured_artifact_sha256": "6d0432916fcfec243437c341d210f145acb47e1aa9788dcc0b9fcb553cf53ad3",
+      "capture_date": "2026-09-11",
+      "capture_method": "Official catalog search (ASP.NET postback ctl00$cmdPesquisa, query 'NBR 5891')",
+      "access": "OPEN_METADATA"
+    },
+    {
+      "source_id": "ABNT-ORG",
+      "role": "AUTHORITY_SITE",
+      "url": "https://www.abnt.org.br",
+      "access": "OPEN",
+      "note": "ABNT institutional site"
+    },
+    {
+      "source_id": "BCB-2024-REF",
+      "role": "SECONDARY_INSTITUTIONAL_REFERENCE",
+      "url": null,
+      "access": "REFERENCE_NOT_BYTE_CAPTURED",
+      "note": "Registry prior (R88F notes): BCB 2024 references NBR 5891:2014 explicitly. Byte capture deferred to a later cycle; not used to assert anything beyond its documented existence in registry notes."
+    }
+  ],
+  "state": "INTERNAL_RESTRICTED_EXACT_TEXT; DERIVED_CKO_CONTROL public",
+  "registry_date": "2026-09-11"
+}
