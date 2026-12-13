@@ -64,6 +64,15 @@ jobs:
           path: ${{ runner.temp }}/agcko-reorganization-references.json
           retention-days: 30
           if-no-files-found: error
+      - name: Compare historical text with canonical documents (read-only)
+        run: python tests/history_text_reconciliation.py --output "$RUNNER_TEMP/agcko-history-text-reconciliation.json"
+      - name: Retain historical comparison evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: history-text-reconciliation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/agcko-history-text-reconciliation.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Verify reviewed lock platform
         run: python -c 'import platform,sys; assert sys.version_info[:2] == (3,12) and sys.platform == "linux" and platform.machine() == "x86_64"'
       - name: Install hash-locked Python dependencies and capture archives
