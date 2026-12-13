@@ -12274,5 +12274,46 @@
     "template_identity_reconciliation_pending": true,
     "formal_approval": false,
     "production_authorized": false
+  },
+  "script_backlog_consolidation": {
+    "scope": "ORG02.05_BACKLOG_MODULE_CONSOLIDATION_NOT_HOMOLOGATION",
+    "source_commit": "cacdc881c6be3916efce548f09aadd3fb285af18",
+    "source_tree": "c299c939c1f58eb175bce1f78255e7dcccf4c432",
+    "retired": [
+      {
+        "path": "scripts/reconcile_pending_fronts.py",
+        "git_blob": "7ec28e20da45c43b9e92bcccfd7e00faeef77ab4",
+        "mode": "100644",
+        "bytes": 2735,
+        "reference_commit": "cacdc881c6be3916efce548f09aadd3fb285af18",
+        "merged_into": "scripts/verify_execution_backlog.py"
+      },
+      {
+        "path": "scripts/pending_front_routes.py",
+        "git_blob": "b0b7d824c167330a4a204f0fe92871ee26cfa3fd",
+        "mode": "100644",
+        "bytes": 1199,
+        "reference_commit": "cacdc881c6be3916efce548f09aadd3fb285af18",
+        "merged_into": "scripts/verify_execution_backlog.py"
+      }
+    ],
+    "current_entrypoint": "scripts/verify_execution_backlog.py",
+    "modes": [
+      "default: cross-register validation",
+      "--pending-fronts: cross-register validation plus routing"
+    ],
+    "modified_consumers": [
+      "scripts/run_macrolots.py",
+      "scripts/global_execution_evidence.py",
+      "tests/test_macrolots.py"
+    ],
+    "preserved_check_ids": [
+      "execution_backlog",
+      "pending_front_reconciliation"
+    ],
+    "reference_search": "Known consumers inspected; GitHub code search returned no results and local network unavailable; exhaustive census pending",
+    "functional_validation": "PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

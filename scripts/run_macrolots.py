@@ -145,7 +145,7 @@ CHECKS = {
             ("observation_transport_tests", [PY, "tests/test_candidate_observation_transport.py"])],
     "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"]),
             ("independent_review_queue", [PY, "scripts/prepare_independent_review_queue.py"]),
-            ("pending_front_reconciliation", [PY, "scripts/reconcile_pending_fronts.py"])],
+            ("pending_front_reconciliation", [PY, "scripts/verify_execution_backlog.py", "--pending-fronts"])],
 }
 PENDING = {
     "L01": ["remaining auxiliary files, external rights and historical revisions"],

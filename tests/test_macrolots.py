@@ -62,5 +62,44 @@ class MacrolotTests(unittest.TestCase):
         report=run(["L07","L06"],True)
         self.assertEqual(report["lots"][1]["checks"][-1]["status"],"DELEGATED")
 
+class BacklogConsolidationTests(unittest.TestCase):
+    def inputs(self):
+        from verify_execution_backlog import ROUTES, TECHNICAL_CLOSURES
+        backlog = {"formal_approval": False, "production_authorized": False,
+                   "rows": [{"id": key, "status": "TECHNICALLY_CLOSED" if key in TECHNICAL_CLOSURES else "HOLD", "remaining": "fixture"} for key in ROUTES]}
+        queue = {"documents": 119, "approved": 0, "physical_worklist": [{} for _ in range(58)],
+                 "formal_approval": False, "production_authorized": False, "historical_total": 252,
+                 "historical_text_recovered": 167, "historical_text_remaining": 85}
+        residual = {"formal_approval": False, "production_authorized": False, "records": [{} for _ in range(132)]}
+        return backlog, queue, residual
+
+    def test_routing_population_and_boundaries(self):
+        from verify_execution_backlog import reconcile
+        result = reconcile(*self.inputs())
+        self.assertEqual((result["items"], result["active_items"], result["technically_closed_items"]), (14, 10, 4))
+        self.assertFalse(result["formal_approval"] or result["production_authorized"])
+        self.assertIsNone(result["global_completion_percent"])
+
+    def test_duplicate_front_rejected(self):
+        from verify_execution_backlog import reconcile
+        args = self.inputs()
+        args[0]["rows"][1] = args[0]["rows"][0]
+        with self.assertRaises(ValueError):
+            reconcile(*args)
+
+    def test_unsupported_closure_rejected(self):
+        from verify_execution_backlog import reconcile
+        args = self.inputs()
+        next(r for r in args[0]["rows"] if r["id"] == "B01")["status"] = "TECHNICALLY_CLOSED"
+        with self.assertRaises(ValueError):
+            reconcile(*args)
+
+    def test_review_approval_rejected(self):
+        from verify_execution_backlog import reconcile
+        args = self.inputs()
+        args[1]["approved"] = 1
+        with self.assertRaises(ValueError):
+            reconcile(*args)
+
 if __name__ == "__main__":
     unittest.main()
