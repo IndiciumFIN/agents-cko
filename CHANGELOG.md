@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.121 — 2026-12-13 (candidate)
+
+- L03 only: rc.119 seed job PASS, actual 135-record distribution matrix and five regression tests PASS, 14 DEP5 diagnostics, 217 vendor matches. rc.120 CI not yet fully observed.
+- Execute an additional scan of the exact exported archive, verify its byte and image configuration identities, preserve finding multiplicities and report fixed-version targets still detected or not redetected. Split vendor work by exact observed status. Five regression tests. No suppression, risk acceptance, legal approval, durable custody or adoption.
+
 ## v0.38.0-rc.120 — 2026-12-13 (candidate)
 
 - L03 only: rc.118 CI 16/16 technical PASS, 14/14 DEP5 diagnostics, 217/217 vendor observations; engineering closure FAIL. rc.119 CI still running at start of this batch.
