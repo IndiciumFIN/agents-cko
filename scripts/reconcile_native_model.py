@@ -74,7 +74,10 @@ def reconcile(native):
     field_identity_review = apply_review(fields, keys, native, load_register())
     from prepare_dependency_migration import dependency_plan
     plan=dependency_plan(native,expected)
-    return {"field_identity_review":field_identity_review,"dependency_review":plan,"scope":"NATIVE_METADATA_AND_NAME_HYPOTHESES_ONLY","entities":77,"native_tables":len(native),
+    from residual_migration_review import derive_residual, migration_contracts
+    residual=derive_residual(model)
+    migration=migration_contracts(review,native,plan,residual,fields)
+    return {"residual_contracts":residual,"migration_contracts":migration,"field_identity_review":field_identity_review,"dependency_review":plan,"scope":"NATIVE_METADATA_AND_NAME_HYPOTHESES_ONLY","entities":77,"native_tables":len(native),
             "logical_fields":len(fields),"incidences":503,"key_divergences":keys,
             "fields_with_name_match":sum(any(c["name_matches"] for c in f["candidates"]) for f in fields),
             "fields":fields,"native":native,"formal_approval":False,"production_authorized":False}
@@ -89,6 +92,7 @@ def main():
         out.write("\n")
     review=report["field_identity_review"]["counts"]
     print(f"PASS: {review['new_review_hypotheses']} new explicit review hypotheses; {review['without_explicit_hypothesis']} without hypothesis; approval HOLD")
+    print("PASS: residual review contracts and native migration worklist", report["residual_contracts"]["counts"], report["migration_contracts"]["entities"], "HOLD")
     plan=report["dependency_review"]
     print(f"PASS: {plan['tables']} dependency review tables; {len(plan['edges'])} FK edges; {len(plan['forward_review_waves'])} waves; migration HOLD")
     print(f"PASS: {report['entities']} entities, {report['logical_fields']} logical fields, {report['incidences']} incidences; "

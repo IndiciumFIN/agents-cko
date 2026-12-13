@@ -1,0 +1,3206 @@
+{
+  "schema_version": 1,
+  "scope": "RESIDUAL_CONTRACTS_NOT_PHYSICAL_MAPPING",
+  "baseline": "9b6878b126be116c87ed806031e11d2cbda4e6bc",
+  "source_register": "audit/field-identity-review-rc94.json",
+  "decomposition_source": "audit/semantic-contracts-rc63.json",
+  "counts": {
+    "residual_fields": 132,
+    "new_representation_contracts": 120,
+    "existing_decomposition_contracts": 10,
+    "external_contract_holds": 2
+  },
+  "formal_approval": false,
+  "production_authorized": false,
+  "records": [
+    {
+      "logical_field_id": "LF-84bfc12c37db1da940d1c085",
+      "source_object": "documents.artifacts",
+      "source_field": "audience",
+      "mapping_ids": [
+        "1b410ac7f6ecc8f1773eed26469faed00c8e52451aab550b2ab860179b32375d",
+        "001af577e5b698a6a555d162d912c8e334967f2c404ff2bd55574572cf706a58",
+        "d0568582405a92879af32dfaf7dcf83a7e5e15861c23b4b754576755596ff827"
+      ],
+      "candidate_entities": [
+        "documents.artifacts"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.artifacts",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-57c0e2ddb58a66d980054532",
+      "source_object": "documents.artifacts",
+      "source_field": "classification",
+      "mapping_ids": [
+        "0b0c7d42b29e29aabe0f818c173e12928629eff66278773ba75d325a1f520864",
+        "bc956a0db6145efa860f01335701de8078e264c41cb8082b38b685370376d1dd",
+        "f1a7bf66bbd43dddcea9c602d9b89429abe60d1618359954b6eed05635a821f9"
+      ],
+      "candidate_entities": [
+        "documents.artifacts"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.artifacts",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-452c923cfa760eab86727bb3",
+      "source_object": "documents.artifacts",
+      "source_field": "folder",
+      "mapping_ids": [
+        "91d0b750552a8728b4bd62a96ff28e80afbca9c1f5cf9ded454823b47325f031",
+        "d3c66f8b387269053eacd09364d6356201822dc413f30a7e705c5af0cc690332",
+        "9f5716fcc4639f5f7b82127a0cf872605e0cb5a7009685580e168d2b529e0260"
+      ],
+      "candidate_entities": [
+        "documents.artifacts"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.artifacts",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-ced923f3f9cf847007a5a55f",
+      "source_object": "documents.versions",
+      "source_field": "disposition",
+      "mapping_ids": [
+        "91de88c756b1c3655b87465aa2f7e1a747d853b053c143b6a469696697a9f64a",
+        "cdc284de6d1a4d4ce4594e34e8ecc832b075dfcb6bf03ae08dcdad271f31b4f5"
+      ],
+      "candidate_entities": [
+        "documents.versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.versions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-09489febbb2fb89a606f008c",
+      "source_object": "documents.versions",
+      "source_field": "legal_hold",
+      "mapping_ids": [
+        "643c15858c211aeb1f906f8af682665f8e0690f94285dd39953811d8bc55f6ce",
+        "c3e1d7da726191258de37346a21e15faaa3cc5f7807469973d654ef317804388"
+      ],
+      "candidate_entities": [
+        "documents.versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.versions",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-d3b9cf687d0693d8034d2e72",
+      "source_object": "documents.versions",
+      "source_field": "previous_version_id",
+      "mapping_ids": [
+        "5ab03015e3357243f87be06328b3ea4e7430af2811cd90cd32989087411089d8"
+      ],
+      "candidate_entities": [
+        "documents.versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.versions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-c7132c2c5e8719d1aee3cc88",
+      "source_object": "documents.versions",
+      "source_field": "retention_rule_id",
+      "mapping_ids": [
+        "943e8f5c2dd846b4a31199c16a8be6372c1c030e9f6c3dd676102ea1aaf9e3cd",
+        "9fd036205279477515ac6ef159c77ecd9975d9866d27faac7043cd82a1f29672"
+      ],
+      "candidate_entities": [
+        "documents.versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.versions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-a6fe818537cdd2353015ee83",
+      "source_object": "documents.versions",
+      "source_field": "retention_status",
+      "mapping_ids": [
+        "7ab7f630195894aec8decc61c31dff32c4db4c7f0b59389b33d016296619a81d",
+        "c98dcc34f0024e1844d4f33191990efd72176fb2cb23d0a0f4067cb6371dce64"
+      ],
+      "candidate_entities": [
+        "documents.versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.versions",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-79d5b1f2163dbadf336099d9",
+      "source_object": "logical.action",
+      "source_field": "contractual",
+      "mapping_ids": [
+        "d3f7dc57fc30652fe8e339952a8db324250a1e34180174ec19254a33d532e314"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-08c2dead628d06cc08aa37fd",
+      "source_object": "logical.action",
+      "source_field": "financial",
+      "mapping_ids": [
+        "60eac4f1c6c98ef7e2dae1608c7faa1bf136e2c09c57011555ad1e3f38ee918c"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-4b313747484f470a1c16a523",
+      "source_object": "logical.action",
+      "source_field": "irreversible",
+      "mapping_ids": [
+        "62a402c8b542e344720210e89bf594ffc054ecb0fb080036fecaaa3e44c80c2c"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-02da24b9bf186758dca7b184",
+      "source_object": "logical.action",
+      "source_field": "prohibited",
+      "mapping_ids": [
+        "dc92ac9acb29c77c96b69a3f271ebb88ac5e7e2a149fae60b778039480bf0b8d"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-54f8c375aa754cf33bee1d81",
+      "source_object": "logical.action",
+      "source_field": "risk_level",
+      "mapping_ids": [
+        "0b09357e2fb83184195a5b3ab75172dd131b5fd544cf84d38db4389924e5c571"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-2c52f93fbb4ca5393a6fe3ce",
+      "source_object": "logical.action_requests",
+      "source_field": "approval_ref",
+      "mapping_ids": [
+        "678278a024ae61176d7e04a8fc0b34f9f84723722c046c181d73d491f6d84261",
+        "04aa873fa28786d0646178fd1ca05fe1e8575a34791ce252878f2a35bbfe1439"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-9e5beda1bc4670ee0a3490e4",
+      "source_object": "logical.action_requests",
+      "source_field": "expires_at",
+      "mapping_ids": [
+        "3cefd4818c070cabbb34c9333a55e088a23ece2dca0650fff6859bcd73426359",
+        "214216c1f3e457a855604051518b0591c24a65ccb3fe1ed296e4af3fe72ba7a5"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-b0aa6ec67329ea69591e4d06",
+      "source_object": "logical.action_requests",
+      "source_field": "impact_class",
+      "mapping_ids": [
+        "4689da612b17ec3a0e13777e5cad4022c0092df135f88786526141fedf919b18",
+        "2a50fe5bf57a4e063076e452f2a0d0da05ccb85915a3a6d454e2e90f8275c90f"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-474e52f28ff711c19d4bb039",
+      "source_object": "logical.action_requests",
+      "source_field": "irreversible",
+      "mapping_ids": [
+        "95afb93a5584f83c496d501cc8f3aac9f30b7d63e7e35df2817b397783a9b804",
+        "442afd484039c8e927c789ab005fd6d92584205a945b474fff6c1006e0c41ed5"
+      ],
+      "candidate_entities": [
+        "agents.action_requests"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.action_requests",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-313decf882ff0e9d48e73212",
+      "source_object": "logical.agent",
+      "source_field": "status",
+      "mapping_ids": [
+        "5b9adc7501077cb249661fc8e88fed778007e65b5d52fcf114e7292fc3e19f3b"
+      ],
+      "candidate_entities": [
+        "agents.agent_versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.agent_versions",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-b5052c13a6048c2732715098",
+      "source_object": "logical.agents",
+      "source_field": "allowed_actions",
+      "mapping_ids": [
+        "6c316691ccd3eface876556f7b79538c5db2994e944dbd397cb9408111aea7ba"
+      ],
+      "candidate_entities": [
+        "agents.agent_action_rules"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.agent_action_rules",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-518d7160f65e662242304980",
+      "source_object": "logical.agents",
+      "source_field": "prohibited_actions",
+      "mapping_ids": [
+        "af5e3780d9b806dc21184da355dba7447059334aa28b206df4d9c47b8202e956"
+      ],
+      "candidate_entities": [
+        "agents.agent_action_rules"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "agents.agent_action_rules",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-618616bc6b359d9aa04bbdf3",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "derivative_id",
+      "mapping_ids": [
+        "a266d04e60367786c88f4e65d51e7e1f32ba947855c68cd0384d6c2969acb52f",
+        "bb0cd4b6990b45fa143aab6fe8968a17116dd1a1a9b0c46a2a96a247717e3b5a",
+        "1181843399a6121ee443bf673c4726a173797e88da246f32534e3407b5307bb0",
+        "86652b37b58e861c18b3c0b2b6619f90166f5f9ed75441e4aa3340586094135c",
+        "baf34e67eebfa8ee82f86d0a1cb7dda79f2b190e217fa69c2401f76ae8618322"
+      ],
+      "candidate_entities": [
+        "provenance.derivations",
+        "rights.usage_decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.derivations",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-d2d5bffa771cb31e0ebd943d",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "execution_id",
+      "mapping_ids": [
+        "584003cbc901be918a4590e4ade674a1bc54683b2f873cc8e714d8004d90d3e0",
+        "1abb7a3ecde0ee2d586078a1eb75990551b320fcdf076c18524e4d5afaa57e6a",
+        "3edfef34469aad424fa5d88c64a585ae901ffd22df0c5f8a9713f775be658362",
+        "b21846658613418a804fe76d706a4031c274505f1973e3e7328142f5f1ad9cbc",
+        "c72587fd96ed41e1347b6eef53d8282fe38d5f699eebb26af6087de0f7ab69b6"
+      ],
+      "candidate_entities": [
+        "provenance.derivations",
+        "rights.usage_decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.derivations",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-5a1eea504573db7bc184926c",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "source_edition_id",
+      "mapping_ids": [
+        "b5b209d593ba034c1a576f7aaf590516d106dcc21ae113c130610b2aecad1155",
+        "225ac37292d1dcda39e05a0555ef338aa73b2c401276c97c46b60ba4908ff538",
+        "015f80c16b21afafac64bb76db1525907dcc2195485e776a1e80257454cc75c5",
+        "2a5a1c34a7eec2532910b49980fcb5224344bd8bf439cf1ee1a30ef1dd9c88d9",
+        "cad39bf4cfe484cd26582c2aee017b8ff9b843845415772b255052026be44ef5"
+      ],
+      "candidate_entities": [
+        "provenance.derivations",
+        "rights.usage_decisions"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "provenance.derivations",
+          "attribute_candidate": "input_edition_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "1..1"
+        },
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "source_edition_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "1..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-9608e0ec9b197067994975e6",
+      "source_object": "logical.approval",
+      "source_field": "approver",
+      "mapping_ids": [
+        "7de4997513fc80dfb9a6ccc0f8ea3718378ea9d1c60927f35970fa21f29f8691",
+        "9fc68dd5e7a75569c330c5589c33d0a3f7c6e2150497990ace794798b33ad377"
+      ],
+      "candidate_entities": [
+        "human_oversight.action_approvals"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "human_oversight.action_approvals",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-cddbc5ce98d645bc4da2bf8d",
+      "source_object": "logical.approval",
+      "source_field": "expires_at",
+      "mapping_ids": [
+        "8aed826443c83db273a8c6d6f48fe22f9b37176da45a08b546ede4d99c6a0cfc",
+        "c84380bfc39ed8f0493d27e1088691f015f869496ec9a8e96b9425ab402a508b"
+      ],
+      "candidate_entities": [
+        "human_oversight.action_approvals"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "human_oversight.action_approvals",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-fd9ecc519478dc405d61f617",
+      "source_object": "logical.approval",
+      "source_field": "verified",
+      "mapping_ids": [
+        "be7798a3c2c1de4770f4d5066d918904f882946b3312a80d247e4453c686d0cb",
+        "0b09cc87fe5ec96747fe5f491bc233a05598bc0e2de1ab68eb2bab6daede1f9b"
+      ],
+      "candidate_entities": [
+        "human_oversight.action_approvals"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "human_oversight.action_approvals",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-5fb3887378c8d32994ed834a",
+      "source_object": "logical.controls",
+      "source_field": "verified",
+      "mapping_ids": [
+        "ba659d6afd0a3fc0a8d705b0a61260b1cfada8707897836e4d67132d026e6744"
+      ],
+      "candidate_entities": [
+        "controls.evaluations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "controls.evaluations",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-52d20a569a4153df7b0baccf",
+      "source_object": "logical.controls",
+      "source_field": "within_limits",
+      "mapping_ids": [
+        "b0f21c64b7cc000e502ad7eaa9dfc4e28c9e852e52dba0e762c6c2501814aec1"
+      ],
+      "candidate_entities": [
+        "controls.evaluations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "controls.evaluations",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-c5bbfa094cc4842277ecf1d8",
+      "source_object": "logical.data_processing",
+      "source_field": "categories",
+      "mapping_ids": [
+        "70a18942cb71291f866496d2b6555222593e449e7f6d15ce9675154b1d8cdf5f",
+        "5444ddd7f171847b9166049af3b730768cc2b60724ad994e47fa81b03a19f9f4"
+      ],
+      "candidate_entities": [
+        "privacy.processing_activities"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "privacy.processing_activities",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-419cf59b980c88f683911245",
+      "source_object": "logical.data_processing",
+      "source_field": "retention_rule_id",
+      "mapping_ids": [
+        "2fa55e1dee2356e426f06f6f8515fe63a53c71778a223db75553ae42d5565e97",
+        "e03b3c77b8ecd73c02e2dfb78db093bd70790e460af22bed22674e21e2c0905f"
+      ],
+      "candidate_entities": [
+        "privacy.processing_activities"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "privacy.processing_activities",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-395d3df50f4418bd1ad02a7e",
+      "source_object": "logical.dataset",
+      "source_field": "purpose",
+      "mapping_ids": [
+        "657c9b9ee3c3ff0e01333d84a6e05debc7380926c734c4e1c1055b12f4be246e",
+        "d0e2e686c52049568f70fa41d081ff0aca85226beb233b7160559aa1b273b920"
+      ],
+      "candidate_entities": [
+        "data_governance.datasets"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.datasets",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-5bb880f9889d00c690bc87ad",
+      "source_object": "logical.decision",
+      "source_field": "action_digest",
+      "mapping_ids": [
+        "efd0b6dc1ff811fcb372e5d4ff217de09d794ca8d16e52106b7faf0074f18253",
+        "64d72583814612b4f17f81b93074137a5af09d820728304cbe16b15d38632503"
+      ],
+      "candidate_entities": [
+        "policy.decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "policy.decisions",
+      "representation": "DIGEST",
+      "review": "Specify algorithm, canonical byte scope and custody; distinguish digest from identity.",
+      "negative_case": "Mismatch or unknown algorithm/bytes remains HOLD; digest alone proves no authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-d7bf9c14489f3564fb3b87e3",
+      "source_object": "logical.decision_logs",
+      "source_field": "actor_id",
+      "mapping_ids": [
+        "ed5cb9ecf00309d8bc2aea5d05290142e6b255f982f47b70f2fbccc4a72dd02f",
+        "d753b5c01b209fe20db3e7a7d19f0935112e16351d99f8e9abc542df44f5ec56"
+      ],
+      "candidate_entities": [
+        "policy.decision_events"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "policy.decision_events",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-1597366e304e2b368f5fcf74",
+      "source_object": "logical.decision_logs",
+      "source_field": "source_edition_id",
+      "mapping_ids": [
+        "135ed23b29a4b73be82ceff9286efd3e9aff58c46ba839ebfb9a55a3bbd53deb",
+        "843913415b1f286d0df065395cded63926ae70cf7705b289131655b7a096c354"
+      ],
+      "candidate_entities": [
+        "policy.decision_events"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "policy.decision_events",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-0060ea879f9c92de67b2cd73",
+      "source_object": "logical.delegation",
+      "source_field": "scope",
+      "mapping_ids": [
+        "70077bf0788f4d07011c01f1ffd39df9eba39771fb8fd391c75a42e015f5f800"
+      ],
+      "candidate_entities": [
+        "identity.delegations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "identity.delegations",
+      "representation": "STRUCTURED_SCOPE",
+      "review": "Define scope components, version, jurisdiction, beneficiary and exact matching semantics.",
+      "negative_case": "Missing or broader scope must not confer permission.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-098edab48cd5ebfa3af9b0e0",
+      "source_object": "logical.deployments",
+      "source_field": "kill_switch_ref",
+      "mapping_ids": [
+        "53ce410a290a78bb120dea8a94642bcdf9ef0a117cfcd7d8ad921bcf802a3861",
+        "7660459fd9794577f613a0a3e707ab4b983cb8cf80543cd48c3c3339f94db58c"
+      ],
+      "candidate_entities": [
+        "release.deployments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "release.deployments",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-de0c119f2d1bb6804b5459d0",
+      "source_object": "logical.deployments",
+      "source_field": "rollback_ref",
+      "mapping_ids": [
+        "fb0f1a797f8de6e5089605a1ace36e2a69fcbcecbae9f601b2c49f4038fd9628",
+        "30c3369273d975bcb33fb1c028a03cb34a8097c5292401d5bf7bf5677cb414d6"
+      ],
+      "candidate_entities": [
+        "release.deployments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "release.deployments",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-c6eab98ac6d10c35f59bcef1",
+      "source_object": "logical.disposition",
+      "source_field": "approval_ref",
+      "mapping_ids": [
+        "8f82b24c68c41a2366fa1f2c52d8150e574b2e48b88699ec5b68a5d5dd0a5912"
+      ],
+      "candidate_entities": [
+        "data_governance.dispositions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.dispositions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-5cdf34f3b06dbdc325075666",
+      "source_object": "logical.disposition",
+      "source_field": "completed_at",
+      "mapping_ids": [
+        "ad2b236783b9cad8abce3d9007ca1e5cfb5026f6369d4f567dd1e80fb178109c"
+      ],
+      "candidate_entities": [
+        "data_governance.dispositions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.dispositions",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-8935af8c95a0656f5c0ec9e5",
+      "source_object": "logical.disposition",
+      "source_field": "method",
+      "mapping_ids": [
+        "c4d34686b6ee5e8e3898cf22a9e446b1c2bbee4317eb5dec598652e505e4887f"
+      ],
+      "candidate_entities": [
+        "data_governance.dispositions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.dispositions",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-22ab0b09e618f0a686f6a96b",
+      "source_object": "logical.disposition",
+      "source_field": "residual_ref",
+      "mapping_ids": [
+        "040a6614225a6e458d7e45fa7e60df5c64f7528a71d4127e91ddd630b4f6fceb"
+      ],
+      "candidate_entities": [
+        "data_governance.dispositions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.dispositions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-8401f97e0603502d67534d0e",
+      "source_object": "logical.disposition_group",
+      "source_field": "disposition",
+      "mapping_ids": [
+        "abeda5d472fc2d19786035a61b3abeb56ff2bcc946067a3c0c29fc3e6ce9b77b"
+      ],
+      "candidate_entities": [
+        "data_governance.dispositions",
+        "data_governance.legal_holds",
+        "data_governance.retention_rules",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.dispositions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-6e8f1650496d176f0407c0a3",
+      "source_object": "logical.disposition_group",
+      "source_field": "evidence",
+      "mapping_ids": [
+        "b09a9a79447238ca1e235d4411b3d09eb47648f96d42e243b610181e8381d17d"
+      ],
+      "candidate_entities": [
+        "data_governance.dispositions",
+        "data_governance.legal_holds",
+        "data_governance.retention_rules",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "evidence.items",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-d04a5b03624163ed24f75e63",
+      "source_object": "logical.disposition_group",
+      "source_field": "retention_rule",
+      "mapping_ids": [
+        "e24b05a0c52919a423cce2b1c591453b7d5dfb96ab34dfbc3fe8529a2c926a06"
+      ],
+      "candidate_entities": [
+        "data_governance.dispositions",
+        "data_governance.legal_holds",
+        "data_governance.retention_rules",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.retention_rules",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-1be71e8e3a440d561c18d92d",
+      "source_object": "logical.distribution_acknowledgement_group",
+      "source_field": "delivered_at",
+      "mapping_ids": [
+        "08c57b155fbc71dd440faf4ec584fe0133b17cfe8bf7d952ac5a63a74b548533",
+        "3b17f4a755bcdfc7a0009cca55eca522294b2441d76f205b776d63fd1ad98c47"
+      ],
+      "candidate_entities": [
+        "documents.distributions",
+        "documents.acknowledgements"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "documents.distributions",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-86e520cdd6886f605c936d3a",
+      "source_object": "logical.distribution_rights",
+      "source_field": "attribution",
+      "mapping_ids": [
+        "48019ff0a46fd3f1121f2d1d4bf591fe0226554a2c655f5b65b5a17dd9b4e93b",
+        "015a99c6c1b0655b8ceb62b34d74827634ff43a4ae4ada2c34c3e6d329e0999d",
+        "0e2f10a618f4592cff7d0dc8cc650c95b6b2d70eb2b7f2860f86a47852da37eb"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions",
+        "rights.attributions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.attributions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-b4258c3b07d0eae5a590cabd",
+      "source_object": "logical.distribution_rights",
+      "source_field": "audience",
+      "mapping_ids": [
+        "8c5e5a81242233443c7cd7155d4747e0fb01999222fabe0e2427e927c1d19c3c",
+        "19e1b2c81c6e463abb857948f0292efa0a2368febecead46e0b1017c605c7339",
+        "052d7720d19f32a3ca3a6022d11246c95f7961c04c897b671c8d6195e94ed9fa"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions",
+        "rights.attributions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.usage_decisions",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-6195d26080edec4e764a7b22",
+      "source_object": "logical.drive_permission",
+      "source_field": null,
+      "mapping_ids": [
+        "c5481e350ff29fe1602780140c3e26b61a4da914d50301f509b9fc85ec0ac167",
+        "41d3694a3f52133ec6320017d0a3b7aa5a63a741c9205a8c76a9db0e9c136a91",
+        "1c8105803c678386c9cc4d6d86d8322ca734d236ce5d4db1f13a7b0c534f23af"
+      ],
+      "candidate_entities": [
+        "identity.external_permissions"
+      ],
+      "reason": "EXTERNAL_CONTRACT_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "required_evidence": "Contrato de API e lista de campos/escopos efetivamente disponíveis, autorização do tenant e evidência de leitura. Nenhuma permissão ou retenção inferida.",
+      "state": "EXTERNAL_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-efb24f334f84b251f58e79b2",
+      "source_object": "logical.drive_revision",
+      "source_field": null,
+      "mapping_ids": [
+        "66647a601bbbd3a3df67cab85da50aede3c3c3559686db7f96e96de715cb0327",
+        "80ac77f1f14067c84368afd8f4ea148d30a3d9394906ced29564a283fdad904f"
+      ],
+      "candidate_entities": [
+        "documents.versions",
+        "evidence.preservation_checks"
+      ],
+      "reason": "EXTERNAL_CONTRACT_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "required_evidence": "Contrato de API e lista de campos/escopos efetivamente disponíveis, autorização do tenant e evidência de leitura. Nenhuma permissão ou retenção inferida.",
+      "state": "EXTERNAL_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-e5ff1f5a8538aaa2ad850186",
+      "source_object": "logical.drive_revision",
+      "source_field": "preservation_rule_id",
+      "mapping_ids": [
+        "9a977c77f3da4532813287647ad8e6c3951b020d0ec3e17e2d33ce8894a220db",
+        "3dafa554d60e02fdd410a7f19f1d39b5a10b05d749f784ef58adcc7ce238c1db"
+      ],
+      "candidate_entities": [
+        "documents.versions",
+        "evidence.preservation_checks"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "evidence.preservation_checks",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-bc5c7a0539635381465e54bb",
+      "source_object": "logical.drive_revision",
+      "source_field": "preservation_verified_at",
+      "mapping_ids": [
+        "aa2285635bc75b65f7cf9b8bbdad7cc2d99d01d8a1a8be32f6b649afac7c5ee0",
+        "3d3b42c353d9417c2938ed3390bdc89b18df31b457fc814cff0c380b40208efd"
+      ],
+      "candidate_entities": [
+        "documents.versions",
+        "evidence.preservation_checks"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "evidence.preservation_checks",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-56e08ab86d03f95debe0834b",
+      "source_object": "logical.evidence_retention",
+      "source_field": "case_ref",
+      "mapping_ids": [
+        "b6f561b8ffd235b64196d6af86ed6bdfd929e1fe7e044be64470458b93ddc030"
+      ],
+      "candidate_entities": [
+        "evidence.items",
+        "data_governance.retention_rules"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "evidence.items",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-8e92f30eb146c6ee0ea23f4a",
+      "source_object": "logical.evidence_retention",
+      "source_field": "evidence_id",
+      "mapping_ids": [
+        "05c0935b7ddda706786bb3cf0f202edf3607dc04a665bbab88f1f6d248fcdacc"
+      ],
+      "candidate_entities": [
+        "evidence.items",
+        "data_governance.retention_rules"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "evidence.items",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-a319917acba752b2e25f49b0",
+      "source_object": "logical.incident",
+      "source_field": "dataset_id",
+      "mapping_ids": [
+        "5bd1278eff4b9e5f7b274790fbb3dbfc5caec4ead3ecfbccdf6eccfb16cd1bfb"
+      ],
+      "candidate_entities": [
+        "incidents.records"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "incidents.records",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-ebbcdca513da96abd5066ab6",
+      "source_object": "logical.incident",
+      "source_field": "severity",
+      "mapping_ids": [
+        "4ff4c8882ef8f985cd9c8daa42fc9754cc79ef6742a928d1c51b13c961ba843f"
+      ],
+      "candidate_entities": [
+        "incidents.records"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "incidents.records",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-74ff68061e4dced9e929da77",
+      "source_object": "logical.ingestion_use",
+      "source_field": "personal_data",
+      "mapping_ids": [
+        "013ba445fb2b8ecf8f3a0638f9bceaf1271ec95c1a77f757d959b5a12e39b545"
+      ],
+      "candidate_entities": [
+        "provenance.ingestions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.ingestions",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-d1d11c8a87800b9e74bc1892",
+      "source_object": "logical.legal_hold",
+      "source_field": "basis_ref",
+      "mapping_ids": [
+        "20adb946cfad43a1aaaf0953439741b4263ee00d2aea20fb98ca542052cdad47"
+      ],
+      "candidate_entities": [
+        "data_governance.legal_holds"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.legal_holds",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-05c41d9c222844a05846dbc6",
+      "source_object": "logical.legal_hold",
+      "source_field": "released_at",
+      "mapping_ids": [
+        "24b67e4c6824dec6ce0f1971207df426a12b1e5d7b40817a1e0042598f83ab6b"
+      ],
+      "candidate_entities": [
+        "data_governance.legal_holds"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.legal_holds",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-07e43d55775a6482f18fa188",
+      "source_object": "logical.legal_hold",
+      "source_field": "scope_id",
+      "mapping_ids": [
+        "6d368a02ac430ada71c315b7f80b465ff464854cbdd51c1d6c302ef517ef4c18"
+      ],
+      "candidate_entities": [
+        "data_governance.legal_holds"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.legal_holds",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-b111e86790325f26c4f14901",
+      "source_object": "logical.lineage",
+      "source_field": "activity",
+      "mapping_ids": [
+        "d90878ca30ec44030e1c3620d74635bc1fb224cbbf50bb5fb45260c30c235a52"
+      ],
+      "candidate_entities": [
+        "provenance.derivations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.derivations",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-024d35b0c1c5209b9a3037ae",
+      "source_object": "logical.lineage",
+      "source_field": "source_id",
+      "mapping_ids": [
+        "d53df37fe7802b226a24c71dc3f0ea046f5bcb1c3709921d59e6bc337cc3a9b4"
+      ],
+      "candidate_entities": [
+        "provenance.derivations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.derivations",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-5a463129a4b0a5a5aa724512",
+      "source_object": "logical.lineage",
+      "source_field": "source_version",
+      "mapping_ids": [
+        "69cbd3903f18c8282d3b1196d591f4c6186ed7c7378c77921158a66130d12bfa"
+      ],
+      "candidate_entities": [
+        "provenance.derivations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.derivations",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-608333f748864c4775bd9686",
+      "source_object": "logical.obligation_attribution_group",
+      "source_field": "condition",
+      "mapping_ids": [
+        "38a7fa33ae29305937bbef11894abee2d4382812b45e709d0071859a6183eb26",
+        "4bab5f312d4c1a26653e575daeb8017f222f2cec7e920628dd5de4312d13c0ca"
+      ],
+      "candidate_entities": [
+        "rights.obligations",
+        "rights.obligation_fulfillments",
+        "rights.attributions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.obligations",
+      "representation": "STRUCTURED_SCOPE",
+      "review": "Define scope components, version, jurisdiction, beneficiary and exact matching semantics.",
+      "negative_case": "Missing or broader scope must not confer permission.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-66765234b33c0c6e936c2cc3",
+      "source_object": "logical.privileged_access",
+      "source_field": "delegation_id",
+      "mapping_ids": [
+        "bcebaf894f44935d2d510aadb2a3e1a1bf92394a126ba3a0bded0cd7a13e4f41"
+      ],
+      "candidate_entities": [
+        "identity.privileged_access_reviews"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "identity.privileged_access_reviews",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-50ef95a795f50f199187123a",
+      "source_object": "logical.privileged_access",
+      "source_field": "role_id",
+      "mapping_ids": [
+        "0321547e39fdb1bfd69534fa87028db9889c96dfc10c7e3183c53ab992ae49ec"
+      ],
+      "candidate_entities": [
+        "identity.privileged_access_reviews"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "identity.privileged_access_reviews",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-a76b012088179fbc2bece49c",
+      "source_object": "logical.privileged_access",
+      "source_field": "training_ref",
+      "mapping_ids": [
+        "d62845fb098dca6046c73db0938863fcaf60b659146df028d6f9b98242653899"
+      ],
+      "candidate_entities": [
+        "identity.privileged_access_reviews"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "identity.privileged_access_reviews",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-827a2e564588bb34c4d63b53",
+      "source_object": "logical.provenance_group",
+      "source_field": "actor_id",
+      "mapping_ids": [
+        "1a1fa0ff8f6ad2d7868ed4c337288568a4b709d37799845dce5e0201697faa4f",
+        "1dccdc61fcfb186d3cd0890bd6a2027ed1aa62f5ee20b746fb8c684f7adaa05c"
+      ],
+      "candidate_entities": [
+        "provenance.activities",
+        "provenance.derivations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.activities",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-a18e4dc703fdca9da67875d2",
+      "source_object": "logical.provenance_group",
+      "source_field": "execution_id",
+      "mapping_ids": [
+        "35aaf7b287ac000473f1395736273efc7fa1cedce7199ee668436e75a28ec871",
+        "e0bf461909228d037ac25a52634e5d0bd6c3395f959877b8f1b01dd888203fc4"
+      ],
+      "candidate_entities": [
+        "provenance.activities",
+        "provenance.derivations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.activities",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-39713a01e05d4603349cc0aa",
+      "source_object": "logical.provenance_group",
+      "source_field": "input_id",
+      "mapping_ids": [
+        "578141f1f88761b0c9d9631e6491d3850b0d8472e39455a38a104c50ef1e45a0",
+        "9a834f46816ba979300631f7f2853979a5fdb96fe8b6ee6ad048b49a095906ee"
+      ],
+      "candidate_entities": [
+        "provenance.activities",
+        "provenance.derivations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.derivations",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-1f55964cfc515cbfe0212023",
+      "source_object": "logical.provenance_group",
+      "source_field": "tool_version",
+      "mapping_ids": [
+        "b6b74cd39828d53a9e7d103d58eabee078078617c36b640a85daefb01d3871c9",
+        "3798538791022a85d135252409e666081e237359592995a1883e7ba6261cc711"
+      ],
+      "candidate_entities": [
+        "provenance.activities",
+        "provenance.derivations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "provenance.activities",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-9ce822d4aec4e62f280813c1",
+      "source_object": "logical.quality_result",
+      "source_field": "denominator",
+      "mapping_ids": [
+        "96f5d3a5fdebb733f837a18f3f7bab9732f9c1506fb7eedf44f9478264ea71eb"
+      ],
+      "candidate_entities": [
+        "metadata.quality_results"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "metadata.quality_results",
+      "representation": "NONNEGATIVE_COUNT",
+      "review": "Define population, counting unit and observation interval; reconcile numerator and denominator.",
+      "negative_case": "Negative count or inconsistent population rejected; zero denominator has no valid rate.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-e8181259efcaca9a0a7629a7",
+      "source_object": "logical.quality_result",
+      "source_field": "numerator",
+      "mapping_ids": [
+        "94faaf65d0f7e8d323d69ee1887cbb2a741fdee34b276f06cc7a824a8109f194"
+      ],
+      "candidate_entities": [
+        "metadata.quality_results"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "metadata.quality_results",
+      "representation": "NONNEGATIVE_COUNT",
+      "review": "Define population, counting unit and observation interval; reconcile numerator and denominator.",
+      "negative_case": "Negative count or inconsistent population rejected; zero denominator has no valid rate.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-cafa512a0c4795c5afcc7b59",
+      "source_object": "logical.quality_result",
+      "source_field": "observed_at",
+      "mapping_ids": [
+        "f3f6857e069ff1b93bf8b8c2c2174cead7f555123da19f4d4f3e444f3193bfda"
+      ],
+      "candidate_entities": [
+        "metadata.quality_results"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "metadata.quality_results",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-1f36d1889ba0dc4a886fc937",
+      "source_object": "logical.quality_result",
+      "source_field": "rule_id",
+      "mapping_ids": [
+        "e187f305bc53d4fce37160c77611fa826d51bbec1c8d771a321bb565d65ba2a9"
+      ],
+      "candidate_entities": [
+        "metadata.quality_results"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "metadata.quality_results",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-421b44ad3954ee4564d40709",
+      "source_object": "logical.retention_class",
+      "source_field": "approved_at",
+      "mapping_ids": [
+        "177b511abbf2da8cb215b9797cd7aad3f6f9c573abf54134427242646e0135df",
+        "67927a93823aef3e279f50611fdea274f6a1c6f576d0840c8e378e95e62569bb",
+        "8c1db5cb711a5df46f40afbcc2e34451c34ede19f71444953bbe46d445a8c0a3"
+      ],
+      "candidate_entities": [
+        "data_governance.retention_rules"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.retention_rules",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-92c1e577adfa86e790dcc7f6",
+      "source_object": "logical.retention_class",
+      "source_field": "class_id",
+      "mapping_ids": [
+        "d5d13e5649cdd04852739517b6b6799cfedbe1792318baa5c654912d9f106bbf",
+        "dd0736a7b4f612539644b339a311f33067d2eee98dd42a905f7eae2a7e7ce1d8",
+        "968e2ad94d28e6a3d7472a0a585cd56b02f9b6d8c2fd3c884d2c2653450bcdf5"
+      ],
+      "candidate_entities": [
+        "data_governance.retention_rules"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "data_governance.retention_rules",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-a4ed811e0208ef6a8a9d75a7",
+      "source_object": "logical.rights",
+      "source_field": "scope",
+      "mapping_ids": [
+        "bbdb64b04807a13e659ab94d654e3f81fdfa243144c98b0a6d92f813a694fb0c"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.usage_decisions",
+      "representation": "STRUCTURED_SCOPE",
+      "review": "Define scope components, version, jurisdiction, beneficiary and exact matching semantics.",
+      "negative_case": "Missing or broader scope must not confer permission.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-22e02243c404e6e7b02c71c6",
+      "source_object": "logical.rights",
+      "source_field": "valid",
+      "mapping_ids": [
+        "a4fad5dc2bd7dce94387c991babce531fbf3886991e5c30a6f54a510d8b9c60d"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.usage_decisions",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-04e249b4199ea2d8c003b0dc",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "reviewer",
+      "mapping_ids": [
+        "80514934ee344d2e6f6c960f7026f4f4b1f35b669860e13cd6e4c1a24fd6afa1",
+        "331d423ad5f05e5cf054a561c1161e4056444d867de04ffc970126ef3859a206"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions",
+        "rights.authorizations",
+        "rights.revocations"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_reviewer_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_reviewer_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "rights.revocations",
+          "attribute_candidate": "revocation_reviewer_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-c2c4795d1cfb6cb1f13327ae",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "scope",
+      "mapping_ids": [
+        "acba4fb078a7dfcce223037b9a4718a7259287b68ee133a7920c75225a71da1a",
+        "7b741890d233a880f018f2c31e33c743aa6d4d5b28aa770a599e044569dd0904"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions",
+        "rights.authorizations",
+        "rights.revocations"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1"
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1"
+        },
+        {
+          "entity_ref": "rights.revocations",
+          "attribute_candidate": "revocation_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-399ea8c0cba947a3c10f2dff",
+      "source_object": "logical.rights_identity_group",
+      "source_field": "effective_from",
+      "mapping_ids": [
+        "7b0f62c7cbfedbfa3967c87b62d7de8774b5f9298549d42fe6e0d2fc6acc2e33",
+        "b6529b8ea0072c7663d8a500dfac63636223c0fc17e3e82053a3fb4b3f578378"
+      ],
+      "candidate_entities": [
+        "rights.rights_holders",
+        "rights.licenses",
+        "rights.license_versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.license_versions",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-6afd7ba1abf93224c1d1ff95",
+      "source_object": "logical.rights_identity_group",
+      "source_field": "effective_to",
+      "mapping_ids": [
+        "e37eea50e855aae025e0d15a054af12b7f4c4df32661ae18a9336d3fc059a77f",
+        "784a1132179aebbd837a54cf69ed7b115444e3ba906928f8f1b86ad7693f991f"
+      ],
+      "candidate_entities": [
+        "rights.rights_holders",
+        "rights.licenses",
+        "rights.license_versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.license_versions",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-230e50eff824ef78bc5a04f5",
+      "source_object": "logical.rights_identity_group",
+      "source_field": "terms_uri",
+      "mapping_ids": [
+        "d8c85dbaf07dc038153060f5d5d07960f01e94c2604a6a778d25348125bc6a6a",
+        "abeb9fe61287f6958ec0c7e9b1ee3a4d0d920385336e9a83c00f71b163dba39c"
+      ],
+      "candidate_entities": [
+        "rights.rights_holders",
+        "rights.licenses",
+        "rights.license_versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.license_versions",
+      "representation": "URI_REFERENCE",
+      "review": "Define normalized URI and authority/edition binding; location is not identity.",
+      "negative_case": "Unverified URI or mismatched edition remains HOLD; no rights inferred.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-6ed90b06b9bf8b74f0c66b0a",
+      "source_object": "logical.risk_assessment",
+      "source_field": "impact",
+      "mapping_ids": [
+        "56ce1ea365047f72e4e8032c06bfa8e481ebf05655fde0893a4a838ab0008761",
+        "382e5160e550e2bf7b4223bf922e59262a7fc41503429ac0a16af2db7c02270a"
+      ],
+      "candidate_entities": [
+        "risk.assessments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.assessments",
+      "representation": "METHODOLOGY_BOUND_MEASURE",
+      "review": "Define scale, units, methodology version, inputs and calculation; avoid implicit conversion.",
+      "negative_case": "Out-of-scale or incompatible methodology remains HOLD; no implied risk acceptance.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-9c64b6d0676d8b3a0e3cb419",
+      "source_object": "logical.risk_assessment",
+      "source_field": "likelihood",
+      "mapping_ids": [
+        "5c6c188c3c7ebba6b3e1cfe502bef929848c034c843f6d06a729622dfaf58d83",
+        "b156f74e19985601cdaa1bf0b47ad5f954759e8f265638f1c837f823b32579ed"
+      ],
+      "candidate_entities": [
+        "risk.assessments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.assessments",
+      "representation": "METHODOLOGY_BOUND_MEASURE",
+      "review": "Define scale, units, methodology version, inputs and calculation; avoid implicit conversion.",
+      "negative_case": "Out-of-scale or incompatible methodology remains HOLD; no implied risk acceptance.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-17ed3f6d9fd38fcf797da7fe",
+      "source_object": "logical.risk_assessment",
+      "source_field": "risk_id",
+      "mapping_ids": [
+        "45b044a4fb2f76c9b4cfb813e4ebfdc15d82f07badee69b4d7d4e47090054fbb",
+        "5ec048744a5c071a61175d2a2cce455601ffa66f5748138d6e157fc9309dbad6"
+      ],
+      "candidate_entities": [
+        "risk.assessments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.assessments",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-1e609f44cf56f0e7f9b1ec82",
+      "source_object": "logical.risk_exception",
+      "source_field": "compensating_control",
+      "mapping_ids": [
+        "e8fb03a4f2e554ee2da88dcebfe0b2d966e9c26fe16bd34c23c393b4afeaefde",
+        "8e3635a6fbb2e164fa57fc504056807ad2169d902eadc5d5818495de6cbefddb"
+      ],
+      "candidate_entities": [
+        "risk.exceptions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.exceptions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-54ec34b5537fd0b7191c67bc",
+      "source_object": "logical.risk_impact_assessment",
+      "source_field": "affected_groups",
+      "mapping_ids": [
+        "8ce49fd4ba1172338f627d5c8a5fe5213587239890b66315d35abc1615b8761d"
+      ],
+      "candidate_entities": [
+        "risk.impact_assessments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.impact_assessments",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-346d5287d71e42c47ee606d1",
+      "source_object": "logical.risk_impact_assessment",
+      "source_field": "residual_risk",
+      "mapping_ids": [
+        "c3f19176b2c37a8e71cb82c0d1564a36cd591580d64267735c6bbe9908b4b80d"
+      ],
+      "candidate_entities": [
+        "risk.impact_assessments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.impact_assessments",
+      "representation": "METHODOLOGY_BOUND_MEASURE",
+      "review": "Define scale, units, methodology version, inputs and calculation; avoid implicit conversion.",
+      "negative_case": "Out-of-scale or incompatible methodology remains HOLD; no implied risk acceptance.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-89661823c8f7a83646ad8b68",
+      "source_object": "logical.risk_review",
+      "source_field": "risk_version",
+      "mapping_ids": [
+        "4ef8f652dc6e1fd3708fb480ee54d93c43951f257be9f3bd0c412b560c87a130"
+      ],
+      "candidate_entities": [
+        "risk.reviews"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.reviews",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-fcb2c389dec1913ded5c0428",
+      "source_object": "logical.risk_review",
+      "source_field": "trigger",
+      "mapping_ids": [
+        "4001e13f04d205e9f209373142862a821397f168564b8f5132c2d7c167b515a6"
+      ],
+      "candidate_entities": [
+        "risk.reviews"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.reviews",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-9e81f5ff472433514507a749",
+      "source_object": "logical.risk_score",
+      "source_field": "control_refs",
+      "mapping_ids": [
+        "f4776aafa53f8a04835674af8090793ca9e3825023eb5a9f9b99ebab3724ddbf"
+      ],
+      "candidate_entities": [
+        "risk.assessments",
+        "risk.control_links",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.control_links",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-64be71d2665c3a858b54a44e",
+      "source_object": "logical.risk_score",
+      "source_field": "evidence_refs",
+      "mapping_ids": [
+        "15218a5f94171c5affd22b5933094822aaff20c890c0d0acfa83178cc1b4bc70"
+      ],
+      "candidate_entities": [
+        "risk.assessments",
+        "risk.control_links",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "evidence.items",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-7489a177532c495278c3159d",
+      "source_object": "logical.risk_score",
+      "source_field": "inherent_score",
+      "mapping_ids": [
+        "7f13f39762bd15eba1cee1e36c8a9c6cdf36e3ef0d557e2611273370150abbc3"
+      ],
+      "candidate_entities": [
+        "risk.assessments",
+        "risk.control_links",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.assessments",
+      "representation": "METHODOLOGY_BOUND_MEASURE",
+      "review": "Define scale, units, methodology version, inputs and calculation; avoid implicit conversion.",
+      "negative_case": "Out-of-scale or incompatible methodology remains HOLD; no implied risk acceptance.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-d54a5204ca27e883e11b3f32",
+      "source_object": "logical.risk_score",
+      "source_field": "residual_score",
+      "mapping_ids": [
+        "24f0ad92133f0c7c66114ea255c6fc2aa4c50eaa097bac5c272591b42e47f7a2"
+      ],
+      "candidate_entities": [
+        "risk.assessments",
+        "risk.control_links",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.assessments",
+      "representation": "METHODOLOGY_BOUND_MEASURE",
+      "review": "Define scale, units, methodology version, inputs and calculation; avoid implicit conversion.",
+      "negative_case": "Out-of-scale or incompatible methodology remains HOLD; no implied risk acceptance.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-ded72d5621945c32ed670adf",
+      "source_object": "logical.risk_treatment",
+      "source_field": "acceptance_ref",
+      "mapping_ids": [
+        "70189e6f22097765fefa3764e76bb16c43c5b55b9208b85e42b41f5ac8489eba",
+        "69088ff9907058462c16573cea11a3f5c791b4e3fe334f7adc8aac22681c4598"
+      ],
+      "candidate_entities": [
+        "risk.treatments"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "risk.treatments",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-c0c9a6d07fbbca240dc9a6c4",
+      "source_object": "logical.run_trace",
+      "source_field": "decision_ref",
+      "mapping_ids": [
+        "2764b4b408d1897a57243ac6e860c31088d1106d3e45cf6bf89350b750c70615",
+        "c74dd727015ba1340f2638bd679fc5fdccaa956aa858730139c51439e1f4f8e9"
+      ],
+      "candidate_entities": [
+        "orchestration.runs"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "orchestration.runs",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-503b4632a99f49e1d1863e75",
+      "source_object": "logical.run_trace",
+      "source_field": "model_version_id",
+      "mapping_ids": [
+        "62082686d8c6d8950fea4c36b0d5496e988dd71548e0fd7db5a4ec25f1a9821c",
+        "c36b312d06d5589919af7c117f81cf9c9b3b793c695118cefdf47c5453578e85"
+      ],
+      "candidate_entities": [
+        "orchestration.runs"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "orchestration.runs",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-da65a8af3df7a7bcadca2099",
+      "source_object": "logical.run_trace",
+      "source_field": "policy_version_id",
+      "mapping_ids": [
+        "90536f1b8d6d609cbe8df156425c99e648f4e9b15d009471993543bab94f67e1",
+        "eee75402b4ef31e373e5cd6fa26ff6229a40f4367337b42f4c835bb6e2a4bdd1"
+      ],
+      "candidate_entities": [
+        "orchestration.runs"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "orchestration.runs",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-1e512b0c782291d8ec95a10f",
+      "source_object": "logical.security_state",
+      "source_field": "kill_switch",
+      "mapping_ids": [
+        "6da1fcf3ba895798f200432435dbd049e161d46e7fd737e2aff3f6dd8467e25d"
+      ],
+      "candidate_entities": [
+        "kernel.security_states"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "kernel.security_states",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-ae853a86839a5c238ee0bdad",
+      "source_object": "logical.security_state",
+      "source_field": "policy_version",
+      "mapping_ids": [
+        "ed102f22b05218840cb5abeaa191fbe2dfc3da10b827ff1af06066572673d533"
+      ],
+      "candidate_entities": [
+        "kernel.security_states"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "kernel.security_states",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-91cbec59b2c062bbf9f9221d",
+      "source_object": "logical.security_state",
+      "source_field": "verified",
+      "mapping_ids": [
+        "57b546baf66f6923600a6f8a7e51a53650a8816153a472b4a9e05e1148a4b6eb"
+      ],
+      "candidate_entities": [
+        "kernel.security_states"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "kernel.security_states",
+      "representation": "EVIDENCE_BOUND_PREDICATE",
+      "review": "Derive from trusted evidence and rule version; distinguish false from unknown.",
+      "negative_case": "Absent, expired or contradictory evidence remains HOLD; do not treat caller boolean as authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-e307633966c74012eee84759",
+      "source_object": "logical.source_document_revision_group",
+      "source_field": "hash",
+      "mapping_ids": [
+        "d276a663d12d12fec0ff0f760c48283352c08ef50eea2a9dbd60d7b17fa94e17"
+      ],
+      "candidate_entities": [
+        "source.editions",
+        "source.verifications",
+        "documents.lifecycle_events"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "content_digest",
+          "representation": "DIGEST",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "observed_digest",
+          "representation": "DIGEST",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "documents.lifecycle_events",
+          "attribute_candidate": "revision_digest_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-86b85d28bc09da9fe0900e5e",
+      "source_object": "logical.source_document_revision_group",
+      "source_field": "revision_id",
+      "mapping_ids": [
+        "e52a13a67df2f51c8667b7c4b0616a3aec1ada5817454f303f77f0819e65b687"
+      ],
+      "candidate_entities": [
+        "source.editions",
+        "source.verifications",
+        "documents.lifecycle_events"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "edition_revision_ref",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "observed_revision_ref",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "documents.lifecycle_events",
+          "attribute_candidate": "drive_revision_ref",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-726c8c5182aed62f93a50fbf",
+      "source_object": "logical.source_edition_verification_group",
+      "source_field": "change_event",
+      "mapping_ids": [
+        "dd1a7e05c586fefab9b809807b67d4ea32299eefff8484efa8651b1bb7413e0d",
+        "0b5479c68e75643cf1d686f3726385ab31e8074faa77deafbc52adbc67949769"
+      ],
+      "candidate_entities": [
+        "source.editions",
+        "source.verifications"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.verifications",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-907418b5c537756155ead9e1",
+      "source_object": "logical.source_edition_verification_group",
+      "source_field": "publication_status",
+      "mapping_ids": [
+        "c7caebcf911a7700976ab341b8f5dc6a84256be9df75a9f69791adef2e968262",
+        "829233eac86f154012fc0ab6eb15c488e90b7ef01889392772ee51a54a195b37"
+      ],
+      "candidate_entities": [
+        "source.editions",
+        "source.verifications"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.editions",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-7b5f209f793955003b15939b",
+      "source_object": "logical.source_identity_group",
+      "source_field": "external_id",
+      "mapping_ids": [
+        "68de0dac447a4eb7a51dc0f481ebe820628ce28beafabd27701bc956d6fbccae"
+      ],
+      "candidate_entities": [
+        "source.registry",
+        "source.editions"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "source.registry",
+          "attribute_candidate": "work_external_id",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "edition_external_id",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-dc29a4c23088575cae1bcb54",
+      "source_object": "logical.source_review_group",
+      "source_field": "author_id",
+      "mapping_ids": [
+        "505ebc34c7faa82bf11b87bae31c08059f978c96af361896a1e566eb689f2a3a"
+      ],
+      "candidate_entities": [
+        "source.verifications"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.verifications",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-4dff45b4ab84b008772a7acf",
+      "source_object": "logical.source_review_group",
+      "source_field": "decision",
+      "mapping_ids": [
+        "dca19db20aa8732f51253e9d6174721e32a131aaa31375bfe647b027bfc5c960"
+      ],
+      "candidate_entities": [
+        "source.verifications"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.verifications",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-881c258b292e4ae5e476d6ec",
+      "source_object": "logical.source_review_group",
+      "source_field": "reviewed_at",
+      "mapping_ids": [
+        "6c7d47c50962d58003326d58678d893ecd18ef279e076cf51efd1f728d6cedb0"
+      ],
+      "candidate_entities": [
+        "source.verifications"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.verifications",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-8e8ac44101ace8a5fa6b1fb9",
+      "source_object": "logical.source_review_group",
+      "source_field": "reviewer_id",
+      "mapping_ids": [
+        "89c66ff08af534d593441112758e92c74210fcf711586871b66f1429ebd2cace"
+      ],
+      "candidate_entities": [
+        "source.verifications"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.verifications",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-e995293e6ff0d4b1a26a3e23",
+      "source_object": "logical.source_rights_verification_group",
+      "source_field": "applicability",
+      "mapping_ids": [
+        "61ee3ab1387c620afac0f1de05c6e9516280eba879c8496f9ca2de70c0b8fc5e"
+      ],
+      "candidate_entities": [
+        "source.verifications",
+        "source.authority_assessments",
+        "rights.usage_decisions"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "applicability_assessment_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "source.authority_assessments",
+          "attribute_candidate": "authority_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1"
+        },
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "usage_context",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-077d2d7db7391df270bc2d80",
+      "source_object": "logical.source_rights_verification_group",
+      "source_field": "rights_decision_id",
+      "mapping_ids": [
+        "439aace8031ecf2016752cfe1d0ce95b7299b0d608ebfad3e1524035e4586802"
+      ],
+      "candidate_entities": [
+        "source.verifications",
+        "source.authority_assessments",
+        "rights.usage_decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.usage_decisions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-ea148bb10f5bb557d32b00f4",
+      "source_object": "logical.systems",
+      "source_field": "intended_purpose",
+      "mapping_ids": [
+        "ed7b51e76bb9a85b86d864a764f8571500c5c6b319378f92daa08f905c12f585",
+        "a9ab3b92d3e553d000f82d083148600a7b58f2df14558a94c40c8d4cd8eb8202"
+      ],
+      "candidate_entities": [
+        "core.systems"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "core.systems",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-f2fa3eca91f33ef889de908b",
+      "source_object": "logical.systems",
+      "source_field": "owner_id",
+      "mapping_ids": [
+        "005cbd4bd752564be9bcfccf44f8999228ba6f8c0f4275dc0c5936f431158e7d",
+        "306449abbc6e0705fc959d4722a375cd4d26b6e0ad611a455a306cb11aee4eca"
+      ],
+      "candidate_entities": [
+        "core.systems"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "core.systems",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-930c57a7512e99a0ce5ef093",
+      "source_object": "logical.systems",
+      "source_field": "risk_class",
+      "mapping_ids": [
+        "27ec9df899fa4692a5cad5e0b964d6f1e32ef9c6011fabf84fcc86a0f8afe06d",
+        "ecf04d5afc7a719748499344f19160e33e7f241f3bbc242e534295593a3e5282"
+      ],
+      "candidate_entities": [
+        "core.systems"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "core.systems",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-67f5d81b2f2a047ef51c4133",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "affected_derivatives",
+      "mapping_ids": [
+        "0f69609507c7b7dd71246c0b6061eda54bd58ad95ee86bf21f39ee756146ff6e",
+        "d36269d70de5f577fb0c4d50305c608df9f044fd545a06c2e106515363756220"
+      ],
+      "candidate_entities": [
+        "rights.violations",
+        "rights.takedown_requests",
+        "data_governance.legal_holds",
+        "evidence.items"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "affected_derivative_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N"
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "target_derivative_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-0d46c75fdcae4b7cbfd16dd1",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "containment",
+      "mapping_ids": [
+        "71afeb5ac042a39b704956cd70c8de8bb8618d78892d48b0d20ef300bd3cd544",
+        "89308f2cba25bee22ec7175b4e2502621e46f2ca0352115eddf4809a06744a3c"
+      ],
+      "candidate_entities": [
+        "rights.violations",
+        "rights.takedown_requests",
+        "data_governance.legal_holds",
+        "evidence.items"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "containment_action_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N"
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "removal_action_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N"
+        },
+        {
+          "entity_ref": "evidence.items",
+          "attribute_candidate": "containment_evidence_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-bc9b6fb069d37aa8fc8094e3",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "owner",
+      "mapping_ids": [
+        "e264bf6ccabfa0f08608cdc03c792ae461dbf4746af182ad36b7c767881b524d",
+        "b2869d2876057408067814c706cfe34f9476d95f9aaaa850479e6a2b26b1507a"
+      ],
+      "candidate_entities": [
+        "rights.violations",
+        "rights.takedown_requests",
+        "data_governance.legal_holds",
+        "evidence.items"
+      ],
+      "reason": "DECOMPOSITION_HOLD",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "role_candidates": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "incident_owner_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "request_owner_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        },
+        {
+          "entity_ref": "data_governance.legal_holds",
+          "attribute_candidate": "hold_owner_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1"
+        }
+      ],
+      "state": "EXISTING_ROLE_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-8bc501a5f3ba0eaa1b4adf9b",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "resolution_evidence",
+      "mapping_ids": [
+        "0da6eaafce5f7be5b8afb3754d38712dbe0c012bda16b075a34caaa3d39394c7",
+        "da0f4464ade64db4771059caadf8766fcb1949c7b15366c35b49e9e059e297cf"
+      ],
+      "candidate_entities": [
+        "rights.violations",
+        "rights.takedown_requests",
+        "data_governance.legal_holds",
+        "evidence.items"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "evidence.items",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-4475e597b2a4f921674ff788",
+      "source_object": "release.artifacts",
+      "source_field": "dependencies",
+      "mapping_ids": [
+        "17dbd38856cd663d9e7cb519ea6cb4cc4317100a101b3c842b7c9c7925f71bcf"
+      ],
+      "candidate_entities": [
+        "release.manifest_entries",
+        "documents.artifacts",
+        "documents.versions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "release.manifest_entries",
+      "representation": "RELATION_SET",
+      "review": "Review bridge grain, member identity, uniqueness, multiplicity and lifecycle; no implicit array.",
+      "negative_case": "Duplicate, unauthorized or cross-tenant member must not create a valid relationship.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-76e6e4205d933fba2323f796",
+      "source_object": "rights.usage_decisions",
+      "source_field": "basis",
+      "mapping_ids": [
+        "e60a45865fc143ddbc9c59f2fa280eb8e4869711269d3aa7e1cabf884e924e79",
+        "1abcae22595341a8ffecfad087d21edc66296c44a51a697dfca39f11fc0381df",
+        "819304369fe35cb280972d999cfc8d833723d66680a8986d31b4f57807f772a1"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.usage_decisions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-8b5e0400b56f3e7b15692d70",
+      "source_object": "rights.usage_decisions",
+      "source_field": "evidence_ref",
+      "mapping_ids": [
+        "28add37010bfda2d4ce357798bb93ebeb1c6dd90b8b8fef36817b080fe09ef0d",
+        "3864504e3cc6589a60d91b5df5111a144522d65cd7ea4c8dc7f346e8963fbf7f",
+        "5245ae6eb43b1fa130c7cf6e40563bd9e7492381e553b9f09dc04f8221d2922e"
+      ],
+      "candidate_entities": [
+        "rights.usage_decisions"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "rights.usage_decisions",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-44b7a18b10fed41fff36344d",
+      "source_object": "source.citations",
+      "source_field": "purpose",
+      "mapping_ids": [
+        "304755807077a5d7a6aec5cd98e55e4c28d211754e516eeffd442a83262cbabb"
+      ],
+      "candidate_entities": [
+        "source.citations"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.citations",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-bf874db4e43a510da3f8452a",
+      "source_object": "source.metadata",
+      "source_field": "access_status",
+      "mapping_ids": [
+        "e9974c77a5938a2eb3492c6b9b3dd0a2998c2cc0e9126a3031e64bf7f3c01adf"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.metadata",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-24e6f13925f2e243d8ec29a6",
+      "source_object": "source.metadata",
+      "source_field": "canonical_url",
+      "mapping_ids": [
+        "c7847a3a2d77ee9b09ed6ddc6a9ce81d1f89b5102e9843e8caf8620837ea1213",
+        "df1716d460cb478e5e34e0d5bf55cc9ceb63dfb604e35845ba6a21d922a987e3"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.metadata",
+      "representation": "URI_REFERENCE",
+      "review": "Define normalized URI and authority/edition binding; location is not identity.",
+      "negative_case": "Unverified URI or mismatched edition remains HOLD; no rights inferred.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-0a40fba90b8f5ea1e9fd8c14",
+      "source_object": "source.metadata",
+      "source_field": "checked_at",
+      "mapping_ids": [
+        "ad2f064d891c305a954ed5a213970d9c8a0c61f686f287597a7f1b2884b97850",
+        "db39c7865b6d4465806d585713c1ba2fc348fd18537f60ff9d161a02e1207e80"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.metadata",
+      "representation": "EVENT_OR_INTERVAL_TIME",
+      "review": "Define event, time zone, precision, provenance and boundary semantics.",
+      "negative_case": "Missing event evidence or inverted interval remains HOLD; never infer from ingestion time.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-cf7932ad2f1754171740201a",
+      "source_object": "source.metadata",
+      "source_field": "language",
+      "mapping_ids": [
+        "5c46d72326ced3d785e4e9f1f1146db9e2d050ccbad72792d46c705974136c4b",
+        "bc2dd2cd187bc2ca8964f89280b416143ee0b29e12860f566f6217793f740001"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.metadata",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-0bfd4fabd95709f34917e9d6",
+      "source_object": "source.metadata",
+      "source_field": "metadata_sha256",
+      "mapping_ids": [
+        "2c12b47f188bb539c749b3257934b73305389bde9ed4106dd6c3690da14cdc63"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.metadata",
+      "representation": "DIGEST",
+      "review": "Specify algorithm, canonical byte scope and custody; distinguish digest from identity.",
+      "negative_case": "Mismatch or unknown algorithm/bytes remains HOLD; digest alone proves no authority.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-193ae04652be8c48f61f9f87",
+      "source_object": "source.metadata",
+      "source_field": "publication_status",
+      "mapping_ids": [
+        "50248e6827b760efd35e976ecc33f9b3645d1594508de8c6fd34c95856cb4898",
+        "850bfc93bf90ad9d4508436e85e9651e7af6b899dc829271f6146d0e51700b6a"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.editions",
+      "representation": "CONTROLLED_VALUE",
+      "review": "Approve vocabulary, version, allowed transitions and explicit unknown state.",
+      "negative_case": "Unknown or invalid value/transition remains HOLD; no default approval.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-181288b22e0fd7615c11857b",
+      "source_object": "source.metadata",
+      "source_field": "publisher_id",
+      "mapping_ids": [
+        "5ec3e422e02afc741593651061c688c07dd03f8c8029637235c079542b8666d4",
+        "e403270eb4faeaea5d9a92e646392b96f219498d8e5d1ddb5bff4a77f522e615"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.registry",
+      "representation": "REFERENCE",
+      "review": "Confirm namespace, target identity/version, tenant scope and referential action; no inferred relationship.",
+      "negative_case": "Unknown target, cross-tenant reference or mutable version alias remains HOLD.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-c9f513b6ba5f9304b40cf882",
+      "source_object": "source.metadata",
+      "source_field": "title",
+      "mapping_ids": [
+        "32655cefd718c40406bb194d6e81e07ad8333b63fb09d8fd79ea7f49abca4c5d",
+        "5f481a14f7f6ce48e97b9e4ae1431f74ac72bcac41ae566490532d83525e519e"
+      ],
+      "candidate_entities": [
+        "source.metadata",
+        "source.editions",
+        "source.registry"
+      ],
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS",
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE",
+      "owner": "source.metadata",
+      "representation": "OBSERVED_TEXT",
+      "review": "Define source, language, capture timestamp and edition; retain original text.",
+      "negative_case": "Unverified observation or wrong edition remains HOLD; no publication authorization.",
+      "physical_type": "HOLD",
+      "cardinality": "HOLD",
+      "state": "PROPOSED_CONTRACT_HOLD"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "543abf322fec5d4649f83d2b2d4ef932fa8e8b8d",
-  "observed_run": 49070487945,
+  "observed_commit": "9b6878b126be116c87ed806031e11d2cbda4e6bc",
+  "observed_run": 49070926389,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.94: 35 additional explicit review hypotheses (cumulative 84), 74 name hypotheses, 132 residual fields individually inventoried; eight identity contracts now checked against native PK metadata. All 290 semantic approvals pending. New CI pending.",
+      "evidence": "rc.95: 120 candidate representation contracts plus 10 existing decomposition contracts and two external HOLD contracts reconciled to the residual population; no new column mappings or approvals.",
       "remaining": "Review all 290 field definitions, including explicit hypotheses, independent identity/grain approval for eight divergences, external scope contracts, physical equivalence and IAM; no authorization."
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.90 confirms 276/276 native tests and corrected metadata capture (83 tables, 94 FK edges, seven waves); canonical 19/77 unchanged.",
+      "evidence": "rc.95: native migration review generator binds 58 candidate entity contracts to columns, validated constraints, FK edges, forward/reverse waves and residual field references; executable DDL prohibited; CI pending.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

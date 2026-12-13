@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.95 — 2026-12-13 (candidate)
+
+- R02: 120 new representation proposals, 10 existing decomposition contracts and two external-scope holds linked to exact residual fields and mapping IDs; no physical mapping or approval claimed.
+- R04: derive 58 native migration work items with columns, constraints, identity, FK edges, forward/reverse waves and field linkage. No executable DDL or restore evidence asserted.
+- Nine regression tests integrated into L04 and native evidence generation. Preserve canonical DDL, source Drive, independent review and production HOLD.
+
 ## v0.38.0-rc.94 — 2026-12-13 (candidate)
 
 - R02: 35 additional field hypotheses, including composite fields restricted to frozen single-owner allocations. Retain all 49 prior explicit hypotheses and inventory 132 residual fields without explicit column hypothesis.
