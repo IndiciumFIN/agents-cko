@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.102 — 2026-12-13 (candidate)
+
+- Lote 01 only: rc.101 confirmed all 15 technical jobs, 287 physical tests, 240 shape checks and complete synthetic logical restore (85 tables, 108 rows, 94 FKs, 97 triggers, 70 policies, 174 role/table comparisons and cleanup).
+- Preserve strict normalized comparison and run the exact rc.98 raw catalog query in the same rehearsal to document whether ACL serialization alone reproduces the original failure. Three regressions. Do not claim historical root cause if not reproduced.
+- Engineering closure remains FAIL/HOLD; no subsequent macrolot or production approval.
+
 ## v0.38.0-rc.101 — 2026-12-13 (candidate)
 
 - Lote 01 only: fix PostgreSQL ACL expansion on zero-dimensional empty arrays (observed rc.100 server error). Convert empty ACL arrays to NULL for expansion while retaining explicit empty effective permissions and owner defaults for NULL object ACLs.

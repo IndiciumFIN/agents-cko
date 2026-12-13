@@ -1,5 +1,5 @@
 import unittest
-from logical_restore_rehearsal import fixture_for_restore, qualified, compare, differences, CATALOG, FUNCTIONS, NAMESPACES
+from logical_restore_rehearsal import fixture_for_restore, qualified, compare, differences, CATALOG, FUNCTIONS, NAMESPACES, legacy_catalog_diagnosis
 
 
 class RestoreRehearsalTests(unittest.TestCase):
@@ -64,6 +64,23 @@ class RestoreRehearsalTests(unittest.TestCase):
         self.assertIn("NULLIF(a.attacl, '{}'::aclitem[])", CATALOG)
         self.assertEqual(FUNCTIONS.count("aclexplode(NULLIF("), 1)
         self.assertEqual(NAMESPACES.count("aclexplode(NULLIF("), 1)
+
+    def test_legacy_acl_representation(self):
+        a = {"table":"synthetic.t","acl":"{a,b}","columns":[["id","uuid",True,"","",None,None]],"rls":True}
+        b = dict(a, acl="{b,a}")
+        result = legacy_catalog_diagnosis([a],[b])
+        self.assertTrue(result["reproduced"])
+        self.assertEqual(result["affected_tables"],1)
+        self.assertEqual(result["other_catalog_differences"],0)
+
+    def test_legacy_no_reproduction(self):
+        a = {"table":"synthetic.t","acl":None,"columns":[],"rls":True}
+        self.assertFalse(legacy_catalog_diagnosis([a],[a])["reproduced"])
+
+    def test_legacy_rejects_other_drift(self):
+        a = {"table":"synthetic.t","acl":None,"columns":[],"rls":True}
+        with self.assertRaises(ValueError):
+            legacy_catalog_diagnosis([a],[dict(a, rls=False)])
 
 if __name__ == "__main__":
     unittest.main()

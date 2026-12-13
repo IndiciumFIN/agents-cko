@@ -49,6 +49,33 @@ SELECT jsonb_build_object(
  FROM pg_policy p WHERE p.polrelid=r.oid),'[]'::jsonb)
  ) FROM rel r ORDER BY r.ns,r.name;
 """ % SCHEMA_LIST
+LEGACY_CATALOG = """
+WITH rel AS (
+ SELECT c.oid,n.nspname AS ns,c.relname AS name,c.relrowsecurity,c.relforcerowsecurity,
+        c.relacl::text AS acl,pg_get_userbyid(c.relowner) AS owner
+ FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+ WHERE c.relkind='r' AND n.nspname IN (%s)
+)
+SELECT jsonb_build_object(
+ 'table',r.ns||'.'||r.name,'rls',r.relrowsecurity,'force_rls',r.relforcerowsecurity,
+ 'acl',r.acl,'owner',r.owner,
+ 'columns',COALESCE((SELECT jsonb_agg(jsonb_build_array(a.attname,format_type(a.atttypid,a.atttypmod),
+ a.attnotnull,a.attgenerated::text,a.attidentity::text,pg_get_expr(d.adbin,d.adrelid),a.attacl::text) ORDER BY a.attnum)
+ FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum
+ WHERE a.attrelid=r.oid AND a.attnum>0 AND NOT a.attisdropped),'[]'::jsonb),
+ 'constraints',COALESCE((SELECT jsonb_agg(jsonb_build_array(c.conname,c.contype::text,
+ pg_get_constraintdef(c.oid),c.convalidated) ORDER BY c.conname) FROM pg_constraint c WHERE c.conrelid=r.oid),'[]'::jsonb),
+ 'indexes',COALESCE((SELECT jsonb_agg(pg_get_indexdef(i.indexrelid) ORDER BY pg_get_indexdef(i.indexrelid))
+ FROM pg_index i WHERE i.indrelid=r.oid),'[]'::jsonb),
+ 'triggers',COALESCE((SELECT jsonb_agg(jsonb_build_array(t.tgname,t.tgenabled::text,pg_get_triggerdef(t.oid)) ORDER BY t.tgname)
+ FROM pg_trigger t WHERE t.tgrelid=r.oid AND NOT t.tgisinternal),'[]'::jsonb),
+ 'policies',COALESCE((SELECT jsonb_agg(jsonb_build_array(p.polname,p.polcmd::text,p.polpermissive,
+ ARRAY(SELECT CASE WHEN role_id=0 THEN 'PUBLIC' ELSE pg_get_userbyid(role_id) END FROM unnest(p.polroles) role_id ORDER BY 1),
+ pg_get_expr(p.polqual,p.polrelid),pg_get_expr(p.polwithcheck,p.polrelid)) ORDER BY p.polname)
+ FROM pg_policy p WHERE p.polrelid=r.oid),'[]'::jsonb)
+ ) FROM rel r ORDER BY r.ns,r.name;
+""" % SCHEMA_LIST
+
 FUNCTIONS = """
 SELECT jsonb_build_array(n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),
  pg_get_functiondef(p.oid),COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
@@ -135,6 +162,36 @@ def compare(before, after):
             raise ValueError("restoration mismatch: " + section)
 
 
+def legacy_catalog_diagnosis(before, after):
+    """Reproduce rc.98 comparison; distinguish ACL serialization from other drift."""
+    def indexed(rows):
+        result = {row["table"]: row for row in rows}
+        require(len(result) == len(rows), "duplicate legacy catalog relation")
+        return result
+
+    left, right = indexed(before), indexed(after)
+    require(left.keys() == right.keys(), "legacy catalog population drift")
+    changes = []
+    for name in sorted(left):
+        a, b = left[name], right[name]
+        if a["acl"] != b["acl"]:
+            changes.append({"table":name,"field":"acl","before":a["acl"],"after":b["acl"]})
+        require(len(a["columns"]) == len(b["columns"]), "legacy column population drift")
+        for col_a, col_b in zip(a["columns"], b["columns"]):
+            require(col_a[:-1] == col_b[:-1], "legacy non-ACL column drift: " + name)
+            if col_a[-1] != col_b[-1]:
+                changes.append({"table":name,"field":"column_acl:"+col_a[0],
+                                "before":col_a[-1],"after":col_b[-1]})
+        require({k:v for k,v in a.items() if k not in ("acl","columns")} ==
+                {k:v for k,v in b.items() if k not in ("acl","columns")},
+                "legacy non-ACL catalog drift: " + name)
+    return {"legacy_equal":before == after,"acl_serialization_differences":changes,
+            "affected_tables":len({c["table"] for c in changes}),
+            "other_catalog_differences":0,
+            "reproduced":bool(changes) and before != after,
+            "interpretation":"ACL_REPRESENTATION_ONLY" if changes else "NOT_REPRODUCED"}
+
+
 def rehearse(container, output):
     require(re.fullmatch(r"[a-f0-9]{12,64}", container) is not None, "CI service ID required")
     require(not output.exists(), "report already exists")
@@ -207,12 +264,15 @@ def rehearse(container, output):
         fixture = (ROOT / "tests/physical/source_identity_candidate.sql").read_text(encoding="utf-8-sig")
         query(source, fixture_for_restore(fixture))
         before = snapshot(source)
+        legacy_before = rows(source, LEGACY_CATALOG)
         boundaries_before = read_boundary(source)
         archive = cmd(["pg_dump", "-U", "postgres", "-Fc", source])
         require(bool(archive), "empty dump")
         cmd(["pg_restore", "-U", "postgres", "--exit-on-error", "--single-transaction", "-d", target], archive)
         after = snapshot(target)
         compare(before, after)
+        legacy = legacy_catalog_diagnosis(legacy_before, rows(target, LEGACY_CATALOG))
+        print("LEGACY_CATALOG_DIAGNOSIS "+json.dumps(legacy,ensure_ascii=True), flush=True)
         compare(boundaries_before, read_boundary(target))
         compare(before, snapshot(source))
         catalog = before["catalog"]
@@ -227,6 +287,7 @@ def rehearse(container, output):
                   "role_table_read_checks":len(ROLES)*len(MAPPINGS),
                   "archive_sha256":hashlib.sha256(archive).hexdigest(),
                   "table_data":before["data"], "catalog_match":True,
+                  "legacy_catalog_diagnosis":legacy,
                   "source_preserved":True,"production_authorized":False,
                   "formal_approval":False,"operational_restore":"HOLD",
                   "global_roles_restored_from_archive":False,
