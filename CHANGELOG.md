@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.110 — 2026-12-13 (candidate)
+
+- L03 only: inspect the three pending Alpine origin groups from rc.108 artifact 16660498403. GCC and LLVM exact recipe versions and dynamic names observed in official aports mirror. Add strictly scoped commit/version-bound source recipe identity checks and two regression cases; never evaluate shell. Separate virtual dependency metadata HOLD. No risk or license approval.
+
 ## v0.38.0-rc.109 — 2026-12-13 (candidate)
 
 - L03 only: reconcile downloaded rc.107 residual evidence: 268 matches across two images, 221 not-fixed, 44 wont-fix, 3 unknown; no ignored matches or incomplete identities. Ubuntu 114 CVE IDs; PostgreSQL one. One exact official vendor example observed.

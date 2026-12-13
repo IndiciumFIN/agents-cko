@@ -42,6 +42,37 @@ def literal(raw,key,pattern):
     return value if pattern.fullmatch(value) else None
 
 
+# Exact previously inspected recipes only. No general shell evaluation.
+REVIEWED_NAMES={
+    ("gcc","423a8ad043d07f2c7546c8ec3e2b0384cda360ae","15.2.0-r5"):
+        ("pkgname=gcc",'pkgname="$pkgname$_target"'),
+    ("llvm21","4b9b094db09064adf09759b02ce63d23ab3d8cbb","21.1.8-r1"):
+        ("_pkgname=llvm","_majorver=${pkgver%%.*}","pkgname=$_pkgname$_majorver"),
+}
+
+
+def recipe_name(text,origin,commit,version):
+    normal=literal(text,"pkgname",IDENT)
+    if normal is not None:
+        return normal,"SINGLE_LITERAL"
+    expected=REVIEWED_NAMES.get((origin,commit,version))
+    if expected is None:
+        return None,None
+    lines=text.splitlines()
+    if not all(lines.count(line)==1 for line in expected):
+        return None,None
+    positions=[lines.index(line) for line in expected]
+    if positions!=sorted(positions):
+        return None,None
+    assignments=[line for line in lines if line.startswith("pkgname=")]
+    if origin=="gcc" and assignments!=list(expected):
+        return None,None
+    if origin=="llvm21" and assignments!=[expected[-1]]:
+        return None,None
+    # This establishes source-recipe identity, not an evaluated build configuration.
+    return origin,"EXACT_REVIEWED_DYNAMIC_NAME"
+
+
 def inspect(group,get=get_recipe):
     hold=lambda state: {"state":state,"verified":False}
     origin=group.get("source_package","")
@@ -62,7 +93,7 @@ def inspect(group,get=get_recipe):
             return hold("HOLD_APORTS_RECIPE_NOT_UNIQUE")
         section,url,raw=found[0]
         text=raw.decode("utf-8")
-        name=literal(text,"pkgname",IDENT)
+        name,name_method=recipe_name(text,origin,commit,version)
         pkgver=literal(text,"pkgver",VERSION)
         pkgrel=literal(text,"pkgrel",re.compile(r"[0-9]{1,12}"))
         if name!=origin or pkgver is None or pkgrel is None or pkgver+"-r"+pkgrel!=version:
@@ -70,6 +101,7 @@ def inspect(group,get=get_recipe):
         license_value=literal(text,"license",re.compile(r"[A-Za-z0-9][A-Za-z0-9.+_() -]{0,999}"))
         return {"state":"PASS_APORTS_RECIPE_IDENTITY_ONLY","verified":True,"aports_commit":commit,
                 "section":section,"recipe_url":url,"recipe_sha256":hashlib.sha256(raw).hexdigest(),
-                "recipe_version":version,"recipe_license_declaration":license_value}
+                "recipe_version":version,"recipe_license_declaration":license_value,
+                "name_identity_method":name_method}
     except (OSError,ValueError,TypeError):
         return hold("HOLD_APORTS_PROVIDER_UNAVAILABLE")

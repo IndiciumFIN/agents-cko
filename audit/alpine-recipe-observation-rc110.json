@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scope": "EXACT_RECIPE_SOURCE_OBSERVATION_NOT_BUILD_OR_LICENSE_APPROVAL",
+  "observed_commit": "af6ac8dfcc3546c9b819777db01b56f03b5ead5e",
+  "run": 49077921298,
+  "artifact": 16660498403,
+  "prior_verified_groups": 33,
+  "groups_total": 36,
+  "records": [
+    {
+      "origin": "gcc",
+      "version": "15.2.0-r5",
+      "commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc/APKBUILD",
+      "members": [
+        "libgcc",
+        "libstdc++"
+      ],
+      "observation": "EXACT_VERSION_DYNAMIC_NAME_PATTERN_OBSERVED_CI_PENDING"
+    },
+    {
+      "origin": "llvm21",
+      "version": "21.1.8-r1",
+      "commit": "4b9b094db09064adf09759b02ce63d23ab3d8cbb",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/4b9b094db09064adf09759b02ce63d23ab3d8cbb/main/llvm21/APKBUILD",
+      "members": [
+        "llvm21-libs"
+      ],
+      "observation": "EXACT_VERSION_DYNAMIC_NAME_PATTERN_OBSERVED_CI_PENDING"
+    },
+    {
+      "origin": ".postgresql-rundeps",
+      "version": "20261118.213219",
+      "commit": null,
+      "observation": "HOLD_VIRTUAL_DEPENDENCY_METADATA_REVIEW"
+    }
+  ],
+  "reviewed_approved": 0,
+  "promotion_authorized": false
+}

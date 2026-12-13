@@ -64,6 +64,10 @@ def source_groups(sbom_bytes, manifest, installed):
 def publication(group, get):
     if group["kind"]=="ALPINE_EXACT_BUILD_COMMIT":
         return inspect_aports(group)
+    if (group["kind"]=="ALPINE_ORIGIN_VERSION_UNVERIFIED"
+        and group["source_package"]==".postgresql-rundeps"
+        and group.get("aports_build_commit") is None):
+        return {"state":"HOLD_VIRTUAL_DEPENDENCY_METADATA_REVIEW","verified":False}
     if group["kind"]!="UBUNTU_EXACT_SOURCE_VERSION":
         return {"state":"HOLD_EXACT_ALPINE_SOURCE_VERSION","verified":False}
     params={"ws.op":"getPublishedSources","source_name":group["source_package"],
