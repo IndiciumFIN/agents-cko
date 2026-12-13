@@ -77,7 +77,7 @@ def closure_observations(row):
                   "concluded_unresolved", "license_approval", "restore_scope", "archive_bytes_retained", "promotion_authorized")
         queue = evidence.get("license_queue", {})
         return {"status": evidence.get("status", "HOLD"),
-                "license_queue": {k: queue.get(k) for k in ("complete","verified_records","flags","reviewed_approved")},
+                "license_queue": {k: queue.get(k) for k in ("complete","verified_records","flags","reviewed_approved","investigation")},
                 "images": [{k: item.get(k) for k in fields} for item in evidence.get("rows", [])]}
     return {}
 

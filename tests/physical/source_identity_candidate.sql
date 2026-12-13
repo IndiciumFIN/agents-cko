@@ -1068,6 +1068,95 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.72: disposable lifecycle evidence bridge, not a tenant backfill.
+ALTER TABLE documents.lifecycle_events ADD UNIQUE(event_id,version_id);
+ALTER TABLE source_candidate.version_bindings ADD UNIQUE(tenant_id,version_id);
+CREATE TABLE source_candidate.lifecycle_evidence (
+ tenant_id uuid NOT NULL, event_id uuid NOT NULL, version_id uuid NOT NULL,
+ revision_namespace text NOT NULL CHECK(btrim(revision_namespace)<>''),
+ revision_ref text NOT NULL CHECK(btrim(revision_ref)<>''),
+ observed_sha256 text NOT NULL CHECK(observed_sha256 ~ '^[0-9a-f]{64}$'),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ PRIMARY KEY(tenant_id,event_id),
+ FOREIGN KEY(event_id,version_id) REFERENCES documents.lifecycle_events(event_id,version_id),
+ FOREIGN KEY(tenant_id,version_id) REFERENCES source_candidate.version_bindings(tenant_id,version_id)
+);
+ALTER TABLE source_candidate.lifecycle_evidence ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.lifecycle_evidence FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON source_candidate.lifecycle_evidence FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+REVOKE ALL ON source_candidate.lifecycle_evidence FROM PUBLIC;
+GRANT SELECT ON source_candidate.lifecycle_evidence TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ doc uuid;
+ evt uuid:=gen_random_uuid();
+ stamp timestamptz:=statement_timestamp();
+BEGIN
+ SELECT version_id INTO STRICT doc FROM source_candidate.version_bindings WHERE tenant_id=a;
+ INSERT INTO documents.lifecycle_events(event_id,version_id,event_type,actor_id,occurred_at)
+ VALUES(evt,doc,'FIXTURE_OBSERVATION','synthetic-actor',stamp);
+ INSERT INTO source_candidate.lifecycle_evidence VALUES(a,evt,doc,'synthetic-namespace','revision-1',repeat('b',64),stamp);
+ IF NOT EXISTS(SELECT FROM source_candidate.lifecycle_evidence WHERE event_id=evt AND tenant_id=a)
+ OR NOT EXISTS(SELECT FROM documents.versions WHERE version_id=doc AND approval_state='PENDING' AND effectiveness_state='NOT_EFFECTIVE')
+ THEN RAISE EXCEPTION 'lifecycle changed approval or lost evidence'; END IF;
+ RAISE NOTICE 'PASS T96 scoped lifecycle event linked without approval';
+ BEGIN
+ INSERT INTO source_candidate.lifecycle_evidence VALUES(b,evt,doc,'synthetic-namespace','revision-1',repeat('b',64),stamp);
+ RAISE EXCEPTION 'foreign version linked';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T97 foreign version cannot be linked'; END;
+ BEGIN
+ INSERT INTO source_candidate.lifecycle_evidence VALUES(a,gen_random_uuid(),doc,'synthetic-namespace','revision-1',repeat('b',64),stamp);
+ RAISE EXCEPTION 'nonexistent event linked';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T98 unknown lifecycle event rejected'; END;
+ BEGIN
+ UPDATE source_candidate.lifecycle_evidence SET observed_sha256='not-a-digest' WHERE event_id=evt;
+ RAISE EXCEPTION 'invalid digest accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T99 invalid observed digest rejected'; END;
+ BEGIN
+ UPDATE source_candidate.lifecycle_evidence SET revision_namespace='' WHERE event_id=evt;
+ RAISE EXCEPTION 'empty namespace accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T100 missing revision namespace rejected'; END;
+ IF NOT EXISTS(SELECT FROM source_candidate.lifecycle_evidence e JOIN documents.versions d USING(version_id)
+ WHERE e.event_id=evt AND e.observed_sha256<>d.sha256)
+ THEN RAISE EXCEPTION 'revision observation conflated with canonical digest'; END IF;
+ RAISE NOTICE 'PASS T101 revision observation distinct from canonical digest';
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM source_candidate.lifecycle_evidence)<>1 THEN RAISE EXCEPTION 'scope missing'; END IF;
+ RAISE NOTICE 'PASS T102 tenant sees lifecycle bridge';
+ BEGIN
+ UPDATE source_candidate.lifecycle_evidence SET revision_ref='changed';
+ RAISE EXCEPTION 'reader altered evidence';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T103 reader cannot mutate lifecycle evidence'; END;
+ BEGIN
+ PERFORM 1 FROM documents.lifecycle_events;
+ RAISE EXCEPTION 'global lifecycle access granted';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T104 bridge does not grant global event access'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM source_candidate.lifecycle_evidence) THEN RAISE EXCEPTION 'foreign lifecycle leak'; END IF;
+ RAISE NOTICE 'PASS T105 foreign tenant cannot see lifecycle evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM source_candidate.lifecycle_evidence) THEN RAISE EXCEPTION 'unmapped lifecycle leak'; END IF;
+ RAISE NOTICE 'PASS T106 unmapped principal cannot see lifecycle evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN

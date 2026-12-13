@@ -63,6 +63,8 @@ CHECKS = {
     "L05": [
         ("authorization_input", [PY, C + "AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py"]),
         ("policy_scope_tests", [PY, "scripts/test_policy_scope.py"]),
+        ("candidate_policy_register", [PY, "scripts/verify_candidate_policy_register.py"]),
+        ("candidate_policy_register_tests", [PY, "scripts/test_candidate_policy_register.py"]),
         ("policy_incidence", [PY, "scripts/verify_policy_scope.py", "--policies"]),
         ("policy_mutations", [PY, "scripts/verify_policy_scope.py", "--policy-mutations"]),
     ],

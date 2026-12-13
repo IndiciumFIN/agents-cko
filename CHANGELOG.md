@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.72 — 2026-12-13 (candidate)
+
+- Integrated batch: B04 lifecycle-evidence bridge (11 added physical scenarios, T96–T106); frozen DDL unchanged.
+- B05: structural registry generation for 14 JSON policy candidates and their rule/test links with four regression tests, integrated into L05. No enforcement or independent approval.
+- A05/A06: expose SPDX investigation totals in closure observations and reconcile backlog with actual rc.71 run. Historical recovery and rights remain HOLD; no original revision bytes or promotion claimed.
+
 ## v0.38.0-rc.71 — 2026-12-13 (candidate)
 
 - B04: add disposable incident/derivative and structured legal-hold fixtures; atomic hold activation, tenant boundaries, no release path. Eleven added physical scenarios T85–T95, CI pending. Canonical DDL unchanged.
