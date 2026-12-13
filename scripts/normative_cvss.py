@@ -62,5 +62,5 @@ def score_base(vector):
 def verify_scores(scores):
     for row in scores:
         expected=score_base(row["vector"])
-        require(row==expected,"CVSS retained score drift")
+        require(type(row.get("base_score")) in (int,float,type(None)) and json.dumps(row,sort_keys=True)==json.dumps(expected,sort_keys=True),"CVSS retained score drift")
     return True

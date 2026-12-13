@@ -11,7 +11,7 @@ def combine(operator,values):
     require(operator in ("AND","OR") and values,"criteria operator")
     if operator=="AND":return False if False in values else None if None in values else True
     return True if True in values else None if None in values else False
-def evaluate(raw,definition_id,installed,exact_inventory=False):
+def evaluate_many(raw,definition_ids,installed,exact_inventory=False):
     """Unsupported tests/states, absence and ambiguous package identity are UNKNOWN.
     Caller must bind installed identities to the image before marking exact_inventory."""
     root=parse_xml(raw,max_bytes=256*1024*1024);require(root.tag==BASE+"oval_definitions","OVAL namespace")
@@ -43,7 +43,13 @@ def evaluate(raw,definition_id,installed,exact_inventory=False):
             value=combine(e.get("operator","AND"),children) if children and e.get("operator","AND") in ("AND","OR") else None
         else:value=None
         return not value if value is not None and e.get("negate")=="true" else value
-    d=ids.get(definition_id)
-    require(d is not None and d.tag==BASE+"definition","OVAL definition")
-    c=d.find(BASE+"criteria");value=criterion(c) if c is not None and exact_inventory is True else None
-    return {"definition_id":definition_id,"result":"UNKNOWN" if value is None else "TRUE" if value else "FALSE","scope":"SUPPORTED_DPKG_TEST_SUBSET_NOT_APPROVAL","exact_inventory_claimed":exact_inventory is True,"risk_accepted":False}
+    require(len(definition_ids)<=5000 and len(set(definition_ids))==len(definition_ids),"definition population")
+    results=[]
+    for definition_id in sorted(definition_ids):
+        d=ids.get(definition_id)
+        require(d is not None and d.tag==BASE+"definition","OVAL definition")
+        c=d.find(BASE+"criteria");value=criterion(c) if c is not None and exact_inventory is True else None
+        results.append({"definition_id":definition_id,"result":"UNKNOWN" if value is None else "TRUE" if value else "FALSE","scope":"SUPPORTED_DPKG_TEST_SUBSET_NOT_APPROVAL","exact_inventory_claimed":exact_inventory is True,"risk_accepted":False})
+    return results
+def evaluate(raw,definition_id,installed,exact_inventory=False):
+    return evaluate_many(raw,[definition_id],installed,exact_inventory)[0]

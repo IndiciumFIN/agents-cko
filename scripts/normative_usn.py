@@ -1,6 +1,7 @@
 """USN parsing and observation, no implicit source/binary equivalence."""
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from normative_sources import acquire,registry_entry,OBSERVED,REJECTED
 USN_ID=re.compile(r"USN-[0-9]{1,6}-[0-9]{1,3}")
 NOTICE_URL="https://ubuntu.com/security/notices/%s.json"
@@ -30,8 +31,7 @@ def source_and_binary(notice,release):
     return {"release":release,"source_packages":sorted({r["package"] for r in rows if r["is_source"]}),"binary_packages":sorted({r["package"] for r in rows if not r["is_source"]}),"fixed_versions":sorted({(r["package"],r["version"]) for r in rows}),"package_count":len(rows)}
 def collect(ids,releases,fetch=None):
     require(len(ids)<=500,"USN population bound")
-    out={}
-    for ident in sorted(set(ids)):
+    def one(ident):
         notice_id(ident);o=acquire(NOTICE_URL%ident,"ubuntu_usn",limit=2*1024*1024,getter=fetch)
         row=registry_entry(o);row["parsed"]=None
         if o["status"]==OBSERVED:
@@ -39,5 +39,6 @@ def collect(ids,releases,fetch=None):
                 n=parse_notice(o["raw"],ident)
                 row["parsed"]={"id":ident,"releases":{r:v for r in releases if (v:=source_and_binary(n,r)) is not None}}
             except (KeyError,TypeError,ValueError):row["parse_status"]="HOLD_INVALID_NOTICE"
-        out[ident]=row
-    return out
+        return ident,row
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return dict(pool.map(one,sorted(set(ids))))

@@ -701,9 +701,37 @@ jobs:
           path: ${{ matrix.front }}-runtime-evidence.json
           retention-days: 30
           if-no-files-found: error
+  f03-local-runtime:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Install existing hash-locked dependencies
+        run: python -m pip install --isolated --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r requirements/ci-python312-linux-x86_64.txt
+      - name: Execute F03 reference calculator and synthetic detached signature verification
+        run: python scripts/f03_runtime_evidence.py --output f03-runtime-evidence.json
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: f03-runtime-evidence.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: f03-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: f03-runtime-evidence.json
+          retention-days: 30
+          if-no-files-found: error
   master-evidence:
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
-    needs: [engineering-closure, r17-local-runtime]
+    needs: [engineering-closure, r17-local-runtime, f03-local-runtime]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -729,6 +757,11 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: f01-crypto-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-inputs
+      - name: Retrieve attested F03 reference evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: f03-runtime-${{ github.run_id }}-${{ github.run_attempt }}
           path: master-inputs
       - name: Retrieve immutable zero and prior security reference
         run: |

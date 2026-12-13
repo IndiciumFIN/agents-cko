@@ -18,7 +18,7 @@ from urllib.error import URLError
 from datetime import datetime, timezone
 from medium_residual_plan import derive
 from openvex_investigation import SCHEMA_COMMIT, SCHEMA_BLOB
-import normative_sources, normative_usn, normative_identity, normative_reconciliation, normative_cvss, normative_csaf, normative_scap
+import normative_sources, normative_usn, normative_identity, normative_reconciliation, normative_cvss, normative_csaf, normative_scap, normative_oval
 
 CVE=re.compile(r"CVE-[0-9]{4}-[0-9]{4,}")
 HEX=re.compile(r"[a-f0-9]{64}")
@@ -169,7 +169,7 @@ def observe(directory,rebuild,schema_dir,get=fetch):
         observation=normative_sources.acquire(url,source,limit=limit,getter=get)
         registry[url]=normative_sources.public_view(observation)
         return observation["raw"]
-    docs={}; oval={}; oval_digest=None; alp={}
+    docs={}; oval={}; oval_digest=None; alp={}; data=None
     if m["image_key"]=="development":
         with ThreadPoolExecutor(max_workers=8) as pool:
             ids=sorted(cves)
@@ -216,6 +216,7 @@ def observe(directory,rebuild,schema_dir,get=fetch):
     notices=normative_usn.collect(all_notices[:100],["noble","24.04 LTS"],fetch=get)
     for notice in notices.values():
         registry[notice["url"]]={k:v for k,v in notice.items() if k not in ("parsed","parse_status")}
+    oval_observation=observe_oval_subset(directory,m,data,oval,oval_digest)
     inputs=classification_inputs(plan,rows,identities)
     divergence=normative_reconciliation.reconcile(inputs)
     doc=cdx(plan,sbom,m,read(directory/"candidate-openvex.json"))
@@ -229,8 +230,41 @@ def observe(directory,rebuild,schema_dir,get=fetch):
             "csaf_status":"HOLD_AUTHENTICATED_PROVIDER_DOCUMENT_REQUIRED",
             "cdx_schema_commit":CDX_COMMIT,"cdx_status":"PASS_SCOPE","risk_accepted":0,
             "formal_approval":False,"production_authorized":False,"promotion_authorized":False}
-    report.update(source_registry=sorted(registry.values(),key=lambda e:e["url"]),identity_reconciliation=identities,divergence=divergence,cvss_scores=[cvss[k] for k in sorted(cvss)],usn_observations=notices,usn_cve_references=notice_refs,usn_requested=len(all_notices),usn_retrieved=len(notices),usn_truncated=len(all_notices)>100)
+    report.update(oval_subset=oval_observation,source_registry=sorted(registry.values(),key=lambda e:e["url"]),identity_reconciliation=identities,divergence=divergence,cvss_scores=[cvss[k] for k in sorted(cvss)],usn_observations=notices,usn_cve_references=notice_refs,usn_requested=len(all_notices),usn_retrieved=len(notices),usn_truncated=len(all_notices)>100)
+    validate_f03_schemas(report)
     return report,doc
+
+def exact_oval_inventory(directory,manifest):
+    installed=read(directory/"installed-package-rights.json")
+    repeat=read(directory/"repeat-build-evidence.json")
+    first=repeat["package_database_comparison"]["first"]
+    for k in ("commit","run_id","run_attempt","image_key"):
+        require(installed[k]==repeat[k]==manifest[k],"OVAL inventory run identity")
+    require(installed["local_image_id"]==first["image_id"]==manifest["local_image_id"] and installed["archive_sha256"]==manifest["archive_sha256"],"OVAL image binding")
+    require(installed["installed_database_sha256"]==first["database_sha256"],"OVAL database digest")
+    identities=sorted([r["name"],r["version"],r["architecture"]] for r in installed["installed_inventory"]["installed_packages"])
+    require(identities==first["identities"] and len({tuple(r) for r in identities})==len(identities),"OVAL exact population")
+    return identities,installed["installed_database_sha256"]
+def observe_oval_subset(directory,manifest,compressed,index,feed_sha256):
+    result={"status":"HOLD_NO_FEED_OR_UNSUPPORTED_IMAGE","feed_sha256":feed_sha256,"inventory_sha256":None,"results":[],"full_applicability_verified":False,"risk_accepted":False}
+    if manifest["image_key"]!="development" or not compressed or not feed_sha256:return result
+    ids=sorted({i for values in index.values() for i in values})
+    try:
+        installed,digest=exact_oval_inventory(directory,manifest)
+        result["inventory_sha256"]=digest
+        dec=bz2.BZ2Decompressor();raw=dec.decompress(compressed,max_length=128*1024*1024+1)
+        require(dec.eof and not dec.unused_data and len(raw)<=128*1024*1024,"bounded OVAL subset")
+        result["results"]=normative_oval.evaluate_many(raw,ids,installed,True)
+        result["status"]="OBSERVED_SUPPORTED_DPKG_SUBSET"
+    except (OSError,ValueError,KeyError,TypeError,ET.ParseError):result["status"]="HOLD_SUBSET_UNSUPPORTED_OR_SOURCE_LIMIT"
+    return result
+
+def validate_f03_schemas(report):
+    from jsonschema import Draft202012Validator,FormatChecker
+    root=Path(__file__).resolve().parents[1]/"schemas/normative"
+    for name,rows in (("normative-observations",[report]),("source-observation",report["source_registry"]),("cvss-score",report["cvss_scores"]),("divergence-class",report["divergence"]["rows"])):
+        validator=Draft202012Validator(json.loads((root/(name+".schema.json")).read_bytes()),format_checker=FormatChecker())
+        for row in rows:validator.validate(row)
 
 def classification_inputs(plan,rows,identities):
     by_id={r["spdx_id"]:r["status"] for r in identities["rows"]}
@@ -243,6 +277,7 @@ def classification_inputs(plan,rows,identities):
     return result
 
 def verify_f03_extension(r,plan,sbom):
+    validate_f03_schemas(r)
     normative_sources.validate_registry(r["source_registry"])
     identities=normative_identity.reconcile_sbom(sbom)
     require(r["identity_reconciliation"]==identities,"identity reconstruction")
@@ -275,6 +310,13 @@ def verify_retained(directory,plan,manifest):
     require([(x["observation_sha256"],x["match_count"]) for x in r["rows"]]==[(x["observation_sha256"],x["match_count"]) for x in plan["rows"]],"normative population")
     require(all(x["risk_accepted"] is False and x["applicability"]=="HOLD_INDEPENDENT_REVIEW" for x in r["rows"]),"waiver")
     f03=verify_f03_extension(r,plan,read(directory/"candidate-sbom.spdx.json"))
+    oval=r["oval_subset"]
+    require(oval["full_applicability_verified"] is False and oval["risk_accepted"] is False and oval["feed_sha256"]==r["oval_feed_sha256"],"OVAL scope")
+    if oval["status"]=="OBSERVED_SUPPORTED_DPKG_SUBSET":
+        _,digest=exact_oval_inventory(directory,manifest)
+        require(oval["inventory_sha256"]==digest and [x["definition_id"] for x in oval["results"]]==sorted({i for row in r["rows"] for i in row["oval_definition_ids"]}) and all(x["result"] in ("TRUE","FALSE","UNKNOWN") and x["exact_inventory_claimed"] is True and x["risk_accepted"] is False for x in oval["results"]),"OVAL subset result binding")
+    else:require(not oval["results"] and oval["status"] in ("HOLD_NO_FEED_OR_UNSUPPORTED_IMAGE","HOLD_SUBSET_UNSUPPORTED_OR_SOURCE_LIMIT"),"OVAL hold")
+    f03["oval_subset_status"]=oval["status"];f03["oval_subset_results"]=len(oval["results"])
     return {"f03_extension":f03,"image_key":r["image_key"],"medium_matches":r["medium_matches"],
             "osv_documents_observed":r["osv_documents_observed"],"oval_status":r["oval_status"],
             "vendor_observed_matches":sum(x["match_count"] for x in r["rows"] if x["vendor_observation"].get("source_sha256")),

@@ -1632,6 +1632,27 @@
     },
     "formal_approval": false,
     "production_authorized": false,
-    "promotion_authorized": false
+    "promotion_authorized": false,
+    "followup": {
+      "status": "IMPLEMENTED_CI_PENDING",
+      "source_run": "49140186734",
+      "source_commit": "309c8d6f1d0f4bc49539d9390ff7beb881bb1bb3",
+      "integrity": "PASS",
+      "adapted_tests": 9,
+      "changes": [
+        "EXACT_IMAGE_DPKG_OVAL_SUBSET",
+        "RUNTIME_JSON_SCHEMA_VALIDATION",
+        "BOUNDED_PARALLEL_USN",
+        "STRICT_CVSS_RECOMPUTATION",
+        "ATTESTED_SYNTHETIC_GPG_AND_REFERENCE_CALCULATOR",
+        "BOTH_MASTER_PROJECTIONS"
+      ],
+      "remaining": [
+        "PUBLISHER_TRUST_ANCHORS",
+        "FULL_OVAL_APPLICABILITY",
+        "SCAP_APPROVED_BENCHMARK_AND_ISOLATED_EXECUTION",
+        "COMPLETE_VENDOR_COVERAGE"
+      ]
+    }
   }
 }

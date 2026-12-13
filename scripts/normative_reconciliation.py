@@ -26,5 +26,5 @@ def reconcile(rows):
     return {"scope":"NORMATIVE_DIVERGENCE_CLASSIFICATION_NOT_APPROVAL","population":len(rows),"counts":counts,"rows":classified}
 def validate(report,inputs):
     require(report==reconcile(inputs),"reconstructed divergence drift")
-    require(all(type(v) is int and v>=0 for v in report["counts"].values()),"count type")
+    require(type(report["population"]) is int and all(type(v) is int and v>=0 for v in report["counts"].values()),"count type")
     return True

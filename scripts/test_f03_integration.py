@@ -64,6 +64,13 @@ class Tests(unittest.TestCase):
     def test_oval_unknown(self):
         raw=b'<oval_definitions xmlns="http://oval.mitre.org/XMLSchema/oval-definitions-5"><definitions><definition id="oval:x:def:1"><criteria><criterion test_ref="oval:x:tst:1"/></criteria></definition></definitions></oval_definitions>'
         self.assertEqual(oval.evaluate(raw,"oval:x:def:1",[],True)["result"],"UNKNOWN")
+    def test_oval_exact_dpkg(self):
+        raw=b'''<oval_definitions xmlns="http://oval.mitre.org/XMLSchema/oval-definitions-5" xmlns:l="http://oval.mitre.org/XMLSchema/oval-definitions-5#linux"><definitions><definition id="oval:x:def:1"><criteria><criterion test_ref="oval:x:tst:1"/></criteria></definition></definitions><tests><l:dpkginfo_test id="oval:x:tst:1" check="all"><l:object object_ref="oval:x:obj:1"/><l:state state_ref="oval:x:ste:1"/></l:dpkginfo_test></tests><objects><l:dpkginfo_object id="oval:x:obj:1"><l:name>foo</l:name></l:dpkginfo_object></objects><states><l:dpkginfo_state id="oval:x:ste:1"><l:evr operation="less than">2:1.0</l:evr></l:dpkginfo_state></states></oval_definitions>'''
+        if shutil.which("dpkg"):
+            self.assertEqual(oval.evaluate(raw,"oval:x:def:1",[["foo","1:9.0","amd64"]],True)["result"],"TRUE")
+            self.assertEqual(oval.evaluate(raw,"oval:x:def:1",[["foo","2:1.0","amd64"]],True)["result"],"FALSE")
+        self.assertEqual(oval.evaluate(raw,"oval:x:def:1",[],True)["result"],"UNKNOWN")
+        self.assertEqual(oval.evaluate(raw,"oval:x:def:1",[["foo","1:9.0","amd64"]],False)["result"],"UNKNOWN")
     def test_schema_files(self):
         from jsonschema import Draft202012Validator
         root=Path(__file__).resolve().parents[1]/"schemas/normative"
