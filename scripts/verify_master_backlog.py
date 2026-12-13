@@ -20,7 +20,7 @@ def main():
     expected={"ENG":22,"LIC":10,"NOR":14,"GOV":12,"ADM":18,"DOC":10,"DAT":12}
     require(len(rows)==98 and {r["id"] for r in rows}=={f"{g}-{i:03d}" for g,n in expected.items() for i in range(1,n+1)},"98 item identity")
     require(all(r["lot"] in lots and r["status"] in {"TOTAL","PARTIAL","HOLD_ADMIN","HOLD_REVIEW","DEFERRED","IMPLEMENTED_CI_PENDING","TECHNICALLY_CLOSED_SCOPE"} for r in rows),"item status")
-    official=read("execution-backlog.json")["rows"]
+    official=json.loads((ROOT/"management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json").read_bytes())["rows"]
     require({r["id"]:r["status"] for r in m["official"]}=={r["id"]:r["status"] for r in official} and len(m["official"])==14,"official coverage")
     require(all(set(r["lots"])<=set(lots) for r in m["official"]),"official routes")
     arch=read("architecture-product-v1.json")["modules"]
