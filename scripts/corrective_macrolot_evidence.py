@@ -16,7 +16,7 @@ from medium_plus_policy import summary as medium_summary
 from verify_container_pins import pin_sources, reference_files
 from complementary_sbom_scan import verify as verify_complementary
 from medium_residual_plan import derive as derive_medium_plan
-from f04_next_step import verify as verify_f04
+from generate_medium_base_ancestry_evidence import verify as verify_f04
 from normative_security_evidence import verify_retained as verify_normative
 KEYS=("postgres","development")
 ROOT=Path(__file__).resolve().parents[1]
@@ -78,8 +78,8 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         require(db["first"]["image_id"]==first["local_image_id"] and db["second"]["image_id"]==second["local_image_id"],"repeat database image binding")
         require(db["first"]["database_sha256"]==i["installed_database_sha256"] and db["first"]["identities"]==sorted([list(x[k] for k in ("name","version","architecture")) for x in i["installed_inventory"]["installed_packages"]]),"repeat first database drift")
         require(json.dumps(db,sort_keys=True)==json.dumps(compare_package_databases(db["first"],db["second"]),sort_keys=True),"repeat database comparison drift")
-        from f02_layer_diagnostics import validate as validate_layers
-        from f02_prospective_lock import validate as validate_lock
+        from container_layer_diagnostics import validate as validate_layers
+        from verify_container_transaction_lock import validate as validate_lock
         layer_details=validate_layers(r["layer_diagnostics"],calc["layer_comparison"]["different_positions"])
         lock=read(p/"f02-prospective-lock.json")
         require(lock["binary_report_sha256"]==sha((p/"package-binary-observations.json").read_bytes()),"prospective source digest")

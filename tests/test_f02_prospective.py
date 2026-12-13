@@ -1,8 +1,8 @@
 import io
 import tarfile
 import unittest
-from f02_layer_diagnostics import inventory,compare,validate
-from f02_prospective_lock import needed,lock_rows,offline_recipe,apk_identity
+from container_layer_diagnostics import inventory,compare,validate
+from verify_container_transaction_lock import needed,lock_rows,offline_recipe,apk_identity
 import tempfile
 from pathlib import Path
 
