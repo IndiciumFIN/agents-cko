@@ -39,6 +39,11 @@ MAPPINGS={
     "rights.obligations":"rights_candidate.obligations",
     "rights.obligation_fulfillments":"rights_candidate.obligation_fulfillments",
     "rights.attributions":"rights_candidate.attributions",
+    "data_governance.datasets":"governance_candidate.datasets",
+    "data_governance.retention_rules":"governance_candidate.retention_rules",
+    "data_governance.dispositions":"governance_candidate.dispositions",
+    "privacy.processing_activities":"governance_candidate.processing_activities",
+    "privacy.anonymization_assessments":"governance_candidate.anonymization_assessments",
 }
 SUPPLEMENTAL={"documents.lifecycle_events":"source_candidate.lifecycle_evidence"}
 HELPERS={

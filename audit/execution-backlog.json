@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.79 confirmed 166/166 native cases and 22 partial correspondences; rc.80 M02 adds six documentary rights fixtures and 18 native cases, expected 28 partial and 30 remaining; canonical 19/77 unchanged.",
+      "evidence": "rc.80 confirmed 184/184 native cases and 28 partial correspondences; rc.81 M03 adds five governance/privacy fixtures and 19 native cases, expected 33 partial and 25 remaining. Canonical 19/77 unchanged; no disposal or processing authorization.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

@@ -1889,12 +1889,181 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.81 M03: documentary data governance and privacy evidence; no disposal or anonymization authorization.
+CREATE SCHEMA governance_candidate;
+REVOKE ALL ON SCHEMA governance_candidate FROM PUBLIC;
+CREATE TABLE governance_candidate.datasets (
+ tenant_id uuid NOT NULL, dataset_id uuid NOT NULL, dataset_ref text NOT NULL CHECK(btrim(dataset_ref)<>''),
+ version_ref text NOT NULL CHECK(btrim(version_ref)<>''), owner_ref text NOT NULL CHECK(btrim(owner_ref)<>''),
+ classification_ref text NOT NULL CHECK(btrim(classification_ref)<>''),
+ PRIMARY KEY(tenant_id,dataset_id), UNIQUE(tenant_id,dataset_ref,version_ref)
+);
+CREATE TABLE governance_candidate.retention_rules (
+ tenant_id uuid NOT NULL, retention_rule_id uuid NOT NULL, dataset_id uuid NOT NULL,
+ rule_version text NOT NULL CHECK(btrim(rule_version)<>''),
+ basis_ref text NOT NULL CHECK(btrim(basis_ref)<>''), trigger_ref text NOT NULL CHECK(btrim(trigger_ref)<>''),
+ retention_days integer NOT NULL CHECK(retention_days>0),
+ review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,retention_rule_id),
+ UNIQUE(tenant_id,retention_rule_id,dataset_id), UNIQUE(tenant_id,dataset_id,rule_version),
+ FOREIGN KEY(tenant_id,dataset_id) REFERENCES governance_candidate.datasets(tenant_id,dataset_id)
+);
+CREATE TABLE governance_candidate.dispositions (
+ tenant_id uuid NOT NULL, disposition_id uuid NOT NULL, dataset_id uuid NOT NULL, retention_rule_id uuid NOT NULL,
+ object_ref text NOT NULL CHECK(btrim(object_ref)<>''), object_sha256 text NOT NULL CHECK(object_sha256 ~ '^[0-9a-f]{64}$'),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,disposition_id),
+ FOREIGN KEY(tenant_id,retention_rule_id,dataset_id) REFERENCES governance_candidate.retention_rules(tenant_id,retention_rule_id,dataset_id)
+);
+CREATE TABLE governance_candidate.processing_activities (
+ tenant_id uuid NOT NULL, activity_id uuid NOT NULL, dataset_id uuid NOT NULL,
+ activity_ref text NOT NULL CHECK(btrim(activity_ref)<>''), version_ref text NOT NULL CHECK(btrim(version_ref)<>''),
+ purpose_ref text NOT NULL CHECK(btrim(purpose_ref)<>''), basis_ref text NOT NULL CHECK(btrim(basis_ref)<>''),
+ controller_ref text NOT NULL CHECK(btrim(controller_ref)<>''), review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,activity_id), UNIQUE(tenant_id,activity_ref,version_ref),
+ UNIQUE(tenant_id,activity_id,dataset_id),
+ FOREIGN KEY(tenant_id,dataset_id) REFERENCES governance_candidate.datasets(tenant_id,dataset_id)
+);
+CREATE TABLE governance_candidate.anonymization_assessments (
+ tenant_id uuid NOT NULL, assessment_id uuid NOT NULL, activity_id uuid NOT NULL, dataset_id uuid NOT NULL,
+ method_ref text NOT NULL CHECK(btrim(method_ref)<>''), risk_ref text NOT NULL CHECK(btrim(risk_ref)<>''),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ assessed_at timestamptz NOT NULL CHECK(isfinite(assessed_at)),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,assessment_id),
+ FOREIGN KEY(tenant_id,activity_id,dataset_id) REFERENCES governance_candidate.processing_activities(tenant_id,activity_id,dataset_id)
+);
+DO $setup$
+DECLARE tbl text;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY['datasets','retention_rules','dispositions','processing_activities','anonymization_assessments'] LOOP
+ EXECUTE format('ALTER TABLE governance_candidate.%I ENABLE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('ALTER TABLE governance_candidate.%I FORCE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('CREATE POLICY tenant_read ON governance_candidate.%I FOR SELECT USING(tenant_id=source_candidate.current_tenant())',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_row BEFORE UPDATE OR DELETE ON governance_candidate.%I FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_truncate BEFORE TRUNCATE ON governance_candidate.%I FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ END LOOP;
+END
+$setup$;
+REVOKE ALL ON ALL TABLES IN SCHEMA governance_candidate FROM PUBLIC;
+GRANT USAGE ON SCHEMA governance_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT SELECT ON ALL TABLES IN SCHEMA governance_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ ds uuid:=gen_random_uuid();
+ ds2 uuid:=gen_random_uuid();
+ rr uuid:=gen_random_uuid();
+ act uuid:=gen_random_uuid();
+ disp uuid:=gen_random_uuid();
+ t timestamptz:=statement_timestamp();
+BEGIN
+ INSERT INTO governance_candidate.datasets VALUES(a,ds,'fixture-dataset','1','fixture-owner','fixture-class');
+ INSERT INTO governance_candidate.datasets VALUES(a,ds2,'other-dataset','1','fixture-owner','fixture-class');
+ INSERT INTO governance_candidate.retention_rules VALUES(a,rr,ds,'1','fixture-basis','fixture-trigger',30,'HOLD');
+ INSERT INTO governance_candidate.dispositions VALUES(a,disp,ds,rr,'fixture-object',repeat('a',64),t,'HOLD');
+ INSERT INTO governance_candidate.processing_activities VALUES(a,act,ds,'fixture-activity','1','fixture-purpose','fixture-basis','fixture-controller','HOLD');
+ INSERT INTO governance_candidate.anonymization_assessments VALUES(a,gen_random_uuid(),act,ds,'fixture-method','fixture-risk',repeat('b',64),t,'HOLD');
+ RAISE NOTICE 'PASS T185 governance and privacy documentary chain recorded';
+ BEGIN
+ INSERT INTO governance_candidate.datasets VALUES(a,gen_random_uuid(),'fixture-dataset','1','other-owner','fixture-class');
+ RAISE EXCEPTION 'duplicate dataset version accepted';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T186 dataset version identity unique'; END;
+ BEGIN
+ INSERT INTO governance_candidate.retention_rules VALUES(a,gen_random_uuid(),ds,'2','fixture-basis','fixture-trigger',0,'HOLD');
+ RAISE EXCEPTION 'zero retention accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T187 positive candidate retention required'; END;
+ BEGIN
+ INSERT INTO governance_candidate.retention_rules VALUES(a,gen_random_uuid(),ds,'2','fixture-basis','fixture-trigger',30,'APPROVED');
+ RAISE EXCEPTION 'rule approved';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T188 retention rule cannot confer approval'; END;
+ BEGIN
+ INSERT INTO governance_candidate.retention_rules VALUES(b,gen_random_uuid(),ds,'1','fixture-basis','fixture-trigger',30,'HOLD');
+ RAISE EXCEPTION 'foreign dataset accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T189 retention dataset tenant bound'; END;
+ BEGIN
+ INSERT INTO governance_candidate.dispositions VALUES(a,gen_random_uuid(),ds2,rr,'fixture-object',repeat('a',64),t,'HOLD');
+ RAISE EXCEPTION 'wrong dataset disposition';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T190 disposition rule bound to dataset'; END;
+ BEGIN
+ INSERT INTO governance_candidate.dispositions VALUES(a,gen_random_uuid(),ds,rr,'fixture-object',repeat('a',64),t,'DELETED');
+ RAISE EXCEPTION 'disposal declared';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T191 disposition cannot declare deletion'; END;
+ BEGIN
+ INSERT INTO governance_candidate.dispositions VALUES(a,gen_random_uuid(),ds,rr,'fixture-object','invalid',t,'HOLD');
+ RAISE EXCEPTION 'invalid digest accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T192 disposition digest required'; END;
+ BEGIN
+ INSERT INTO governance_candidate.processing_activities VALUES(a,gen_random_uuid(),ds,'fixture-activity','2',' ','fixture-basis','fixture-controller','HOLD');
+ RAISE EXCEPTION 'missing purpose accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T193 processing purpose required'; END;
+ BEGIN
+ INSERT INTO governance_candidate.processing_activities VALUES(a,gen_random_uuid(),ds,'fixture-activity','2','fixture-purpose','fixture-basis','fixture-controller','APPROVED');
+ RAISE EXCEPTION 'processing approved';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T194 processing activity remains HOLD'; END;
+ BEGIN
+ INSERT INTO governance_candidate.anonymization_assessments VALUES(a,gen_random_uuid(),act,ds2,'fixture-method','fixture-risk',repeat('b',64),t,'HOLD');
+ RAISE EXCEPTION 'assessment dataset mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T195 assessment bound to processing dataset'; END;
+ BEGIN
+ INSERT INTO governance_candidate.anonymization_assessments VALUES(a,gen_random_uuid(),act,ds,'fixture-method','fixture-risk',repeat('b',64),t,'ANONYMOUS');
+ RAISE EXCEPTION 'anonymity asserted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T196 assessment cannot certify anonymity'; END;
+ BEGIN
+ UPDATE governance_candidate.retention_rules SET retention_days=1 WHERE retention_rule_id=rr;
+ RAISE EXCEPTION 'retention rewritten';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T197 retention rule evidence immutable'; END;
+ BEGIN
+ DELETE FROM governance_candidate.dispositions WHERE disposition_id=disp;
+ RAISE EXCEPTION 'disposition evidence deleted';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T198 disposition evidence immutable'; END;
+ BEGIN
+ TRUNCATE governance_candidate.anonymization_assessments;
+ RAISE EXCEPTION 'assessment evidence removed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T199 bulk assessment removal blocked'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM governance_candidate.datasets)<>2 OR (SELECT count(*) FROM governance_candidate.anonymization_assessments)<>1
+ THEN RAISE EXCEPTION 'owner scope incorrect'; END IF;
+ RAISE NOTICE 'PASS T200 owning tenant sees governance evidence';
+ BEGIN
+ UPDATE governance_candidate.processing_activities SET purpose_ref='changed';
+ RAISE EXCEPTION 'reader modified activity';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T201 reader cannot modify processing evidence'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM governance_candidate.datasets) OR EXISTS(SELECT FROM governance_candidate.retention_rules)
+ OR EXISTS(SELECT FROM governance_candidate.dispositions) OR EXISTS(SELECT FROM governance_candidate.processing_activities)
+ OR EXISTS(SELECT FROM governance_candidate.anonymization_assessments) THEN RAISE EXCEPTION 'foreign evidence visible'; END IF;
+ RAISE NOTICE 'PASS T202 governance evidence isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM governance_candidate.datasets) OR EXISTS(SELECT FROM governance_candidate.processing_activities)
+ THEN RAISE EXCEPTION 'unmapped evidence visible'; END IF;
+ RAISE NOTICE 'PASS T203 unmapped principal sees no governance evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
     IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
        EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
+       to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;
