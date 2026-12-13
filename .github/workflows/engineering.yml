@@ -430,6 +430,18 @@ jobs:
         with:
           name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: global-core-evidence
+      - name: Retrieve same-run native model review
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: native-model-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: global-model-evidence
+      - name: Retrieve same-run logical restore review
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: logical-restore-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: global-restore-evidence
       - name: Run all nine closure assessments
         env:
           GH_TOKEN: ${{ github.token }}
@@ -454,7 +466,7 @@ jobs:
         if: ${{ always() }}
         run: |
           python3 -m unittest discover -s scripts -p test_global_execution_evidence.py
-          python3 scripts/global_execution_evidence.py --static global-static-evidence/macrolot-report.json --core global-core-evidence/engineering-evidence.json --closure engineering-closure.json --packet independent-review-packet.json --output global-execution-evidence.json
+          python3 scripts/global_execution_evidence.py --static global-static-evidence/macrolot-report.json --core global-core-evidence/engineering-evidence.json --closure engineering-closure.json --packet independent-review-packet.json --model global-model-evidence/native-model-review.json --restore global-restore-evidence/logical-restore-review.json --output global-execution-evidence.json
       - name: Cross-reference sanitized findings with CISA KEV
         if: ${{ always() }}
         run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json

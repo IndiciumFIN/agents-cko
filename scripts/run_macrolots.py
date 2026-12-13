@@ -78,6 +78,7 @@ CHECKS = {
         ("model_migration_review_tests", [PY, "scripts/test_model_migration_review.py"]),
         ("identity_migration_candidates", [PY, "scripts/identity_migration_candidates.py"]),
         ("identity_migration_candidate_tests", [PY, "scripts/test_identity_migration_candidates.py"]),
+        ("physical_ci_evidence_tests", [PY, "scripts/test_physical_ci_evidence.py"]),
         ("native_model_parser_tests", [PY, "scripts/test_native_model.py"]),
         ("residual_migration_tests", [PY, "scripts/test_residual_migration_review.py"]),
         ("representation_candidate", [PY, "scripts/representation_candidate.py"]),

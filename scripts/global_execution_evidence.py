@@ -7,6 +7,7 @@ from pathlib import Path
 from run_macrolots import CHECKS, ORDER
 from pending_front_routes import ROUTES
 from document_requirement_ci_links import link as link_document_requirements
+from physical_ci_evidence import verify as verify_physical
 
 ROOT=Path(__file__).resolve().parents[1]
 JOBS={"integrity","ddl-smoke","opa-native","codeql-python"}
@@ -80,16 +81,17 @@ def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ("static","core","closure","packet","output"):
+    for key in ("static","core","closure","packet","model","restore","output"):
         p.add_argument("--"+key,type=Path,required=True)
     a=p.parse_args()
     commit,run,attempt=(os.environ[k] for k in ("GITHUB_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT"))
     try:
-        paths={k:getattr(a,k) for k in ("static","core","closure","packet")}
+        paths={k:getattr(a,k) for k in ("static","core","closure","packet","model","restore")}
         paths["backlog"]=ROOT/"audit/execution-backlog.json"
         raw={k:v.read_bytes() for k,v in paths.items()}
         result=reconcile(*(json.loads(raw[k]) for k in ("static","core","closure","packet","backlog")),
                          {k:sha(v) for k,v in raw.items()},commit,run,attempt)
+        result["physical_evidence"]=verify_physical(json.loads(raw["model"]),json.loads(raw["restore"]),(commit,run,attempt))
     except (OSError,ValueError,TypeError,KeyError) as error:
         result={"scope":"GLOBAL_EXECUTION_EVIDENCE_NOT_HOMOLOGATION","commit":commit,"run_id":run,
                 "run_attempt":attempt,"technical_evidence_status":"HOLD_MISSING_OR_INVALID_EVIDENCE",

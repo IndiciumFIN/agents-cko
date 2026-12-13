@@ -321,6 +321,8 @@ def rehearse(container, output):
         verify_primary_db()
     require(report is not None, "no restore evidence")
     report["cleanup_verified"] = True
+    from physical_ci_evidence import stamp
+    report.update(stamp())
     with output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2)
         stream.write("\n")

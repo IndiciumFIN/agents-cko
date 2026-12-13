@@ -89,6 +89,8 @@ def main():
     raw=source.read_bytes()
     report=reconcile(parse(raw.decode("utf-8")))
     report["native_log_sha256"]=hashlib.sha256(raw).hexdigest()
+    from physical_ci_evidence import stamp
+    report.update(stamp())
     with target.open("x",encoding="utf-8") as out:
         json.dump(report,out,ensure_ascii=False,indent=2)
         out.write("\n")

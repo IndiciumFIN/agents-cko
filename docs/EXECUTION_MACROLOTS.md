@@ -182,3 +182,7 @@ O L04 deriva oito hipóteses de reconciliação de chave, preservando a chave co
 ## rc.151 — evidência nativa de identidade
 
 O job ddl-smoke confronta os oito contratos com as colunas e PKs do catálogo PostgreSQL descartável. A restauração lógica compara projeções hash-bound de chaves e discriminadores antes/depois, sem persistir os valores. Populações vazias permanecem HOLD; equivalência de negócio e migração produtiva continuam pendentes.
+
+## rc.152 — consolidação física na CI
+
+A evidência global exige os relatórios de modelo nativo e restauração da mesma execução e tentativa, vinculados aos hashes dos insumos. Reconcilia os oito contratos, projeções e contagem de registros; preserva o HOLD de migração e restauração operacional.

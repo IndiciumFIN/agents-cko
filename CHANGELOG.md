@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.152 — 2026-12-13 (candidate)
+
+- Bind the native model and logical restore reports to commit, run, attempt and source hashes; require both in the global evidence report. Reconcile eight exact identity projections, restore counts and approval boundaries. Seven regression methods, CI pending. No operational restore or production migration.
+
 ## v0.38.0-rc.151 — 2026-12-13 (candidate)
 
 - Bind eight candidate key/grain contracts to live disposable PostgreSQL column/PK observations, and compare hashed identity/discriminator projections before and after logical restore. Five additional regression methods; CI pending. Empty fixture populations remain HOLD; no real identity equivalence or migration authorization.
