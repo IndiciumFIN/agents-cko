@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from review_container_licenses import review
+from source_package_publications import verify_retained
 
 
 def require(ok, reason):
@@ -59,6 +60,19 @@ def reconcile_packages(directory, rebuild_directory, commit, run, attempt):
             # SPDX identities are document-local. Keep repeated components across images.
             batch = [dict(item, image_key=key, sbom_sha256=verified["sbom_sha256"],
                           archive_sha256=verified["archive_sha256"]) for item in register["records"]]
+            # Publication identity is not license clearance or upstream source-byte verification.
+            try:
+                publication_ids=verify_retained((p/"candidate-sbom.spdx.json").read_bytes(),
+                    json.loads((p/"candidate-image-manifest.json").read_text()),
+                    json.loads((p/"installed-package-rights.json").read_text()),
+                    json.loads((p/"source-publication-review.json").read_text()))
+                verified["source_publication_review"]="PASS_SCOPE"
+            except (OSError,ValueError,KeyError,TypeError,AttributeError):
+                publication_ids=set()
+                verified["source_publication_review"]="HOLD_MISSING_OR_INVALID"
+            for item in batch:
+                item["source_publication_identity_observed"]=item["spdx_id"] in publication_ids
+            verified["source_publication_records"]=len(publication_ids)
             rows.append(verified)
             queue.extend(batch)
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
@@ -70,6 +84,8 @@ def reconcile_packages(directory, rebuild_directory, commit, run, attempt):
                      "with_package_locator":sum(bool(item["investigation"]["purl_sha256"]) for item in queue),
                      "with_local_license_text":sum(any(ref["text_sha256"] for ref in item["investigation"]["local_license_refs"]) for item in queue),
                      "with_unresolved_local_ref":sum(any(not ref["text_sha256"] for ref in item["investigation"]["local_license_refs"]) for item in queue),
+                     "source_publication_identity_observed":sum(item["source_publication_identity_observed"] for item in queue),
+                     "source_publication_identity_pending":sum(not item["source_publication_identity_observed"] for item in queue),
                      "upstream_verified":0}
     queue.sort(key=lambda item: ("DECLARATION_UNRESOLVED" not in item["flags"],
                                  "CONCLUSION_UNRESOLVED" not in item["flags"],

@@ -116,12 +116,46 @@ def review(sbom_bytes,manifest,installed,get=get_public):
         group["license_approval"]="HOLD"
     return {"scope":"SOURCE_PUBLICATION_IDENTITY_NOT_LICENSE_APPROVAL",
             "image_key":manifest["image_key"],"commit":manifest["commit"],
+            "run_id":manifest["run_id"],"run_attempt":manifest["run_attempt"],
             "archive_sha256":manifest["archive_sha256"],"sbom_sha256":manifest["sbom"]["sha256"],
             "local_image_id":manifest["local_image_id"],
             "package_records":len(installed["records"]),"source_groups":len(groups),
             "source_publications_verified":sum(g["publication_evidence"]["verified"] for g in groups),
             "member_records_with_verified_source_publication":sum(len(g["members"]) for g in groups if g["publication_evidence"]["verified"]),
             "groups":groups,"special_records":special,"reviewed_approved":0,"promotion_authorized":False}
+
+
+def verify_retained(sbom_bytes,manifest,installed,report):
+    """Reuse existing provider observations, with exact membership and image binding."""
+    groups,special=source_groups(sbom_bytes,manifest,installed)
+    require(report["scope"]=="SOURCE_PUBLICATION_IDENTITY_NOT_LICENSE_APPROVAL"
+            and report["promotion_authorized"] is False and report["reviewed_approved"]==0,
+            "publication approval boundary")
+    for k in ("image_key","commit","run_id","run_attempt","archive_sha256","local_image_id"):
+        require(report[k]==manifest[k],"publication identity "+k)
+    require(report["sbom_sha256"]==manifest["sbom"]["sha256"],"publication SBOM")
+    require(report["special_records"]==special and report["source_groups"]==len(groups)
+            and len(report["groups"])==len(groups),"publication group population")
+    verified=set()
+    count=0
+    for expected,row in zip(groups,report["groups"]):
+        require({k:v for k,v in row.items() if k not in ("publication_evidence","license_approval")}==expected
+                and row["license_approval"]=="HOLD","publication member drift")
+        obs=row["publication_evidence"]
+        require(type(obs["verified"]) is bool,"invalid observation")
+        if obs["verified"]:
+            require((row["kind"]=="UBUNTU_EXACT_SOURCE_VERSION" and obs["state"]=="PASS_SOURCE_PUBLICATION_IDENTITY_ONLY"
+                     and bool(obs["publications"])) or
+                    (row["kind"]=="ALPINE_EXACT_BUILD_COMMIT" and obs["state"]=="PASS_APORTS_RECIPE_IDENTITY_ONLY"
+                     and obs["aports_commit"]==row["aports_build_commit"]),"invalid publication state")
+            count+=1
+            verified.update(m["spdx_id"] for m in row["members"])
+        else:
+            require(obs["state"].startswith("HOLD_"),"invalid held observation")
+    require(report["package_records"]==len(installed["records"])
+            and report["source_publications_verified"]==count
+            and report["member_records_with_verified_source_publication"]==len(verified),"publication count drift")
+    return verified
 
 
 def main():

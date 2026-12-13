@@ -194,3 +194,7 @@ O L05 valida referências sintéticas de evidência em 56 regras candidatas com 
 ## rc.154 — encerrar redundâncias e dependências
 
 A01–A04 encerrados em escopo técnico com evidência da rc.152; somente regressão automática, não reabrir sem falha material. Migração autorizada 892/892 encerrada. Cinco objetos HOLD de direitos e 85 revisões históricas são escopos distintos. A atualização dos pins e inventário da PR #6 preserva o guard de assinatura, os gates e a ausência de promoção. Dez itens ativos; homologação e produção HOLD.
+
+## rc.155 — correção de regressão e reaproveitamento de evidência
+
+Corrige a dependência ausente na fixture histórica do teste de migração; não executa migração real. Reutiliza o relatório de publicações de origem já produzido nos rebuilds, com identidade da execução e composição dos grupos, mantendo aprovação de licença, custódia e adoção em HOLD. Não produz uma nova fila duplicada.

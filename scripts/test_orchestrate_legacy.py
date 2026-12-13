@@ -75,7 +75,7 @@ class BulkTransactionTests(unittest.TestCase):
         git(self.root,"config","user.name","Synthetic fixture")
         git(self.root,"config","user.email","fixture@example.invalid")
         git(self.root,"config","commit.gpgsign","false")
-        for name in ("verify_legacy.py","verify_legacy_census.py","verify_execution_backlog.py"):
+        for name in ("verify_legacy.py","verify_legacy_census.py","verify_execution_backlog.py","pending_front_routes.py"):
             shutil.copyfile(Path(__file__).parent/name,self.root/"scripts"/name)
         # Canonical 119-file source and history are separately validated by real CI.
         for name in ("verify_migration.py","verify_cutover.py"):

@@ -1,7 +1,7 @@
 import hashlib
 import json
 import unittest
-from source_package_publications import review, publication, ARCHIVE, SERIES
+from source_package_publications import review, publication, ARCHIVE, SERIES, verify_retained
 
 
 class SourcePublicationTests(unittest.TestCase):
@@ -31,6 +31,10 @@ class SourcePublicationTests(unittest.TestCase):
         self.assertEqual(result["member_records_with_verified_source_publication"],2)
         self.assertEqual(result["special_records"][0]["kind"],"IMAGE_DESCRIPTOR")
         self.assertEqual(result["reviewed_approved"],0)
+        self.assertEqual(verify_retained(raw,m,i,result),{"SPDXRef-a","SPDXRef-b"})
+        result["run_attempt"]="2"
+        with self.assertRaises(ValueError):
+            verify_retained(raw,m,i,result)
 
     def test_wrong_version_is_hold(self):
         g={"kind":"UBUNTU_EXACT_SOURCE_VERSION","source_package":"demo","source_version":"1"}

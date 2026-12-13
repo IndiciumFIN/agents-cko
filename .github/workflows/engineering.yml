@@ -891,6 +891,8 @@ jobs:
             candidate-image-manifest.json
             candidate-sbom.spdx.json
             candidate-license-review.json
+            installed-package-rights.json
+            source-publication-review.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
