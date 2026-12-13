@@ -37,3 +37,5 @@ rc.63: 31 candidate role contracts, 13 entities, 12 decompositions, zero physica
 rc.64: 2 experimental entities, 18 planned PostgreSQL scenarios, 19/77 canonical DDL unchanged. No deployment; CI pending.
 
 rc.65: four experimental entities; 30 SQL scenarios pending reexecution. Canonical DDL 19/77 unchanged.
+
+rc.66: rc.65 SQL 30/30 confirmed; closure candidate evidence reconciliation added. CI pending; no waiver.

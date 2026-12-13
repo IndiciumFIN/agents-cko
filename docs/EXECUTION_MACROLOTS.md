@@ -118,3 +118,5 @@ rc.63: B03/B04 role contract candidate: 12 cases, 31 roles, 13 entities; tenant 
 rc.64 B04.1: isolated source registry/edition experiment; 18 SQL scenarios, composite tenant PK/FK and RLS using synthetic principals; rollback only; native CI pending. Canonical DDL unchanged.
 
 rc.65 B04.2: two additional disposable observation entities; 30 SQL scenarios, 18 prior verified and 12 new pending CI; no authorization effect or canonical change.
+
+rc.66 A05: closure now reconciles retained candidate package evidence against exact rebuild reports; no archive retention, promotion or rights approval. P0-02 FAIL remains until accepted image remediation.

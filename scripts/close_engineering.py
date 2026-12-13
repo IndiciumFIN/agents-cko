@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 from vulnerability_triage import triage, validate_triage
+from reconcile_container_packages import reconcile_packages
 
 ROOT=Path(__file__).resolve().parents[1]
 REPO="IndiciumFIN/agents-cko"
@@ -125,7 +126,7 @@ def rebuilt_results(directory,commit,status):
             rows.append({"image_key":key,"disposition":"HOLD","reason":"missing or invalid rebuild evidence"})
     return {"job_status":status,"rows":rows,"automatic_promotion":False}
 
-def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown"):
+def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown", package_dir=None):
     prefix="repos/"+REPO
     repo=get(prefix)
     branch=get(prefix+"/branches/main")
@@ -165,7 +166,8 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
       {"id":"P0-02","area":"Container vulnerabilities","status":scan_result,"images":scan,
        "remediation":candidate_results(remediation_dir,commit,remediation_status) if remediation_dir is not None else None,
        "second_wave":rebuilt_results(rebuild_dir,commit,rebuild_status) if rebuild_dir is not None else None,
-       "remaining":"review findings, freshness and residual vulnerabilities"},
+       "retained_package_evidence":reconcile_packages(package_dir,rebuild_dir,commit,os.environ.get("GITHUB_RUN_ID"),os.environ.get("GITHUB_RUN_ATTEMPT")) if package_dir is not None and rebuild_dir is not None else None,
+       "remaining":"review findings, freshness and residual vulnerabilities; candidate evidence does not replace accepted images"},
       {"id":"P0-03","area":"Secret scanning","status":"HOLD","secret_scanning":setting("secret_scanning"),
        "push_protection":setting("secret_scanning_push_protection"),"remaining":"admin confirmation and private alert review"},
       {"id":"P0-04","area":"Main protection","status":"HOLD_ADMIN","protected":protected,"ruleset_count":rules,
@@ -196,6 +198,7 @@ def main():
     p.add_argument("--remediation-dir",type=Path)
     p.add_argument("--remediation-status",default="unknown")
     p.add_argument("--rebuild-dir",type=Path)
+    p.add_argument("--package-dir",type=Path)
     p.add_argument("--rebuild-status",default="unknown")
     p.add_argument("--report",type=Path)
     p.add_argument("--commit",default=os.environ.get("GITHUB_SHA",""))
@@ -219,7 +222,7 @@ def main():
     else:
         result=audit(a.scan_dir,a.commit,a.core_status,a.scan_status,
                      remediation_dir=a.remediation_dir,remediation_status=a.remediation_status,
-                     rebuild_dir=a.rebuild_dir,rebuild_status=a.rebuild_status)
+                     rebuild_dir=a.rebuild_dir,rebuild_status=a.rebuild_status,package_dir=a.package_dir)
     with target.open("x",encoding="utf-8") as f:
         json.dump(result,f,indent=2)
         f.write("\n")

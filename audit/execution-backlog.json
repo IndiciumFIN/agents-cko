@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "4c478c33f382a9b815a78e1542c8f8d14d4d379b",
-  "observed_run": 49052681924,
+  "observed_commit": "08355115a07b0383495bc77d8920c3cd36e9a8e4",
+  "observed_run": 49057074347,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,15 +43,15 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.47: 15/16 jobs; both image packages zero High/Critical; 48 PostgreSQL and 131 Development SPDX records, both SBOM SHA-256 matched downloaded bytes; four attestations; no adoption.",
-      "remaining": "179 package-level license reviews, exact image byte retention, residual vulnerability triage and adoption; rc.48 candidate license register and Ubuntu base digest frozen."
+      "evidence": "rc.64 accepted images 1442 High/Critical; two local rebuilds 0; 179 SPDX packages, 26 declared/157 concluded unresolved, 2 SBOM digests matched downloaded bytes. rc.66 closure package-evidence reconciliation added.",
+      "remaining": "Independent license review, durable exact archive retention, actual adoption and rescans; no waiver. P0-02 FAIL."
     },
     {
       "id": "A06",
       "priority": "P0",
       "title": "Proteção e segurança administrativa",
       "status": "HOLD_ADMIN",
-      "evidence": "API: main protected=false; rulesets=[]; endpoint protection 403 integration; nenhuma alteração administrativa disponível.",
+      "evidence": "main protected=false, rulesets=[] confirmed again; administrative protection and private alert review pending.",
       "remaining": "Admin e revisão de alertas"
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "19/77 DDL canônico; rc.64 18/18 cenários confirmados nos logs; rc.65 quatro entidades experimentais, 30 cenários totais, CI pendente.",
+      "evidence": "19/77 canonical; rc.65 30/30 SQL notices confirmed; four experimental entities.",
       "remaining": "Direitos, autorizações, revogações, IAM real, evidência, escopo, chaves de negócio, retenção e homologação; sem mudança canônica."
     },
     {

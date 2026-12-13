@@ -2,6 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from close_engineering import summarize_scan, array_count, audit, images, candidate_results
+from reconcile_container_packages import validate_package, reconcile_packages
+from review_container_licenses import review
+import hashlib
 from unittest.mock import patch
 from vulnerability_triage import triage, validate_triage
 from kev_triage import catalog, correlate
@@ -9,6 +12,42 @@ from datetime import datetime, timezone
 import json
 
 class ClosureTests(unittest.TestCase):
+    def package_fixture(self):
+        sbom=json.dumps({"spdxVersion":"SPDX-2.3","packages":[{"SPDXID":"SPDXRef-fixture","name":"fixture"}]}).encode()
+        b={"image_key":"postgres","commit":"a"*40,"run_id":"123","run_attempt":"1","promotion_authorized":False,
+           "scope":"LOCAL_BUILD_ONLY_NOT_REGISTRY_DIGEST","result":"PASS","disposition":"REVIEW_LOCAL_BUILD",
+           "local_image_id":"sha256:"+"a"*64,"config_sha256":"sha256:"+"b"*64,"diff_ids":["sha256:"+"c"*64],
+           "recipe_sha256":"d"*64,"counts":{"High":0,"Critical":0},"smoke_status":"success","scan_json_sha256":"e"*64}
+        raw=json.dumps(b).encode()
+        m=dict(b,scope="LOCAL_ARCHIVE_CANDIDATE_NOT_REGISTRY_NOT_APPROVAL",public_archive_distribution_authorized=False,
+               archive_sha256="f"*64,archive_bytes=1,scan_report_sha256=hashlib.sha256(raw).hexdigest(),
+               raw_scan_sha256=b["scan_json_sha256"],sbom={"sha256":hashlib.sha256(sbom).hexdigest(),"packages":1})
+        return m,sbom,review(sbom,m),raw
+
+    def test_package_reconciliation(self):
+        self.assertEqual(validate_package(*self.package_fixture(),"postgres","a"*40,"123","1")["license_approval"],"HOLD")
+
+    def test_package_altered_scan(self):
+        m,s,l,b=self.package_fixture()
+        with self.assertRaises(ValueError):
+            validate_package(m,s,l,b+b" ","postgres","a"*40,"123","1")
+
+    def test_package_altered_license(self):
+        m,s,l,b=self.package_fixture()
+        l["reviewed_approved"]=1
+        with self.assertRaises(ValueError):
+            validate_package(m,s,l,b,"postgres","a"*40,"123","1")
+
+    def test_package_wrong_run(self):
+        with self.assertRaises(ValueError):
+            validate_package(*self.package_fixture(),"postgres","a"*40,"124","1")
+
+    def test_missing_package_hold(self):
+        with tempfile.TemporaryDirectory() as d:
+            result=reconcile_packages(Path(d),Path(d),"a"*40,"123","1")
+        self.assertEqual(result["status"],"HOLD")
+        self.assertFalse(result["promotion_authorized"])
+
     def test_scan_high_blocks(self):
         row=summarize_scan({"matches":[{"vulnerability":{"severity":"High"}}],"descriptor":{"version":"1.0"}},"opa","test","a"*40)
         self.assertEqual(row["result"],"FAIL")
