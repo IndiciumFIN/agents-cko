@@ -100,6 +100,17 @@ def compare(manifest, original, repeated, vendor):
             "risk_accepted": 0, "promotion_authorized": False, "public_archive_distribution_authorized": False}
 
 
+def repeat_residual(raw, manifest):
+    doc = json.loads(raw)
+    verify_scan_identity(doc, manifest)
+    report = summarize_scan(doc, manifest["image_key"], manifest["local_image_id"], manifest["commit"])
+    require(report["scanner_version"].lstrip("v") == "0.110.0", "scanner version")
+    # summarize_scan uses "image"; residual requires the verified daemon identity.
+    report.update(local_image_id=manifest["local_image_id"], scan_json_sha256=sha(raw),
+                  promotion_authorized=False)
+    return residual(raw, report)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("manifest", "archive", "initial", "vendor", "scan", "output"):
@@ -111,10 +122,7 @@ def main():
     raw = a.scan.read_bytes()
     doc = json.loads(raw)
     identity = verify_scan_identity(doc, m)
-    report = summarize_scan(doc, m["image_key"], m["local_image_id"], m["commit"])
-    require(report["scanner_version"].lstrip("v") == "0.110.0", "scanner version")
-    report.update(scan_json_sha256=sha(raw), promotion_authorized=False)
-    repeated = residual(raw, report)
+    repeated = repeat_residual(raw, m)
     result = compare(m, json.loads(a.initial.read_bytes()), repeated, json.loads(a.vendor.read_bytes()))
     result["scan_identity_method"] = identity
     with a.output.open("x", encoding="utf-8") as out:

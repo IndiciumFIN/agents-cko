@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.122 — 2026-12-13 (candidate)
+
+- L03 only: rc.120 16/16 technical PASS, 135 license records and 217/217 linked security matches. rc.121 15/16 technical PASS: archive scan found 217 matches but comparison failed on missing local_image_id.
+- Repair summary-to-residual contract and add a real summary/residual regression test. Observe APT candidate versions in a disposable exact-image container without installing packages; six tests and explicit HOLD on unavailable evidence or unverified CVE fixes. No promotion, risk waiver, legal approval or durable custody.
+
 ## v0.38.0-rc.121 — 2026-12-13 (candidate)
 
 - L03 only: rc.119 seed job PASS, actual 135-record distribution matrix and five regression tests PASS, 14 DEP5 diagnostics, 217 vendor matches. rc.120 CI not yet fully observed.

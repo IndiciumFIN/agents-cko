@@ -1,5 +1,7 @@
 import unittest
-from seed_archive_rescan import compare
+from seed_archive_rescan import compare, repeat_residual
+from unittest.mock import patch
+import json
 
 
 class RescanTests(unittest.TestCase):
@@ -19,6 +21,16 @@ class RescanTests(unittest.TestCase):
                                  vendor_statuses=[{"status": "released"}],
                                  version_applicability={"state": "INSTALLED_AT_OR_ABOVE_VENDOR_FIX_RESCAN_REQUIRED"})])
         return m, initial, repeated, vendor
+
+    def test_real_summary_to_residual_contract(self):
+        m = self.fixture()[0]
+        raw = json.dumps({"descriptor": {"version": "0.110.0"}, "matches": [],
+                          "ignoredMatches": []}).encode()
+        with patch("seed_archive_rescan.verify_scan_identity", return_value="EXPORTED_CONFIG_SHA256"):
+            result = repeat_residual(raw, m)
+        self.assertEqual(result["local_image_id"], m["local_image_id"])
+        self.assertEqual(sum(result["counts"].values()), 0)
+        self.assertEqual(result["risk_accepted"], 0)
 
     def test_repeat_counts_and_no_waiver(self):
         result = compare(*self.fixture())

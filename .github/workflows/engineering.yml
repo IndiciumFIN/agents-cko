@@ -570,6 +570,11 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_seed_archive_rescan.py
           python3 scripts/seed_archive_rescan.py --manifest seed-manifest.json --archive seed-image.tar --initial seed-residual.json --vendor seed-vendor-review.json --scan "$RESCAN_JSON" --output seed-archive-rescan.json
+      - name: Observe available updates without installing packages
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_apt_update_review.py
+          python3 scripts/seed_apt_update_review.py --manifest seed-manifest.json --vendor seed-vendor-review.json --output seed-apt-update-review.json
       - name: Retain alternative inventory evidence only
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -587,6 +592,7 @@ jobs:
             seed-distribution-review.json
             seed-homologation-queue.json
             seed-archive-rescan.json
+            seed-apt-update-review.json
           retention-days: 30
           if-no-files-found: error
       - name: Retain experiment evidence only
