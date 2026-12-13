@@ -2,7 +2,7 @@ import json
 import unittest
 import tempfile
 from pathlib import Path
-from verify_candidate_policy_register import ROOT, derive, derive_policy, verify_authority, AUTHORITIES, EXPECTED
+from verify_candidate_policy_register import ROOT, derive, derive_policy, verify_authority, AUTHORITIES, EXPECTED, verify_rule_identities
 from reorganization_layout import resolve
 
 class RegisterTests(unittest.TestCase):
@@ -69,6 +69,16 @@ class RegisterTests(unittest.TestCase):
             (p/"AGCKO-GOV-001_DUPLICATE.md").write_text("synthetic")
             with self.assertRaises(ValueError):
                 verify_authority(root,doc,"AGCKO-AUD-003")
+
+    def test_rule_identity_population_and_binding(self):
+        for identity,prefix in (("AGCKO-AUD-003","AUD-003-R"),("AGCKO-INC-001","INC-")):
+            with self.subTest(identity=identity):
+                rules=[{"rule_id":prefix+f"{n:02d}","test_ref":"T-"+prefix+f"{n:02d}"} for n in range(1,5)]
+                verify_rule_identities(identity,rules)
+                for bad in (rules[:-1],rules+[rules[0]],rules[:-1]+[dict(rules[-1],rule_id="foreign")],
+                            rules[:-1]+[dict(rules[-1],test_ref=rules[0]["test_ref"])]):
+                    with self.assertRaises(ValueError):
+                        verify_rule_identities(identity,bad)
 
     def test_missing_test(self):
         self.doc["semantic_test_plan"]=[]

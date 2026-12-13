@@ -52,6 +52,17 @@ def derive_policy(d, identity):
         items.append({k:rule[k] for k in ("rule_id","test_ref","target_fields","physical_mapping_state","implementation_state","approval")})
     return items
 
+def verify_rule_identities(identity, rules):
+    require(identity in EXPECTED, "unknown policy identity")
+    domain = identity.removeprefix("AGCKO-")
+    # Preserve the three legacy rule identity families; do not renumber them.
+    prefix = domain.split("-")[0]+"-" if domain in ("INC-001","MEM-001","SUP-001") else domain+"-R"
+    expected = {prefix+f"{n:02d}" for n in range(1,5)}
+    require(len(rules)==len(expected) and {r["rule_id"] for r in rules}==expected,
+            "candidate rule identity population")
+    require(all(r["test_ref"]=="T-"+r["rule_id"] for r in rules),
+            "candidate test identity binding")
+
 def derive(root):
     from reorganization_layout import resolve
     manifest=json.loads(resolve(root, "canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
@@ -63,7 +74,9 @@ def derive(root):
         require(Path(r["name"]).name==r["name"],"invalid policy path")
         d=json.loads(resolve(root, path).read_text(encoding="utf-8-sig"))
         verify_authority(root, d, r["artifact_id"])
-        rows.append({"artifact_id":r["artifact_id"],"path":path,"rules":derive_policy(d,r["artifact_id"])})
+        rules=derive_policy(d,r["artifact_id"])
+        verify_rule_identities(r["artifact_id"],rules)
+        rows.append({"artifact_id":r["artifact_id"],"path":path,"rules":rules})
     return {"scope":"STRUCTURAL_TRACEABILITY_ONLY","formal_approval":False,"production_authorized":False,
             "policies":len(rows),"rules":sum(len(r["rules"]) for r in rows),"rows":rows}
 
