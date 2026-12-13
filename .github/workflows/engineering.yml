@@ -100,7 +100,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Execute candidate Rego tests in isolated container
-        run: docker run --rm --network none -v "$PWD/canonical:/work:ro" openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d test -v /work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego /work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego
+        run: docker run --rm --network none -v "$PWD/canonical:/work:ro" -v "$PWD/tests/authorization:/candidate:ro" openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d test -v /work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego /work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego /candidate/candidate_gateway.rego /candidate/candidate_gateway_test.rego
 
   codeql-python:
     runs-on: ubuntu-latest

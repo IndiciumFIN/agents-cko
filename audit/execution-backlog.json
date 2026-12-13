@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "5ec57ba04e98abb892f66ca399854d8aa1028a05",
-  "observed_run": 49061948208,
+  "observed_commit": "3a41bfbbd5e8afdfb9b1f3bb1db7d6c656915bc2",
+  "observed_run": 49065383119,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.75 closure: 179 verified package records with locators, 99 local license texts, zero external verifications or independent approvals; official image gate FAIL.",
+      "evidence": "rc.86 closure confirmed 179 package records, 99 local license texts, zero upstream verifications or independent approvals; baseline gate FAIL.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {
@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.85 confirms eight key-name divergences; rc.86 adds explicit review hypotheses and native type/constraint metadata reconciliation against 290 logical fields and 503 incidences. Semantic approval HOLD.",
+      "evidence": "rc.86 confirmed 83 native tables, 290 logical fields, 503 incidences, 74 name hypotheses and eight key divergences; semantic equivalence HOLD.",
       "remaining": "Definições de negócio, autoridade, chaves naturais, tipos, escopo e aprovação independente; 2 escopos Drive HOLD; sem validação física dos contratos."
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.85 confirms 275/275 native cases, 58 tenant-leading keys and forced RLS; rc.86 captures native metadata for all 77 mapped entities and helper tables. Canonical 19/77 unchanged.",
+      "evidence": "rc.86 confirmed 276/276 native tests; rc.87 adds dependency-based forward/reverse review waves from native FK metadata. Canonical 19/77 unchanged; no executable migration.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -91,7 +91,7 @@
       "priority": "P1",
       "title": "Políticas restantes",
       "status": "PARTIAL",
-      "evidence": "rc.73 56/56 rules, 572 synthetic reference checks PASS; semantic enforcement HOLD.",
+      "evidence": "56 candidate rule links and 572 synthetic reference scenarios; rc.87 adds 17 native OPA candidate adapter scenarios with HOLD/DENY only.",
       "remaining": "B03, contratos, testes de autorização"
     },
     {

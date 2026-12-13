@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.87 — 2026-12-13 (candidate)
+
+- N03: native candidate OPA adapter composes frozen authorization with restrictive HOLD/DENY observations; 17 synthetic native tests.
+- N04: dependency review waves from native FK metadata, cycles, external dependencies and reverse order; six regression tests; no executable migration or restore certification.
+- Preserve frozen sources and canonical DDL. Operational gateway, trusted-store integration and independent approval remain HOLD.
+
 ## v0.38.0-rc.86 — 2026-12-13 (candidate)
 
 - N01/N02: explicit review hypotheses for eight key divergences; no forced alias or equivalence.
