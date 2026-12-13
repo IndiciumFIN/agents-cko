@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.77 physical CI 148/148 confirmed; rc.78 reconciles all 77 catalog entities, 19 frozen DDL, 17 partial fixture correspondences and 41 without identified fixture. No canonical promotion.",
+      "evidence": "rc.78 candidate coverage 19 canonical, 17 partial, 41 without fixture; rc.79 M01 adds five identity fixture correspondences and 18 tests, expected 22 partial and 36 remaining. Canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -99,7 +99,7 @@
       "priority": "P1",
       "title": "Agentes",
       "status": "PARTIAL",
-      "evidence": "rc.77 confirms 17 composed scenarios and 84 cumulative boundary/orchestration/composed scenarios; no operational dispatch.",
+      "evidence": "rc.77 confirms 84 synthetic scenarios; rc.79 adds scoped identity evidence linked to agent versions, no dispatch or authority.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {

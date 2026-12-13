@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.79 — 2026-12-13 (candidate)
+
+- M01/B04/B06: five rollback-only identity structures for grants, agent entitlements, delegations, external permission observations and privileged access reviews; 18 PostgreSQL cases T149–T166.
+- Reconcile catalog coverage to 19 canonical declarations, 22 partial fixture correspondences and 36 without identified fixture. No semantic equivalence or effective grant asserted.
+- Preserve independent review, frozen DDL, rights and operational gates.
+
 ## v0.38.0-rc.78 — 2026-12-13 (candidate)
 
 - L04: reconcile the full 77-entity catalog with 19 frozen DDL declarations, 17 partial fixture correspondences, 41 without identified fixture, one supplemental canonical bridge and seven helper tables. Six regression checks. No equivalence or deployment asserted.

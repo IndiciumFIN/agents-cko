@@ -28,6 +28,11 @@ MAPPINGS={
     "agents.agent_action_rules":"agent_candidate.agent_action_rules",
     "orchestration.runs":"agent_candidate.runs",
     "policy.decision_events":"agent_candidate.decision_observations",
+    "identity.access_grants":"identity_candidate.access_grants",
+    "identity.agent_entitlements":"identity_candidate.agent_entitlements",
+    "identity.delegations":"identity_candidate.delegations",
+    "identity.external_permissions":"identity_candidate.external_permissions",
+    "identity.privileged_access_reviews":"identity_candidate.privileged_access_reviews",
 }
 SUPPLEMENTAL={"documents.lifecycle_events":"source_candidate.lifecycle_evidence"}
 HELPERS={

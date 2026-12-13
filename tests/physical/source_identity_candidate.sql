@@ -1535,12 +1535,191 @@ BEGIN
  EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T148 draft lineage cannot authorize action'; END;
 END
 $test$;
+
+-- rc.79 M01: scoped identity evidence, not an effective access control service.
+CREATE SCHEMA identity_candidate;
+REVOKE ALL ON SCHEMA identity_candidate FROM PUBLIC;
+CREATE TABLE identity_candidate.access_grants (
+ tenant_id uuid NOT NULL, grant_id uuid NOT NULL, subject_ref text NOT NULL CHECK(btrim(subject_ref)<>''),
+ resource_ref text NOT NULL CHECK(btrim(resource_ref)<>''), operation text NOT NULL CHECK(operation IN ('read','draft')),
+ valid_from timestamptz NOT NULL CHECK(isfinite(valid_from)), valid_until timestamptz NOT NULL CHECK(isfinite(valid_until)),
+ review_state text NOT NULL DEFAULT 'HOLD' CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,grant_id),
+ UNIQUE(tenant_id,grant_id,resource_ref,operation,valid_from,valid_until),
+ CHECK(valid_from<valid_until)
+);
+CREATE TABLE identity_candidate.agent_entitlements (
+ tenant_id uuid NOT NULL, entitlement_id uuid NOT NULL, agent_version_id uuid NOT NULL,
+ grant_id uuid NOT NULL, resource_ref text NOT NULL, operation text NOT NULL,
+ grant_from timestamptz NOT NULL, grant_until timestamptz NOT NULL,
+ valid_from timestamptz NOT NULL, valid_until timestamptz NOT NULL,
+ PRIMARY KEY(tenant_id,entitlement_id),
+ UNIQUE(tenant_id,entitlement_id,agent_version_id,resource_ref,operation,valid_from,valid_until),
+ FOREIGN KEY(tenant_id,agent_version_id) REFERENCES agent_candidate.agent_versions(tenant_id,agent_version_id),
+ FOREIGN KEY(tenant_id,grant_id,resource_ref,operation,grant_from,grant_until)
+ REFERENCES identity_candidate.access_grants(tenant_id,grant_id,resource_ref,operation,valid_from,valid_until),
+ CHECK(grant_from<=valid_from AND valid_from<valid_until AND valid_until<=grant_until)
+);
+CREATE TABLE identity_candidate.delegations (
+ tenant_id uuid NOT NULL, delegation_id uuid NOT NULL, issuer_entitlement_id uuid NOT NULL,
+ issuer_version_id uuid NOT NULL, delegate_version_id uuid NOT NULL,
+ resource_ref text NOT NULL, operation text NOT NULL,
+ issuer_from timestamptz NOT NULL, issuer_until timestamptz NOT NULL,
+ valid_from timestamptz NOT NULL, valid_until timestamptz NOT NULL,
+ PRIMARY KEY(tenant_id,delegation_id),
+ FOREIGN KEY(tenant_id,issuer_entitlement_id,issuer_version_id,resource_ref,operation,issuer_from,issuer_until)
+ REFERENCES identity_candidate.agent_entitlements(tenant_id,entitlement_id,agent_version_id,resource_ref,operation,valid_from,valid_until),
+ FOREIGN KEY(tenant_id,delegate_version_id) REFERENCES agent_candidate.agent_versions(tenant_id,agent_version_id),
+ CHECK(issuer_version_id<>delegate_version_id),
+ CHECK(issuer_from<=valid_from AND valid_from<valid_until AND valid_until<=issuer_until)
+);
+CREATE TABLE identity_candidate.external_permissions (
+ tenant_id uuid NOT NULL, external_permission_id uuid NOT NULL,
+ namespace_ref text NOT NULL CHECK(btrim(namespace_ref)<>''), external_ref text NOT NULL CHECK(btrim(external_ref)<>''),
+ subject_ref text NOT NULL CHECK(btrim(subject_ref)<>''), resource_ref text NOT NULL CHECK(btrim(resource_ref)<>''),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ local_authority boolean NOT NULL DEFAULT false CHECK(NOT local_authority),
+ PRIMARY KEY(tenant_id,external_permission_id)
+);
+CREATE TABLE identity_candidate.privileged_access_reviews (
+ tenant_id uuid NOT NULL, review_id uuid NOT NULL, grant_id uuid NOT NULL,
+ subject_ref text NOT NULL CHECK(btrim(subject_ref)<>''), reviewer_ref text NOT NULL CHECK(btrim(reviewer_ref)<>''),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ reviewed_at timestamptz NOT NULL CHECK(isfinite(reviewed_at)),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,review_id),
+ FOREIGN KEY(tenant_id,grant_id) REFERENCES identity_candidate.access_grants(tenant_id,grant_id),
+ CHECK(subject_ref<>reviewer_ref)
+);
+DO $setup$
+DECLARE tbl text;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY['access_grants','agent_entitlements','delegations','external_permissions','privileged_access_reviews'] LOOP
+ EXECUTE format('ALTER TABLE identity_candidate.%I ENABLE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('ALTER TABLE identity_candidate.%I FORCE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('CREATE POLICY tenant_read ON identity_candidate.%I FOR SELECT USING(tenant_id=source_candidate.current_tenant())',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_row BEFORE UPDATE OR DELETE ON identity_candidate.%I FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_truncate BEFORE TRUNCATE ON identity_candidate.%I FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ END LOOP;
+END
+$setup$;
+REVOKE ALL ON ALL TABLES IN SCHEMA identity_candidate FROM PUBLIC;
+GRANT USAGE ON SCHEMA identity_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT SELECT ON ALL TABLES IN SCHEMA identity_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ av uuid;
+ dv uuid:=gen_random_uuid();
+ g uuid:=gen_random_uuid();
+ e uuid:=gen_random_uuid();
+ d uuid:=gen_random_uuid();
+ x uuid:=gen_random_uuid();
+ t timestamptz:=statement_timestamp();
+ finish timestamptz:=t+interval '1 day';
+BEGIN
+ SELECT agent_version_id INTO STRICT av FROM agent_candidate.agent_versions WHERE tenant_id=a;
+ INSERT INTO agent_candidate.agent_versions VALUES(a,dv,'delegate','1',repeat('e',64));
+ INSERT INTO identity_candidate.access_grants VALUES(a,g,'fixture-subject','fixture-resource','read',t,finish,'HOLD');
+ INSERT INTO identity_candidate.agent_entitlements VALUES(a,e,av,g,'fixture-resource','read',t,finish,t,finish);
+ INSERT INTO identity_candidate.delegations VALUES(a,d,e,av,dv,'fixture-resource','read',t,finish,t,finish);
+ RAISE NOTICE 'PASS T149 scoped candidate grant entitlement and delegation linked';
+ BEGIN
+ INSERT INTO identity_candidate.access_grants VALUES(a,gen_random_uuid(),'fixture-subject','fixture-resource','read',t,t,'HOLD');
+ RAISE EXCEPTION 'empty interval accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T150 empty grant interval rejected'; END;
+ BEGIN
+ INSERT INTO identity_candidate.access_grants VALUES(a,gen_random_uuid(),'fixture-subject','fixture-resource','read',t,finish,'ALLOW');
+ RAISE EXCEPTION 'effective grant accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T151 fixture grant cannot confer authority'; END;
+ BEGIN
+ INSERT INTO identity_candidate.agent_entitlements VALUES(a,gen_random_uuid(),av,g,'other-resource','read',t,finish,t,finish);
+ RAISE EXCEPTION 'scope widened';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T152 entitlement resource bound to grant'; END;
+ BEGIN
+ INSERT INTO identity_candidate.agent_entitlements VALUES(a,gen_random_uuid(),av,g,'fixture-resource','draft',t,finish,t,finish);
+ RAISE EXCEPTION 'operation widened';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T153 entitlement operation bound to grant'; END;
+ BEGIN
+ INSERT INTO identity_candidate.agent_entitlements VALUES(a,gen_random_uuid(),av,g,'fixture-resource','read',t,finish,t,finish+interval '1 second');
+ RAISE EXCEPTION 'interval widened';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T154 entitlement cannot outlive grant'; END;
+ BEGIN
+ INSERT INTO identity_candidate.agent_entitlements VALUES(b,gen_random_uuid(),av,g,'fixture-resource','read',t,finish,t,finish);
+ RAISE EXCEPTION 'foreign grant accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T155 foreign entitlement rejected'; END;
+ BEGIN
+ INSERT INTO identity_candidate.delegations VALUES(a,gen_random_uuid(),e,av,av,'fixture-resource','read',t,finish,t,finish);
+ RAISE EXCEPTION 'self delegation accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T156 self delegation rejected'; END;
+ BEGIN
+ INSERT INTO identity_candidate.delegations VALUES(a,gen_random_uuid(),e,av,dv,'fixture-resource','read',t,finish,t-interval '1 second',finish);
+ RAISE EXCEPTION 'delegation widened';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T157 delegation cannot precede issuer interval'; END;
+ BEGIN
+ INSERT INTO identity_candidate.delegations VALUES(a,gen_random_uuid(),e,av,dv,'fixture-resource','draft',t,finish,t,finish);
+ RAISE EXCEPTION 'delegated operation widened';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T158 delegated operation bound to entitlement'; END;
+ INSERT INTO identity_candidate.external_permissions VALUES(a,x,'fixture-external','permission-1','fixture-subject','fixture-resource',t,repeat('a',64),false);
+ BEGIN
+ INSERT INTO identity_candidate.external_permissions VALUES(a,gen_random_uuid(),'fixture-external','permission-2','fixture-subject','fixture-resource',t,repeat('a',64),true);
+ RAISE EXCEPTION 'external observation conferred local authority';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T159 external evidence cannot confer local authority'; END;
+ INSERT INTO identity_candidate.privileged_access_reviews VALUES(a,gen_random_uuid(),g,'fixture-subject','fixture-reviewer',repeat('b',64),t,'HOLD');
+ BEGIN
+ INSERT INTO identity_candidate.privileged_access_reviews VALUES(a,gen_random_uuid(),g,'fixture-subject','fixture-subject',repeat('b',64),t,'HOLD');
+ RAISE EXCEPTION 'self review accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T160 self review rejected'; END;
+ BEGIN
+ INSERT INTO identity_candidate.privileged_access_reviews VALUES(a,gen_random_uuid(),g,'fixture-subject','fixture-reviewer',repeat('b',64),t,'ALLOW');
+ RAISE EXCEPTION 'review issued authority';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T161 review remains HOLD or DENY'; END;
+ BEGIN
+ UPDATE identity_candidate.delegations SET valid_until=t WHERE delegation_id=d;
+ RAISE EXCEPTION 'delegation rewritten';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T162 delegation evidence immutable'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM identity_candidate.delegations)<>1 OR (SELECT count(*) FROM identity_candidate.privileged_access_reviews)<>1
+ THEN RAISE EXCEPTION 'owner scope incorrect'; END IF;
+ RAISE NOTICE 'PASS T163 owning tenant sees identity evidence';
+ BEGIN
+ DELETE FROM identity_candidate.access_grants;
+ RAISE EXCEPTION 'reader deleted grant';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T164 reader cannot remove grant'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM identity_candidate.access_grants) OR EXISTS(SELECT FROM identity_candidate.agent_entitlements)
+ OR EXISTS(SELECT FROM identity_candidate.delegations) OR EXISTS(SELECT FROM identity_candidate.external_permissions)
+ OR EXISTS(SELECT FROM identity_candidate.privileged_access_reviews) THEN RAISE EXCEPTION 'foreign identity evidence visible'; END IF;
+ RAISE NOTICE 'PASS T165 identity evidence isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM identity_candidate.access_grants) OR EXISTS(SELECT FROM identity_candidate.delegations)
+ THEN RAISE EXCEPTION 'unmapped identity evidence visible'; END IF;
+ RAISE NOTICE 'PASS T166 unmapped principal sees no grants or delegations';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
     IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
        EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
+       to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;

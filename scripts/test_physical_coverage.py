@@ -13,8 +13,8 @@ class CoverageTests(unittest.TestCase):
         report=derive()
         self.assertEqual(report["entities"],77)
         self.assertEqual(report["canonical_ddl"],19)
-        self.assertEqual(report["partial_fixture_entities"],17)
-        self.assertEqual(report["without_identified_fixture"],41)
+        self.assertEqual(report["partial_fixture_entities"],22)
+        self.assertEqual(report["without_identified_fixture"],36)
         self.assertFalse(report["production_authorized"])
 
     def test_unmapped_fixture(self):
