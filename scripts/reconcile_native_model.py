@@ -87,7 +87,7 @@ def main():
         json.dump(report,out,ensure_ascii=False,indent=2)
         out.write("\n")
     review=report["field_identity_review"]["counts"]
-    print(f"PASS: {review[\'new_review_hypotheses\']} new explicit review hypotheses; {review[\'without_explicit_hypothesis\']} without hypothesis; approval HOLD")
+    print(f"PASS: {review['new_review_hypotheses']} new explicit review hypotheses; {review['without_explicit_hypothesis']} without hypothesis; approval HOLD")
     plan=report["dependency_review"]
     print(f"PASS: {plan['tables']} dependency review tables; {len(plan['edges'])} FK edges; {len(plan['forward_review_waves'])} waves; migration HOLD")
     print(f"PASS: {report['entities']} entities, {report['logical_fields']} logical fields, {report['incidences']} incidences; "
