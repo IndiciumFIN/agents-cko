@@ -1,0 +1,159 @@
+"""Collect installed distribution metadata from a non-running container; no license approval."""
+import argparse
+import hashlib
+import io
+import json
+import re
+import subprocess
+import tarfile
+from pathlib import Path
+from urllib.parse import unquote,parse_qs
+from review_container_licenses import review
+
+MAX_FILE=32*1024*1024
+SAFE_NAME=re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]*$|^\.[A-Za-z0-9][A-Za-z0-9.+_-]*$")
+HEX=re.compile(r"^[0-9a-f]{64}$")
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def parse_db(raw,kind):
+    result={}
+    for block in raw.decode("utf-8").split("\n\n"):
+        fields={}
+        for line in block.splitlines():
+            if not line or line[0].isspace() or ":" not in line:
+                continue
+            k,v=line.split(":",1)
+            # APK records can repeat many file/dependency fields, but not identity fields.
+            if k not in ({"P","V","A","o","L"} if kind=="apk" else
+                         {"Package","Version","Architecture","Status","Source"}):
+                continue
+            require(k not in fields,"duplicate package metadata key")
+            fields[k]=v.strip()
+        if kind=="deb":
+            if fields.get("Status")!="install ok installed":
+                continue
+            name,version,arch=(fields.get(k) for k in ("Package","Version","Architecture"))
+            origin=fields.get("Source",name)
+            m=re.fullmatch(r"([^\s()]+)(?:\s+\(([^()]+)\))?",origin or "")
+            require(m is not None,"invalid source package")
+            source,source_version=m[1],m[2] or version
+            declaration=None
+        else:
+            if "P" not in fields:
+                continue
+            name,version,arch=(fields.get(k) for k in ("P","V","A"))
+            source,source_version=fields.get("o",name),None
+            declaration=fields.get("L")
+        require(isinstance(name,str) and SAFE_NAME.fullmatch(name) and version and arch,
+                "invalid installed package identity")
+        ident=(name,version,arch)
+        require(ident not in result,"duplicate installed package identity")
+        result[ident]={"source_package":source,"source_version":source_version,
+                       "installed_license_declaration":declaration}
+    return result
+
+def locator(package):
+    locators=[r["referenceLocator"] for r in package.get("externalRefs",[])
+              if r.get("referenceType")=="purl"]
+    matches=[]
+    for purl in locators:
+        m=re.fullmatch(r"pkg:(deb/ubuntu|apk/alpine)/([^@?]+)@([^?]+)\?(.+)",purl)
+        if not m:
+            continue
+        q=parse_qs(m[4],strict_parsing=True)
+        name,version=unquote(m[2]),unquote(m[3])
+        require(name==package["name"] and version==package.get("versionInfo")
+                and SAFE_NAME.fullmatch(name),"SBOM locator identity mismatch")
+        require(len(q.get("arch",[]))==1,"locator architecture missing")
+        matches.append((m[1].split("/")[0],name,version,q["arch"][0],purl))
+    require(len(matches)<=1,"ambiguous distro locator")
+    return matches[0] if matches else None
+
+def read_file(container,path,optional=False):
+    # docker cp returns a tar stream; never extract paths or execute container code.
+    proc=subprocess.run(["docker","cp","-L",container+":"+path,"-"],
+                        capture_output=True,timeout=30,check=False)
+    if proc.returncode:
+        if optional:
+            return None
+        raise ValueError("installed package database unavailable")
+    require(len(proc.stdout)<=MAX_FILE,"oversized copy")
+    with tarfile.open(fileobj=io.BytesIO(proc.stdout),mode="r:*") as tar:
+        members=tar.getmembers()
+        require(len(members)==1 and members[0].isfile() and members[0].size<=MAX_FILE,"unexpected copy shape")
+        stream=tar.extractfile(members[0])
+        require(stream is not None,"missing regular file")
+        return stream.read()
+
+def reconcile(sbom,manifest,register,installed,kind,read_copyright):
+    calculated=review(sbom,manifest)
+    require(calculated==register,"license register mismatch")
+    rows=[]
+    for pkg in json.loads(sbom)["packages"]:
+        loc=locator(pkg)
+        row={"spdx_id":pkg["SPDXID"],"name":pkg["name"],"version":pkg.get("versionInfo"),
+             "state":"HOLD_UNSUPPORTED_LOCATOR","upstream_verified":False,
+             "license_approval":"HOLD","copyright_sha256":None}
+        if loc is not None:
+            distro,name,version,arch,purl=loc
+            require(distro==kind,"unexpected distribution")
+            row.update(purl_sha256=sha(purl.encode()),architecture=arch,state="HOLD_INSTALLED_IDENTITY_UNMATCHED")
+            found=installed.get((name,version,arch))
+            if found is not None:
+                row.update(found,state="PASS_INSTALLED_IDENTITY_ONLY")
+                if kind=="deb":
+                    raw=read_copyright(name)
+                    if raw is not None:
+                        row["copyright_sha256"]=sha(raw)
+                else:
+                    row["declaration_matches_sbom"]=(found["installed_license_declaration"]==pkg.get("licenseDeclared"))
+        rows.append(row)
+    require(len(rows)==manifest["sbom"]["packages"],"package population mismatch")
+    return {"scope":"INSTALLED_METADATA_ONLY_NOT_UPSTREAM_OR_LEGAL_APPROVAL",
+            "commit":manifest["commit"],"run_id":manifest["run_id"],"run_attempt":manifest["run_attempt"],
+            "image_key":manifest["image_key"],"archive_sha256":manifest["archive_sha256"],
+            "sbom_sha256":manifest["sbom"]["sha256"],"local_image_id":manifest["local_image_id"],
+            "records":rows,"package_records":len(rows),
+            "installed_identity_matches":sum(r["state"]=="PASS_INSTALLED_IDENTITY_ONLY" for r in rows),
+            "copyright_files_hashed":sum(r["copyright_sha256"] is not None for r in rows),
+            "installed_license_declarations":sum(bool(r.get("installed_license_declaration")) for r in rows),
+            "upstream_verified":0,"reviewed_approved":0,"promotion_authorized":False}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for key in ("sbom","manifest","register","output"):
+        p.add_argument("--"+key,type=Path,required=True)
+    a=p.parse_args()
+    sbom=a.sbom.read_bytes()
+    manifest=json.loads(a.manifest.read_text())
+    register=json.loads(a.register.read_text())
+    require(review(sbom,manifest)==register,"unverified manifest/register")
+    image=manifest["local_image_id"]
+    require(isinstance(image,str) and image.startswith("sha256:") and HEX.fullmatch(image[7:]),"invalid local image id")
+    require(subprocess.check_output(["docker","image","inspect","--format","{{.Id}}",image],text=True,timeout=30).strip()==image,
+            "image identity mismatch")
+    kind={"postgres":"apk","development":"deb"}[manifest["image_key"]]
+    container=subprocess.check_output(["docker","create","--entrypoint","/bin/false",image],text=True,timeout=60).strip()
+    require(HEX.fullmatch(container),"invalid container id")
+    try:
+        raw=read_file(container,{"apk":"/lib/apk/db/installed","deb":"/var/lib/dpkg/status"}[kind])
+        report=reconcile(sbom,manifest,register,parse_db(raw,kind),kind,
+                         lambda name:read_file(container,"/usr/share/doc/"+name+"/copyright",optional=True))
+        report["installed_database_sha256"]=sha(raw)
+    finally:
+        subprocess.run(["docker","rm","-v",container],check=True,timeout=60,capture_output=True)
+    with a.output.open("x",encoding="utf-8") as out:
+        json.dump(report,out,indent=2)
+        out.write("\n")
+    print(f"Installed identities: {report['installed_identity_matches']}/{report['package_records']}; "
+          f"copyright hashes: {report['copyright_files_hashed']}; "
+          f"installed declarations: {report['installed_license_declarations']}; upstream/approval HOLD")
+
+if __name__=="__main__":
+    main()

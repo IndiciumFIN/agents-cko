@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.89 — 2026-12-13 (candidate)
+
+- N06: recover and inspect rc.88 retained SBOM populations (130 deb, 46 apk, three other); add installed package identity, source package metadata and copyright hash reconciliation on exact local candidate images.
+- Nine regression tests; retain separate hash-bound evidence artifact without image bytes or copyright text. No external license verification, approval, archive custody or promotion asserted.
+- Preserve administrative scope and all closure gates.
+
 ## v0.38.0-rc.88 — 2026-12-13 (candidate)
 
 - N05: isolated candidate journal with exact request/evidence scope, tenant-scoped identity, atomic replay protection, immutable observations and constrained delegation; 19 regression tests including eight concurrent attempts and reopen.

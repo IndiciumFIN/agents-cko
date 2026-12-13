@@ -1,0 +1,51 @@
+import hashlib
+import json
+import unittest
+from inspect_installed_package_rights import locator,parse_db,reconcile
+from review_container_licenses import review
+
+class InstalledRightsTests(unittest.TestCase):
+    def test_deb_source_version(self):
+        d=parse_db(b"Package: libx\nStatus: install ok installed\nVersion: 1:2\nArchitecture: amd64\nSource: x (2)\n","deb")
+        self.assertEqual(d[("libx","1:2","amd64")]["source_version"],"2")
+    def test_deb_default_source(self):
+        d=parse_db(b"Package: x\nStatus: install ok installed\nVersion: 2\nArchitecture: all\n","deb")
+        self.assertEqual(d[("x","2","all")]["source_package"],"x")
+    def test_uninstalled_ignored(self):
+        self.assertEqual(parse_db(b"Package: x\nStatus: deinstall ok config-files\n","deb"),{})
+    def test_apk_origin(self):
+        d=parse_db(b"P:libx\nV:2-r0\nA:x86_64\no:x\nL:MIT\nF:dir\nF:other\n","apk")
+        self.assertEqual(d[("libx","2-r0","x86_64")]["installed_license_declaration"],"MIT")
+    def test_duplicate_identity(self):
+        p=b"P:x\nV:1\nA:noarch\n"
+        with self.assertRaises(ValueError):
+            parse_db(p+b"\n"+p,"apk")
+    def test_encoded_version(self):
+        p={"name":"x","versionInfo":"1:2","externalRefs":[{"referenceType":"purl","referenceLocator":"pkg:deb/ubuntu/x@1%3A2?arch=all"}]}
+        self.assertEqual(locator(p)[:4],("deb","x","1:2","all"))
+    def test_mismatched_locator(self):
+        p={"name":"x","versionInfo":"2","externalRefs":[{"referenceType":"purl","referenceLocator":"pkg:apk/alpine/y@2?arch=noarch"}]}
+        with self.assertRaises(ValueError):
+            locator(p)
+    def test_non_distro(self):
+        self.assertIsNone(locator({"name":"x","externalRefs":[{"referenceType":"purl","referenceLocator":"pkg:oci/x@1"}]}))
+    def test_reconcile(self):
+        pkg={"name":"x","SPDXID":"SPDXRef-x","versionInfo":"2","licenseDeclared":"NOASSERTION",
+             "licenseConcluded":"NOASSERTION","filesAnalyzed":True,
+             "externalRefs":[{"referenceType":"purl","referenceLocator":"pkg:deb/ubuntu/x@2?arch=all"}]}
+        data=json.dumps({"spdxVersion":"SPDX-2.3","packages":[pkg]}).encode()
+        manifest={"sbom":{"sha256":hashlib.sha256(data).hexdigest(),"packages":1},"image_key":"development",
+                  "commit":"fixture","run_id":"1","run_attempt":"1","archive_sha256":"a"*64,
+                  "local_image_id":"sha256:"+"b"*64,"promotion_authorized":False,
+                  "public_archive_distribution_authorized":False}
+        reg=review(data,manifest)
+        db=parse_db(b"Package: x\nStatus: install ok installed\nVersion: 2\nArchitecture: all\n","deb")
+        result=reconcile(data,manifest,reg,db,"deb",lambda _:b"fixture copyright")
+        self.assertEqual(result["installed_identity_matches"],1)
+        self.assertEqual(result["copyright_files_hashed"],1)
+        self.assertEqual(result["upstream_verified"],0)
+        self.assertFalse(result["promotion_authorized"])
+        self.assertEqual(reconcile(data,manifest,reg,{},"deb",lambda _:None)["installed_identity_matches"],0)
+
+if __name__=="__main__":
+    unittest.main()

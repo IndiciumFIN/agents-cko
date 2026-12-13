@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "4670f55d20217f8152b97dfa52a45e080cb2cfc7",
-  "observed_run": 49066129439,
+  "observed_commit": "377173ad434097878b5dd9fad5a9aecd5c4dcc72",
+  "observed_run": 49068094861,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.86 closure confirmed 179 package records, 99 local license texts, zero upstream verifications or independent approvals; baseline gate FAIL.",
+      "evidence": "rc.88 retained SPDX artifacts 16657266490 and 16657111629 retrieved: 46 apk, 130 deb, 3 other package locators, 179 records total. rc.89 adds exact local installed package identity and copyright hash checks, not upstream review or archive retention.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {
@@ -99,7 +99,7 @@
       "priority": "P1",
       "title": "Agentes",
       "status": "PARTIAL",
-      "evidence": "rc.88 adds isolated SQLite candidate journal with tenant-scoped replay, bound evidence, immutable observations and concurrent reexecution tests; no dispatch or authenticated production store.",
+      "evidence": "rc.88 confirmed 19/19 isolated agent journal regressions including concurrency; authenticated gateway and dispatch remain HOLD.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {

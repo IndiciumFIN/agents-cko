@@ -526,6 +526,17 @@ jobs:
       - name: Prepare package license obligation register
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/review_container_licenses.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --output candidate-license-review.json
+      - name: Inspect installed distribution package evidence
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: python3 scripts/inspect_installed_package_rights.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --register candidate-license-review.json --output installed-package-rights.json
+      - name: Retain installed package evidence separately
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: installed-package-rights-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: installed-package-rights.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Attest candidate archive provenance
         if: ${{ steps.package.outputs.eligible == 'true' }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
