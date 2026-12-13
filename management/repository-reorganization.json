@@ -4056,18 +4056,24 @@
         "blob": "3844bf0f16c353689a9214a48a2913424908aa3e",
         "classification": "ADMINISTRATIVE_OBSERVATION",
         "decision": "MOVED_CI_PENDING",
-        "basis": "Registro administrativo datado, não autorização.",
-        "current_path": "administration/github/github-admin-observation-20261213.json",
-        "byte_identity_preserved": true
+        "basis": "Registro administrativo datado, não autorização. Correção de domínio: administração da infraestrutura GitHub, não da plataforma Agents-CKO; ID permanente, data mantida no conteúdo.",
+        "current_path": ".github/administration/AGCKO-GH-002_OBSERVACAO_ADMINISTRATIVA_GITHUB.json",
+        "byte_identity_preserved": true,
+        "previous_path": "administration/github/github-admin-observation-20261213.json",
+        "artifact_id": "AGCKO-GH-002",
+        "id_namespace": "NEW_GH_DOCUMENT_NAMESPACE_NOT_GH_CONTROL_IDS"
       },
       {
         "path": "audit/github-engineering-baseline.json",
         "blob": "5b517087d254758b0f432d45bc6b87eea7d5f257",
         "classification": "HISTORICAL_ADMINISTRATIVE_OBSERVATION",
         "decision": "MOVED_CI_PENDING",
-        "basis": "Diagnóstico de administração GitHub de 06/12; não baseline normativa de versão zero.",
-        "current_path": "administration/github/github-engineering-baseline.json",
-        "byte_identity_preserved": true
+        "basis": "Diagnóstico de administração GitHub de 06/12; não baseline normativa de versão zero. Correção de domínio: administração da infraestrutura GitHub, não da plataforma Agents-CKO; ID permanente, data mantida no conteúdo.",
+        "current_path": ".github/administration/AGCKO-GH-001_BASELINE_ENGENHARIA_GITHUB.json",
+        "byte_identity_preserved": true,
+        "previous_path": "administration/github/github-engineering-baseline.json",
+        "artifact_id": "AGCKO-GH-001",
+        "id_namespace": "NEW_GH_DOCUMENT_NAMESPACE_NOT_GH_CONTROL_IDS"
       }
     ],
     "next_path": "audit/legacy-inventory.json",
@@ -4082,6 +4088,19 @@
       "dynamic_references_require_review": true
     },
     "last_reviewed_commit": "b3a4acc09b87f3b601add44d9c677c6e124f1b8a",
-    "physical_moves": 3
+    "physical_moves": 3,
+    "github_administrative_naming": {
+      "namespace": "AGCKO-GH",
+      "scope": "GitHub infrastructure administrative documents, distinct from GH-01…GH-14 control IDs",
+      "format": "AGCKO-GH-NNN_TITULO.json",
+      "location": ".github/administration/",
+      "native_configuration_names_preserved": true,
+      "identity_stable_across_versions": true,
+      "assigned": [
+        "AGCKO-GH-001",
+        "AGCKO-GH-002"
+      ],
+      "approval": "PROSPECTIVE_CLASSIFICATION_NOT_FORMAL_POLICY_APPROVAL"
+    }
   }
 }
