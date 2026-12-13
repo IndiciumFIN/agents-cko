@@ -1,10 +1,13 @@
 """Native SQLite-to-OPA integration using disposable synthetic inputs only."""
 import copy
+import hashlib
+import hmac
 import json
 from pathlib import Path
 import sqlite3
 import subprocess
-from candidate_agent_journal import initialize, process, digest, context_digest, snapshot
+from candidate_agent_journal import initialize, digest, context_digest, snapshot
+from candidate_authenticated_gateway import AUDIENCE, signed_bytes, submit
 
 ROOT = Path(__file__).resolve().parents[1]
 OPA = "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d"
@@ -31,12 +34,35 @@ def fixture(operation="read", tenant="fixture-a"):
     return request, trusted, instance, catalog, child
 
 
+def authenticated_submit(conn,args,negative=False):
+    """Deterministic fixture credentials only; no real identity provider."""
+    request, trusted, instance, catalog, child=args
+    material=bytes(range(32))
+    claims={"key_id":"native-fixture-key","principal":"native-fixture-principal",
+            "audience":AUDIENCE,"issued_at":90,"expires_at":150,"request":request}
+    keyring={claims["key_id"]:dict(request,principal=claims["principal"],secret=material,enabled=True)}
+    signature=hmac.new(material,signed_bytes(claims),hashlib.sha256).hexdigest()
+    if negative:
+        keyring[claims["key_id"]]["enabled"]=False
+    return submit(conn,dict(claims,signature=signature),keyring,100,trusted,instance,catalog,child)
+
+
+def verify_authentication_boundary(conn,args):
+    before=snapshot(conn)
+    result=authenticated_submit(conn,args,negative=True)
+    require(result["outcome"]=="HOLD_AUTHENTICATION" and result["authorization"] is False
+            and result["dispatch"] is False,"revoked fixture key accepted")
+    require(snapshot(conn,before["logical_sha256"])["status"]=="PASS_SCOPE",
+            "authentication failure modified journal")
+    return True
+
+
 def policy_input(conn, args):
     request, trusted, instance, catalog, child = args
     # Expected digests are computed from the fixture inputs, not copied from the receipt.
     rh = digest(request)
     ch = context_digest(request, rh, trusted, instance, catalog, child)
-    result = process(conn, *args)
+    result = authenticated_submit(conn,args)
     require(result["outcome"] == "RECORDED_HOLD" and result["authorization"] is False
             and result["dispatch"] is False, "unexpected journal outcome")
     persisted = conn.execute(
@@ -86,6 +112,7 @@ def run(evaluator=evaluate):
     conn = sqlite3.connect(":memory:")
     try:
         initialize(conn)
+        authentication_verified=verify_authentication_boundary(conn,fixture())
         read = policy_input(conn,fixture())
         draft = policy_input(conn,fixture("draft","fixture-b"))
         before = snapshot(conn)
@@ -112,13 +139,14 @@ def run(evaluator=evaluate):
             actual = evaluator(value)
             require(actual==expected,"integration case failed: "+label)
             results.append({"id":label,"expected":expected,"observed":actual,"input_sha256":digest(value)})
-        require(process(conn,*fixture())["outcome"]=="HOLD_REPLAY","journal replay regression")
+        require(authenticated_submit(conn,fixture())["outcome"]=="HOLD_REPLAY","journal replay regression")
         after = snapshot(conn,before["logical_sha256"])
         require(after["observations"]==2 and after["receipts"]==2,"unexpected journal population")
         print("SQLite-to-OPA integration:",len(cases),"native cases PASS; journal replay and snapshot PASS; no dispatch")
         return {"cases":results,"snapshot_sha256":after["logical_sha256"],
                 "observations":after["observations"],"receipts":after["receipts"],
-                "replay_verified":True,"snapshot_verified":True}
+                "replay_verified":True,"snapshot_verified":True,
+                "authentication_verified":authentication_verified}
     finally:
         conn.close()
 

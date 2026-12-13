@@ -11,7 +11,7 @@ def fixture():
                 row["relational_sha256"]="b"*64
         result.append({"cases":rows,"snapshot_sha256":"c"*64,"snapshot_verified":True,
                        "observations":2,"receipts":2,"replay_verified":True,
-                       "rollback_verified":True,"relational_match":True})
+                       "rollback_verified":True,"relational_match":True,"authentication_verified":True})
     return result
 
 
@@ -44,6 +44,13 @@ class IntegrationEvidenceTests(unittest.TestCase):
         b["cases"][0]["input_sha256"]="d"*64
         with self.assertRaises(ValueError):
             reconcile(a,b)
+
+    def test_authentication_required_in_both_suites(self):
+        for i in (0,1):
+            args=fixture()
+            args[i]["authentication_verified"]=False
+            with self.assertRaises(ValueError):
+                reconcile(*args)
 
     def test_rollback_required(self):
         a,b=fixture()

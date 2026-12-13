@@ -8,7 +8,7 @@ import subprocess
 import time
 import uuid
 from candidate_agent_journal import initialize, snapshot, digest
-from check_journal_opa_integration import ROOT, fixture, policy_input, evaluate, require
+from check_journal_opa_integration import ROOT, fixture, policy_input, evaluate, require, verify_authentication_boundary
 from logical_restore_rehearsal import fixture_for_restore
 
 PG = "postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
@@ -77,6 +77,7 @@ def run():
     conn = sqlite3.connect(":memory:")
     try:
         initialize(conn)
+        authentication_verified=verify_authentication_boundary(conn,fixture())
         values = [policy_input(conn, fixture()), policy_input(conn, fixture("draft","fixture-b"))]
         before = snapshot(conn)
         subprocess.run(["docker","run","-d","--name",name,"--network","none",
@@ -142,7 +143,8 @@ def run():
         print("PostgreSQL-SQLite-OPA integration: 2 HOLD, 2 DENY; exact persisted receipt reconciliation; rollback PASS; no dispatch")
         return {"cases":results,"snapshot_sha256":before["logical_sha256"],
                 "observations":before["observations"],"receipts":before["receipts"],
-                "rollback_verified":True,"snapshot_verified":True,"relational_match":True}
+                "rollback_verified":True,"snapshot_verified":True,"relational_match":True,
+                "authentication_verified":authentication_verified}
     finally:
         conn.close()
         if started:

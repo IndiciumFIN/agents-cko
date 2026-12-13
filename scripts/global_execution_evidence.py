@@ -57,7 +57,8 @@ def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
             and packet["status"]=="HOLD" and packet["reviewed_approved"]==packet["risk_accepted"]==0
             and packet["promotion_authorized"] is False and packet["public_archive_distribution_authorized"] is False
             and packet["native_integration_review"]["status"]=="PASS_SCOPE"
-            and packet["native_integration_review"]["cases"]==15,"independent packet")
+            and packet["native_integration_review"]["cases"]==15
+            and packet["native_integration_review"].get("authentication_verified") is True,"independent packet")
     require(len(packet["baseline_gates"])==9 and {r["id"]:r["status"] for r in packet["baseline_gates"]}==gates,"packet gate drift")
     require(all(packet["native_integration_review"][k] is False for k in
                 ("formal_approval","production_authorized","dispatch","durability_verified")),"native boundary")
@@ -69,7 +70,7 @@ def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
     return {"scope":"GLOBAL_EXECUTION_EVIDENCE_NOT_HOMOLOGATION","commit":commit,"run_id":run,"run_attempt":attempt,
             "input_sha256":hashes,"technical_evidence_status":"PASS_SCOPE","macrolots":8,
             "static_checks":sum(len(r["checks"]) for r in static["lots"]),
-            "core_jobs":core["jobs"],"native_integration_cases":15,"backlog_items":items,
+            "core_jobs":core["jobs"],"native_integration_cases":15,"native_authentication_verified":True,"backlog_items":items,
             "document_requirement_support":link_document_requirements(static,core),
             "closure_status":closure["status"],"closure_gates":gates,
             "formal_approval":False,"production_authorized":False,"release_authorized":False}

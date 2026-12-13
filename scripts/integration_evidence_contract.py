@@ -4,6 +4,7 @@ import re
 FILES = ("scripts/check_journal_opa_integration.py","scripts/check_native_receipt_integration.py",
          "scripts/integration_evidence.py","scripts/integration_evidence_contract.py","scripts/candidate_agent_journal.py",
          "scripts/check_candidate_agent_boundary.py","scripts/check_candidate_orchestration.py",
+         "scripts/candidate_authenticated_gateway.py",
          "scripts/logical_restore_rehearsal.py","canonical/AGCKO-DAT-005_DDL_INICIAL.sql",
          "tests/physical/source_identity_candidate.sql","canonical/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
          "tests/authorization/candidate_gateway.rego","tests/authorization/receipt_gateway_candidate.rego")
@@ -31,6 +32,7 @@ def reconcile(sqlite, native):
         require(len(rows)==len(expected) and {r["id"] for r in rows}==set(expected),"case population")
         require(all(r["expected"]==r["observed"]==expected[r["id"]]
                     and valid_hash(r["input_sha256"]) for r in rows),"case outcome or digest")
+        require(suite.get("authentication_verified") is True,"authenticated entry boundary")
         require(suite["snapshot_verified"] is True and valid_hash(suite["snapshot_sha256"])
                 and suite["observations"]==suite["receipts"]==2,"snapshot evidence")
     require(sqlite["replay_verified"] is True and native["rollback_verified"] is True
@@ -44,7 +46,7 @@ def reconcile(sqlite, native):
     return {"scope":"SYNTHETIC_NATIVE_INTEGRATION_NOT_HOMOLOGATION","status":"PASS_SCOPE",
             "cases":sum(len(s["cases"]) for s in suites.values()),"suites":suites,
             "formal_approval":False,"production_authorized":False,"dispatch":False,
-            "durability_verified":False}
+            "durability_verified":False,"authentication_verified":True}
 
 
 
@@ -62,5 +64,6 @@ def verify_report(report, commit, run, attempt, input_hashes, images):
     return {"scope":checked["scope"],"status":"PASS_SCOPE","cases":checked["cases"],
             "suite_counts":{k:len(v["cases"]) for k,v in checked["suites"].items()},
             "snapshot_sha256":checked["suites"]["sqlite_opa"]["snapshot_sha256"],
+            "authentication_verified":checked["authentication_verified"],
             "formal_approval":False,"production_authorized":False,"dispatch":False,
             "durability_verified":False}

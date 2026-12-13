@@ -170,3 +170,7 @@ O relatório `global-execution-evidence.json` passa a conter `document_requireme
 ## rc.148 — DOC-10 e DOC-14
 
 O L03 observa 35 Markdown canônicos, com hashes, leitura UTF-8, metadados e estrutura de títulos. Registra anomalias para revisão, sem certificação de acessibilidade. O ciclo de distribuição candidato valida escopo, versão, destinatário, sequência e evidência, sem transmissão ou revogação real. Ambos passam a compor a matriz de apoio dos 24 requisitos; aceite integral permanece HOLD.
+
+## rc.149 — integração nativa autenticada
+
+As duas suítes nativas L06 passam pelo gateway candidato antes do journal SQLite, da persistência relacional e do OPA. Cada suíte verifica rejeição da chave sintética revogada sem alteração do journal; o relatório exige ambas as observações e o hash do gateway. Os 15 casos de política continuam HOLD/DENY, sem despacho, autenticação de produção ou homologação.

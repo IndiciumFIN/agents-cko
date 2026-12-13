@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.149 — 2026-12-13 (candidate)
+
+- Route both disposable native integration suites through the authenticated synthetic gateway, retaining the 15 native policy cases and testing revoked fixture keys without journal mutation. Bind gateway source digest and authentication observation to independent and global evidence. Two added regression methods; CI pending. No operational identity provider, transport, dispatch or authorization.
+
 ## v0.38.0-rc.148 — 2026-12-13 (candidate)
 
 - Add actual hash-bound representation observations for 35 Markdown documents and a synthetic distribution/acknowledgement/revocation lifecycle. Thirteen regression methods; DOC-10 and DOC-14 now have bounded supporting checks, not full acceptance. All 24 requirement support routes mapped; CI pending. No accessibility certification, translation equivalence, actual distribution or approval.
