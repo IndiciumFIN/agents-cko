@@ -52,7 +52,7 @@ def main():
     folder = ROOT / ".github/workflows"
     workflows = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8")
                  for p in sorted(folder.iterdir()) if p.suffix in {".yaml", ".yml"}}
-    inventory = json.loads((ROOT / "audit/action-dependencies.json").read_text())
+    inventory = json.loads((ROOT / ".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json").read_text())
     counts = verify(workflows, inventory)
     print(f"PASS: {sum(counts.values())} uses references, {len(counts)} distinct reviewed action pins")
 
