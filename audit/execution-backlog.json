@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "290ebb4885bc05948b38038b64c395fbba999cad",
-  "observed_run": 49077239751,
+  "observed_commit": "8b628939e96bb8c838959fc1096dbd21c7b1089b",
+  "observed_run": 49077498140,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.107 downloaded rc.105 SBOM and installed metadata artifacts; validated exact SBOM SHA-256 and archive identity. 176 installed matches in 125 origin groups (89 exact Ubuntu source versions, 36 Alpine origins not exact version), one compiled PostgreSQL component and two image descriptors; 130 copyright hashes, 45 installed declarations. Add exact Ubuntu noble publication identity queries (official Launchpad API) and per-component holds, 5 offline regressions; no license approval or promotion. rc.106 integrity passed three residual tests.",
+      "evidence": "rc.107 CI 15/15 technical PASS; Ubuntu exact source publications 89/89 groups, 130/131 records; Alpine 0/36 awaiting exact recipe identity. rc.108 captures installed APK build commit c, checks immutable official Alpine aports mirror APKBUILD literal name/version/release and SHA256 without execution, separates ambiguous and missing recipes; six new fixture tests plus APK parser regression. No approval, risk acceptance or adoption.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {

@@ -38,6 +38,7 @@ CHECKS = {
         ("installed_package_rights_tests", [PY, "scripts/test_installed_package_rights.py"]),
         ("residual_container_review_tests", [PY, "scripts/test_residual_container_review.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
+        ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),
         ("execution_backlog", [PY, "scripts/verify_execution_backlog.py"]),
     ],
     "L01": [

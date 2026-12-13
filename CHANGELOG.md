@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.108 — 2026-12-13 (candidate)
+
+- L03 only: rc.107 CI confirms exact Ubuntu publications 89/89, covering 130/131 records; retain zero approvals.
+- Capture Alpine installed package repository build commit from APK metadata and verify immutable aports APKBUILD literal name/version/release and SHA-256. No shell execution; uncertain or unavailable recipes remain HOLD. Six recipe tests plus APK parser regression. No adoption or production approval.
+
 ## v0.38.0-rc.107 — 2026-12-13 (candidate)
 
 - L03 only: re-download rc.105 evidence and bind 176 installed package matches to 125 source origin groups, separating two container descriptors and one non-distro PostgreSQL component. 89 exact Ubuntu source versions, 36 Alpine origin groups awaiting exact version. No source publication or license approval inferred.

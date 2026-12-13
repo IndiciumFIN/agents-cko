@@ -16,6 +16,12 @@ class InstalledRightsTests(unittest.TestCase):
     def test_apk_origin(self):
         d=parse_db(b"P:libx\nV:2-r0\nA:x86_64\no:x\nL:MIT\nF:dir\nF:other\n","apk")
         self.assertEqual(d[("libx","2-r0","x86_64")]["installed_license_declaration"],"MIT")
+    def test_apk_build_commit(self):
+        commit="a"*40
+        d=parse_db(("P:x\nV:2-r0\nA:x86_64\nc:"+commit+"\n").encode(),"apk")
+        self.assertEqual(d[("x","2-r0","x86_64")]["aports_build_commit"],commit)
+        with self.assertRaises(ValueError):
+            parse_db(b"P:x\nV:2-r0\nA:x86_64\nc:../../bad\n","apk")
     def test_duplicate_identity(self):
         p=b"P:x\nV:1\nA:noarch\n"
         with self.assertRaises(ValueError):

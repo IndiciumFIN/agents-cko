@@ -30,7 +30,7 @@ def parse_db(raw,kind):
                 continue
             k,v=line.split(":",1)
             # APK records can repeat many file/dependency fields, but not identity fields.
-            if k not in ({"P","V","A","o","L"} if kind=="apk" else
+            if k not in ({"P","V","A","o","L","c"} if kind=="apk" else
                          {"Package","Version","Architecture","Status","Source"}):
                 continue
             require(k not in fields,"duplicate package metadata key")
@@ -50,12 +50,16 @@ def parse_db(raw,kind):
             name,version,arch=(fields.get(k) for k in ("P","V","A"))
             source,source_version=fields.get("o",name),None
             declaration=fields.get("L")
+            build_commit=fields.get("c")
+            require(build_commit is None or re.fullmatch(r"[a-f0-9]{40}",build_commit), "invalid APK build commit")
         require(isinstance(name,str) and SAFE_NAME.fullmatch(name) and version and arch,
                 "invalid installed package identity")
         ident=(name,version,arch)
         require(ident not in result,"duplicate installed package identity")
         result[ident]={"source_package":source,"source_version":source_version,
                        "installed_license_declaration":declaration}
+        if kind=="apk":
+            result[ident]["aports_build_commit"]=build_commit
     return result
 
 def locator(package):

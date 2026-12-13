@@ -8,6 +8,8 @@ import re
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
+from alpine_source_recipe import inspect as inspect_aports
+
 API="https://api.launchpad.net/1.0"
 ARCHIVE=API+"/ubuntu/+archive/primary"
 SERIES=API+"/ubuntu/noble"
@@ -41,14 +43,17 @@ def source_groups(sbom_bytes, manifest, installed):
         origin=row["source_package"]
         version=row.get("source_version")
         require(isinstance(origin,str) and re.fullmatch(r"[A-Za-z0-9.+_-]{1,200}",origin),"invalid source origin")
+        build_commit=None
         if manifest["image_key"]=="development":
             require(isinstance(version,str) and re.fullmatch(r"[A-Za-z0-9.+:~_-]{1,200}",version),"invalid source version")
             kind="UBUNTU_EXACT_SOURCE_VERSION"
         else:
             require(manifest["image_key"]=="postgres","unexpected image")
-            kind="ALPINE_ORIGIN_VERSION_UNVERIFIED"
-        k=(kind,origin,version or "")
-        group=groups.setdefault(k,{"kind":kind,"source_package":origin,"source_version":version,"members":[]})
+            build_commit=row.get("aports_build_commit")
+            version=row["version"]
+            kind="ALPINE_EXACT_BUILD_COMMIT" if build_commit else "ALPINE_ORIGIN_VERSION_UNVERIFIED"
+        k=(kind,origin,version or "",build_commit or "")
+        group=groups.setdefault(k,{"kind":kind,"source_package":origin,"source_version":version,"aports_build_commit":build_commit,"members":[]})
         group["members"].append({"spdx_id":row["spdx_id"],"name":row["name"],"version":row["version"],
                                  "copyright_sha256":row.get("copyright_sha256"),
                                  "installed_license_declaration":row.get("installed_license_declaration")})
@@ -57,6 +62,8 @@ def source_groups(sbom_bytes, manifest, installed):
 
 
 def publication(group, get):
+    if group["kind"]=="ALPINE_EXACT_BUILD_COMMIT":
+        return inspect_aports(group)
     if group["kind"]!="UBUNTU_EXACT_SOURCE_VERSION":
         return {"state":"HOLD_EXACT_ALPINE_SOURCE_VERSION","verified":False}
     params={"ws.op":"getPublishedSources","source_name":group["source_package"],
