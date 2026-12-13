@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.61 — 2026-12-12 (candidate)
+
+- Re-download five held sources privately: 5/5 historical SHA-256 matched, 1,125,107 bytes. Revalidate UCUM extraction by declared source: 207 specification text and one license record, zero mismatches. Add explicit preflight denylist and current-tree path/blob guard with negative tests. No source text published or rights approved. 892/897 physical unchanged; CI pending.
+
 ## v0.38.0-rc.60 — 2026-12-12 (candidate)
 
 - B01: preserve 17 original UCUM operational records; keep 208-record exact-text extraction and four external sources HOLD. Official UCUM license page now v1.2 (December 2026), historical v1.1 evidence unchanged. 892/897 physical, 773/778 legacy, 609/610 nonempty; no downstream promotion or source deletion. CI pending.

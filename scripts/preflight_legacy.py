@@ -11,6 +11,12 @@ import re
 from pathlib import Path, PurePosixPath
 
 
+# Explicit restriction: an ordinary review ledger cannot release these source bytes.
+# Changes to this denylist require a separately reviewed, versioned rights decision.
+RESTRICTED_PATHS = frozenset(["STD-ABNT-NBR5891/sources/abnt-catalog-search-nbr5891-20260911.html","SPEC-UCUM22/sources/ucum-spec-2.2-page.html","SPEC-UCUM22/sources/ucum-license-v1.1.html","SPEC-UCUM22/sources/ucum-spec-2.2-extracted.txt","SPEC-UCUM22/04_extraction.jsonl"])
+RESTRICTED_SHA256 = frozenset(["6d0432916fcfec243437c341d210f145acb47e1aa9788dcc0b9fcb553cf53ad3","408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c","1598a9dffcd2d184b6badad1bbd2f26973f9fe0d9fde0ca558b915118f705583","bb3216def563992741abeddf1d96427ab485fec6ca2a741d643365bf9afba5dd","c58dd97418a3f05fb7bdc53029eeb8ce21912af8a03224c67eb1c0f799fc2676"])
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -35,6 +41,9 @@ def preflight(source, inventory, migrated, ledger, census):
     require(len(external) == 4, "external HOLD count changed")
     already = {x["path"].removeprefix("legacy/") for x in migrated["records"]}
     require(len(already) == migrated["migrated"], "duplicate existing record")
+    require(not already & RESTRICTED_PATHS, "restricted source already migrated")
+    require(not any(x["sha256"] in RESTRICTED_SHA256 for x in migrated["records"]),
+            "restricted source digest already migrated")
     expected = {}
     require(isinstance(census, list), "census must contain records")
     for row in census:
@@ -90,6 +99,7 @@ def preflight(source, inventory, migrated, ledger, census):
         if row is None or row.get("decision") != "APPROVED_PUBLICATION":
             held += 1
             continue
+        require(key not in RESTRICTED_PATHS, "explicit rights HOLD cannot be released by ledger")
         require(all(row.get(k) is True for k in ("rights_reviewed", "privacy_reviewed", "secrets_reviewed")),
                 "missing explicit safety approval")
         require(all(isinstance(row.get(k), str) and row[k].strip()
@@ -98,6 +108,7 @@ def preflight(source, inventory, migrated, ledger, census):
         data = p.read_bytes()
         require(len(data) > 0 and len(data) == row["source_size"] == expected[key], "size mismatch")
         digest = sha256(data)
+        require(digest not in RESTRICTED_SHA256, "restricted source digest cannot be released by ledger")
         require(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) is not None and
                 digest == row["sha256"], "source hash mismatch")
         plan.append({"path": "legacy/" + key, "source_size": len(data), "sha256": digest,

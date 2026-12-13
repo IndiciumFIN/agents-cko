@@ -3,7 +3,7 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from preflight_legacy import preflight
+from preflight_legacy import preflight, RESTRICTED_PATHS
 
 
 class LegacyPreflightTests(unittest.TestCase):
@@ -48,6 +48,23 @@ class LegacyPreflightTests(unittest.TestCase):
     def test_external_hold(self):
         with self.assertRaises(ValueError):
             self.run_plan(dict(self.review, path="SYNTHETIC/file774.json"))
+
+    def test_explicit_ucum_hold_even_with_approved_ledger(self):
+        old = "SYNTHETIC/file164.json"
+        new = "SPEC-UCUM22/04_extraction.jsonl"
+        self.assertIn(new, RESTRICTED_PATHS)
+        (self.source / "SPEC-UCUM22").mkdir()
+        (self.source / old).rename(self.source / new)
+        self.inventory["group_rows"].append({"name": "SPEC-UCUM22"})
+        self.census[164]["path"] = new
+        with self.assertRaisesRegex(ValueError, "explicit rights HOLD"):
+            self.run_plan(dict(self.review, path=new))
+
+    def test_restricted_digest_even_under_alias(self):
+        from unittest.mock import patch
+        with patch("preflight_legacy.RESTRICTED_SHA256", {self.review["sha256"]}):
+            with self.assertRaisesRegex(ValueError, "restricted source digest"):
+                self.run_plan(self.review)
 
     def test_rights_missing(self):
         with self.assertRaises(ValueError):

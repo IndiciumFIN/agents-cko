@@ -44,7 +44,9 @@ CHECKS = {
         ("preflight_tests", [PY, "scripts/test_preflight_legacy.py"]),
         ("bulk_migration_tests", [PY, "scripts/test_orchestrate_legacy.py"]),
     ],
-    "L02": [("source_rights_register", [PY, "scripts/verify_macro_baseline.py", "sources"])],
+    "L02": [("source_rights_register", [PY, "scripts/verify_macro_baseline.py", "sources"]),
+            ("legacy_rights_boundary", [PY, "scripts/verify_legacy_rights.py"]),
+            ("legacy_rights_tests", [PY, "scripts/test_legacy_rights.py"])],
     "L03": [
         ("document_contract", [PY, STD, C + "AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json"]),
         ("document_requirements", [PY, STD, "--requirements", "canonical"]),
