@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.137 — 2026-12-13 (candidate)
+
+- rc.136 CI 16/16 technical PASS, 298 distinct physical tests, 33 journal tests and 48 synthetic semantic checks; engineering closure FAIL, alternative evidence PASS_SCOPE.
+- B05/B06: add isolated OPA receipt candidate requiring the existing gateway HOLD and exact tenant, agent, request, resource, operation, policy, action and trusted expected request/context digest binding. Reject malformed, unverified, mismatched or effectful receipts. 22 new native policy cases; existing canonical policy unchanged. Synthetic input is not authenticated runtime evidence or proof of receipt integrity; no execution or production authorization.
+
 ## v0.38.0-rc.136 — 2026-12-13 (candidate)
 
 - rc.134 CI 16/16 technical PASS, closure FAIL. rc.135 CI 12/16 technical PASS, ddl-smoke failed on required operation; evidence failed and provenance/candidate-package skipped. Alternative evidence PASS_SCOPE; closure FAIL.
