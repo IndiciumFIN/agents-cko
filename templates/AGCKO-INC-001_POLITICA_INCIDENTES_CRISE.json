@@ -1,7 +1,7 @@
 {
   "artifact_id": "AGCKO-INC-001",
-  "version": "0.1.0",
-  "date": "2026-12-05",
+  "version": "0.2.0",
+  "date": "2026-12-13",
   "title": "Política de incidentes, continuidade e crise de IA",
   "document_profile": "POL",
   "status": "DRAFT_INTERNAL",
@@ -84,7 +84,8 @@
     "AGCKO-DAT-001",
     "AGCKO-BCP-001",
     "AGCKO-AGT-003",
-    "AGCKO-EVD-002"
+    "AGCKO-EVD-002",
+    "AGCKO-GOV-002"
   ],
   "identity_rule": {
     "grain": "Uma política versionada por escopo; cada incidente terá registro distinto, sem executar comandos de produção.",
@@ -101,7 +102,7 @@
     "Revisar critérios, versão e exceções de forma independente; não presumir conformidade normativa."
   ],
   "profile_content": {
-    "authority_ref": null,
+    "authority_ref": "AGCKO-GOV-002",
     "rules": [
       {
         "rule_id": "INC-01",
@@ -747,6 +748,11 @@
     {
       "version": "0.1.0",
       "change": "Materialização candidata por lote",
+      "approval": "PENDING"
+    },
+    {
+      "version": "0.2.0",
+      "change": "Vínculo de autoridade documental candidata AGCKO-GOV-002 v0.6.0, commit 8bf86bb8a360099f272e23a98f200ce43a5f198f; snapshots anteriores preservados como evidência histórica, sem revalidação de hashes ou aprovação. Contrato de instância, testes e gates preservados; incidência física HOLD.",
       "approval": "PENDING"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "artifact_id": "AGCKO-EVL-002",
-  "version": "0.1.0",
-  "date": "2026-12-05",
+  "version": "0.2.0",
+  "date": "2026-12-13",
   "title": "Avaliações e red teaming",
   "document_profile": "POL",
   "status": "DRAFT_INTERNAL",
@@ -97,7 +97,7 @@
     "Definir responsáveis, direitos, classificação, retenção e critérios aplicáveis; revisão independente antes da vigência."
   ],
   "profile_content": {
-    "authority_ref": null,
+    "authority_ref": "AGCKO-GOV-001",
     "rules": [
       {
         "rule_id": "EVL-002-R01",
@@ -480,6 +480,11 @@
     {
       "version": "0.1.0",
       "change": "Materialização candidata lote 13A",
+      "approval": "PENDING"
+    },
+    {
+      "version": "0.2.0",
+      "change": "Vínculo de autoridade documental candidata AGCKO-GOV-001 v0.11.0, commit 8bf86bb8a360099f272e23a98f200ce43a5f198f; snapshots anteriores preservados como evidência histórica, sem revalidação de hashes ou aprovação. Contrato de instância, testes e gates preservados; incidência física HOLD.",
       "approval": "PENDING"
     }
   ]
