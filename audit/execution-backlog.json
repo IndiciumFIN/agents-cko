@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "decd8d9c0b3304a6dba4e6b7efed0bfcf282b45d",
-  "observed_run": 49076364381,
+  "observed_commit": "290ebb4885bc05948b38038b64c395fbba999cad",
+  "observed_run": 49077239751,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.105 actual Grype baseline PostgreSQL 7 critical/206 high; development 158 critical/1071 high; OPA zero critical/high/medium, 8 unknown. Rebuilt candidates zero critical/high, 3 and 252 medium respectively. 179 package records, 157 unresolved conclusions, 26 unresolved declarations, zero upstream and independent approvals. rc.106 adds exact scan-bound residual queue; no promotion.",
+      "evidence": "rc.107 downloaded rc.105 SBOM and installed metadata artifacts; validated exact SBOM SHA-256 and archive identity. 176 installed matches in 125 origin groups (89 exact Ubuntu source versions, 36 Alpine origins not exact version), one compiled PostgreSQL component and two image descriptors; 130 copyright hashes, 45 installed declarations. Add exact Ubuntu noble publication identity queries (official Launchpad API) and per-component holds, 5 offline regressions; no license approval or promotion. rc.106 integrity passed three residual tests.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {

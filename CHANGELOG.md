@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.107 — 2026-12-13 (candidate)
+
+- L03 only: re-download rc.105 evidence and bind 176 installed package matches to 125 source origin groups, separating two container descriptors and one non-distro PostgreSQL component. 89 exact Ubuntu source versions, 36 Alpine origin groups awaiting exact version. No source publication or license approval inferred.
+- Implement bounded official Launchpad exact Ubuntu noble source publication checks in isolated rebuilds; distinguish source publication identity from licensing and archive adoption. Five offline regressions, artifact evidence only. Retain all holds and previous operational closures.
+
 ## v0.38.0-rc.106 — 2026-12-13 (candidate)
 
 - Owner-directed roadmap: close L02 operational scope, keep archival recovery and rights separate and open; L01 remains complete, no source deletion or production authorization. Start L03 only; do not confuse roadmap IDs with historical runner IDs.

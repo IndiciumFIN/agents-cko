@@ -555,6 +555,17 @@ jobs:
       - name: Inspect installed distribution package evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/inspect_installed_package_rights.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --register candidate-license-review.json --output installed-package-rights.json
+      - name: Reconcile source package publications
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: python3 scripts/source_package_publications.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --installed installed-package-rights.json --output source-publication-review.json
+      - name: Retain source publication evidence
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: source-publications-${{ matrix.image-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: source-publication-review.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Retain installed package evidence separately
         if: ${{ steps.package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
