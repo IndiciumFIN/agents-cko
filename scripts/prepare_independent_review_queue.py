@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tests"))
 from reorganization_layout import resolve
 from verify_legacy_rights import historical_json
-from verify_migration import zero_bytes
+from verify_baseline_integrity import zero_bytes
 
 def require(ok, reason):
     if not ok:

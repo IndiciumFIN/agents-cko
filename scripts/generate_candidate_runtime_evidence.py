@@ -6,15 +6,15 @@ import os
 from pathlib import Path
 import re
 import unittest
-from test_r17_candidate_runtime import KnowledgeTests,AdminTests
+from test_candidate_knowledge_admin_runtime import KnowledgeTests,AdminTests
 from types import SimpleNamespace
 from candidate_runtime_observations import execute_knowledge, expected_knowledge, execute_admin, expected_admin
 OPERATIONS={"f12":SimpleNamespace(execute=execute_knowledge, expected=expected_knowledge),"f13":SimpleNamespace(execute=execute_admin, expected=expected_admin)}
 
 ROOT=Path(__file__).resolve().parents[1]
 CONFIG={
- "f12":(KnowledgeTests,("tests/candidate_knowledge_runtime.py","tests/test_r17_candidate_runtime.py","scripts/generate_candidate_runtime_evidence.py","templates/AGCKO-MDL-001_REGISTRO_MODELOS.json","templates/AGCKO-MEM-001_POLITICA_MEMORIA.json","templates/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json")),
- "f13":(AdminTests,("tests/candidate_admin_runtime.py","tests/candidate_journal_read.py","tests/candidate_agent_journal.py","tests/check_candidate_agent_boundary.py","tests/check_candidate_orchestration.py","tests/test_candidate_agent_journal.py","tests/test_r17_candidate_runtime.py","scripts/generate_candidate_runtime_evidence.py","templates/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json"))}
+ "f12":(KnowledgeTests,("tests/candidate_knowledge_runtime.py","tests/test_candidate_knowledge_admin_runtime.py","scripts/generate_candidate_runtime_evidence.py","templates/AGCKO-MDL-001_REGISTRO_MODELOS.json","templates/AGCKO-MEM-001_POLITICA_MEMORIA.json","templates/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json")),
+ "f13":(AdminTests,("tests/candidate_admin_runtime.py","tests/candidate_journal_read.py","tests/candidate_agent_journal.py","tests/check_candidate_agent_boundary.py","tests/check_candidate_orchestration.py","tests/test_candidate_agent_journal.py","tests/test_candidate_knowledge_admin_runtime.py","scripts/generate_candidate_runtime_evidence.py","templates/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json"))}
 def require(ok,why):
     if not ok:raise ValueError(why)
 def facts(front):

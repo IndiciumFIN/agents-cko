@@ -10,7 +10,7 @@ git switch main
 git pull --ff-only
 git switch -c feat/lote-identificado
 # editar candidatos, executar validações
-python scripts/verify_migration.py  # baseline and current layout only
+python scripts/verify_baseline_integrity.py  # baseline and current layout only
 python scripts/verify_legacy_rights.py  # current publication boundary
 git diff --check
 git add -- <arquivos-revisados>

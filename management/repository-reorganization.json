@@ -13336,7 +13336,8 @@
     "reference_census": "known consumers reviewed; full reference census pending",
     "functional_validation": "PENDING",
     "formal_approval": false,
-    "production_authorized": false
+    "production_authorized": false,
+    "baseline_helper_current_path": "scripts/verify_baseline_integrity.py"
   },
   "global_naming_review": {
     "scope": "ORG_GLOBAL_NAME_AND_LOCATION_CENSUS_NOT_CONTENT_HOMOLOGATION",
@@ -16358,6 +16359,104 @@
     "reference_census": "KNOWN_CONSUMERS_ONLY",
     "functional_validation": "PENDING",
     "formal_approval": false,
-    "production_authorized": false
+    "production_authorized": false,
+    "functional_renames": [
+      {
+        "source": "scripts/verify_migration.py",
+        "destination": "scripts/verify_baseline_integrity.py",
+        "git_blob": "87cfc25aed58fa40c3d4b8b73c9504ea2f1d1ea0",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_f01_stabilizer.py",
+        "destination": "tests/test_host_crypto_runtime.py",
+        "git_blob": "ea372646beda4fc3f850e205ca8c39834ec2909b",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_f02_completion.py",
+        "destination": "tests/test_container_acceptance_projection.py",
+        "git_blob": "d7474d64ae00aa18d786c75dea70fd851db4ea55",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/check_f02_completion.py",
+        "destination": "tests/check_container_acceptance_projection.py",
+        "git_blob": "1e81ba9fa3577f3e84c5d1cbe42fe376d1af518e",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_f02_prospective.py",
+        "destination": "tests/test_container_transaction_lock.py",
+        "git_blob": "026ad24681f342276ec08257ca39e8943622269f",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_f03_integration.py",
+        "destination": "tests/test_normative_integration.py",
+        "git_blob": "bcc2c91ea7cd9ad73d79a054b6c41f2c128a20ea",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_f04_alternative_comparison.py",
+        "destination": "tests/test_medium_candidate_alternatives.py",
+        "git_blob": "b4f6984fc70f1e19dcd55e95c3c5ac0a24909c17",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_f04_next_step.py",
+        "destination": "tests/test_medium_base_ancestry_evidence.py",
+        "git_blob": "98d47ede045b2a10b9b20318aa9b7dc47b4cedc1",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_r12_evidence.py",
+        "destination": "tests/test_master_execution_evidence.py",
+        "git_blob": "1027b143c9cc2a50f095fb3e2b7f0e6fac108deb",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_r13.py",
+        "destination": "tests/test_scan_and_journal_controls.py",
+        "git_blob": "df3e2ac34c80722b8dce54a79c02ce36777272c0",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_r14_evidence.py",
+        "destination": "tests/test_independent_evidence_gates.py",
+        "git_blob": "0ede645029eccadde5b615f796d69aa04c3b22bb",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_r17_candidate_runtime.py",
+        "destination": "tests/test_candidate_knowledge_admin_runtime.py",
+        "git_blob": "026ec0295ea9a6fb848acf79147d164249236a56",
+        "mode": "100644",
+        "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
+        "state": "FUNCTIONAL_RENAME"
+      }
+    ]
   }
 }

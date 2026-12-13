@@ -1,5 +1,5 @@
 import unittest
-from check_f02_completion import assess
+from check_container_acceptance_projection import assess
 class Tests(unittest.TestCase):
     def test_fail_closed(self):
         r=assess(None,{"status":"FAIL","gate_exit_codes":{"master":1,"secondary":0}})

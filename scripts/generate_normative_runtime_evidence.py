@@ -11,14 +11,14 @@ import unittest
 from pathlib import Path
 from normative_csaf import verify_detached
 from normative_cvss import score_base
-from test_f03_integration import Tests
+from test_normative_integration import Tests
 ROOT=Path(__file__).resolve().parents[1]
 SCOPE="F03_LOCAL_NORMATIVE_TESTS_NOT_PUBLISHER_OR_APPLICABILITY_APPROVAL"
 def require(ok,why):
     if not ok:raise ValueError(why)
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def expected():
-    paths=sorted([*ROOT.glob("scripts/normative_*.py"),ROOT/"tests/test_f03_integration.py",ROOT/"scripts/generate_normative_runtime_evidence.py",ROOT/"templates/cvss-score.schema.json",ROOT/"templates/divergence-class.schema.json",ROOT/"templates/normative-observations.schema.json",ROOT/"templates/source-observation.schema.json",*ROOT.glob("vendor/normative/cvss4/*")])
+    paths=sorted([*ROOT.glob("scripts/normative_*.py"),ROOT/"tests/test_normative_integration.py",ROOT/"scripts/generate_normative_runtime_evidence.py",ROOT/"templates/cvss-score.schema.json",ROOT/"templates/divergence-class.schema.json",ROOT/"templates/normative-observations.schema.json",ROOT/"templates/source-observation.schema.json",*ROOT.glob("vendor/normative/cvss4/*")])
     return {"test_ids":unittest.defaultTestLoader.getTestCaseNames(Tests),"source_sha256":{str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in paths if p.is_file()},
             "cvss4_reference_executed":True,"detached_signature_verified":True,"tamper_rejected":True,"wrong_namespace_rejected":True,"publisher_anchor_provisioned":False,"full_oval_applicability_verified":False,"scap_execution_verified":False,"formal_approval":False,"production_authorized":False,"promotion_authorized":False}
 def crypto_probe():

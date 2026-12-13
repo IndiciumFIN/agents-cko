@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tests"))
 from reorganization_layout import resolve
 from verify_legacy_rights import historical_bytes
-from verify_migration import zero_bytes
+from verify_baseline_integrity import zero_bytes
 REQ="canonical/AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv"
 SRC="canonical/AGCKO-SRC-002_INVENTARIO_FONTES.csv"
 MANIFEST="canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"

@@ -2,7 +2,7 @@
 import copy
 import json
 import unittest
-from verify_migration import zero_bytes
+from verify_baseline_integrity import zero_bytes
 from verify_legacy_rights import historical_bytes
 from prepare_document_requirement_review import ROOT,REQ,SRC,MANIFEST,MIGRATION,read_csv,reconcile,derive
 
