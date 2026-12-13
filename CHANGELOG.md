@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.130 — 2026-12-13 (candidate)
+
+- rc.128 CI 16/16 technical PASS, alternative closure PASS_SCOPE, independent packet 135 license records, 217 security matches, 11 unavailable filenames and 34 affected stanzas; baseline FAIL. rc.129 still running at implementation.
+- Parallel B03 synthetic cross-field review: five hypotheses across ten exact residual logical fields, 20 positive/negative checks and six regression tests. Count bounds, interval ordering, conflicting action identities, compatible risk measurement basis and reviewer identity separation. Integrated into existing L04 static runner. No semantic approval, physical migration, operational authorization or security gate bypass.
+
 ## v0.38.0-rc.129 — 2026-12-13 (candidate)
 
 - Investigate missing common-license references against the exact local image directory and hash-bound copyright stanzas. Separate literal missing files, exact-read discrepancies and punctuation/case filename hypotheses; record candidate hashes only. Six regression tests. Never substitute texts or infer legal equivalence. No publication, approval, adoption or durable custody. rc.128 CI still running at implementation.

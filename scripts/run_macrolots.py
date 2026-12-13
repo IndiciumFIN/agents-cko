@@ -72,6 +72,8 @@ CHECKS = {
         ("residual_migration_tests", [PY, "scripts/test_residual_migration_review.py"]),
         ("representation_candidate", [PY, "scripts/representation_candidate.py"]),
         ("representation_candidate_tests", [PY, "scripts/test_representation_candidate.py"]),
+        ("semantic_cross_field_candidate", [PY, "scripts/semantic_cross_field_candidate.py"]),
+        ("semantic_cross_field_tests", [PY, "scripts/test_semantic_cross_field_candidate.py"]),
         ("logical_restore_rehearsal_tests", [PY, "scripts/test_logical_restore_rehearsal.py"]),
         ("lote02_revision_metadata", [PY, "scripts/verify_lote02_revision_metadata.py"]),
         ("private_revision_recovery_tests", [PY, "scripts/test_private_revision_recovery.py"]),
