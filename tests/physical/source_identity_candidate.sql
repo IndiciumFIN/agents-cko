@@ -3076,7 +3076,7 @@ DECLARE
 BEGIN
  -- Subtransaction is rolled back after the checks; existing catalog census is unchanged.
  BEGIN
- CREATE TEMP TABLE agcko_receipt_request (
+ CREATE TABLE agent_candidate.agcko_receipt_request (
   tenant_id uuid NOT NULL, request_id uuid NOT NULL, request_sha256 text NOT NULL,
   PRIMARY KEY(tenant_id,request_id),
   UNIQUE(tenant_id,request_id,request_sha256),
@@ -3124,8 +3124,8 @@ BEGIN
 END
 $test$;
 )
- ) ON COMMIT DROP;
- CREATE TEMP TABLE agcko_receipt_context (
+ );
+ CREATE TABLE agent_candidate.agcko_receipt_context (
   tenant_id uuid NOT NULL, request_id uuid NOT NULL, request_sha256 text NOT NULL,
   context_sha256 text NOT NULL CHECK(context_sha256 ~ '^[0-9a-f]{64}
 DO $test$
@@ -3172,46 +3172,46 @@ $test$;
 ),
   PRIMARY KEY(tenant_id,request_id),
   FOREIGN KEY(tenant_id,request_id,request_sha256)
-   REFERENCES agcko_receipt_request(tenant_id,request_id,request_sha256)
- ) ON COMMIT DROP;
- CREATE TRIGGER receipt_context_no_mutation BEFORE UPDATE OR DELETE ON agcko_receipt_context
+   REFERENCES agent_candidate.agcko_receipt_request(tenant_id,request_id,request_sha256)
+ );
+ CREATE TRIGGER receipt_context_no_mutation BEFORE UPDATE OR DELETE ON agent_candidate.agcko_receipt_context
   FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
- CREATE TRIGGER receipt_context_no_truncate BEFORE TRUNCATE ON agcko_receipt_context
+ CREATE TRIGGER receipt_context_no_truncate BEFORE TRUNCATE ON agent_candidate.agcko_receipt_context
   FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
  INSERT INTO agent_candidate.agent_versions VALUES(a,av,'receipt-fixture','1',repeat('a',64));
  INSERT INTO agent_candidate.action_requests VALUES(a,req,av,repeat('b',64),'receipt-fixture',statement_timestamp());
- INSERT INTO agcko_receipt_request VALUES(a,req,repeat('c',64));
- INSERT INTO agcko_receipt_context VALUES(a,req,repeat('c',64),repeat('d',64));
- IF (SELECT count(*) FROM agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt missing'; END IF;
+ INSERT INTO agent_candidate.agcko_receipt_request VALUES(a,req,repeat('c',64));
+ INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req,repeat('c',64),repeat('d',64));
+ IF (SELECT count(*) FROM agent_candidate.agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt missing'; END IF;
  RAISE NOTICE 'PASS T288 exact tenant/request/digest receipt binding';
  BEGIN
- INSERT INTO agcko_receipt_context VALUES(b,req,repeat('c',64),repeat('d',64));
+ INSERT INTO agent_candidate.agcko_receipt_context VALUES(b,req,repeat('c',64),repeat('d',64));
  RAISE EXCEPTION 'cross-tenant receipt accepted';
  EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T289 cross-tenant receipt rejected'; END;
  BEGIN
- INSERT INTO agcko_receipt_request VALUES(b,req,repeat('c',64));
+ INSERT INTO agent_candidate.agcko_receipt_request VALUES(b,req,repeat('c',64));
  RAISE EXCEPTION 'cross-tenant request binding accepted';
  EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T290 cross-tenant request binding rejected'; END;
  BEGIN
- INSERT INTO agcko_receipt_context VALUES(a,req,repeat('e',64),repeat('d',64));
+ INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req,repeat('e',64),repeat('d',64));
  RAISE EXCEPTION 'conflicting receipt accepted';
  EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T291 conflicting receipt identity rejected'; END;
  BEGIN
- INSERT INTO agcko_receipt_context VALUES(a,gen_random_uuid(),repeat('c',64),repeat('d',64));
+ INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,gen_random_uuid(),repeat('c',64),repeat('d',64));
  RAISE EXCEPTION 'orphan receipt accepted';
  EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T292 orphan receipt rejected'; END;
  BEGIN
- INSERT INTO agcko_receipt_context VALUES(a,gen_random_uuid(),repeat('c',64),'bad');
+ INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,gen_random_uuid(),repeat('c',64),'bad');
  RAISE EXCEPTION 'invalid context hash accepted';
  EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T293 invalid context digest rejected'; END;
- IF (SELECT count(*) FROM agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt population changed'; END IF;
+ IF (SELECT count(*) FROM agent_candidate.agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt population changed'; END IF;
  RAISE EXCEPTION USING ERRCODE='P9999', MESSAGE='rollback receipt experiment';
  EXCEPTION WHEN SQLSTATE 'P9999' THEN NULL;
  END;
- IF to_regclass('pg_temp.agcko_receipt_request') IS NOT NULL OR to_regclass('pg_temp.agcko_receipt_context') IS NOT NULL
+ IF to_regclass('agent_candidate.agcko_receipt_request') IS NOT NULL OR to_regclass('agent_candidate.agcko_receipt_context') IS NOT NULL
  OR EXISTS(SELECT FROM agent_candidate.action_requests WHERE tenant_id=a AND request_id=req)
  THEN RAISE EXCEPTION 'receipt experiment rollback incomplete'; END IF;
- RAISE NOTICE 'PASS T294 receipt experiment rollback removed all temporary data';
+ RAISE NOTICE 'PASS T294 receipt experiment rollback removed all transient experiment data';
 END
 $test$;
 
