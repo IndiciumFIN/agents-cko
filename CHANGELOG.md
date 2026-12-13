@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.97 — 2026-12-13 (candidate)
+
+- Correct migration review sweep boundary regression observed after 287 native cases passed in rc.96; verify both historical sweeps and restore sweep independently, four regression tests.
+- Add synthetic shape validators for 11 representation families, exercise all 120 residual fields with positive and negative samples (240 checks), four regression tests. Shape validity is not trusted evidence, semantic mapping, physical validation or authorization.
+- No canonical migration, operational restore or independent approval. Preserve closure controls.
+
 ## v0.38.0-rc.96 — 2026-12-13 (candidate)
 
 - R03: eight native populated-relation collision probes (T277–T284) and distinct takedown request rollback positive control T285; no business identity equivalence claimed.

@@ -18,6 +18,23 @@ def key_for(sql,table):
     require(len(fields)>=2 and fields[0]=="tenant_id" and len(fields)==len(set(fields)),"invalid tenant key "+table)
     return fields
 
+def verify_sweeps(sql, expected):
+    """Validate separately delimited historical and restore sweeps."""
+    markers = ("-- rc.85 M08:", "-- rc.96 R03:",
+               "-- R04: isolated local copy/restore rehearsal", "-- rc.86 N01/N02:")
+    require(all(sql.count(m) == 1 for m in markers), "sweep section marker drift")
+    positions = [sql.index(m) for m in markers]
+    require(positions == sorted(positions), "sweep section order drift")
+    for section, count in ((sql[positions[0]:positions[1]], 2),
+                           (sql[positions[2]:positions[3]], 1)):
+        sweeps = re.findall(r"FOREACH tbl IN ARRAY ARRAY\[([\s\S]*?)\] LOOP", section)
+        require(len(sweeps) == count, "native sweep missing or duplicated")
+        for segment in sweeps:
+            native = re.findall(r"'([a-z_]+\.[a-z_]+)'", segment)
+            require(len(native) == len(expected) and set(native) == expected,
+                    "native sweep coverage drift")
+
+
 def derive():
     raw=(ROOT/FIXTURE).read_bytes()
     sql=raw.decode("utf-8-sig")
@@ -26,13 +43,7 @@ def derive():
     concepts={r["entity_ref"]:r for r in catalog if r["entity_state"]=="CONCEPTUAL_CANDIDATE"}
     require(len(concepts)==len(MAPPINGS)==58 and set(concepts)==set(MAPPINGS),"conceptual scope drift")
     require(coverage()["without_identified_fixture"]==0,"coverage drift")
-    # Bind the independent native sweep to exactly the same 58 mapped relations.
-    sweep=sql.split("-- rc.85 M08:",1)[1].split("ROLLBACK;",1)[0]
-    sweeps=re.findall(r"FOREACH tbl IN ARRAY ARRAY\[([\s\S]*?)\] LOOP",sweep)
-    require(len(sweeps)==2,"native sweep missing")
-    for segment in sweeps:
-        native=re.findall(r"'([a-z_]+\.[a-z_]+)'",segment)
-        require(len(native)==58 and set(native)==set(MAPPINGS.values()),"native sweep coverage drift")
+    verify_sweeps(sql, set(MAPPINGS.values()))
     rows=[]
     for entity,item in sorted(concepts.items()):
         proposed=json.loads(item["key_fields"])

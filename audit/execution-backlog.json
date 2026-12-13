@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "f04765256e6ca512352b3cc09db5be7f5ee93cb3",
-  "observed_run": 49071232609,
+  "observed_commit": "4f805885e29232507d0afa24b2af1d524bb06fe1",
+  "observed_run": 49071551624,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.96 candidate: eight native populated fixture collision probes and one distinct takedown request positive/rollback control; business grain and semantic equivalence remain HOLD; CI pending.",
+      "evidence": "rc.96 native log: 287 distinct physical tests passed including eight collision probes. rc.97 adds 240 synthetic shape checks across 120 residual field contracts, not semantic or physical approval. CI pending.",
       "remaining": "Review all 290 field definitions, including explicit hypotheses, independent identity/grain approval for eight divergences, external scope contracts, physical equivalence and IAM; no authorization."
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.96 candidate: isolated per-table backup/restore rehearsal for 58 mapped fixture relations with local constraints, exact row multisets, generated-column handling and subtransaction cleanup. No FK/RLS/trigger restoration, operational backup or canonical migration; CI pending.",
+      "evidence": "rc.96 native log: 58/58 nonempty fixture tables, 89 rows copied/restored exactly, rollback passed; post-test evidence failed due to unbounded sweep parser. rc.97 delimits old and new sweeps, adds four regression tests. No operational restore or canonical migration.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
