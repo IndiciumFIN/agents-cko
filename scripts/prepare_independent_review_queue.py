@@ -49,7 +49,10 @@ def derive():
             and physical_review["production_authorized"] is False
             and all(r["semantic_approval"]=="PENDING" and r["migration_state"]=="HOLD"
                     and r["executable_ddl"] is False for r in migration_items),"physical review promotion")
+    from identity_migration_candidates import derive_contracts
+    identity_review=derive_contracts(physical_review)
     return {"scope":"INDEPENDENT_REVIEW_WORKLIST_NOT_APPROVAL","records":rows,
+            "identity_migration_review":identity_review,
             "physical_worklist":physical_worklist, "physical_homologation":"HOLD",
             "migration_review":migration_items,
             "physical_review_input_sha256":{"fixture":physical_review["fixture_sha256"],

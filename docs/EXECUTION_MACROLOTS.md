@@ -174,3 +174,7 @@ O L03 observa 35 Markdown canônicos, com hashes, leitura UTF-8, metadados e est
 ## rc.149 — integração nativa autenticada
 
 As duas suítes nativas L06 passam pelo gateway candidato antes do journal SQLite, da persistência relacional e do OPA. Cada suíte verifica rejeição da chave sintética revogada sem alteração do journal; o relatório exige ambas as observações e o hash do gateway. Os 15 casos de política continuam HOLD/DENY, sem despacho, autenticação de produção ou homologação.
+
+## rc.150 — identidade e grão
+
+O L04 deriva oito hipóteses de reconciliação de chave, preservando a chave conceitual, a chave física, o tenant, os discriminadores de negócio e os hashes dos insumos. O teste de ponte sintética rejeita colisões e ausência de campos; não autoriza mapeamento real. L08 integra a fila de decisão independente e distingue o resultado de verificações disponíveis da conclusão de cada pendência.

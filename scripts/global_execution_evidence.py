@@ -65,7 +65,9 @@ def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
     require(backlog["formal_approval"] is False and backlog["production_authorized"] is False
             and len(backlog["rows"])==14 and {r["id"] for r in backlog["rows"]}==set(ROUTES),"backlog boundary")
     items=[{"id":r["id"],"lot":ROUTES[r["id"]][0],"next_action_class":ROUTES[r["id"]][1],
-            "remaining":r["remaining"],"source_status":r["status"],"technical_validation":"PASS_SCOPE",
+            "remaining":r["remaining"],"source_status":r["status"],
+            "technical_validation":"PASS_SCOPE_AVAILABLE_CHECKS_ONLY",
+            "item_completion":"FAIL" if r["status"]=="FAIL" else "HOLD",
             "acceptance":"HOLD"} for r in backlog["rows"]]
     return {"scope":"GLOBAL_EXECUTION_EVIDENCE_NOT_HOMOLOGATION","commit":commit,"run_id":run,"run_attempt":attempt,
             "input_sha256":hashes,"technical_evidence_status":"PASS_SCOPE","macrolots":8,

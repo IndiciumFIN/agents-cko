@@ -37,7 +37,16 @@ class GlobalTests(unittest.TestCase):
         self.assertEqual(r["macrolots"],8)
         self.assertEqual(len(r["backlog_items"]),14)
         self.assertEqual(r["closure_status"],"FAIL")
+        self.assertTrue(all(x["item_completion"]=="HOLD" for x in r["backlog_items"]))
         self.assertFalse(r["release_authorized"])
+
+    def test_failed_backlog_not_promoted(self):
+        x=fixture()
+        next(r for r in x[4]["rows"] if r["id"]=="A05")["status"]="FAIL"
+        report=reconcile(*x)
+        row=next(r for r in report["backlog_items"] if r["id"]=="A05")
+        self.assertEqual(row["item_completion"],"FAIL")
+        self.assertEqual(row["acceptance"],"HOLD")
 
     def test_document_requirement_support(self):
         report=reconcile(*fixture())["document_requirement_support"]
