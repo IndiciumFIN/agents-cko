@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.125 — 2026-12-13 (candidate)
+
+- L03: rc.124 CI 16/16 technical PASS, global closure FAIL; no autoremove candidates, 217 residual matches, no newer APT candidates. Stop repeating identical update/removal investigations absent new evidence.
+- Retain file-stanza and standalone-definition digest/index evidence, ambiguous field digests and literal SPDX-label support classifications; report occurrence and reason counts. No automatic SPDX equivalence, inferred file coverage, license conclusion, approval or risk acceptance. Five regression tests; CI pending.
+
 ## v0.38.0-rc.124 — 2026-12-13 (candidate)
 
 - L03 only: rc.122/123 CI 16/16 technical PASS each; exact archive rescan 217/217 persistent, 42/42 APT packages and 176/176 target matches without newer candidates; no eligible update experiment. Global closure FAIL.

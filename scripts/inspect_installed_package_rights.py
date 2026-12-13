@@ -99,7 +99,7 @@ def copyright_summary(raw):
     """Observe declared file-scope license labels, not SPDX conclusions."""
     result={"format":"UNSTRUCTURED_OR_UNRECOGNIZED","file_stanzas":0,
             "file_stanzas_with_label":0,"labels":[],"unparsed_file_stanzas":0,
-            "unparsed_details":[]}
+            "unparsed_details":[],"standalone_definitions":[],"file_label_evidence":[]}
     try:
         data=raw.decode("utf-8")
     except UnicodeError:
@@ -109,13 +109,25 @@ def copyright_summary(raw):
     result["format"]="DEP5_1_0_DECLARATIONS_ONLY"
     labels=set()
     for index,block in enumerate(re.split(r"\n[ \t]*\n",data),1):
+        declarations=re.findall(r"(?m)^License:[ \t]*([^\r\n]*)",block)
         if not re.search(r"(?m)^Files:",block):
+            if (index>1 and len(declarations)==1
+                    and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .+_,()/:-]{0,239}",declarations[0].strip())):
+                result["standalone_definitions"].append({
+                    "label":declarations[0].strip(),"paragraph_index":index,
+                    "paragraph_sha256":sha(block.encode("utf-8")),
+                    "has_continuation":bool(re.search(r"(?m)^[ \t]+\S",block))
+                })
             continue
         result["file_stanzas"]+=1
-        declarations=re.findall(r"(?m)^License:[ \t]*([^\r\n]*)",block)
         if len(declarations)==1 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .+_,()/:-]{0,239}",declarations[0].strip()):
             labels.add(declarations[0].strip())
             result["file_stanzas_with_label"]+=1
+            result["file_label_evidence"].append({
+                "label":declarations[0].strip(),"paragraph_index":index,
+                "paragraph_sha256":sha(block.encode("utf-8")),
+                "has_continuation":bool(re.search(r"(?m)^License:[^\r\n]*\r?\n[ \t]+\S",block))
+            })
         else:
             result["unparsed_file_stanzas"]+=1
             reason=("LICENSE_FIELD_MISSING" if not declarations else
@@ -128,11 +140,13 @@ def copyright_summary(raw):
                 "paragraph_index":index,
                 "paragraph_sha256":sha(block.encode("utf-8")),
                 "license_field_count":len(declarations),
+                "license_field_sha256":[sha(x.encode("utf-8")) for x in declarations],
                 "reason":reason,
                 "state":"HOLD_INTERPRETATION"
             })
     require(result["file_stanzas"]==result["file_stanzas_with_label"]+result["unparsed_file_stanzas"]
-            and result["unparsed_file_stanzas"]==len(result["unparsed_details"]),
+            and result["unparsed_file_stanzas"]==len(result["unparsed_details"])
+            and result["file_stanzas_with_label"]==len(result["file_label_evidence"]),
             "DEP5 stanza accounting mismatch")
     result["labels"]=sorted(labels)
     return result

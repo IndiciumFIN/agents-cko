@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from review_container_licenses import review
@@ -21,6 +22,33 @@ def index(rows, key):
     result = {r[key]: r for r in rows}
     require(len(result) == len(rows), "duplicate identity")
     return result
+
+
+def declaration_evidence(record, dep):
+    """Literal label support only: never infer SPDX equivalence or coverage."""
+    labels = set(dep.get("labels", []))
+    file_rows = dep.get("file_label_evidence", [])
+    definitions = dep.get("standalone_definitions", [])
+    if dep.get("format") == "DEP5_1_0_DECLARATIONS_ONLY":
+        require(len(file_rows) == dep["file_stanzas_with_label"]
+                and {r["label"] for r in file_rows} == labels, "file label population")
+    text_labels = {r["label"] for r in definitions if r["has_continuation"]}
+    inline = sum(r["has_continuation"] for r in file_rows)
+    exact_definition = sum(not r["has_continuation"] and r["label"] in text_labels for r in file_rows)
+    unmatched = len(file_rows) - inline - exact_definition
+    def classify(field):
+        value = record.get(field)
+        if not isinstance(value, str) or value.strip().upper() in ("", "NONE", "NOASSERTION"):
+            return "UNRESOLVED_WITH_LOCAL_LABELS" if labels else "UNRESOLVED_WITHOUT_LOCAL_LABELS"
+        if value in labels:
+            return "EXACT_LITERAL_LOCAL_LABEL_ONLY"
+        return "NO_EXACT_LITERAL_LOCAL_LABEL"
+    return {"declared_support": classify("declared"), "concluded_support": classify("concluded"),
+            "file_label_occurrences": len(file_rows), "inline_text_occurrences": inline,
+            "exact_standalone_definition_occurrences": exact_definition,
+            "no_exact_text_reference_occurrences": unmatched,
+            "standalone_definitions": definitions, "file_label_evidence": file_rows,
+            "state": "HOLD_SCOPE_AND_LICENSE_INTERPRETATION"}
 
 
 def matrix(sbom, manifest, register, installed, publications, wheel):
@@ -74,6 +102,7 @@ def matrix(sbom, manifest, register, installed, publications, wheel):
                      "flags": record["flags"], "source": sources.get(ident),
                      "copyright_sha256": item.get("copyright_sha256"), "dep5_labels": dep.get("labels", []),
                      "dep5_diagnostics": details,
+                     "declaration_evidence": declaration_evidence(record, dep),
                      "wheel_component": ("PIP" if ident in pip_ids else "LAUNCHER" if ident in launchers else None),
                      "launcher_identity_state": launchers.get(ident, {}).get("state"),
                      "review_tasks": tasks, "review_state": "HOLD_INDEPENDENT_REVIEW"})
@@ -84,6 +113,11 @@ def matrix(sbom, manifest, register, installed, publications, wheel):
             "dep5_diagnostics": sum(len(r["dep5_diagnostics"]) for r in rows),
             "declared_unresolved": register["declared_unresolved"],
             "concluded_unresolved": register["concluded_unresolved"],
+            "declared_support_counts": dict(sorted(Counter(r["declaration_evidence"]["declared_support"] for r in rows).items())),
+            "concluded_support_counts": dict(sorted(Counter(r["declaration_evidence"]["concluded_support"] for r in rows).items())),
+            "diagnostic_reason_counts": dict(sorted(Counter(d.get("reason", "UNSPECIFIED") for r in rows for d in r["dep5_diagnostics"]).items())),
+            "local_text_reference_counts": {k: sum(r["declaration_evidence"][k] for r in rows) for k in
+                ("file_label_occurrences", "inline_text_occurrences", "exact_standalone_definition_occurrences", "no_exact_text_reference_occurrences")},
             "reviewed_approved": 0, "promotion_authorized": False,
             "public_archive_distribution_authorized": False, "records": rows}
 
@@ -104,6 +138,8 @@ def main():
           result["dep5_diagnostics"], "DEP5 diagnostics;",
           result["declared_unresolved"], "unresolved declarations;",
           result["concluded_unresolved"], "unresolved conclusions; approval HOLD")
+    print("Local declaration support:", result["declared_support_counts"], result["concluded_support_counts"],
+          "; diagnostics:", result["diagnostic_reason_counts"], "; text references:", result["local_text_reference_counts"], "; interpretation HOLD")
 
 
 if __name__ == "__main__":

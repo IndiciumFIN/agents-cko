@@ -83,6 +83,21 @@ class InstalledRightsTests(unittest.TestCase):
         self.assertEqual(result["unparsed_details"],[])
         self.assertEqual(copyright_summary(b"unstructured")["unparsed_details"],[])
 
+    def test_dep5_definition_and_file_evidence(self):
+        raw=b"Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\nFiles: *\nLicense: MIT\n\nFiles: a\nLicense: MIT\n inline text\n\nLicense: MIT\n definition text\n"
+        result=copyright_summary(raw)
+        self.assertEqual(len(result["file_label_evidence"]),2)
+        self.assertEqual([r["has_continuation"] for r in result["file_label_evidence"]],[False,True])
+        self.assertEqual(result["standalone_definitions"][0]["label"],"MIT")
+        self.assertTrue(result["standalone_definitions"][0]["has_continuation"])
+        self.assertNotIn("definition text",json.dumps(result))
+
+    def test_dep5_ambiguous_field_hashes(self):
+        raw=b"Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\nFiles: *\nLicense: MIT\nLicense: custom; text\n"
+        diagnostic=copyright_summary(raw)["unparsed_details"][0]
+        self.assertEqual(diagnostic["license_field_sha256"],[hashlib.sha256(x).hexdigest() for x in (b"MIT",b"custom; text")])
+        self.assertNotIn("custom; text",json.dumps(diagnostic))
+
     def test_reconcile(self):
         pkg={"name":"x","SPDXID":"SPDXRef-x","versionInfo":"2","licenseDeclared":"NOASSERTION",
              "licenseConcluded":"NOASSERTION","filesAnalyzed":True,

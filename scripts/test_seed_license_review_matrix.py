@@ -4,7 +4,7 @@ import json
 import unittest
 from review_container_licenses import review
 from source_package_publications import source_groups
-from seed_license_review_matrix import matrix
+from seed_license_review_matrix import matrix, declaration_evidence
 
 
 class MatrixTests(unittest.TestCase):
@@ -40,6 +40,27 @@ class MatrixTests(unittest.TestCase):
         self.assertIn("REVIEW_SOURCE_DELIVERY_AND_COPYLEFT", result["records"][0]["review_tasks"])
         self.assertEqual(result["reviewed_approved"], 0)
         self.assertFalse(result["promotion_authorized"])
+
+    def test_literal_label_is_not_equivalence(self):
+        dep = {"labels": ["MIT", "GPL-2+"], "file_label_evidence": [
+            {"label": "MIT", "has_continuation": False}, {"label": "GPL-2+", "has_continuation": True}],
+            "standalone_definitions": [{"label": "MIT", "has_continuation": True}]}
+        result = declaration_evidence({"declared": "MIT", "concluded": "GPL-2.0-or-later"}, dep)
+        self.assertEqual(result["declared_support"], "EXACT_LITERAL_LOCAL_LABEL_ONLY")
+        self.assertEqual(result["concluded_support"], "NO_EXACT_LITERAL_LOCAL_LABEL")
+        self.assertEqual(result["exact_standalone_definition_occurrences"], 1)
+        self.assertEqual(result["inline_text_occurrences"], 1)
+        self.assertEqual(result["state"], "HOLD_SCOPE_AND_LICENSE_INTERPRETATION")
+
+    def test_unresolved_not_filled(self):
+        result = declaration_evidence({"declared": "NOASSERTION", "concluded": None}, {"labels": ["MIT"]})
+        self.assertEqual(result["declared_support"], "UNRESOLVED_WITH_LOCAL_LABELS")
+        self.assertEqual(result["concluded_support"], "UNRESOLVED_WITH_LOCAL_LABELS")
+
+    def test_file_evidence_population_rejected(self):
+        with self.assertRaises(ValueError):
+            declaration_evidence({}, {"format": "DEP5_1_0_DECLARATIONS_ONLY",
+                                      "labels": ["MIT"], "file_stanzas_with_label": 1})
 
     def test_cross_image_evidence_rejected(self):
         args = self.fixture()
