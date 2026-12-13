@@ -14,17 +14,37 @@ def read_csv(name):
     with (ROOT/name).open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
-def sources():
-    s = read_csv("AGCKO-SRC-002_INVENTARIO_FONTES.csv")
-    r = read_csv("AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv")
+ACTIONS = {"CATALOG_METADATA","READ","QUOTE","STORE_CACHE","INDEX_EMBED_RAG",
+           "TRAIN_FINE_TUNE","TRANSFORM_TRANSLATE","PUBLISH_REDISTRIBUTE","SUBLICENSE","DELETE_WITHDRAW"}
+
+
+def reconcile_sources(s, r):
     ids = {x["source_id"] for x in s}
     assessments = {x["assessment_id"] for x in r}
     require(bool(s) and len(ids)==len(s) and all(ids), "invalid source identities")
     require(bool(r) and len(assessments)==len(r) and all(assessments), "invalid assessments")
     require({x["source_id"] for x in r} == ids, "rights/source coverage mismatch")
-    # Frozen candidate baseline has no effective ALLOW. Any change requires reviewed governance.
-    require(all(x["effective_outcome"] != "ALLOW" for x in r), "unreviewed effective ALLOW")
-    print(f"PASS: {len(s)} source records and {len(r)} rights assessments reconciled; no rights granted")
+    source = {x["source_id"]:x for x in s}
+    pairs = {(x["source_id"],x["action_code"]) for x in r}
+    require(len(pairs)==len(r) and pairs=={(i,a) for i in ids for a in ACTIONS},"rights action coverage")
+    for row in r:
+        item=source[row["source_id"]]
+        require(row["registry_id"]==item["rights_registry_ref"]=="AGCKO-LIC-003"
+                and row["edition_label"]==item["edition_reported"]
+                and row["edition_binding_state"]==item["edition_binding_state"]
+                and row["source_locator"]==item["official_locator_reported"],"source edition or locator drift")
+        require(row["effective_outcome"]=="HOLD_RIGHTS"
+                and row["review_status"]=="PENDING_INDEPENDENT_REVIEW"
+                and row["operational_enforcement"]=="DENY_UNTIL_VALID_APPROVED_DECISION"
+                and not any(row[k] for k in ("decision_author_id","reviewer_id","approved_at","valid_from","valid_to")),
+                "unsupported rights promotion")
+    return len(s),len(r)
+
+
+def sources():
+    n,m=reconcile_sources(read_csv("AGCKO-SRC-002_INVENTARIO_FONTES.csv"),
+                          read_csv("AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv"))
+    print(f"PASS: {n} source records and {m} exact source/action rights assessments; no rights granted")
 
 def agents():
     names = [

@@ -154,3 +154,7 @@ Referências de implementação em [regras do GitHub](https://docs.github.com/en
 ## rc.144 — autenticação candidata do agente
 
 L06 inclui `test_candidate_authenticated_gateway.py` no executor único. O envelope sintético assinado é vinculado à audiência, identidade da chave, principal, tenant, agente/versão, recurso, operação e política; exige janela de validade máxima de 300 s. Falhas de autenticação não reservam identidade no journal. Contexto, catálogo, relógio e chave são fornecidos pelo ambiente confiável do ensaio; não há IdP, gestão de chaves operacional, transporte, autorização efetiva ou despacho. O aceite B06 permanece PARTIAL e a execução integral é disparada pelo push.
+
+## rc.145 — reconciliação transversal de registros
+
+A rodada reforça a população histórica L01/L02, as 730 avaliações fonte/ação e os 58 itens físicos de revisão L04/L08. Os demais lotes preservam os controles existentes. Evidência técnica não substitui revisão, custódia, remediação de imagem ou homologação. O push aciona todos os oito lotes.

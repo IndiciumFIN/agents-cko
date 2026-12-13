@@ -17,7 +17,19 @@ def require(ok, label):
 
 def verify(report, cutover, manifest):
     rev = cutover["revisions"]
-    recovered = Counter(r["artifact_id"] for r in rev["text_recoveries"])
+    identities={r["artifact_id"] for r in rev["rows"]}
+    require(len(identities)==len(rev["rows"])==119
+            and identities=={r["artifact_id"] for r in manifest["artifacts"]},"history document identities")
+    require(all(type(r["live_revision_count"]) is int and r["live_revision_count"]>=1 for r in rev["rows"])
+            and sum(r["live_revision_count"]-1 for r in rev["rows"])==rev["historical_count"],"history denominator")
+    text_rows=rev["text_recoveries"]
+    require(len({(r["artifact_id"],r["revision_id"]) for r in text_rows})==len(text_rows)
+            and len({r["path"] for r in text_rows})==len(text_rows)
+            and all(r["artifact_id"] in identities and r["state"]=="TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+                    for r in text_rows),"historical recovery identity or promotion")
+    recovered = Counter(r["artifact_id"] for r in text_rows)
+    require(all(recovered[r["artifact_id"]]<=r["live_revision_count"]-1 for r in rev["rows"]),
+            "recovered count exceeds history")
     expected = {r["artifact_id"]:r["live_revision_count"]-1-recovered[r["artifact_id"]]
                 for r in rev["rows"] if r["live_revision_count"]-1-recovered[r["artifact_id"]] > 0}
     records = report["records"]

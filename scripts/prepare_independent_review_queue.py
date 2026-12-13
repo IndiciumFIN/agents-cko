@@ -40,10 +40,20 @@ def derive():
     physical_worklist=[r for r in coverage["records"] if r["state"]!="CANONICAL_DDL_NOT_DEPLOYED"]
     require(len(physical_worklist)==58,"physical review scope drift")
     from prepare_model_migration_review import derive as migration_review
-    migration_items=migration_review()["records"]
+    physical_review=migration_review()
+    migration_items=physical_review["records"]
+    require(len(migration_items)==len(physical_worklist)==58
+            and {(r["entity_ref"],r["fixture"]) for r in migration_items}
+                =={(r["entity_ref"],r["fixture"]) for r in physical_worklist},"physical review identity drift")
+    require(physical_review["approved"]==0 and physical_review["formal_approval"] is False
+            and physical_review["production_authorized"] is False
+            and all(r["semantic_approval"]=="PENDING" and r["migration_state"]=="HOLD"
+                    and r["executable_ddl"] is False for r in migration_items),"physical review promotion")
     return {"scope":"INDEPENDENT_REVIEW_WORKLIST_NOT_APPROVAL","records":rows,
             "physical_worklist":physical_worklist, "physical_homologation":"HOLD",
             "migration_review":migration_items,
+            "physical_review_input_sha256":{"fixture":physical_review["fixture_sha256"],
+                                             "catalog":physical_review["catalog_sha256"]},
             "documents":len(rows),"approved":0,"historical_total":historical,
             "historical_text_recovered":recovered,"historical_text_remaining":historical-recovered,
             "original_revision_hashes_verified":cut["revisions"]["exact_historical_hash_verified"],

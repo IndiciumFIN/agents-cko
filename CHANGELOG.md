@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.145 — 2026-12-13 (candidate)
+
+- Reconcile exact 73-source/730-action rights matrix and historical identities; bind 58 physical review items to fixture/catalog hashes. Six new regression methods; CI pending. No source recovery, risk acceptance, production or formal approval.
+
 ## v0.38.0-rc.144 — 2026-12-13 (candidate)
 
 - Bind baseline security observations and closure to exact CI attempt (commit a6482d2f). Add an isolated authenticated request envelope with exact principal/key/scope/audience, finite validity, signature verification and replay-safe journal submission. Fourteen synthetic regression tests join L06; global CI pending. No production identity provider, transport, operational keys, dispatch, authorization or formal approval.
