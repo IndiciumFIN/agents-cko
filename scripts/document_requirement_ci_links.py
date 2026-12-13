@@ -24,7 +24,7 @@ LINKS={
  17:(("L03/document_requirements","L03/document_requirement_review"),(),"Documentary requirement projection and links; project-wide coverage pending."),
  18:(("L03/document_contract","L05/authorization_input"),("opa-native","ddl-smoke"),"Named supporting suites; full linked test plan and operational evidence pending."),
  19:(("L04/column_contract","L04/physical_coverage","L04/model_migration_review"),("ddl-smoke",),"Disposable physical checks; canonical production migration and IAM pending."),
- 20:(("L05/policy_incidence","L05/policy_mutations","L05/candidate_policy_evidence_cases"),(),"Candidate target/reference checks; physical and operational enforcement pending."),
+ 20:(("L05/policy_incidence","L05/policy_mutations","L05/candidate_policy_evidence_cases","L05/policy_bound_evidence","L05/policy_bound_evidence_tests"),(),"Candidate target/reference and exact rule-context checks; physical and operational enforcement pending."),
  21:(("L01/migration","L08/cutover_baseline"),(),"Canonical snapshot only; live folder and authority review pending."),
  22:(("L05/policy_mutations",),("opa-native",),"Candidate negative scenarios; actual legal exception decisions and bypass review pending."),
  23:(("L03/document_contract","L03/document_requirements"),(),"Executable schema and candidate tests; full real payload pending."),

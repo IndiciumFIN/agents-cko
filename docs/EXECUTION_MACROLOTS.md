@@ -186,3 +186,7 @@ O job ddl-smoke confronta os oito contratos com as colunas e PKs do catálogo Po
 ## rc.152 — consolidação física na CI
 
 A evidência global exige os relatórios de modelo nativo e restauração da mesma execução e tentativa, vinculados aos hashes dos insumos. Reconcilia os oito contratos, projeções e contagem de registros; preserva o HOLD de migração e restauração operacional.
+
+## rc.153 — evidência vinculada à regra
+
+O L05 valida referências sintéticas de evidência em 56 regras candidatas com vínculo ao hash e versão da política, regra/teste, campo, tenant, recurso, solicitação e validade. Rejeita mutações e duplicidades. O apoio DOC-20 é ampliado; aplicação semântica real e homologação permanecem HOLD.

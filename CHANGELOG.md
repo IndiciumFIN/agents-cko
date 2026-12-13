@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.153 — 2026-12-13 (candidate)
+
+- Exercise exact evidence bindings for all 56 candidate rules, including policy version and digest, rule/test identity, field, tenant, resource, request digest, validity and duplicate rejection. Eight regression methods and rule-specific mutation cases in L05; supporting DOC-20 evidence mapped. CI pending; no semantic enforcement or production authorization.
+
 ## v0.38.0-rc.152 — 2026-12-13 (candidate)
 
 - Bind the native model and logical restore reports to commit, run, attempt and source hashes; require both in the global evidence report. Reconcile eight exact identity projections, restore counts and approval boundaries. Seven regression methods, CI pending. No operational restore or production migration.
