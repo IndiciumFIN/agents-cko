@@ -13,8 +13,8 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def main():
-    inventory = load(ROOT / "audit/legacy-inventory.json")
-    migration = load(ROOT / "audit/legacy-migration.json")
+    inventory = load(ROOT / "history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
+    migration = load(ROOT / "history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
     expected = {r["name"]: r for r in inventory["group_rows"]}
     external = {r["path"]: r["bytes"] for r in inventory["external_source_files"]}
     migrated = {r["path"].removeprefix("legacy/"): r["source_size"] for r in migration["records"]}

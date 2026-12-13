@@ -138,8 +138,8 @@ def main():
         require(doc["schema_version"] == 1 and
                 doc["state"] == "METADATA_OBSERVED_NOT_CONTENT_VERIFIED", "invalid census batch")
         census.extend(doc["records"])
-    report = preflight(args.source, load(root / "audit/legacy-inventory.json"),
-                       load(root / "audit/legacy-migration.json"), load(args.ledger), census)
+    report = preflight(args.source, load(root / "history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json"),
+                       load(root / "history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json"), load(args.ledger), census)
     with target.open("x", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
         f.write("\n")

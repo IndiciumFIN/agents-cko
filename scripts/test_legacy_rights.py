@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class RightsTests(unittest.TestCase):
     def setUp(self):
-        self.reg = json.loads((ROOT/"audit/legacy-rights-observation-rc61.json").read_text())
+        self.reg = json.loads((ROOT/"history/legacy/AGCKO-HIS-004_OBSERVACAO_DIREITOS_LEGADO.json").read_text())
         self.census = [{"path":r["path"],"source_size":r["bytes"],"publication_status":r["census_status"]}
                        for r in self.reg["records"]]
         self.migration = {"records":[]}

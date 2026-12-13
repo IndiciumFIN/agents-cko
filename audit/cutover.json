@@ -2526,7 +2526,7 @@
     "zero_byte_files": 164,
     "external_source_files": 4,
     "migrated_files": 773,
-    "inventory_path": "audit/legacy-inventory.json"
+    "inventory_path": "history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json"
   },
   "decommission": {
     "drive_removed": 0,

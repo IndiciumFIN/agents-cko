@@ -1,6 +1,6 @@
 # Indicadores
 
-Fonte: audit/migration.json, audit/legacy-migration.json e audit/cutover.json. Matriz: audit/execution-backlog.json.
+Fonte: audit/migration.json, history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json e audit/cutover.json. Matriz: audit/execution-backlog.json.
 
 rc.39 candidata: 119/119 canônicos, 472/778 legados, 591/897 físicos, 164 vazios preservados, 308/610 auxiliares não vazios, 302 pendentes e quatro fontes externas HOLD. Histórico: 8/252 revisões recuperadas em texto, sem comprovação dos hashes originais históricos. Nenhuma exclusão Drive ou homologação independente. CI pendente.
 

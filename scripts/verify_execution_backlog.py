@@ -6,8 +6,8 @@ def load(path):
     return json.loads((ROOT/path).read_text(encoding="utf-8"))
 def main():
     m=load("audit/migration.json")
-    l=load("audit/legacy-migration.json")
-    i=load("audit/legacy-inventory.json")
+    l=load("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
+    i=load("history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
     c=load("audit/cutover.json")
     b=load("audit/execution-backlog.json")
     n=len(l["records"])

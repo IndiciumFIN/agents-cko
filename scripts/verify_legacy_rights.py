@@ -9,7 +9,7 @@ from pathlib import Path
 from preflight_legacy import RESTRICTED_PATHS, RESTRICTED_SHA256, require
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = "audit/legacy-rights-observation-rc61.json"
+REGISTER = "history/legacy/AGCKO-HIS-004_OBSERVACAO_DIREITOS_LEGADO.json"
 
 
 def validate(register, census, migration, tree):
@@ -53,7 +53,7 @@ def main():
             header, path = entry.split(b"\t", 1)
             mode, typ, sha = header.decode("ascii").split()
             tree.append((path.decode("utf-8"), sha))
-    n = validate(load(REGISTER), census, load("audit/legacy-migration.json"), tree)
+    n = validate(load(REGISTER), census, load("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json"), tree)
     print(f"PASS: {n} held sources absent by original path and exact blob from HEAD; rights remain HOLD")
 
 

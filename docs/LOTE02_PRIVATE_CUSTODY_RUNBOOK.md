@@ -20,7 +20,7 @@ python scripts/private_revision_recovery.py --custody-dir /volume-privado/agents
 
 ## Cinco arquivos restritos
 
-Os cinco registros de audit/legacy-rights-observation-rc61.json tiveram correspondência histórica de SHA-256 em leitura temporária privada (1.125.107 bytes), mas não comprovam custódia permanente independente ou direito de distribuição. Mantê-los HOLD; a solução de custódia privada deve ser comprovada e os termos aplicáveis às versões exatas revisados independentemente. Não republicar conteúdo UCUM/ABNT nem modificar originais.
+Os cinco registros de history/legacy/AGCKO-HIS-004_OBSERVACAO_DIREITOS_LEGADO.json tiveram correspondência histórica de SHA-256 em leitura temporária privada (1.125.107 bytes), mas não comprovam custódia permanente independente ou direito de distribuição. Mantê-los HOLD; a solução de custódia privada deve ser comprovada e os termos aplicáveis às versões exatas revisados independentemente. Não republicar conteúdo UCUM/ABNT nem modificar originais.
 
 Estado: PREPARED_NOT_EXECUTED. Lote 02 permanece HOLD. Lote 03 não iniciado.
 

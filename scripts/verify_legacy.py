@@ -2,8 +2,8 @@
 from pathlib import Path
 import hashlib,json,subprocess,re
 root=Path(__file__).resolve().parents[1]
-m=json.loads((root/"audit/legacy-migration.json").read_text())
-i=json.loads((root/"audit/legacy-inventory.json").read_text())
+m=json.loads((root/"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json").read_text())
+i=json.loads((root/"history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json").read_text())
 rows=m["records"]
 assert m["source_total"]==i["total_files"]==778
 assert len(rows)==m["migrated"]==len({x["path"] for x in rows})

@@ -4074,9 +4074,49 @@
         "previous_path": "administration/github/github-engineering-baseline.json",
         "artifact_id": "AGCKO-GH-001",
         "id_namespace": "NEW_GH_DOCUMENT_NAMESPACE_NOT_GH_CONTROL_IDS"
+      },
+      {
+        "path": "audit/legacy-inventory.json",
+        "blob": "4661fad76f36312d7ced71f5252adc0909d223db",
+        "artifact_id": "AGCKO-HIS-001",
+        "classification": "LEGACY_CUSTODY_REGISTER",
+        "basis": "Inventário preenchido, 778 fontes; preserve os cinco HOLD de direitos.",
+        "current_path": "history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/legacy-migration.json",
+        "blob": "fdf52e94675d98c5816336785d2761f076adc433",
+        "artifact_id": "AGCKO-HIS-002",
+        "classification": "LEGACY_MIGRATION_MANIFEST",
+        "basis": "Manifesto preenchido, 773 migrados; preservação exata dos bytes e hashes.",
+        "current_path": "history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/legacy-rights-hold-rc60.json",
+        "blob": "b312aa4dff222a2a5a9a47e3e7c5c40f211cf55b",
+        "artifact_id": "AGCKO-HIS-003",
+        "classification": "HISTORICAL_RIGHTS_RESTRICTION",
+        "basis": "Registro histórico de restrição; não revoga HOLD nem concede distribuição.",
+        "current_path": "history/legacy/AGCKO-HIS-003_RESTRICAO_DIREITOS_LEGADO.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/legacy-rights-observation-rc61.json",
+        "blob": "fd988e640b9f24c3911ba6832f7317f202dd5fcc",
+        "artifact_id": "AGCKO-HIS-004",
+        "classification": "HISTORICAL_RIGHTS_REGISTER",
+        "basis": "Registro histórico de custódia e hashes; validadores e documentação reconciliados.",
+        "current_path": "history/legacy/AGCKO-HIS-004_OBSERVACAO_DIREITOS_LEGADO.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
       }
     ],
-    "next_path": "audit/legacy-inventory.json",
+    "next_path": "audit/license-decision-events.json",
     "reference_census": {
       "status": "PASS_STATIC_SCOPE",
       "purpose": "read-only consumer census before manual physical moves; no relocation or approval by CI",
@@ -4087,8 +4127,8 @@
       "files": 128,
       "dynamic_references_require_review": true
     },
-    "last_reviewed_commit": "b3a4acc09b87f3b601add44d9c677c6e124f1b8a",
-    "physical_moves": 3,
+    "last_reviewed_commit": "f805a2003d0fcaed61c7f18e987026a9c902acdd",
+    "physical_moves": 7,
     "github_administrative_naming": {
       "namespace": "AGCKO-GH",
       "scope": "GitHub infrastructure administrative documents, distinct from GH-01…GH-14 control IDs",

@@ -91,8 +91,8 @@ def prepare(root, source, ledger_path, target, expected_head):
                   "verify_execution_backlog.py", "verify_cutover.py"):
         subprocess.run([sys.executable, str(root / "scripts" / check)],
                        cwd=root, check=True)
-    m = load(root / "audit/legacy-migration.json")
-    i = load(root / "audit/legacy-inventory.json")
+    m = load(root / "history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
+    i = load(root / "history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
     c = load(root / "audit/cutover.json")
     b = load(root / "audit/execution-backlog.json")
     docs = census_docs(root)
@@ -165,7 +165,7 @@ def prepare(root, source, ledger_path, target, expected_head):
     b01["evidence"] = f'{m["nonempty_migrated"]}/610 não vazios; {remain-4} pendentes; quatro externos separados.'
     b01["status"] = "PARTIAL" if remain > 4 else "HOLD"
     b01["remaining"] = "CI, revisão independente e direitos das fontes externas"
-    registers = {"audit/legacy-migration.json": m, "audit/legacy-inventory.json": i,
+    registers = {"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json": m, "history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json": i,
                  "audit/cutover.json": c, "audit/execution-backlog.json": b}
     for path, value in registers.items():
         save(target / path, value)

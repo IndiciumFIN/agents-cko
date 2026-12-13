@@ -122,9 +122,9 @@ class BulkTransactionTests(unittest.TestCase):
             groups.append({"name":name,"direct_files":16,"nested_readme_files":2,
                            "external_files":extras,"zero_byte_files":empty})
         a = self.root/"audit"
-        save(a/"legacy-inventory.json",{"total_files":778,"zero_byte_files":164,
+        save(self.root/"history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json",{"total_files":778,"zero_byte_files":164,
              "group_rows":groups,"external_source_files":external,"migrated_files":164})
-        save(a/"legacy-migration.json",{"source_total":778,"migrated":164,"empty_migrated":164,
+        save(self.root/"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json",{"source_total":778,"migrated":164,"empty_migrated":164,
              "nonempty_migrated":0,"records":records})
         save(a/"legacy-census/batch-01.json",{"schema_version":1,
              "state":"METADATA_OBSERVED_NOT_CONTENT_VERIFIED","records":census})
@@ -149,7 +149,7 @@ class BulkTransactionTests(unittest.TestCase):
         self.assertEqual(result["pending"],608)
         self.assertEqual(git(self.root,"rev-parse","HEAD").decode().strip(),self.head)
         self.assertEqual(git(self.target,"rev-parse","HEAD^").decode().strip(),self.head)
-        self.assertEqual(load(self.target/"audit/legacy-migration.json")["migrated"],166)
+        self.assertEqual(load(self.target/"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")["migrated"],166)
         for row in self.approvals:
             self.assertEqual((self.target/"legacy"/row["path"]).read_bytes(),
                              (self.source/row["path"]).read_bytes())
