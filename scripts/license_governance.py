@@ -7,9 +7,9 @@ import os
 from pathlib import Path
 import re
 import subprocess
-from master_execution_evidence import parse, identity, attest, count, canonical, sha, require
+from master_execution_evidence import parse, identity, attest, count, sha, require
 from reconcile_container_packages import reconcile_packages
-from triage_governance import timestamp, verify_signature, PRINCIPAL, HEX
+from triage_governance import timestamp, verify_signature, canonical, PRINCIPAL, HEX
 
 ROOT=Path(__file__).resolve().parents[1]
 NAMESPACE="agents-cko-license-v1"
@@ -89,7 +89,7 @@ def evaluate(reg,ledger,now,load_packet,check_evidence,verify=verify_signature):
         require(e["issue_number"] is None or type(e["issue_number"]) is int and e["issue_number"]>0,"issue")
         prev=e["previous_event_sha256"]
         require(isinstance(prev,dict) and set(prev)==set(ids) and all(prev[x]==(heads[(x,role)][0] if (x,role) in heads else None) for x in ids),"chain")
-        require(all((x,role) not in heads or issued>=heads[(x,role)][1] for x in ids),"chronology")
+        require(all((x,role) not in heads or (issued>=heads[(x,role)][1] and e["principal"]==heads[(x,role)][2]) for x in ids),"chronology or signer changed")
         decision=e["decision"];require(decision in ("APROVADO","REJEITADO","HOLD","REVOKE"),"decision")
         refs=e["evidence"];require(isinstance(refs,dict) and set(refs)<=ROLES,"evidence roles")
         if decision=="APROVADO":require(set(refs)==ROLES and len(set(refs.values()))==len(ROLES),"approval evidence")
@@ -98,7 +98,7 @@ def evaluate(reg,ledger,now,load_packet,check_evidence,verify=verify_signature):
         verify(e,signed["signature"],signer,NAMESPACE)
         eh=digest(signed)
         for x in ids:
-            heads[(x,role)]=(eh,issued)
+            heads[(x,role)]=(eh,issued,e["principal"])
             active[(x,role)]=(decision,not signer["revoked"] and now<expires)
         history.append({"event_id":eid,"event_sha256":eh,"role":role,"decision":decision,"component_count":len(ids)})
     return people,active,history

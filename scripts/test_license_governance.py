@@ -1,7 +1,7 @@
-import base64,copy,subprocess,tempfile,unittest
+import base64,copy,hashlib,json,subprocess,tempfile,unittest
 from datetime import datetime,timezone
 from pathlib import Path
-from license_governance import AUTH,NAMESPACE,SCOPE,digest,canonical,evaluate,report,people_index,packet_index,evidence
+from license_governance import AUTH,NAMESPACE,SCOPE,digest,canonical,evaluate,report,people_index,packet_index,evidence,verify_history
 NOW=datetime(2026,12,13,tzinfo=timezone.utc)
 def fixture(key):
     t={"image_key":"postgres","archive_sha256":"a"*64,"sbom_sha256":"b"*64,"spdx_id":"SPDXRef-1","package":"fixture","version":"1"}
@@ -16,6 +16,7 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             key=Path(tmp)/"key";subprocess.run(["ssh-keygen","-q","-t","ed25519","-N","","-f",str(key)],check=True)
             p,r,e=fixture(" ".join(key.with_suffix(".pub").read_text().split()[:2]))
+            e["justification"]="Revisão de licença e documentação pública confirmada"
             payload=Path(tmp)/"payload";payload.write_bytes(canonical(e))
             subprocess.run(["ssh-keygen","-Y","sign","-f",str(key),"-n",NAMESPACE,str(payload)],check=True,capture_output=True)
             signed={"payload":e,"signature":base64.b64encode(Path(str(payload)+".sig").read_bytes()).decode()}
@@ -46,4 +47,26 @@ class Tests(unittest.TestCase):
         e2=dict(e,event_id="LIC-20261213-0002",decision="REVOKE",evidence={},previous_event_sha256={e["component_ids"][0]:digest(s)})
         people,active,history=evaluate(r,ledger(s,{"payload":e2,"signature":"fixture"}),NOW,lambda h:p,lambda h:None,lambda *a:None)
         self.assertEqual(report(p,("c"*40,"1","1"),people,active,history)["owner_approvals_current"],0)
+    def test_expiry(self):
+        p,r,e=fixture("ssh-ed25519 AAAA");s={"payload":e,"signature":"fixture"}
+        people,active,history=evaluate(r,ledger(s),datetime(2027,1,1,tzinfo=timezone.utc),lambda h:p,lambda h:None,lambda *a:None)
+        self.assertEqual(report(p,("c"*40,"1","1"),people,active,history)["owner_approvals_current"],0)
+    def test_evidence_hash_real_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);d=root/"audit/license-evidence";d.mkdir(parents=True)
+            raw="Licença pública de teste".encode();h=hashlib.sha256(raw).hexdigest()
+            p=d/(h+".txt");p.write_bytes(raw);evidence(root,h)
+            p.write_bytes(raw+b" tampered")
+            with self.assertRaises(ValueError):evidence(root,h)
+    def test_history_append_and_rewrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def git(*a):subprocess.run(["git","-C",str(root),*a],check=True,capture_output=True)
+            git("init");git("config","user.email","test@example.invalid");git("config","user.name","Synthetic CI")
+            p=root/"audit/license-decision-events.json";p.parent.mkdir()
+            def commit(rows):
+                p.write_text(json.dumps(ledger(*rows)));git("add",str(p));git("commit","-m","fixture")
+            commit([]);commit([{"fixture":1}]);verify_history(root)
+            commit([{"fixture":2}])
+            with self.assertRaises(ValueError):verify_history(root)
 if __name__=="__main__":unittest.main()
