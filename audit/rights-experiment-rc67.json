@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "baseline": "ba1ff346733760ef08f19755bb297084b26ebd47",
+  "prior_sql": {
+    "run": 49057074347,
+    "job": 150899647410,
+    "passed": 30,
+    "total": 30
+  },
+  "state": "E5_DISPOSABLE_SQL_CANDIDATE",
+  "test_path": "tests/physical/source_identity_candidate.sql",
+  "new_entities": [
+    "rights.usage_decisions",
+    "rights.authorizations",
+    "rights.revocations"
+  ],
+  "experimental_entities": 7,
+  "total_scenarios": 46,
+  "additional_scenarios": 16,
+  "canonical_tables": 19,
+  "canonical_target": 77,
+  "canonical_tables_added": 0,
+  "execution": "PENDING_CI",
+  "formal_approval": false,
+  "production_authorized": false,
+  "limitations": [
+    "Synthetic beneficiary and reviewer references, no real IAM or independent authority verification.",
+    "Exact scope only, no general scope algebra or delegation. Finite intervals required; no open-ended grants.",
+    "Fixture_eligible is a test predicate, accepts synthetic as-of and beneficiary, not an authorization API.",
+    "No operational writes for test principals, no production grants; no concurrency or legal retention assurance.",
+    "T42 tests expired and already revoked grant together; independent expiry condition still needs isolated scenario."
+  ]
+}

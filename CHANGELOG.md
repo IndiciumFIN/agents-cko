@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.67 — 2026-12-12 (candidate)
+
+- B04.3/B04.4: add three rollback-only rights entities, composite FK, exact synthetic scope, finite half-open validity, deny/hold precedence, effective revocation and read-only fixture RLS. 16 additional scenarios, 46 accumulated, CI pending. Inherits rc.66 engineering closure evidence reconciliation. No operational authorization or canonical DDL change.
+
 ## v0.38.0-rc.66 — 2026-12-12 (candidate)
 
 - A05: bind retained candidate manifests, exact rebuild-report bytes, SPDX and license registers in closure assessment. Five regression tests; no promotion, no waiver. rc.64 actual artifacts: 1442 accepted High/Critical, zero local rebuild High/Critical; 179 license records HOLD. rc.65 SQL 30/30 confirmed. CI pending.

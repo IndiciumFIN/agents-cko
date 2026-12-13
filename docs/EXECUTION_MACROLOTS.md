@@ -120,3 +120,5 @@ rc.64 B04.1: isolated source registry/edition experiment; 18 SQL scenarios, comp
 rc.65 B04.2: two additional disposable observation entities; 30 SQL scenarios, 18 prior verified and 12 new pending CI; no authorization effect or canonical change.
 
 rc.66 A05: closure now reconciles retained candidate package evidence against exact rebuild reports; no archive retention, promotion or rights approval. P0-02 FAIL remains until accepted image remediation.
+
+rc.67 B04.3/B04.4: three rights fixture entities; 46 SQL scenarios, exact scope, finite intervals, revocation, deny precedence and read-only tenant RLS. CI pending; no production authorization.

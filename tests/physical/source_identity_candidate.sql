@@ -313,10 +313,178 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+-- B04.3/B04.4: synthetic rights decisions; no operational grant.
+CREATE SCHEMA rights_candidate;
+REVOKE ALL ON SCHEMA rights_candidate FROM PUBLIC;
+CREATE TABLE rights_candidate.usage_decisions (
+ tenant_id uuid NOT NULL,
+ decision_id uuid NOT NULL,
+ source_id uuid NOT NULL,
+ edition_id uuid NOT NULL,
+ beneficiary_ref text NOT NULL CHECK (btrim(beneficiary_ref)<>''),
+ action_ref text NOT NULL CHECK (btrim(action_ref)<>''),
+ purpose_ref text NOT NULL CHECK (btrim(purpose_ref)<>''),
+ context_ref text NOT NULL CHECK (btrim(context_ref)<>''),
+ jurisdiction_ref text NOT NULL CHECK (btrim(jurisdiction_ref)<>''),
+ reviewer_ref text NOT NULL CHECK (btrim(reviewer_ref)<>''),
+ decision_state text NOT NULL CHECK (decision_state IN ('PERMIT_CANDIDATE','DENY','HOLD')),
+ valid_from timestamptz NOT NULL,
+ valid_to timestamptz NOT NULL CHECK (valid_to>valid_from),
+ PRIMARY KEY (tenant_id,decision_id),
+ UNIQUE (tenant_id,decision_id,decision_state,valid_from,valid_to),
+ FOREIGN KEY (tenant_id,source_id,edition_id) REFERENCES source_candidate.editions(tenant_id,source_id,edition_id) ON DELETE RESTRICT ON UPDATE RESTRICT
+);
+CREATE TABLE rights_candidate.authorizations (
+ tenant_id uuid NOT NULL,
+ authorization_id uuid NOT NULL,
+ decision_id uuid NOT NULL,
+ decision_state text NOT NULL CHECK (decision_state='PERMIT_CANDIDATE'),
+ decision_valid_from timestamptz NOT NULL,
+ decision_valid_to timestamptz NOT NULL,
+ reviewer_ref text NOT NULL CHECK (btrim(reviewer_ref)<>''),
+ valid_from timestamptz NOT NULL,
+ valid_to timestamptz NOT NULL,
+ PRIMARY KEY (tenant_id,authorization_id),
+ FOREIGN KEY (tenant_id,decision_id,decision_state,decision_valid_from,decision_valid_to)
+ REFERENCES rights_candidate.usage_decisions(tenant_id,decision_id,decision_state,valid_from,valid_to) ON UPDATE RESTRICT ON DELETE RESTRICT,
+ CHECK (valid_from>=decision_valid_from AND valid_to<=decision_valid_to AND valid_to>valid_from)
+);
+CREATE TABLE rights_candidate.revocations (
+ tenant_id uuid NOT NULL,
+ revocation_id uuid NOT NULL,
+ authorization_id uuid NOT NULL,
+ effective_at timestamptz NOT NULL,
+ reviewer_ref text,
+ reason text NOT NULL CHECK (btrim(reason)<>''),
+ PRIMARY KEY (tenant_id,revocation_id),
+ FOREIGN KEY (tenant_id,authorization_id) REFERENCES rights_candidate.authorizations(tenant_id,authorization_id) ON DELETE RESTRICT ON UPDATE RESTRICT
+);
+-- Exact scope only; scope is inherited from the referenced decision, not duplicated or broadened.
+-- This synthetic predicate is NOT an authorization service. Conflicting decisions conservatively block.
+CREATE FUNCTION rights_candidate.fixture_eligible(p_edition uuid,p_beneficiary text,p_action text,p_purpose text,p_context text,p_jurisdiction text,p_at timestamptz)
+RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog AS $function$
+ SELECT EXISTS (
+ SELECT 1 FROM rights_candidate.usage_decisions d JOIN rights_candidate.authorizations a
+ ON a.tenant_id=d.tenant_id AND a.decision_id=d.decision_id
+ WHERE d.tenant_id=source_candidate.current_tenant() AND d.edition_id=p_edition
+ AND d.beneficiary_ref=p_beneficiary AND d.action_ref=p_action AND d.purpose_ref=p_purpose
+ AND d.context_ref=p_context AND d.jurisdiction_ref=p_jurisdiction
+ AND d.decision_state='PERMIT_CANDIDATE' AND p_at>=d.valid_from AND p_at<d.valid_to
+ AND p_at>=a.valid_from AND p_at<a.valid_to
+ AND NOT EXISTS (SELECT 1 FROM rights_candidate.revocations r
+   WHERE r.tenant_id=a.tenant_id AND r.authorization_id=a.authorization_id AND r.effective_at<=p_at)
+ AND NOT EXISTS (SELECT 1 FROM rights_candidate.usage_decisions x WHERE x.tenant_id=d.tenant_id AND x.edition_id=d.edition_id
+ AND x.beneficiary_ref=d.beneficiary_ref AND x.action_ref=d.action_ref AND x.purpose_ref=d.purpose_ref
+ AND x.context_ref=d.context_ref AND x.jurisdiction_ref=d.jurisdiction_ref
+ AND x.decision_state IN ('DENY','HOLD') AND p_at>=x.valid_from AND p_at<x.valid_to)
+ )
+$function$;
+REVOKE ALL ON FUNCTION rights_candidate.fixture_eligible(uuid,text,text,text,text,text,timestamptz) FROM PUBLIC;
+ALTER TABLE rights_candidate.usage_decisions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.usage_decisions FORCE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.authorizations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.authorizations FORCE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.revocations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.revocations FORCE ROW LEVEL SECURITY;
+CREATE POLICY decision_read ON rights_candidate.usage_decisions FOR SELECT USING (tenant_id=source_candidate.current_tenant());
+CREATE POLICY authorization_read ON rights_candidate.authorizations FOR SELECT USING (tenant_id=source_candidate.current_tenant());
+CREATE POLICY revocation_read ON rights_candidate.revocations FOR SELECT USING (tenant_id=source_candidate.current_tenant());
+REVOKE ALL ON ALL TABLES IN SCHEMA rights_candidate FROM PUBLIC;
+GRANT USAGE ON SCHEMA rights_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT SELECT ON ALL TABLES IN SCHEMA rights_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT EXECUTE ON FUNCTION rights_candidate.fixture_eligible(uuid,text,text,text,text,text,timestamptz) TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+-- Only disposable superuser populates synthetic decisions.
+DO $test$
+DECLARE a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ w constant uuid:='10000000-0000-0000-0000-000000000001';
+ ed constant uuid:='20000000-0000-0000-0000-000000000001';
+ d constant uuid:='50000000-0000-0000-0000-000000000001';
+ deny_d constant uuid:='50000000-0000-0000-0000-000000000002';
+ g constant uuid:='60000000-0000-0000-0000-000000000001';
+ lo constant timestamptz:='2026-12-01 00:00:00+00';
+ hi constant timestamptz:='2027-01-01 00:00:00+00';
+BEGIN
+ INSERT INTO rights_candidate.usage_decisions VALUES
+ (a,d,w,ed,'fixture-subject','READ','TEST','CTX','BR','fixture-reviewer','PERMIT_CANDIDATE',lo,hi),
+ (a,deny_d,w,ed,'fixture-subject','READ','TEST','CTX','BR','fixture-reviewer','DENY','2026-12-10 00:00:00+00','2026-12-12 00:00:00+00');
+ INSERT INTO rights_candidate.authorizations VALUES(a,g,d,'PERMIT_CANDIDATE',lo,hi,'fixture-grant-reviewer','2026-12-05 00:00:00+00','2026-12-25 00:00:00+00');
+ INSERT INTO rights_candidate.revocations VALUES(a,gen_random_uuid(),g,'2026-12-20 00:00:00+00',NULL,'fixture revocation');
+ RAISE NOTICE 'PASS T31 synthetic decision authorization and revocation references';
+ BEGIN
+ INSERT INTO rights_candidate.authorizations VALUES(b,gen_random_uuid(),d,'PERMIT_CANDIDATE',lo,hi,'fixture',lo,hi);
+ RAISE EXCEPTION 'cross tenant decision reference accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T32 cross tenant decision FK rejected'; END;
+ BEGIN
+ INSERT INTO rights_candidate.authorizations VALUES(a,gen_random_uuid(),deny_d,'PERMIT_CANDIDATE','2026-12-10 00:00:00+00','2026-12-12 00:00:00+00','fixture','2026-12-10 00:00:00+00','2026-12-12 00:00:00+00');
+ RAISE EXCEPTION 'deny decision authorized';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T33 deny decision cannot back authorization'; END;
+ BEGIN
+ INSERT INTO rights_candidate.authorizations VALUES(a,gen_random_uuid(),d,'PERMIT_CANDIDATE',lo,hi,'fixture',lo,hi+interval '1 day');
+ RAISE EXCEPTION 'authorization beyond decision';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T34 interval expansion rejected'; END;
+ BEGIN
+ INSERT INTO rights_candidate.revocations VALUES(b,gen_random_uuid(),g,lo,NULL,'fixture');
+ RAISE EXCEPTION 'cross tenant revocation accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T35 cross tenant revocation rejected'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+DECLARE ed constant uuid:='20000000-0000-0000-0000-000000000001';
+BEGIN
+ IF NOT rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-07 00:00:00+00') THEN RAISE EXCEPTION 'valid fixture not eligible'; END IF;
+ RAISE NOTICE 'PASS T36 exact fixture match';
+ IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','OTHER','CTX','BR','2026-12-07 00:00:00+00') OR
+ rights_candidate.fixture_eligible(ed,'other-subject','READ','TEST','CTX','BR','2026-12-07 00:00:00+00') OR
+ rights_candidate.fixture_eligible(ed,'fixture-subject','WRITE','TEST','CTX','BR','2026-12-07 00:00:00+00') OR
+ rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','OTHER','BR','2026-12-07 00:00:00+00') OR
+ rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','OTHER','2026-12-07 00:00:00+00') THEN RAISE EXCEPTION 'scope widened'; END IF;
+ RAISE NOTICE 'PASS T37 exact scope no inheritance';
+ IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-04 00:00:00+00') THEN RAISE EXCEPTION 'future grant active'; END IF;
+ RAISE NOTICE 'PASS T38 future grant denied';
+ IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-10 00:00:00+00') THEN RAISE EXCEPTION 'deny conflict ignored'; END IF;
+ RAISE NOTICE 'PASS T39 explicit deny precedence';
+ IF NOT rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-12 00:00:00+00') THEN RAISE EXCEPTION 'exclusive deny end not respected'; END IF;
+ RAISE NOTICE 'PASS T40 exclusive end of deny';
+ IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-20 00:00:00+00') THEN RAISE EXCEPTION 'effective revocation ignored'; END IF;
+ RAISE NOTICE 'PASS T41 effective revocation denied';
+ IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-25 00:00:00+00') THEN RAISE EXCEPTION 'expired grant accepted'; END IF;
+ RAISE NOTICE 'PASS T42 expired grant denied';
+ BEGIN
+ UPDATE rights_candidate.usage_decisions SET decision_state='HOLD';
+ RAISE EXCEPTION 'fixture decision write accepted';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T43 fixture decision writes denied'; END;
+ BEGIN
+ DELETE FROM rights_candidate.revocations;
+ RAISE EXCEPTION 'revocation deletion accepted';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T44 revocation deletion denied'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT 1 FROM rights_candidate.usage_decisions) OR EXISTS(SELECT 1 FROM rights_candidate.authorizations) OR EXISTS(SELECT 1 FROM rights_candidate.revocations)
+ OR rights_candidate.fixture_eligible('20000000-0000-0000-0000-000000000001','fixture-subject','READ','TEST','CTX','BR','2026-12-07 00:00:00+00')
+ THEN RAISE EXCEPTION 'cross tenant rights visible'; END IF;
+ RAISE NOTICE 'PASS T45 cross tenant rights denied';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT 1 FROM rights_candidate.usage_decisions) OR rights_candidate.fixture_eligible('20000000-0000-0000-0000-000000000001','fixture-subject','READ','TEST','CTX','BR','2026-12-07 00:00:00+00')
+ THEN RAISE EXCEPTION 'unmapped principal eligible'; END IF;
+ RAISE NOTICE 'PASS T46 unmapped principal denied';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
-    IF to_regnamespace('source_candidate') IS NOT NULL OR
+    IF to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;
