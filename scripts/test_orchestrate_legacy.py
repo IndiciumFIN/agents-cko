@@ -122,6 +122,7 @@ class BulkTransactionTests(unittest.TestCase):
             groups.append({"name":name,"direct_files":16,"nested_readme_files":2,
                            "external_files":extras,"zero_byte_files":empty})
         a = self.root/"audit"
+        (self.root / "history/legacy").mkdir(parents=True, exist_ok=True)
         save(self.root/"history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json",{"total_files":778,"zero_byte_files":164,
              "group_rows":groups,"external_source_files":external,"migrated_files":164})
         save(self.root/"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json",{"source_total":778,"migrated":164,"empty_migrated":164,
