@@ -4231,7 +4231,145 @@
       "id_aliases": {
         "AGCKO-LIC-004": "AGCKO-GH-004",
         "AGCKO-LIC-005": "AGCKO-GH-005"
-      }
+      },
+      "reserved_candidates": [
+        "AGCKO-GH-006",
+        "AGCKO-GH-007",
+        "AGCKO-GH-008",
+        "AGCKO-GH-009"
+      ],
+      "profile_independent_of_identity": true
     }
+  },
+  "template_identity_reconciliation": {
+    "scope": "PROSPECTIVE_TEMPLATE_IDENTITY_CENSUS_NOT_FORMAL_APPROVAL",
+    "source_commit": "c4609f712e120c2469630a5bddfe8c9dcab69e62",
+    "source_manifest_blob": "2b8dea2fecad30fda2866308eff3473a1ce8806c",
+    "authority_refs": [
+      "AGCKO-GOV-001",
+      "AGCKO-TPL-STD-001",
+      "AGCKO-TPL-CON-001",
+      "AGCKO-REL-001",
+      "CONTRIBUTING.md"
+    ],
+    "findings": [
+      "Document profile is independent from identity family; existing TPL profile artifacts use AGT, PRI and RSK domains.",
+      "Do not introduce mandatory TPL-GH namespace or reuse GH-003.",
+      "Preserve explicit manual collaboration filename convention; reserve separate identity in registry.",
+      "Frozen manifest is historical authority; prospective candidates are registered here pending catalog migration."
+    ],
+    "records": [
+      {
+        "path": "templates/engineering_template.yml",
+        "artifact_id": "AGCKO-GH-006",
+        "profile": "TPL",
+        "identity_state": "RESERVED_CANDIDATE_NOT_CANONICAL_ACTIVATION",
+        "git_blob": "90223e89036cfb96e0cc22ff97be72415039c6b8",
+        "disposition": "MANUAL_COLLABORATION_NAME_REQUIRED",
+        "basis": "Modelo de issue de engenharia; nome e localização definidos por CONTRIBUTING.md; ID apenas reservado no registro, não no nome.",
+        "proposed_path": "templates/engineering_template.yml",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "path": "templates/pull_request_template.md",
+        "artifact_id": "AGCKO-GH-007",
+        "profile": "TPL",
+        "identity_state": "RESERVED_CANDIDATE_NOT_CANONICAL_ACTIVATION",
+        "git_blob": "c2ec18fb1cd8630ec26f2566ac25b7ba0ac44c5d",
+        "disposition": "MANUAL_COLLABORATION_NAME_REQUIRED",
+        "basis": "Modelo manual de PR; preservar nome e localização conforme CONTRIBUTING.md.",
+        "proposed_path": "templates/pull_request_template.md",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "path": "templates/github/AGCKO-GH-003_MODELO_RULESET_MAIN.json",
+        "artifact_id": "AGCKO-GH-003",
+        "profile": "TPL",
+        "identity_state": "ASSIGNED_EXISTING",
+        "git_blob": "40f575f5fa71af19f4f85e2e5e75917809f67931",
+        "disposition": "EXISTING_ID_PRESERVE",
+        "basis": "Modelo de configuração GitHub; perfil TPL independente do domínio GH; não é ruleset aplicado.",
+        "proposed_path": "templates/github/AGCKO-GH-003_MODELO_RULESET_MAIN.json",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "path": "templates/license-decision-payload.example.json",
+        "artifact_id": "AGCKO-GH-008",
+        "profile": "TPL",
+        "identity_state": "RESERVED_CANDIDATE_NOT_CANONICAL_ACTIVATION",
+        "git_blob": "5ec4644b7976c9edcd4bf03476706966e36eff2c",
+        "disposition": "RENAME_PENDING_REFERENCE_CENSUS",
+        "basis": "Exemplo sintético de payload de decisão de licença de componentes de engenharia; não é instância assinada.",
+        "proposed_path": "templates/AGCKO-GH-008_MODELO_PAYLOAD_DECISAO_LICENCA.json",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "path": "templates/registro-aprovacao-iso.md",
+        "artifact_id": "AGCKO-GH-009",
+        "profile": "TPL",
+        "identity_state": "RESERVED_CANDIDATE_NOT_CANONICAL_ACTIVATION",
+        "git_blob": "ebca595e6b25f1231536b005955521d94774df4f",
+        "disposition": "RENAME_PENDING_REFERENCE_CENSUS",
+        "basis": "Formulário de decisão de licença; REG-LIC-001 é identificador interno do formulário, preservado; não equivale a aprovação ISO.",
+        "proposed_path": "templates/AGCKO-GH-009_MODELO_REGISTRO_DECISAO_LICENCA.md",
+        "approval": false,
+        "production_authorized": false
+      }
+    ],
+    "frozen_related_records": [
+      {
+        "artifact_id": "AGCKO-AGT-002",
+        "path": "canonical/AGCKO-AGT-002_MATRIZ_AUTONOMIA_AUTORIDADE.md",
+        "profile": "TPL",
+        "git_blob": "27c9318c6f7d75d464a2143f67e4c1182071f131",
+        "disposition": "TEMPLATE_PENDING_FROZEN_BASELINE_MIGRATION"
+      },
+      {
+        "artifact_id": "AGCKO-PRI-001",
+        "path": "canonical/AGCKO-PRI-001_RIPD.md",
+        "profile": "TPL",
+        "git_blob": "e59c062c43cfdfbee865f4f54c74b648c4d5ec42",
+        "disposition": "TEMPLATE_PENDING_FROZEN_BASELINE_MIGRATION"
+      },
+      {
+        "artifact_id": "AGCKO-RSK-003",
+        "path": "canonical/AGCKO-RSK-003_MAPA_RISCOS_IA_EMERGENTES.md",
+        "profile": "TPL",
+        "git_blob": "4a4bdf268b0145ead6340b01a143f2ac495db51f",
+        "disposition": "TEMPLATE_PENDING_FROZEN_BASELINE_MIGRATION"
+      },
+      {
+        "artifact_id": "AGCKO-RSK-004",
+        "path": "canonical/AGCKO-RSK-004_MATRIZ_RISCOS_IA.md",
+        "profile": "TPL",
+        "git_blob": "f85d86445c209644d40416a5e73c912e56721623",
+        "disposition": "TEMPLATE_PENDING_FROZEN_BASELINE_MIGRATION"
+      },
+      {
+        "artifact_id": "AGCKO-TPL-CON-001",
+        "path": "canonical/AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json",
+        "profile": "CON",
+        "git_blob": "b22d5e8e3fdc6a0af1285e4ec59e94249bd2a221",
+        "disposition": "DERIVED_CONTRACT_PENDING_FROZEN_BASELINE_MIGRATION"
+      },
+      {
+        "artifact_id": "AGCKO-TPL-STD-001",
+        "path": "canonical/AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md",
+        "profile": "STD",
+        "git_blob": "eabed6360568971707a78c7498c7cbab539639cb",
+        "disposition": "INTERNAL_STANDARD_PENDING_FROZEN_BASELINE_MIGRATION"
+      }
+    ],
+    "alias_reservations": {
+      "REG-LIC-001": "AGCKO-GH-009 (candidate form artifact; internal form code unchanged)"
+    },
+    "formal_approval": false,
+    "production_authorized": false,
+    "physical_renames": 0,
+    "reference_census_state": "PENDING_CURRENT_CI"
   }
 }
