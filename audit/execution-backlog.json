@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "8520c22391d6684c5c8d1299d46c114939595564",
-  "observed_run": 49057435569,
+  "observed_commit": "977d6f96cd20776ca3191e0e231920775ee12b41",
+  "observed_run": 49058143115,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,16 +43,16 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.64 accepted images 1442 High/Critical; two local rebuilds 0; 179 SPDX packages, 26 declared/157 concluded unresolved, 2 SBOM digests matched downloaded bytes. rc.66 closure package-evidence reconciliation added.",
-      "remaining": "Independent license review, durable exact archive retention, actual adoption and rescans; no waiver. P0-02 FAIL."
+      "evidence": "rc.68 official images 1442 High/Critical, rebuilds zero. 179 records, 26 declared and 157 concluded unresolved. rc.69 adds temporary archive recovery and a consolidated review queue.",
+      "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan."
     },
     {
       "id": "A06",
       "priority": "P0",
       "title": "Proteção e segurança administrativa",
       "status": "HOLD_ADMIN",
-      "evidence": "main protected=false, rulesets=[] confirmed again; administrative protection and private alert review pending.",
-      "remaining": "Admin e revisão de alertas"
+      "evidence": "rc.68 observed main unprotected, zero rulesets. rc.69 includes effective rule assessment and a main-only proposal.",
+      "remaining": "Administrator activation and review of effective checks, trusted publishers, bypasses and independent review coverage."
     },
     {
       "id": "B01",
@@ -83,8 +83,8 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.67 46/46 SQL confirmed. rc.68 adds two rollback-only entities and T47–T56. Canonical 19/77 unchanged.",
-      "remaining": "Native CI, real IAM, retention enforcement, canonical mapping and independent review."
+      "evidence": "rc.68 56/56, 19/77 canonical unchanged. rc.69 tests ranked lineage, candidate document binding, retention guards and two database sessions.",
+      "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
       "id": "B05",

@@ -1,4 +1,5 @@
 """Reconcile retained candidate evidence; never authorize adoption."""
+from collections import Counter
 import hashlib
 import json
 import re
@@ -28,9 +29,15 @@ def validate_package(manifest, sbom, license_register, rebuild_bytes, key, commi
             and manifest["smoke_status"] == "success", "candidate gate")
     require(re.fullmatch(r"[0-9a-f]{64}", manifest["archive_sha256"])
             and type(manifest["archive_bytes"]) is int and manifest["archive_bytes"] > 0, "archive identity")
+    drill = manifest["restore_drill"]
+    require(drill["scope"] in ("TEMPORARY", "PRIVATE_LOCAL_COPY")
+            and drill["durability_verified"] is False
+            and drill["restored_sha256"] == manifest["archive_sha256"]
+            and type(drill["restored_bytes"]) is int
+            and drill["restored_bytes"] == manifest["archive_bytes"], "archive restore mismatch")
     calculated = review(sbom, manifest)
     require(calculated == license_register, "license register mismatch")
-    return {"image_key":key,"evidence_status":"PASS_SCOPE","archive_sha256":manifest["archive_sha256"],
+    return {"restore_scope": drill["scope"],"image_key":key,"evidence_status":"PASS_SCOPE","archive_sha256":manifest["archive_sha256"],
             "sbom_sha256":manifest["sbom"]["sha256"],"package_records":calculated["package_records"],
             "declared_unresolved":calculated["declared_unresolved"],"concluded_unresolved":calculated["concluded_unresolved"],
             "license_approval":"HOLD","archive_bytes_retained":False,"promotion_authorized":False}
@@ -38,16 +45,32 @@ def validate_package(manifest, sbom, license_register, rebuild_bytes, key, commi
 
 def reconcile_packages(directory, rebuild_directory, commit, run, attempt):
     rows=[]
+    queue=[]
     for key in ("postgres","development"):
         try:
             p=directory/f"candidate-image-evidence-{key}-{run}-{attempt}"
             b=rebuild_directory/f"rebuilt-{key}-{run}-{attempt}"/"rebuild-result.json"
-            rows.append(validate_package(json.loads((p/"candidate-image-manifest.json").read_text()),
+            register = json.loads((p/"candidate-license-review.json").read_text())
+            verified = validate_package(json.loads((p/"candidate-image-manifest.json").read_text()),
                         (p/"candidate-sbom.spdx.json").read_bytes(),
-                        json.loads((p/"candidate-license-review.json").read_text()), b.read_bytes(),
-                        key,commit,run,attempt))
+                        register, b.read_bytes(), key, commit, run, attempt)
+            if verified["restore_scope"] != "TEMPORARY":
+                raise ValueError("unexpected CI retention scope")
+            # SPDX identities are document-local. Keep repeated components across images.
+            batch = [dict(item, image_key=key, sbom_sha256=verified["sbom_sha256"],
+                          archive_sha256=verified["archive_sha256"]) for item in register["records"]]
+            rows.append(verified)
+            queue.extend(batch)
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             rows.append({"image_key":key,"evidence_status":"HOLD","reason":"missing or invalid package evidence",
                          "promotion_authorized":False})
-    return {"rows":rows,"status":"PASS_SCOPE" if all(r["evidence_status"]=="PASS_SCOPE" for r in rows) else "HOLD",
+    complete = all(r["evidence_status"]=="PASS_SCOPE" for r in rows)
+    flags = Counter(flag for item in queue for flag in item["flags"])
+    queue.sort(key=lambda item: ("DECLARATION_UNRESOLVED" not in item["flags"],
+                                 "CONCLUSION_UNRESOLVED" not in item["flags"],
+                                 item["image_key"], item["spdx_id"]))
+    register = {"complete":complete, "commit":commit, "run_id":run, "run_attempt":attempt,
+                "verified_records":len(queue), "reviewed_approved":0, "state":"HOLD",
+                "flags":dict(sorted(flags.items())), "records":queue}
+    return {"rows":rows,"status":"PASS_SCOPE" if complete else "HOLD","license_queue":register,
             "promotion_authorized":False,"scope":"RETAINED_EVIDENCE_ONLY_NOT_ARCHIVE_REVERIFICATION"}

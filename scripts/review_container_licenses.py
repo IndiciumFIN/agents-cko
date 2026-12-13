@@ -7,7 +7,7 @@ import re
 
 
 def missing(expression):
-    return not isinstance(expression,str) or not expression.strip() or expression in ("NOASSERTION","NONE")
+    return not isinstance(expression,str) or not expression.strip() or expression.strip().upper() in ("NOASSERTION","NONE")
 
 
 def review(sbom_bytes, manifest):

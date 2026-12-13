@@ -12,6 +12,7 @@ import re
 import subprocess
 from vulnerability_triage import triage, validate_triage
 from reconcile_container_packages import reconcile_packages
+from main_rules import coverage
 
 ROOT=Path(__file__).resolve().parents[1]
 REPO="IndiciumFIN/agents-cko"
@@ -66,12 +67,15 @@ def query(endpoint, pages=False):
 
 def closure_observations(row):
     if row["id"] == "P0-04":
-        return {"protected": row.get("protected"), "ruleset_count": row.get("ruleset_count")}
+        return {"protected": row.get("protected"), "ruleset_count": row.get("ruleset_count"),
+                "active_rules": row.get("active_rules", {"status": "UNKNOWN"})}
     if row["id"] == "P0-02":
         evidence = row.get("retained_package_evidence") or {}
         fields = ("image_key", "evidence_status", "package_records", "declared_unresolved",
-                  "concluded_unresolved", "license_approval", "archive_bytes_retained", "promotion_authorized")
+                  "concluded_unresolved", "license_approval", "restore_scope", "archive_bytes_retained", "promotion_authorized")
+        queue = evidence.get("license_queue", {})
         return {"status": evidence.get("status", "HOLD"),
+                "license_queue": {k: queue.get(k) for k in ("complete","verified_records","flags","reviewed_approved")},
                 "images": [{k: item.get(k) for k in fields} for item in evidence.get("rows", [])]}
     return {}
 
@@ -143,6 +147,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
     repo=get(prefix)
     branch=get(prefix+"/branches/main")
     rules=array_count(get(prefix+"/rulesets?per_page=100",True))
+    active_rules=coverage(get(prefix+"/rules/branches/main?per_page=100",True))
     alerts=array_count(get(prefix+"/code-scanning/alerts?state=open&per_page=100",True))
     env=get(prefix+"/environments?per_page=100")
     packages=array_count(get("users/IndiciumFIN/packages?package_type=container&per_page=100",True))
@@ -182,7 +187,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
        "remaining":"review findings, freshness and residual vulnerabilities; candidate evidence does not replace accepted images"},
       {"id":"P0-03","area":"Secret scanning","status":"HOLD","secret_scanning":setting("secret_scanning"),
        "push_protection":setting("secret_scanning_push_protection"),"remaining":"admin confirmation and private alert review"},
-      {"id":"P0-04","area":"Main protection","status":"HOLD_ADMIN","protected":protected,"ruleset_count":rules,
+      {"id":"P0-04","area":"Main protection","status":"HOLD_ADMIN","protected":protected,"ruleset_count":rules,"active_rules":active_rules,
        "remaining":"effective required checks, review and bypass policy"},
       {"id":"P1-01","area":"Projects and Packages","status":"HOLD",
        "repository_projects_setting":repo.get("has_projects") if isinstance(repo,dict) else None,

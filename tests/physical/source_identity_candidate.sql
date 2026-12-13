@@ -578,10 +578,244 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+-- B04.8: strictly decreasing ranks on every upstream hop. Composite keys fix the
+-- actual ranks, edition and tenant, including under concurrent insertion.
+ALTER TABLE source_candidate.derivations
+ ADD COLUMN generation integer NOT NULL DEFAULT 0 CHECK (generation >= 0),
+ ADD COLUMN output_sha256 char(64) CHECK (output_sha256 ~ '^[0-9a-f]{64}$'),
+ ADD UNIQUE(tenant_id,edition_id,output_id,generation),
+ ADD UNIQUE(tenant_id,edition_id,output_id,output_sha256);
+
+CREATE TABLE source_candidate.derivation_inputs (
+ tenant_id uuid NOT NULL, edition_id uuid NOT NULL,
+ output_id uuid NOT NULL, output_generation integer NOT NULL,
+ input_id uuid NOT NULL, input_generation integer NOT NULL,
+ PRIMARY KEY(tenant_id,output_id,input_id),
+ CONSTRAINT ck_upstream_order CHECK (input_id <> output_id AND input_generation < output_generation),
+ CONSTRAINT fk_downstream_rank FOREIGN KEY(tenant_id,edition_id,output_id,output_generation)
+   REFERENCES source_candidate.derivations(tenant_id,edition_id,output_id,generation),
+ CONSTRAINT fk_upstream_rank FOREIGN KEY(tenant_id,edition_id,input_id,input_generation)
+   REFERENCES source_candidate.derivations(tenant_id,edition_id,output_id,generation)
+);
+CREATE INDEX ix_upstream_output ON source_candidate.derivation_inputs(tenant_id,input_id);
+ALTER TABLE source_candidate.derivation_inputs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.derivation_inputs FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON source_candidate.derivation_inputs FOR SELECT
+ USING (tenant_id=source_candidate.current_tenant());
+
+-- Candidate bridge only. The global document key has one tenant assignment.
+-- Both the canonical SHA and a direct verification of the edition are required.
+ALTER TABLE documents.versions ADD CONSTRAINT uq_fixture_version_digest UNIQUE(version_id,sha256);
+CREATE TABLE source_candidate.version_bindings (
+ tenant_id uuid NOT NULL, edition_id uuid NOT NULL, output_id uuid NOT NULL,
+ verification_id uuid NOT NULL, version_id uuid NOT NULL UNIQUE,
+ output_sha256 char(64) NOT NULL CHECK(output_sha256 ~ '^[0-9a-f]{64}$'),
+ PRIMARY KEY(tenant_id,output_id),
+ CONSTRAINT fk_binding_output FOREIGN KEY(tenant_id,edition_id,output_id,output_sha256)
+    REFERENCES source_candidate.derivations(tenant_id,edition_id,output_id,output_sha256),
+ CONSTRAINT fk_binding_evidence FOREIGN KEY(tenant_id,output_id,verification_id)
+    REFERENCES source_candidate.evidence(tenant_id,output_id,verification_id),
+ CONSTRAINT fk_binding_version FOREIGN KEY(version_id,output_sha256)
+    REFERENCES documents.versions(version_id,sha256)
+);
+ALTER TABLE source_candidate.version_bindings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.version_bindings FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON source_candidate.version_bindings FOR SELECT
+ USING (tenant_id=source_candidate.current_tenant());
+GRANT SELECT ON source_candidate.derivation_inputs,source_candidate.version_bindings
+ TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+
+-- The deadline is a minimum. Only the disposable test owner can exercise disposal.
+-- A held item cannot be released here. Neither operational IAM nor a release path is implied.
+CREATE TABLE source_candidate_private.disposal_log (
+ event_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ tenant_id uuid NOT NULL, output_id uuid NOT NULL, verification_id uuid NOT NULL,
+ observed_sha256 text NOT NULL, retain_until timestamptz NOT NULL,
+ disposed_at timestamptz NOT NULL, actor name NOT NULL,
+ CHECK (disposed_at >= retain_until)
+);
+REVOKE ALL ON source_candidate_private.disposal_log FROM PUBLIC;
+CREATE FUNCTION source_candidate_private.guard_evidence() RETURNS trigger
+LANGUAGE plpgsql SET search_path = pg_catalog AS $guard$
+BEGIN
+ IF TG_OP='TRUNCATE' THEN
+    RAISE EXCEPTION 'bulk disposal forbidden' USING ERRCODE='P6901';
+ ELSIF TG_OP='UPDATE' THEN
+    IF (NEW.tenant_id,NEW.output_id,NEW.edition_id,NEW.verification_id,NEW.observed_sha256,NEW.captured_at)
+       IS DISTINCT FROM
+       (OLD.tenant_id,OLD.output_id,OLD.edition_id,OLD.verification_id,OLD.observed_sha256,OLD.captured_at)
+       OR NEW.retain_until < OLD.retain_until OR (OLD.legal_hold AND NOT NEW.legal_hold)
+    THEN RAISE EXCEPTION 'retention or identity weakened' USING ERRCODE='P6902'; END IF;
+    RETURN NEW;
+ END IF;
+ IF OLD.legal_hold THEN RAISE EXCEPTION 'active hold' USING ERRCODE='P6903'; END IF;
+ IF statement_timestamp() < OLD.retain_until THEN
+    RAISE EXCEPTION 'minimum retention not reached' USING ERRCODE='P6904';
+ END IF;
+ INSERT INTO source_candidate_private.disposal_log
+   (tenant_id,output_id,verification_id,observed_sha256,retain_until,disposed_at,actor)
+ VALUES (OLD.tenant_id,OLD.output_id,OLD.verification_id,OLD.observed_sha256,OLD.retain_until,
+         statement_timestamp(),session_user);
+ RETURN OLD;
+END
+$guard$;
+REVOKE ALL ON FUNCTION source_candidate_private.guard_evidence() FROM PUBLIC;
+CREATE TRIGGER guard_evidence BEFORE UPDATE OR DELETE ON source_candidate.evidence
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_evidence();
+CREATE TRIGGER guard_bulk BEFORE TRUNCATE ON source_candidate.evidence
+ FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_evidence();
+
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ ed constant uuid:='20000000-0000-0000-0000-000000000001';
+ v constant uuid:='40000000-0000-0000-0000-000000000001';
+ root_id uuid;
+ mid_id uuid:=gen_random_uuid();
+ leaf_id uuid:=gen_random_uuid();
+ future_id uuid:=gen_random_uuid();
+ doc uuid:=gen_random_uuid();
+ digest_out text:=encode(sha256(convert_to('synthetic output','UTF8')),'hex');
+ stamp timestamptz:=statement_timestamp();
+ violation text;
+BEGIN
+ SELECT output_id INTO STRICT root_id FROM source_candidate.derivations WHERE tenant_id=a;
+ INSERT INTO source_candidate.derivations VALUES
+   (a,mid_id,ed,'normalize-v1',1,NULL),
+   (a,leaf_id,ed,'render-v1',2,digest_out),
+   (a,future_id,ed,'fixture-only',0,NULL);
+ INSERT INTO source_candidate.derivation_inputs VALUES
+   (a,ed,mid_id,1,root_id,0),(a,ed,leaf_id,2,mid_id,1);
+ IF (WITH RECURSIVE ancestry(id) AS (
+       SELECT leaf_id UNION
+       SELECT x.input_id FROM ancestry JOIN source_candidate.derivation_inputs x
+       ON x.output_id=ancestry.id WHERE x.tenant_id=a AND x.edition_id=ed)
+     SELECT count(*) FROM ancestry WHERE id IN (leaf_id,mid_id,root_id)) <> 3
+ THEN RAISE EXCEPTION 'incomplete lineage'; END IF;
+ RAISE NOTICE 'PASS T57 two-hop traversal reaches original evidence';
+ BEGIN
+   INSERT INTO source_candidate.derivation_inputs VALUES(a,ed,root_id,0,leaf_id,2);
+   RAISE EXCEPTION 'cycle accepted';
+ EXCEPTION WHEN check_violation THEN
+   GET STACKED DIAGNOSTICS violation=CONSTRAINT_NAME;
+   IF violation<>'ck_upstream_order' THEN RAISE; END IF;
+   RAISE NOTICE 'PASS T58 cycle rejected by rank';
+ END;
+ BEGIN
+   INSERT INTO source_candidate.derivation_inputs VALUES(a,ed,leaf_id,2,leaf_id,1);
+   RAISE EXCEPTION 'self loop accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T59 self reference rejected'; END;
+ BEGIN
+   INSERT INTO source_candidate.derivation_inputs VALUES(a,ed,root_id,3,leaf_id,2);
+   RAISE EXCEPTION 'fictitious rank accepted';
+ EXCEPTION WHEN foreign_key_violation THEN
+   GET STACKED DIAGNOSTICS violation=CONSTRAINT_NAME;
+   IF violation<>'fk_downstream_rank' THEN RAISE; END IF;
+   RAISE NOTICE 'PASS T60 fabricated generation rejected';
+ END;
+ INSERT INTO source_candidate.derivations VALUES(b,leaf_id,ed,'tenant-b',2,NULL);
+ BEGIN
+   INSERT INTO source_candidate.derivation_inputs VALUES(b,ed,leaf_id,2,mid_id,1);
+   RAISE EXCEPTION 'foreign input accepted';
+ EXCEPTION WHEN foreign_key_violation THEN
+   GET STACKED DIAGNOSTICS violation=CONSTRAINT_NAME;
+   IF violation<>'fk_upstream_rank' THEN RAISE; END IF;
+   RAISE NOTICE 'PASS T61 cross-tenant upstream rejected';
+ END;
+ INSERT INTO source_candidate.evidence VALUES
+   (a,mid_id,ed,v,repeat('a',64),stamp-interval '3 days',stamp-interval '1 day',false),
+   (a,leaf_id,ed,v,repeat('a',64),stamp-interval '3 days',stamp-interval '1 day',false),
+   (a,future_id,ed,v,repeat('a',64),stamp,stamp+interval '2 days',false);
+ INSERT INTO documents.artifacts(artifact_id,title,artifact_type,canonical_name)
+ VALUES('AGCKO-TST-969','Synthetic lineage','TST','fixture-rc69');
+ INSERT INTO documents.versions(version_id,artifact_id,semantic_version,issued_at,revised_at,change_reason,sha256)
+ VALUES(doc,'AGCKO-TST-969','1.0.0',stamp,stamp,'fixture',repeat('0',64));
+ BEGIN
+   INSERT INTO source_candidate.version_bindings VALUES(a,ed,leaf_id,v,doc,digest_out);
+   RAISE EXCEPTION 'wrong canonical hash accepted';
+ EXCEPTION WHEN foreign_key_violation THEN
+   GET STACKED DIAGNOSTICS violation=CONSTRAINT_NAME;
+   IF violation<>'fk_binding_version' THEN RAISE; END IF;
+   RAISE NOTICE 'PASS T62 mismatched canonical digest rejected';
+ END;
+ UPDATE documents.versions SET sha256=digest_out WHERE version_id=doc;
+ INSERT INTO source_candidate.version_bindings VALUES(a,ed,leaf_id,v,doc,digest_out);
+ IF NOT EXISTS (SELECT FROM documents.versions WHERE version_id=doc AND approval_state='PENDING'
+     AND document_state='DRAFT' AND effectiveness_state='NOT_EFFECTIVE')
+ THEN RAISE EXCEPTION 'binding changed approval'; END IF;
+ RAISE NOTICE 'PASS T63 canonical draft bound without promotion';
+ BEGIN
+   DELETE FROM source_candidate.evidence WHERE output_id=leaf_id;
+   RAISE EXCEPTION 'linked evidence removed';
+ EXCEPTION WHEN foreign_key_violation THEN
+   GET STACKED DIAGNOSTICS violation=CONSTRAINT_NAME;
+   IF violation<>'fk_binding_evidence' THEN RAISE; END IF;
+   IF EXISTS(SELECT FROM source_candidate_private.disposal_log) THEN RAISE EXCEPTION 'orphan event'; END IF;
+   RAISE NOTICE 'PASS T64 blocked deletion rolled back disposal log';
+ END;
+ BEGIN
+   UPDATE source_candidate.evidence SET legal_hold=false WHERE output_id=root_id;
+   RAISE EXCEPTION 'hold cleared';
+ EXCEPTION WHEN SQLSTATE 'P6902' THEN RAISE NOTICE 'PASS T65 release blocked'; END;
+ BEGIN
+   UPDATE source_candidate.evidence SET retain_until=stamp+interval '1 day' WHERE output_id=future_id;
+   RAISE EXCEPTION 'deadline shortened';
+ EXCEPTION WHEN SQLSTATE 'P6902' THEN RAISE NOTICE 'PASS T66 shortening blocked'; END;
+ BEGIN
+   DELETE FROM source_candidate.evidence WHERE output_id=future_id;
+   RAISE EXCEPTION 'early purge';
+ EXCEPTION WHEN SQLSTATE 'P6904' THEN RAISE NOTICE 'PASS T67 premature disposal blocked'; END;
+ UPDATE source_candidate.evidence SET legal_hold=true WHERE output_id=mid_id;
+ BEGIN
+   DELETE FROM source_candidate.evidence WHERE output_id=mid_id;
+   RAISE EXCEPTION 'expired held item deleted';
+ EXCEPTION WHEN SQLSTATE 'P6903' THEN RAISE NOTICE 'PASS T68 hold dominates expiry'; END;
+ BEGIN
+   TRUNCATE source_candidate.evidence CASCADE;
+   RAISE EXCEPTION 'bulk purge';
+ EXCEPTION WHEN SQLSTATE 'P6901' THEN RAISE NOTICE 'PASS T69 bulk purge blocked'; END;
+ -- A separate unbound, expired, never-held synthetic row is disposable.
+ INSERT INTO source_candidate.derivations VALUES(a,gen_random_uuid(),ed,'disposable',0,NULL)
+ RETURNING output_id INTO future_id;
+ INSERT INTO source_candidate.evidence VALUES
+   (a,future_id,ed,v,repeat('a',64),stamp-interval '3 days',stamp-interval '1 day',false);
+ DELETE FROM source_candidate.evidence WHERE tenant_id=a AND output_id=future_id;
+ IF (SELECT count(*) FROM source_candidate_private.disposal_log
+     WHERE tenant_id=a AND output_id=future_id AND verification_id=v AND actor=session_user)<>1
+    OR EXISTS(SELECT FROM source_candidate.evidence WHERE output_id=future_id)
+ THEN RAISE EXCEPTION 'missing disposal event or row still present'; END IF;
+ RAISE NOTICE 'PASS T70 eligible disposal and audit event atomic';
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM source_candidate.derivation_inputs)<>2 OR
+    (SELECT count(*) FROM source_candidate.version_bindings)<>1
+ THEN RAISE EXCEPTION 'incorrect bridge'; END IF;
+ BEGIN
+   PERFORM 1 FROM documents.versions;
+   RAISE EXCEPTION 'unexpected global document access';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T71 bridge readable without global document privilege'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM source_candidate.derivation_inputs) OR EXISTS(SELECT FROM source_candidate.version_bindings)
+ THEN RAISE EXCEPTION 'cross-tenant bridge leak'; END IF;
+ RAISE NOTICE 'PASS T72 same output UUID cannot expose foreign binding';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
-    IF to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
+    IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
+       EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
+       to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;

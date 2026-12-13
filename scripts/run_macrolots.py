@@ -158,6 +158,8 @@ def runtime(lot):
             with (ROOT/"tests/physical/source_identity_candidate.sql").open("rb") as fixture:
                 results.append(execute("source_identity_candidate", ["docker", "exec", "-i", name, "psql",
                                "-U", "postgres", "-d", "agcko_test", "-v", "ON_ERROR_STOP=1"], stdin=fixture))
+        if results[-1]["status"] == "PASS":
+            results.append(execute("document_race", [PY, "scripts/check_document_race.py", name]))
         return results
     except (OSError, subprocess.TimeoutExpired) as exc:
         results.append({"check": "postgres_runtime", "status": "FAIL", "error_type": type(exc).__name__})

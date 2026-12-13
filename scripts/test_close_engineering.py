@@ -17,7 +17,7 @@ class ClosureTests(unittest.TestCase):
         self.assertEqual(closure_observations({"id":"P0-02"})["status"], "HOLD")
         self.assertIsNone(closure_observations({"id":"P0-04"})["ruleset_count"])
         self.assertEqual(closure_observations({"id":"P0-04","protected":False,"ruleset_count":0}),
-                         {"protected":False,"ruleset_count":0})
+                         {"protected":False,"ruleset_count":0,"active_rules":{"status":"UNKNOWN"}})
         item = validate_package(*self.package_fixture(),"postgres","a"*40,"123","1")
         report = closure_observations({"id":"P0-02","retained_package_evidence":{"rows":[item]}})
         self.assertEqual(report["images"][0]["license_approval"], "HOLD")
@@ -33,6 +33,8 @@ class ClosureTests(unittest.TestCase):
         m=dict(b,scope="LOCAL_ARCHIVE_CANDIDATE_NOT_REGISTRY_NOT_APPROVAL",public_archive_distribution_authorized=False,
                archive_sha256="f"*64,archive_bytes=1,scan_report_sha256=hashlib.sha256(raw).hexdigest(),
                raw_scan_sha256=b["scan_json_sha256"],sbom={"sha256":hashlib.sha256(sbom).hexdigest(),"packages":1})
+        m["restore_drill"]={"scope":"TEMPORARY","restored_bytes":1,"restored_sha256":m["archive_sha256"],
+                            "durability_verified":False}
         return m,sbom,review(sbom,m),raw
 
     def test_package_reconciliation(self):
@@ -146,6 +148,105 @@ class ClosureTests(unittest.TestCase):
     def test_kev_missing_triage(self):
         result=correlate({"rows":[{"id":"P0-02","images":[{"image_key":"opa"}]}]}, {})
         self.assertEqual(result[0]["status"],"HOLD_MISSING_TRIAGE")
+
+    def test_restore_and_cleanup(self):
+        from archive_recovery import recover
+        with tempfile.TemporaryDirectory() as temp:
+            src = Path(temp)/"synthetic"
+            src.write_bytes(b"example")
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()
+            result = recover(src, digest, 7)
+            self.assertFalse(result["durability_verified"])
+            self.assertEqual(result["scope"], "TEMPORARY")
+            self.assertEqual(result["restored_sha256"], digest)
+            with self.assertRaises(ValueError):
+                recover(src, "a"*64, 7)
+            with self.assertRaises(ValueError):
+                recover(src, digest, 6)
+            self.assertEqual(list(Path(temp).iterdir()), [src])
+
+    def test_local_custody_exclusive(self):
+        from archive_recovery import recover
+        with tempfile.TemporaryDirectory() as temp, patch.dict("os.environ", {"GITHUB_ACTIONS": ""}):
+            root = Path(temp).resolve()
+            src = root/"synthetic"
+            src.write_bytes(b"value")
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()
+            dest = root/"private"
+            dest.mkdir(mode=0o700)
+            recover(src, digest, 5, dest)
+            restored = dest/(digest+".tar")
+            self.assertEqual(restored.read_bytes(), b"value")
+            self.assertEqual(restored.stat().st_mode & 0o777, 0o600)
+            with self.assertRaises(FileExistsError):
+                recover(src, digest, 5, dest)
+            dest.chmod(0o755)
+            with self.assertRaises(ValueError):
+                recover(src, digest, 5, dest)
+
+    def test_ci_disallows_persistent_store(self):
+        from archive_recovery import recover
+        with tempfile.TemporaryDirectory() as temp, patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}):
+            src = Path(temp)/"synthetic"
+            src.write_bytes(b"value")
+            with self.assertRaises(ValueError):
+                recover(src, hashlib.sha256(b"value").hexdigest(), 5, Path(temp))
+
+    def test_wrong_restore_digest(self):
+        m,s,l,b = self.package_fixture()
+        m["restore_drill"]["restored_sha256"] = "0"*64
+        with self.assertRaises(ValueError):
+            validate_package(m,s,l,b,"postgres","a"*40,"123","1")
+
+    def test_consolidation_keeps_image_scope(self):
+        with tempfile.TemporaryDirectory() as temp:
+            d = Path(temp)
+            for image in ("postgres","development"):
+                m,s,_,b = self.package_fixture()
+                b = json.dumps(dict(json.loads(b),image_key=image)).encode()
+                m.update(image_key=image,scan_report_sha256=hashlib.sha256(b).hexdigest())
+                p = d/f"candidate-image-evidence-{image}-123-1"
+                p.mkdir()
+                (p/"candidate-image-manifest.json").write_text(json.dumps(m))
+                (p/"candidate-sbom.spdx.json").write_bytes(s)
+                (p/"candidate-license-review.json").write_text(json.dumps(review(s,m)))
+                r = d/f"rebuilt-{image}-123-1"
+                r.mkdir()
+                (r/"rebuild-result.json").write_bytes(b)
+            q = reconcile_packages(d,d,"a"*40,"123","1")["license_queue"]
+            self.assertTrue(q["complete"])
+            self.assertEqual(q["verified_records"],2)
+            self.assertEqual(q["flags"]["DECLARATION_UNRESOLVED"],2)
+            self.assertEqual(q["reviewed_approved"],0)
+            self.assertEqual({i["image_key"] for i in q["records"]},{"postgres","development"})
+            (p/"candidate-license-review.json").write_text("{}")
+            q = reconcile_packages(d,d,"a"*40,"123","1")["license_queue"]
+            self.assertFalse(q["complete"])
+            self.assertEqual(q["verified_records"],1)
+            self.assertEqual(q["state"],"HOLD")
+
+    def test_rule_template_matches_required_checks(self):
+        from main_rules import coverage, CHECKS
+        root = Path(__file__).resolve().parents[1]
+        template = json.loads((root/"audit/main-ruleset-candidate.json").read_text())
+        self.assertEqual(template["conditions"]["ref_name"],{"include":["refs/heads/main"],"exclude":[]})
+        self.assertEqual(template["bypass_actors"],[])
+        self.assertEqual(template["target"],"branch")
+        self.assertEqual(template["enforcement"],"active")
+        self.assertEqual(coverage([template["rules"]])["status"],"COVERED_SCOPE")
+        workflow = (root/".github/workflows/engineering.yml").read_text()
+        for name in CHECKS:
+            self.assertIn("\n  "+name+":\n",workflow)
+        for rule in template["rules"]:
+            self.assertEqual(coverage([[x for x in template["rules"] if x != rule]])["status"],"GAPS")
+
+    def test_unknown_protection_and_weak_approval(self):
+        from main_rules import coverage
+        self.assertEqual(coverage(None)["status"],"UNKNOWN")
+        self.assertEqual(coverage([[]])["status"],"GAPS")
+        self.assertEqual(coverage([[{"type":"required_status_checks","parameters":None}]])["status"],"UNKNOWN")
+        self.assertFalse(coverage([[{"type":"pull_request","parameters":{
+            "required_approving_review_count":1}}]])["independent_review_rule"])
 
 if __name__=="__main__":
     unittest.main()

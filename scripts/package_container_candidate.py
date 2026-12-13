@@ -1,6 +1,6 @@
 """Package exact scanned local candidates; never publish to a registry or adopt."""
 import argparse
-import hashlib
+from archive_recovery import recover, sha
 import json
 import os
 from pathlib import Path
@@ -8,11 +8,6 @@ import re
 from rebuild_candidate_images import checked_meta, archive_config
 from evaluate_container_candidates import run
 from vulnerability_triage import validate_triage
-
-
-def sha(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream,"sha256").hexdigest()
 
 
 def eligibility(meta, row):
@@ -41,7 +36,7 @@ def sbom_info(path):
     return {"format":"SPDX-2.3","packages":len(ids),"sha256":sha(path)}
 
 
-def package(key, meta_path, report_path, archive, sbom, output):
+def package(key, meta_path, report_path, archive, sbom, output, private_store=None):
     meta=checked_meta(key,meta_path)
     row=json.loads(report_path.read_text())
     eligibility(meta,row)
@@ -60,6 +55,8 @@ def package(key, meta_path, report_path, archive, sbom, output):
             "raw_scan_sha256":row["scan_json_sha256"],"counts":row["counts"],"sbom":info,
             "smoke_status":row["smoke_status"],"promotion_authorized":False,
             "public_archive_distribution_authorized":False}
+    result["restore_drill"] = recover(archive, result["archive_sha256"], result["archive_bytes"], private_store)
+    print("Exact archive restore verified:", result["restore_drill"]["scope"], result["archive_bytes"])
     with output.open("x",encoding="utf-8") as out:
         json.dump(result,out,indent=2)
         out.write("\n")
@@ -75,6 +72,7 @@ def main():
     p.add_argument("--archive",required=True,type=Path)
     p.add_argument("--sbom",type=Path)
     p.add_argument("--output",type=Path)
+    p.add_argument("--private-store",type=Path,help="approved local mount, never in Actions")
     a=p.parse_args()
     if a.mode=="export":
         meta=checked_meta(a.key,a.meta)
@@ -88,7 +86,7 @@ def main():
     else:
         if not a.sbom or not a.output:
             p.error("manifest requires --sbom and --output")
-        package(a.key,a.meta,a.report,a.archive,a.sbom,a.output)
+        package(a.key,a.meta,a.report,a.archive,a.sbom,a.output,a.private_store)
 
 
 if __name__=="__main__":

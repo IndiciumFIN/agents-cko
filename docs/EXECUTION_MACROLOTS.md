@@ -130,3 +130,23 @@ Integration prerequisites
 - Map evidence by tenant, output and verification. Preserve edition and observed input SHA-256. Reject unmatched rows. No implied rights.
 - The fixture gives readers SELECT only. Hold defaults to true. No privileged purge protection, clock enforcement, archive retention or release workflow is implemented. Require policy review and a tested restore before canonical migration.
 - Reproduce with ddl-smoke in a disposable database. T18 checks rollback. No canonical DDL is applied.
+
+## rc.69 — execução integrada
+
+O push na main executa o fluxo de engenharia. Para repetir a rodada completa por solicitação explícita, use um comando.
+
+```sh
+gh workflow run engineering.yml -R IndiciumFIN/agents-cko --ref main
+```
+
+### Evidências e limites
+
+- O job ddl-smoke exige exatamente uma ocorrência de cada cenário T01 a T75. T57 a T61 verificam ancestralidade e isolamento. A geração do pai precisa ser menor que a do filho, com as duas gerações vinculadas às saídas da mesma edição e tenant. A regra impede ciclos, mas permite lacunas de geração e não prova a completude das entradas.
+- T62 a T64 ligam a saída e a evidência a uma versão documental sintética via SHA-256. A restrição auxiliar de unicidade em documents.versions existe somente dentro da transação. T18 confirma a reversão. A origem da atribuição do tenant à versão ainda exige validação. Nenhum modelo congelado é alterado.
+- T65 a T70 impedem reduzir o prazo, remover um bloqueio, excluir antes do prazo ou fazer descarte em massa. A exclusão simulada de evidência vencida, livre e sem vínculo documental gera evento na mesma transação. O ensaio não concede permissão de descarte a usuários nem protege contra alterações de DDL por superusuários. Liberação de bloqueios e custódia externa do log continuam pendentes.
+- T71 e T72 verificam a leitura do vínculo por tenant. T73 a T75 usam conexões reais simultâneas, disputam uma chave de documento, revertem as transações e testam a reutilização da chave. A disputa de chave não testa todas as interações de retenção.
+- A05 confere o tamanho e o SHA-256 do tar, da cópia e da restauração em pasta temporária privada. A CI mantém somente as evidências permitidas. Para uma cópia local fora da CI, o modo manifest de scripts/package_container_candidate.py aceita --private-store em ponto de montagem privado já autorizado, absoluto, fora do checkout, pertencente ao usuário e com modo 0700. Exige arquivo novo, modo 0600 e mesmo sistema de arquivos para criação do vínculo físico. O operador deve validar o armazenamento, a criptografia, o prazo e a recuperação externa. A comprovação de durabilidade fica pendente.
+- No artefato engineering-closure, consulte engineering-closure.json, linha P0-02, retained_package_evidence.license_queue. A chave de conferência combina imagem, SHA-256 do SBOM e SPDX ID. Uma imagem inválida resulta em fila parcial e HOLD. As categorias de pendências se sobrepõem. Nenhuma decisão de licença é automática.
+- A06 compara as regras ativas aplicáveis a main com audit/main-ruleset-candidate.json. Esta proposta exige PR com revisão independente e os cinco checks disponíveis também em PR. Os testes de legado fazem parte de integrity. A aplicação exigirá um revisor habilitado, validação do emissor dos checks e conferência de eventuais exceções pelo administrador. O fluxo da CI apenas lê as configurações. Proteção clássica e política de bypass precisam de revisão administrativa separada.
+
+Referências de implementação em [regras do GitHub](https://docs.github.com/en/rest/repos/rules) e [restrições do PostgreSQL 17](https://www.postgresql.org/docs/17/ddl-constraints.html).

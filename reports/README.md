@@ -43,3 +43,5 @@ rc.66: rc.65 SQL 30/30 confirmed; closure candidate evidence reconciliation adde
 rc.67: seven experimental entities, 46 SQL scenarios (30 prior confirmed), canonical 19/77 unchanged. Engineering closure remains fail-closed.
 
 rc.68 B04.4–7: test independent expiry and revocation boundaries, single-hop derivations and retained evidence (T47–T56). A05/A06 expose license and branch observations in closure logs. No promotion or production approval.
+
+rc.69 candidate follows run 49058143115 (rc.68, 56/56 SQL, 15/16 jobs). See docs/EXECUTION_MACROLOTS.md for the physical scenarios, temporary recovery drill, SPDX queue and main rule assessment. Canonical DDL remains 19/77. Production and license approval remain on hold.

@@ -66,8 +66,23 @@ jobs:
           test "$count" = 19
       - name: Execute synthetic positive and negative constraint tests
         run: docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/ddl_constraints.sql
-      - name: Execute isolated source identity and tenant RLS candidate
-        run: docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/source_identity_candidate.sql
+      - name: Verify source identity, retention, document integration and concurrency
+        env:
+          TEST_DB_CONTAINER: ${{ job.services.postgres.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/agcko-physical.log"
+          docker exec -i "$TEST_DB_CONTAINER" psql -X -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/source_identity_candidate.sql 2>&1 | tee "$log"
+          python3 scripts/check_document_race.py "$TEST_DB_CONTAINER" | tee -a "$log"
+          python3 - "$log" <<'PYTEST'
+          from pathlib import Path
+          import re, sys
+          cases = re.findall(r"^(?:NOTICE:\s+)?PASS T([0-9]+) ", Path(sys.argv[1]).read_text(), re.M)
+          if sorted(map(int, cases)) != list(range(1, 76)):
+              raise SystemExit("Missing, duplicated or unexpected physical test result")
+          print("Verified 75 distinct physical test results")
+          PYTEST
 
   opa-native:
     runs-on: ubuntu-latest

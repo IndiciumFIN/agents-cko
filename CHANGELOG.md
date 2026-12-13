@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.69 — 2026-12-12 (candidate)
+
+- A05 adds digest-checked restore drills and one image-scoped SPDX queue. Private permanent custody and license approval remain open.
+- A06 assesses active rules against a main-only proposal. The workflow has no administrative write step.
+- B04 adds ranked lineage, a draft document bridge, disposal guards, rollback and contention tests. The workflow expects exactly T01–T75. Frozen DDL and deployment permissions remain unchanged.
+
 ## v0.38.0-rc.68 — 2026-12-12 (candidate)
 
 - rc.68 B04.4–7: test independent expiry and revocation boundaries, single-hop derivations and retained evidence (T47–T56). A05/A06 expose license and branch observations in closure logs. No promotion or production approval.
