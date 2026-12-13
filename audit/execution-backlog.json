@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "011aa8beae5c086e10d4bcec614970bf212a08eb",
-  "observed_run": 49075087503,
+  "observed_commit": "88d1ab54e5d6610789a14376af8cde7c7e941953",
+  "observed_run": 49075715109,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -67,7 +67,7 @@
       "priority": "P1",
       "title": "Revisões históricas",
       "status": "PARTIAL",
-      "evidence": "rc.103: live Drive revision list metadata for 85 pending revisions across 20 artifacts reconciled against rc.92 cutover and canonical manifest; 14148805 reported bytes, zero keepForever, zero new bytes recovered; explicit native MIME probes rejected JSON/SQL/Python. 75 format HOLD and 10 secret pattern HOLD. Lote 01 passed at rc.102; Lote 02 only.",
+      "evidence": "rc.104: rc.103 CI 15 technical jobs PASS. Official Drive API requires Keep Forever for historical stored-blob download; 85 pending revisions unpinned. Owner-run private read-only census/download script prepared for 252 revisions; six offline tests; never modifies retention or downloads screening holds. No local authenticated run or additional bytes recovered.",
       "remaining": "85 historical revisions; safe access path for other formats, credential pattern review, source hashes, retention authorization and independent review."
     },
     {

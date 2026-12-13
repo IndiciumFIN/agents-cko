@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.104 — 2026-12-13 (candidate)
+
+- Lote 02 only: owner-run, read-only private historical revision census/recovery utility, 6 offline tests and private custody runbook. Retention gate and screening holds enforced; no source changes, no uploads or private credential use in CI.
+- Official Drive API requires Keep Forever for stored historical blob downloads. rc.103 confirmed 85 pending revisions unpinned; no additional historical bytes recovered. 5 rights-held files remain HOLD. Lote 03 not started.
+
 ## v0.38.0-rc.103 — 2026-12-13 (candidate)
 
 - Lote 01 technical closure: 7/7 criteria at rc.102, all 15 technical jobs passed; global engineering closure remains FAIL and production NO-GO.
