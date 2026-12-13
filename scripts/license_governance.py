@@ -14,8 +14,8 @@ from triage_governance import timestamp, verify_signature, canonical, PRINCIPAL,
 ROOT=Path(__file__).resolve().parents[1]
 NAMESPACE="agents-cko-license-v1"
 OWNER="IndiciumFIN"
-LEDGER=".github/administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json"
-REGISTRY=".github/administration/licensing/AGCKO-LIC-005_REGISTRO_IDENTIDADES_REVISORES.json"
+LEDGER=".github/administration/AGCKO-GH-004_REGISTRO_DECISOES_ASSINADAS.json"
+REGISTRY=".github/administration/AGCKO-GH-005_REGISTRO_IDENTIDADES_REVISORES.json"
 SCOPE="LICENSE_REVIEW_PACKET_NOT_APPROVAL"
 SEED_SCOPE="ISOLATED_SEED_LICENSE_REVIEW_PACKET_NOT_APPROVAL"
 AUTH={"promotion_authorized":False,"distribution_authorized":False,"production_authorized":False,"formal_approval":False}
@@ -139,7 +139,7 @@ def evaluate(reg,ledger,now,load_packet,check_evidence,verify=verify_signature):
 def verify_history(root):
     def git(*args):return subprocess.check_output(["git","-C",str(root),*args],timeout=90)
     require(git("rev-parse","--is-shallow-repository").strip()==b"false","full history")
-    ledger_paths=("audit/license-decision-events.json","administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json",LEDGER)
+    ledger_paths=("audit/license-decision-events.json","administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json",".github/administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json",LEDGER)
     commits=git("log","--first-parent","--full-history","--format=%H","--",*ledger_paths).decode().splitlines()
     old=[]
     last_rank=-1

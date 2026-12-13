@@ -50,7 +50,7 @@ class Tests(unittest.TestCase):
             root=Path(tmp)
             def git(*a):subprocess.run(["git","-C",str(root),*a],check=True,capture_output=True)
             git("init");git("config","user.email","test@example.invalid");git("config","user.name","Synthetic CI")
-            p=root/".github/administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json";p.parent.mkdir(parents=True)
+            p=root/".github/administration/AGCKO-GH-004_REGISTRO_DECISOES_ASSINADAS.json";p.parent.mkdir(parents=True)
             def commit(rows):
                 p.write_text(json.dumps(ledger(*rows)));git("add",str(p));git("commit","-m","fixture")
             commit([]);commit([{"fixture":1}]);verify_history(root)
@@ -63,10 +63,12 @@ class Tests(unittest.TestCase):
             git("init");git("config","user.email","test@example.invalid");git("config","user.name","Synthetic CI")
             old=root/"audit/license-decision-events.json";old.parent.mkdir(parents=True)
             old.write_text(json.dumps(ledger({"fixture":1})));git("add",".");git("commit","-m","old ledger")
-            new=root/".github/administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json";new.parent.mkdir(parents=True)
+            new=root/".github/administration/AGCKO-GH-004_REGISTRO_DECISOES_ASSINADAS.json";new.parent.mkdir(parents=True)
             intermediate=root/"administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json";intermediate.parent.mkdir(parents=True)
             old.rename(intermediate);git("add","-A");git("commit","-m","first move")
-            intermediate.rename(new);git("add","-A");git("commit","-m","second move");verify_history(root)
+            prior_github=root/".github/administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json";prior_github.parent.mkdir(parents=True)
+            intermediate.rename(prior_github);git("add","-A");git("commit","-m","second move")
+            prior_github.rename(new);git("add","-A");git("commit","-m","third move");verify_history(root)
             # A committed rollback to an older path must be rejected, even if the bytes match.
             new.rename(intermediate);git("add","-A");git("commit","-m","rollback path")
             with self.assertRaises(ValueError):verify_history(root)
