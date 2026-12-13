@@ -127,6 +127,37 @@ class ClosureTests(unittest.TestCase):
                 self.assertEqual(result["rows"][1]["status"],"HOLD")
                 target.write_text(json.dumps(original))
 
+    def test_reference_scan_rejects_unpinned_or_wrong_scanner(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ", {"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1"}):
+            root=Path(d)
+            for key,ref in images().items():
+                row=summarize_scan({"matches":[],"descriptor":{"version":"0.110.0"}},key,ref,"a"*40)
+                (root/(key+".json")).write_text(json.dumps(row))
+            target=root/"postgres.json"
+            original=json.loads(target.read_text())
+            for field,value in (("scanner_version","0.109.0"),("scanner_version",None),("scanner","other")):
+                with self.subTest(field=field,value=value):
+                    target.write_text(json.dumps(dict(original,**{field:value})))
+                    result=audit(root,"a"*40,"success","success",lambda *a:None)
+                    self.assertEqual(result["rows"][1]["status"],"HOLD")
+                    self.assertEqual(result["rows"][1]["images"][0]["result"],"HOLD")
+
+    def test_reference_scan_ignored_high_requires_review(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ", {"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1"}):
+            root=Path(d)
+            for key,ref in images().items():
+                raw={"matches":[],"descriptor":{"version":"0.110.0"}}
+                if key=="postgres":
+                    raw["ignoredMatches"]=[{"vulnerability":{"severity":"High"}}]
+                row=summarize_scan(raw,key,ref,"a"*40)
+                (root/(key+".json")).write_text(json.dumps(row))
+            result=audit(root,"a"*40,"success","success",lambda *a:None)
+            scan=result["rows"][1]
+            self.assertEqual(scan["status"],"HOLD")
+            self.assertEqual(scan["images"][0]["result"],"HOLD")
+            self.assertEqual(scan["images"][0]["vulnerability_triage"]["ignored_high_critical_matches"],1)
+            self.assertFalse(result["formal_approval"])
+
     def test_scan_high_blocks(self):
         row=summarize_scan({"matches":[{"vulnerability":{"severity":"High"}}],"descriptor":{"version":"1.0"}},"opa","test","a"*40)
         self.assertEqual(row["result"],"FAIL")

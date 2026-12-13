@@ -173,12 +173,17 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
             if (x["image_key"]!=key or x["image"]!=ref or x["commit"]!=commit
                     or x["run_id"]!=os.environ.get("GITHUB_RUN_ID")
                     or x["run_attempt"]!=os.environ.get("GITHUB_RUN_ATTEMPT")
+                    or x.get("scanner")!="Grype"
+                    or not isinstance(x.get("scanner_version"),str)
+                    or x["scanner_version"].lstrip("v")!="0.110.0"
                     or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
                     or x["result"]!=("FAIL" if c["Critical"]+c["High"] else "PASS")):
                 raise ValueError("scan identity or counts mismatch")
-            validate_triage(x)
+            t = validate_triage(x)
+            if t["ignored_high_critical_matches"] and x["result"] == "PASS":
+                x = dict(x, result="HOLD", reason="ignored high/critical findings require independent review")
             scan.append(x)
-        except (OSError,ValueError,KeyError,TypeError):
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
             scan.append({"image_key":key,"image":ref,"result":"HOLD","reason":"missing or invalid observation"})
     scan_result=("FAIL" if scan_status=="failure" or any(x["result"]=="FAIL" for x in scan)
                  else "PASS_SCOPE" if scan_status=="success" and all(x["result"]=="PASS" for x in scan)
