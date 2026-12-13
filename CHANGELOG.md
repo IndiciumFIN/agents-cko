@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.131 — 2026-12-13 (candidate)
+
+- rc.130 integrity job PASS, 5 cross-field contracts / 10 fields / 20 synthetic checks verified. Full rc.129/130 engineering closure not yet observed.
+- Extend synthetic contracts to provenance role identity, source observation language/time, risk evidence presence, security predicate policy-version binding and distribution attribution/audience. 10 contracts, 24 distinct fields, 40 synthetic cases total and eight regression tests. Existing L04 runner reused; no canonical DDL change, authorization or approval. All hypotheses require independent business review.
+
 ## v0.38.0-rc.130 — 2026-12-13 (candidate)
 
 - rc.128 CI 16/16 technical PASS, alternative closure PASS_SCOPE, independent packet 135 license records, 217 security matches, 11 unavailable filenames and 34 affected stanzas; baseline FAIL. rc.129 still running at implementation.

@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.96 native log: 287 distinct physical tests passed including eight collision probes. rc.97 adds 240 synthetic shape checks across 120 residual field contracts, not semantic or physical approval. CI pending. rc.130 adds five cross-field hypotheses across ten exact residual logical fields, 20 synthetic cases and six regression tests in L04 static runner. No semantic/physical approval; CI pending.",
+      "evidence": "rc.96 native log: 287 distinct physical tests passed including eight collision probes. rc.97 adds 240 synthetic shape checks across 120 residual field contracts, not semantic or physical approval. CI pending. rc.130 adds five cross-field hypotheses across ten exact residual logical fields, 20 synthetic cases and six regression tests in L04 static runner. No semantic/physical approval; CI pending. rc.130 integrity PASS confirmed 5 contracts/10 fields/20 cases; rc.131 extends to 10 contracts/24 fields/40 cases and eight regression tests, covering provenance, source metadata, risk evidence, security policy binding and distribution scope. CI pending; no semantic or operational approval.",
       "remaining": "Review all 290 field definitions, including explicit hypotheses, independent identity/grain approval for eight divergences, external scope contracts, physical equivalence and IAM; no authorization."
     },
     {

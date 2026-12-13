@@ -7,7 +7,7 @@ from semantic_cross_field_candidate import exercise, valid, samples
 class CrossFieldTests(unittest.TestCase):
     def test_actual_register(self):
         result = exercise(load(REGISTER))
-        self.assertEqual((result["contracts"], result["fields"], result["checks"]), (5, 10, 20))
+        self.assertEqual((result["contracts"], result["fields"], result["checks"]), (10, 24, 40))
         self.assertFalse(result["production_authorized"])
 
     def test_all_negative_and_positive_cases(self):
@@ -33,6 +33,17 @@ class CrossFieldTests(unittest.TestCase):
         r["formal_approval"] = True
         with self.assertRaises(ValueError):
             exercise(r)
+
+    def test_policy_shape_does_not_authorize(self):
+        good = deepcopy(samples()["security_predicate_policy_binding"][0])
+        good["kill_switch"]["value"] = True
+        self.assertTrue(valid("security_predicate_policy_binding", good))
+        self.assertFalse(exercise(load(REGISTER))["production_authorized"])
+
+    def test_observation_timezone_equivalence(self):
+        good = deepcopy(samples()["source_metadata_observation"][0])
+        good["checked_at"] = "2025-12-31T21:00:00-03:00"
+        self.assertTrue(valid("source_metadata_observation", good))
 
     def test_risk_no_assumed_reduction(self):
         good = deepcopy(samples()["risk_measure_basis"][0])
