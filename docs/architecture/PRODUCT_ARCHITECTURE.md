@@ -2,6 +2,8 @@
 
 Estado: desenho especificado, revisão independente pendente. Baseline de produto v0.0.0; implementação observada v0.1.0-alpha.1. Este documento instancia AGCKO-ARC-001 e os contratos relacionados para o produto; não altera os 119 artefatos canônicos nem afirma implantação. Referência verificável: [matriz de arquitetura](../../templates/architecture-product-v1.json). Decisões em [ADR](ADR_REGISTER.md), interfaces em [contratos](RUNTIME_CONTRACTS.md), critérios em [aceite](ACCEPTANCE_AND_OPERATIONS.md).
 
+A matriz distingue as 46 fontes congeladas no commit de desenho e seus caminhos e hashes ativos. Doze fontes tiveram alterações posteriores; permanecem em `HOLD_SEMANTIC_REVIEW`. A verificação de identidade não prova equivalência semântica, implementação ou homologação.
+
 ## Vistas de contexto, componentes e implantação (C4)
 
 **C1 — Contexto:** operador e administrador de cada organização, revisor independente e auditor usam Agents-CKO para criar projetos, configurar agentes, observar e, após autorização, executar tarefas. Dependências externas são IdP, fornecedores de modelos, fontes de conhecimento, ferramentas MCP/A2A e armazenamento. CE, CKO/NCOS, Cânone e WU-TRIB são possíveis consumidores por contrato, não dependências internas nem tenants já criados. Não compartilhar dados, credenciais ou memória entre projetos por padrão.

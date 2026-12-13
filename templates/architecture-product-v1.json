@@ -561,5 +561,381 @@
   ],
   "formal_approval": false,
   "production_authorized": false,
-  "history_required_for_baseline": false
+  "history_required_for_baseline": false,
+  "current_source_reconciliation": {
+    "scope": "CURRENT_PATH_AND_BLOB_OBSERVATION_NOT_SEMANTIC_EQUIVALENCE",
+    "observed_commit": "11e6f08349871c910bbf69e65f90dcbe1e0684de",
+    "records": [
+      {
+        "artifact_id": "AGCKO-AGT-001",
+        "source_path": "canonical/AGCKO-AGT-001_ESPECIFICACAO_AGENTE.json",
+        "current_path": "templates/AGCKO-AGT-001_ESPECIFICACAO_AGENTE.json",
+        "source_git_blob": "7cf34888fab1a7f431eaa9a113c626834c20df9e",
+        "current_git_blob": "7cf34888fab1a7f431eaa9a113c626834c20df9e",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-AGT-002",
+        "source_path": "canonical/AGCKO-AGT-002_MATRIZ_AUTONOMIA_AUTORIDADE.md",
+        "current_path": "templates/AGCKO-AGT-002_MATRIZ_AUTONOMIA_AUTORIDADE.md",
+        "source_git_blob": "27c9318c6f7d75d464a2143f67e4c1182071f131",
+        "current_git_blob": "27c9318c6f7d75d464a2143f67e4c1182071f131",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-AGT-003",
+        "source_path": "canonical/AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md",
+        "current_path": "policies/AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md",
+        "source_git_blob": "aceb16658eb19a5138b14d1ee9c6fedefcb3fed8",
+        "current_git_blob": "89673446183fc283c72144decbb0fefae402d40b",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-ARC-001",
+        "source_path": "canonical/AGCKO-ARC-001_ARQUITETURA.json",
+        "current_path": "templates/AGCKO-ARC-001_ARQUITETURA.json",
+        "source_git_blob": "45fa3a051d55dfbff1da0c20ec6509db016e2524",
+        "current_git_blob": "45fa3a051d55dfbff1da0c20ec6509db016e2524",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-003",
+        "source_path": "canonical/AGCKO-AUD-003_POLITICA_AUDITORIA_ASSURANCE.json",
+        "current_path": "templates/AGCKO-AUD-003_POLITICA_AUDITORIA_ASSURANCE.json",
+        "source_git_blob": "b06fa0982470a85e5ef5a676cfa33ee4c657ff9b",
+        "current_git_blob": "d780beee5cfcfc1f79b13aaef68f873668c289de",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-BCP-001",
+        "source_path": "canonical/AGCKO-BCP-001_PLANO_CONTINUIDADE_RECUPERACAO.md",
+        "current_path": "templates/AGCKO-BCP-001_PLANO_CONTINUIDADE_RECUPERACAO.md",
+        "source_git_blob": "5c2ba3b9338a95daab44783cd60c1da08b971d95",
+        "current_git_blob": "5c2ba3b9338a95daab44783cd60c1da08b971d95",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-CHG-002",
+        "source_path": "canonical/AGCKO-CHG-002_POLITICA_MUDANCAS_RELEASES.json",
+        "current_path": "templates/AGCKO-CHG-002_POLITICA_MUDANCAS_RELEASES.json",
+        "source_git_blob": "8ec45c8881b2abb1f2012578045df93f885dfbb8",
+        "current_git_blob": "33a3ec737e46b0d332f6b490ebbadb6cab6a6402",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-004",
+        "source_path": "canonical/AGCKO-DAT-004_MODELO_LOGICO.json",
+        "current_path": "templates/AGCKO-DAT-004_MODELO_LOGICO.json",
+        "source_git_blob": "4dfed391bcbc9665ad9705d401629b466fb37467",
+        "current_git_blob": "4dfed391bcbc9665ad9705d401629b466fb37467",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-005",
+        "source_path": "canonical/AGCKO-DAT-005_DDL_INICIAL.sql",
+        "current_path": "tests/physical/AGCKO-DAT-005_DDL_INICIAL.sql",
+        "source_git_blob": "074082019fd49d65335fd425533f5f884a016482",
+        "current_git_blob": "074082019fd49d65335fd425533f5f884a016482",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-012",
+        "source_path": "canonical/AGCKO-DAT-012_MATRIZ_RBAC_RLS.json",
+        "current_path": "templates/AGCKO-DAT-012_MATRIZ_RBAC_RLS.json",
+        "source_git_blob": "55693eb3db236768061947c399dc8bb555ef39ab",
+        "current_git_blob": "55693eb3db236768061947c399dc8bb555ef39ab",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-013",
+        "source_path": "canonical/AGCKO-DAT-013_MATRIZ_LINEAGE_PROVENIENCIA.json",
+        "current_path": "templates/AGCKO-DAT-013_MATRIZ_LINEAGE_PROVENIENCIA.json",
+        "source_git_blob": "22aad9f97428707728097d85f85f6ae9d3efb0f1",
+        "current_git_blob": "22aad9f97428707728097d85f85f6ae9d3efb0f1",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-015",
+        "source_path": "canonical/AGCKO-DAT-015_POLITICA_RETENCAO.md",
+        "current_path": "policies/AGCKO-DAT-015_POLITICA_RETENCAO.md",
+        "source_git_blob": "26251ac52184aacb5a90ee2476ddee459c3964e4",
+        "current_git_blob": "1f8ea72f797f3af2310a6c966d117214956ad2c7",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-018",
+        "source_path": "canonical/AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json",
+        "current_path": "templates/AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json",
+        "source_git_blob": "377fe8e0bd05ee2f209e9f2e51d65965444d241c",
+        "current_git_blob": "377fe8e0bd05ee2f209e9f2e51d65965444d241c",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-EVD-002",
+        "source_path": "canonical/AGCKO-EVD-002_GESTAO_EVIDENCIAS.md",
+        "current_path": "templates/AGCKO-EVD-002_GESTAO_EVIDENCIAS.md",
+        "source_git_blob": "8103f3398b7a7b09a44e69e4bfee56730860b58a",
+        "current_git_blob": "8103f3398b7a7b09a44e69e4bfee56730860b58a",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-EVL-001",
+        "source_path": "canonical/AGCKO-EVL-001_PLANO_AVALIACAO.json",
+        "current_path": "templates/AGCKO-EVL-001_PLANO_AVALIACAO.json",
+        "source_git_blob": "00675f7d787717ec667d0b54b754dbbcdc355fa7",
+        "current_git_blob": "00675f7d787717ec667d0b54b754dbbcdc355fa7",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-GOV-001",
+        "source_path": "canonical/AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md",
+        "current_path": "policies/AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md",
+        "source_git_blob": "7bd2367db873a4834f5309a25c7856826c6c73f9",
+        "current_git_blob": "16711c4e00b2065fb2ce68865903a63bda6171c0",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-GOV-005",
+        "source_path": "canonical/AGCKO-GOV-005_RACI_SOD.json",
+        "current_path": "templates/AGCKO-GOV-005_RACI_SOD.json",
+        "source_git_blob": "2c6d0939fe0d92826135ea20f15c09d59caafe53",
+        "current_git_blob": "2c6d0939fe0d92826135ea20f15c09d59caafe53",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-HUM-001",
+        "source_path": "canonical/AGCKO-HUM-001_SUPERVISAO_HUMANA.json",
+        "current_path": "templates/AGCKO-HUM-001_SUPERVISAO_HUMANA.json",
+        "source_git_blob": "b5af151473584f0682914a5c8ffa749aeb9176d7",
+        "current_git_blob": "b5af151473584f0682914a5c8ffa749aeb9176d7",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-IAM-001",
+        "source_path": "canonical/AGCKO-IAM-001_ARQUITETURA_IDENTIDADE.json",
+        "current_path": "templates/AGCKO-IAM-001_ARQUITETURA_IDENTIDADE.json",
+        "source_git_blob": "36675b21b451b2a19fa3a2c9553ef28159213af4",
+        "current_git_blob": "36675b21b451b2a19fa3a2c9553ef28159213af4",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-IAM-002",
+        "source_path": "canonical/AGCKO-IAM-002_MODELO_AUTORIZACAO.json",
+        "current_path": "templates/AGCKO-IAM-002_MODELO_AUTORIZACAO.json",
+        "source_git_blob": "167cc29f503de799c818bd8f6d49ee52e9482b9c",
+        "current_git_blob": "167cc29f503de799c818bd8f6d49ee52e9482b9c",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-IAM-003",
+        "source_path": "canonical/AGCKO-IAM-003_POLITICA_IDENTIDADES_ACESSO.json",
+        "current_path": "templates/AGCKO-IAM-003_POLITICA_IDENTIDADES_ACESSO.json",
+        "source_git_blob": "e91fadb53f40cc4e08e55485d6dfca3caec71410",
+        "current_git_blob": "2bc9ff783bfb269a1fc3b3af43960b64a0b83684",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-INC-002",
+        "source_path": "canonical/AGCKO-INC-002_PLAYBOOK_INCIDENTES.json",
+        "current_path": "templates/AGCKO-INC-002_PLAYBOOK_INCIDENTES.json",
+        "source_git_blob": "b25bd81c55a1776ed6d3905d11a5af44e82a52ac",
+        "current_git_blob": "b25bd81c55a1776ed6d3905d11a5af44e82a52ac",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-KRN-001",
+        "source_path": "canonical/AGCKO-KRN-001_ESPECIFICACAO_KERNEL.json",
+        "current_path": "templates/AGCKO-KRN-001_ESPECIFICACAO_KERNEL.json",
+        "source_git_blob": "9e22d8c9c7c97539901a1e9bfa019db05ab06f6c",
+        "current_git_blob": "9e22d8c9c7c97539901a1e9bfa019db05ab06f6c",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-LIC-001",
+        "source_path": "canonical/AGCKO-LIC-001_POLITICA_DIREITOS.md",
+        "current_path": "policies/AGCKO-LIC-001_POLITICA_DIREITOS.md",
+        "source_git_blob": "246e3c2ca2acc1c5a54208144244dcd291bb6a2e",
+        "current_git_blob": "a30e582d58ce63e708699d74155e75f5f7cb31e9",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-MAS-001",
+        "source_path": "canonical/AGCKO-MAS-001_TOPOLOGIA_MULTIAGENTE.json",
+        "current_path": "templates/AGCKO-MAS-001_TOPOLOGIA_MULTIAGENTE.json",
+        "source_git_blob": "3845919d448a9b06d903d93057d6a248668f0955",
+        "current_git_blob": "3845919d448a9b06d903d93057d6a248668f0955",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-MAS-002",
+        "source_path": "canonical/AGCKO-MAS-002_CONTRATO_A2A.json",
+        "current_path": "templates/AGCKO-MAS-002_CONTRATO_A2A.json",
+        "source_git_blob": "713b53a8cd5910696abdf558b5579734993072e0",
+        "current_git_blob": "713b53a8cd5910696abdf558b5579734993072e0",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-MDL-001",
+        "source_path": "canonical/AGCKO-MDL-001_REGISTRO_MODELOS.json",
+        "current_path": "templates/AGCKO-MDL-001_REGISTRO_MODELOS.json",
+        "source_git_blob": "45a81857ebff920a558cdba474b552b8d33e453e",
+        "current_git_blob": "45a81857ebff920a558cdba474b552b8d33e453e",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-MDL-002",
+        "source_path": "canonical/AGCKO-MDL-002_POLITICA_MODELOS.json",
+        "current_path": "templates/AGCKO-MDL-002_POLITICA_MODELOS.json",
+        "source_git_blob": "b4bf3d17fd900cc07779dcf68c340b71d249c6a4",
+        "current_git_blob": "203380feb1bcecfb6563837dafb778dbe162cd2c",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-MEM-001",
+        "source_path": "canonical/AGCKO-MEM-001_POLITICA_MEMORIA.json",
+        "current_path": "templates/AGCKO-MEM-001_POLITICA_MEMORIA.json",
+        "source_git_blob": "4572c6e39a605307d7e1642c64c39a164b2d98e9",
+        "current_git_blob": "7aedff193bd22f8c109f04ec0a783cb1ae698ebc",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-OBS-001",
+        "source_path": "canonical/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json",
+        "current_path": "templates/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json",
+        "source_git_blob": "24a2b29050eb8a35a2fb631a56c20840858d9dac",
+        "current_git_blob": "24a2b29050eb8a35a2fb631a56c20840858d9dac",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-OBS-002",
+        "source_path": "canonical/AGCKO-OBS-002_CATALOGO_SLO_KRI.json",
+        "current_path": "templates/AGCKO-OBS-002_CATALOGO_SLO_KRI.json",
+        "source_git_blob": "61fd6976e5b9303f83216fcafc47fd60dd7c575b",
+        "current_git_blob": "61fd6976e5b9303f83216fcafc47fd60dd7c575b",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-OPA-001",
+        "source_path": "canonical/AGCKO-OPA-001_CONTRATO_POLICY_AS_CODE.json",
+        "current_path": "templates/AGCKO-OPA-001_CONTRATO_POLICY_AS_CODE.json",
+        "source_git_blob": "e3604d038feab0309f9a730426ee308c5aa31340",
+        "current_git_blob": "e3604d038feab0309f9a730426ee308c5aa31340",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-OPA-003",
+        "source_path": "canonical/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+        "current_path": "tests/authorization/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+        "source_git_blob": "5cabe70c3786d8e0d2ceafb278d11b3274492a52",
+        "current_git_blob": "5cabe70c3786d8e0d2ceafb278d11b3274492a52",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-OPA-004",
+        "source_path": "canonical/AGCKO-OPA-004_CONTRATO_ENTRADA_AUTORIZACAO.json",
+        "current_path": "templates/AGCKO-OPA-004_CONTRATO_ENTRADA_AUTORIZACAO.json",
+        "source_git_blob": "821fdb2472a0e6766a3ec7237b6900b74700bd1c",
+        "current_git_blob": "821fdb2472a0e6766a3ec7237b6900b74700bd1c",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-PMT-001",
+        "source_path": "canonical/AGCKO-PMT-001_CATALOGO_PROMPTS.json",
+        "current_path": "templates/AGCKO-PMT-001_CATALOGO_PROMPTS.json",
+        "source_git_blob": "845dc550a5199ffb689267779e4bff8ca7d4b6a9",
+        "current_git_blob": "845dc550a5199ffb689267779e4bff8ca7d4b6a9",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-PRC-001",
+        "source_path": "canonical/AGCKO-PRC-001_RUNBOOK_OPERACIONAL.json",
+        "current_path": "templates/AGCKO-PRC-001_RUNBOOK_OPERACIONAL.json",
+        "source_git_blob": "8f4e40a0c4fbc3e0f3f41271686d8e0d7f34f179",
+        "current_git_blob": "8f4e40a0c4fbc3e0f3f41271686d8e0d7f34f179",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-RED-001",
+        "source_path": "canonical/AGCKO-RED-001_PLANO_RED_TEAM.json",
+        "current_path": "templates/AGCKO-RED-001_PLANO_RED_TEAM.json",
+        "source_git_blob": "22c3324497c069dfb5d7de5b71101f32161c750a",
+        "current_git_blob": "22c3324497c069dfb5d7de5b71101f32161c750a",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-REL-002",
+        "source_path": "canonical/AGCKO-REL-002_DOSSIÊ_ACEITE.json",
+        "current_path": "templates/AGCKO-REL-002_DOSSIÊ_ACEITE.json",
+        "source_git_blob": "9198ef51db39f2652330b8b7fd52572b0c8232fb",
+        "current_git_blob": "9198ef51db39f2652330b8b7fd52572b0c8232fb",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-RET-004",
+        "source_path": "canonical/AGCKO-RET-004_POLITICA_DESCOMISSIONAMENTO.json",
+        "current_path": "templates/AGCKO-RET-004_POLITICA_DESCOMISSIONAMENTO.json",
+        "source_git_blob": "51e90f92b1941f82b86d8e930478c8a544f14dcb",
+        "current_git_blob": "01af1f135c6b82028c6f76b5ab515c46215f0101",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-SEC-001",
+        "source_path": "canonical/AGCKO-SEC-001_THREAT_MODEL.json",
+        "current_path": "templates/AGCKO-SEC-001_THREAT_MODEL.json",
+        "source_git_blob": "b6db506fdf32af3c9820e395b729730b0d44bfa2",
+        "current_git_blob": "b6db506fdf32af3c9820e395b729730b0d44bfa2",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-SEC-002",
+        "source_path": "canonical/AGCKO-SEC-002_DESENVOLVIMENTO_SEGURO.json",
+        "current_path": "templates/AGCKO-SEC-002_DESENVOLVIMENTO_SEGURO.json",
+        "source_git_blob": "7702800d666da8e8a160a866306fcd85c561a8e4",
+        "current_git_blob": "7702800d666da8e8a160a866306fcd85c561a8e4",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-SRC-001",
+        "source_path": "canonical/AGCKO-SRC-001_POLITICA_FONTES.md",
+        "current_path": "policies/AGCKO-SRC-001_POLITICA_FONTES.md",
+        "source_git_blob": "cf5c17ab5ba9676855812966c9ea8a247419017f",
+        "current_git_blob": "7b2490edae4a7d20f07327aa9d930cca127f823a",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-SUP-001",
+        "source_path": "canonical/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
+        "current_path": "templates/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
+        "source_git_blob": "524648eda32244da50c7b91728653b0438498fe6",
+        "current_git_blob": "509da72682748de2dc5dc5528a120a1a902c6fc5",
+        "disposition": "HOLD_SEMANTIC_REVIEW"
+      },
+      {
+        "artifact_id": "AGCKO-TOL-001",
+        "source_path": "canonical/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json",
+        "current_path": "templates/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json",
+        "source_git_blob": "139658e593f4872904071b4469b27f842b2f8ddb",
+        "current_git_blob": "139658e593f4872904071b4469b27f842b2f8ddb",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-TOL-002",
+        "source_path": "canonical/AGCKO-TOL-002_PERFIL_MCP.json",
+        "current_path": "templates/AGCKO-TOL-002_PERFIL_MCP.json",
+        "source_git_blob": "9b28564d313c6c6756aab72a13e991a2f6f8333b",
+        "current_git_blob": "9b28564d313c6c6756aab72a13e991a2f6f8333b",
+        "disposition": "BYTE_IDENTICAL"
+      },
+      {
+        "artifact_id": "AGCKO-TST-001",
+        "source_path": "canonical/AGCKO-TST-001_CASOS_RESULTADOS.json",
+        "current_path": "templates/AGCKO-TST-001_CASOS_RESULTADOS.json",
+        "source_git_blob": "396942548a3e892e70601c55b9ce7b29cd74c121",
+        "current_git_blob": "396942548a3e892e70601c55b9ce7b29cd74c121",
+        "disposition": "BYTE_IDENTICAL"
+      }
+    ],
+    "formal_approval": false,
+    "production_authorized": false
+  }
 }
