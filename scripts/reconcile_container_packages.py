@@ -5,6 +5,7 @@ import json
 import re
 from review_container_licenses import review
 from source_package_publications import verify_retained
+from vulnerability_triage import validate_triage
 
 
 def require(ok, reason):
@@ -23,6 +24,11 @@ def validate_package(manifest, sbom, license_register, rebuild_bytes, key, commi
     require(rebuilt["scope"] == "LOCAL_BUILD_ONLY_NOT_REGISTRY_DIGEST"
             and rebuilt["result"] == "PASS" and rebuilt["disposition"] == "REVIEW_LOCAL_BUILD", "rebuild status")
     require(manifest["scan_report_sha256"] == hashlib.sha256(rebuild_bytes).hexdigest(), "scan report hash")
+    triage = validate_triage(rebuilt)
+    require(rebuilt.get("scanner") == "Grype"
+            and rebuilt.get("scanner_version") in ("0.110.0", "v0.110.0")
+            and triage["ignored_matches"] == 0
+            and triage["incomplete_identity_matches"] == 0, "retained scanner eligibility")
     for k in ("local_image_id", "config_sha256", "diff_ids", "recipe_sha256", "counts", "smoke_status"):
         require(manifest[k] == rebuilt[k], "rebuild mismatch: " + k)
     require(manifest["raw_scan_sha256"] == rebuilt["scan_json_sha256"], "raw scan hash")

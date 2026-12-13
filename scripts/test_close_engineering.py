@@ -76,6 +76,9 @@ class ClosureTests(unittest.TestCase):
            "scope":"LOCAL_BUILD_ONLY_NOT_REGISTRY_DIGEST","result":"PASS","disposition":"REVIEW_LOCAL_BUILD",
            "local_image_id":"sha256:"+"a"*64,"config_sha256":"sha256:"+"b"*64,"diff_ids":["sha256:"+"c"*64],
            "recipe_sha256":"d"*64,"counts":{"High":0,"Critical":0},"smoke_status":"success","scan_json_sha256":"e"*64}
+        b["scanner"]="Grype"
+        b["scanner_version"]="0.110.0"
+        b["vulnerability_triage"]=triage({"matches":[]})
         raw=json.dumps(b).encode()
         m=dict(b,scope="LOCAL_ARCHIVE_CANDIDATE_NOT_REGISTRY_NOT_APPROVAL",public_archive_distribution_authorized=False,
                archive_sha256="f"*64,archive_bytes=1,scan_report_sha256=hashlib.sha256(raw).hexdigest(),
@@ -86,6 +89,26 @@ class ClosureTests(unittest.TestCase):
 
     def test_package_reconciliation(self):
         self.assertEqual(validate_package(*self.package_fixture(),"postgres","a"*40,"123","1")["license_approval"],"HOLD")
+
+    def test_package_rejects_unsafe_scanner_even_with_matching_hash(self):
+        m,s,l,b=self.package_fixture()
+        for changes in ({"scanner":"other"}, {"scanner_version":"0.109.0"},
+                        {"vulnerability_triage":triage({"matches":[],"ignoredMatches":[{"vulnerability":{"severity":"High"}}]})},
+                        {"vulnerability_triage":triage({"matches":[],"ignoredMatches":[{"vulnerability":{"severity":"Low"}}]})}):
+            with self.subTest(changes=changes):
+                changed=json.dumps(dict(json.loads(b),**changes)).encode()
+                manifest=dict(m,scan_report_sha256=hashlib.sha256(changed).hexdigest())
+                with self.assertRaises(ValueError):
+                    validate_package(manifest,s,review(s,manifest),changed,"postgres","a"*40,"123","1")
+
+    def test_package_rejects_missing_triage_even_with_matching_hash(self):
+        m,s,l,b=self.package_fixture()
+        row=json.loads(b)
+        del row["vulnerability_triage"]
+        changed=json.dumps(row).encode()
+        manifest=dict(m,scan_report_sha256=hashlib.sha256(changed).hexdigest())
+        with self.assertRaises(KeyError):
+            validate_package(manifest,s,review(s,manifest),changed,"postgres","a"*40,"123","1")
 
     def test_package_altered_scan(self):
         m,s,l,b=self.package_fixture()

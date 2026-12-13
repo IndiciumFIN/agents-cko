@@ -13,6 +13,7 @@ from vulnerability_triage import validate_triage
 def eligibility(meta, row):
     t=validate_triage(row)
     if (any(row.get(k)!=v for k,v in meta.items())
+        or row.get("scanner")!="Grype" or row.get("scanner_version") not in ("0.110.0","v0.110.0")
         or row["result"]!="PASS" or row["smoke_status"]!="success"
         or row["disposition"]!="REVIEW_LOCAL_BUILD"
         or row["promotion_authorized"] is not False
