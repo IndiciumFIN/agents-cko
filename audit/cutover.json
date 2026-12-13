@@ -1759,6 +1759,666 @@
         "utf8_size": 16267,
         "modified_at": "2026-12-05T23:51:03.896Z",
         "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-006",
+        "revision_id": "0B1NnC8Uinv0BTWdUbmdVWFAycXRFa1FBa2xMY1QxNGhwcXZrPQ",
+        "path": "history/drive-text/AGCKO-AUD-006/0B1NnC8Uinv0BTWdUbmdVWFAycXRFa1FBa2xMY1QxNGhwcXZrPQ.md",
+        "git_blob": "ad872680a506c549739c44ae5160f3d587ccda1d",
+        "reported_source_size": 4106,
+        "utf8_size": 4106,
+        "modified_at": "2026-12-05T23:14:10.829Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-006",
+        "revision_id": "0B1NnC8Uinv0BU2tNRWZMdGh6Q0pLNGlDQ1lueXdDMTF5ekRnPQ",
+        "path": "history/drive-text/AGCKO-AUD-006/0B1NnC8Uinv0BU2tNRWZMdGh6Q0pLNGlDQ1lueXdDMTF5ekRnPQ.md",
+        "git_blob": "4abe39b4300da8b17b23251e93a5eb6f4bf0a6f2",
+        "reported_source_size": 2692,
+        "utf8_size": 2692,
+        "modified_at": "2026-12-05T21:22:37.332Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AUD-006",
+        "revision_id": "0B1NnC8Uinv0BY1doQTBqcC8wclVncUo0M0x4Z3c1RzRGbUxZPQ",
+        "path": "history/drive-text/AGCKO-AUD-006/0B1NnC8Uinv0BY1doQTBqcC8wclVncUo0M0x4Z3c1RzRGbUxZPQ.md",
+        "git_blob": "86a965eea93ac27ca99292281e3e47f85ea6b551",
+        "reported_source_size": 3300,
+        "utf8_size": 3300,
+        "modified_at": "2026-12-05T22:56:27.379Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-BCP-001",
+        "revision_id": "0B1NnC8Uinv0BZE9wdUNwLzExdkJxTkdLTC8zc1BzT0xmbDZzPQ",
+        "path": "history/drive-text/AGCKO-BCP-001/0B1NnC8Uinv0BZE9wdUNwLzExdkJxTkdLTC8zc1BzT0xmbDZzPQ.md",
+        "git_blob": "9f54ebd9f3b275d79cbe858883fb69c012613b1d",
+        "reported_source_size": 4023,
+        "utf8_size": 4023,
+        "modified_at": "2026-12-05T20:49:43.840Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-CMP-001",
+        "revision_id": "0B1NnC8Uinv0BTGU4amQ3TDFQZGc3elBHckpGemF6VEFXUk5FPQ",
+        "path": "history/drive-text/AGCKO-CMP-001/0B1NnC8Uinv0BTGU4amQ3TDFQZGc3elBHckpGemF6VEFXUk5FPQ.csv",
+        "git_blob": "006a111cdf4b7e96e94b8a5392b0e29ab412a046",
+        "reported_source_size": 27211,
+        "utf8_size": 27211,
+        "modified_at": "2026-12-05T19:46:40.868Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-CMP-001",
+        "revision_id": "0B1NnC8Uinv0Ba0IrczRkN08wbEhFNG9SSnE1KzkzZnU3UWdjPQ",
+        "path": "history/drive-text/AGCKO-CMP-001/0B1NnC8Uinv0Ba0IrczRkN08wbEhFNG9SSnE1KzkzZnU3UWdjPQ.csv",
+        "git_blob": "6b7a4d2c518b29d8cecfaf3a8b927a30080fb5ca",
+        "reported_source_size": 46230,
+        "utf8_size": 46230,
+        "modified_at": "2026-12-05T20:18:37.496Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-CMP-001",
+        "revision_id": "0B1NnC8Uinv0Ba3hJU2VZendiNUZwdEJpV0g5cy9PeGlqUHVNPQ",
+        "path": "history/drive-text/AGCKO-CMP-001/0B1NnC8Uinv0Ba3hJU2VZendiNUZwdEJpV0g5cy9PeGlqUHVNPQ.csv",
+        "git_blob": "4f7d046cd04b6e461e9d876c98a68b102dec05ca",
+        "reported_source_size": 46453,
+        "utf8_size": 46453,
+        "modified_at": "2026-12-05T20:51:43.458Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-CMP-001",
+        "revision_id": "0B1NnC8Uinv0BdjRLWTV4bkN4dk1FWWRRWjJQNDJQTzF4ZVlrPQ",
+        "path": "history/drive-text/AGCKO-CMP-001/0B1NnC8Uinv0BdjRLWTV4bkN4dk1FWWRRWjJQNDJQTzF4ZVlrPQ.csv",
+        "git_blob": "5a5663d569094184edc5fbb2da52d024ee3021ce",
+        "reported_source_size": 31904,
+        "utf8_size": 31904,
+        "modified_at": "2026-12-05T19:56:52.902Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-CMP-003",
+        "revision_id": "0B1NnC8Uinv0BVWFaN1AySXpUV054MlRhMm5MYk1EeUtmYUVVPQ",
+        "path": "history/drive-text/AGCKO-CMP-003/0B1NnC8Uinv0BVWFaN1AySXpUV054MlRhMm5MYk1EeUtmYUVVPQ.md",
+        "git_blob": "eecf34e7367062bd3e9550e3a404831aa956611f",
+        "reported_source_size": 3047,
+        "utf8_size": 3047,
+        "modified_at": "2026-12-05T21:19:12.352Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-CMP-003",
+        "revision_id": "0B1NnC8Uinv0BVWRFdjUvZmp3bm1OK2RVTSs4Q0VrRGxJa1FNPQ",
+        "path": "history/drive-text/AGCKO-CMP-003/0B1NnC8Uinv0BVWRFdjUvZmp3bm1OK2RVTSs4Q0VrRGxJa1FNPQ.md",
+        "git_blob": "885b3fa43f9becab224f1cb7b61d39eb762e6381",
+        "reported_source_size": 1030,
+        "utf8_size": 1030,
+        "modified_at": "2026-12-05T20:53:46.169Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-003",
+        "revision_id": "0B1NnC8Uinv0BM1RML09vYm9EOUhVRnNzdFYySmovald4TUlRPQ",
+        "path": "history/drive-text/AGCKO-DAT-003/0B1NnC8Uinv0BM1RML09vYm9EOUhVRnNzdFYySmovald4TUlRPQ.md",
+        "git_blob": "184964e8d47d5da4e620b9ae3a55ecf50cfe6eec",
+        "reported_source_size": 23814,
+        "utf8_size": 23814,
+        "modified_at": "2026-12-06T00:33:52.891Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-003",
+        "revision_id": "0B1NnC8Uinv0BdS9PbU9FVmZTMEZqbyt1akJ2bHB2bUlTYSt3PQ",
+        "path": "history/drive-text/AGCKO-DAT-003/0B1NnC8Uinv0BdS9PbU9FVmZTMEZqbyt1akJ2bHB2bUlTYSt3PQ.md",
+        "git_blob": "96c874286d45e16dcc2aca74017e002ec982088d",
+        "reported_source_size": 25252,
+        "utf8_size": 25252,
+        "modified_at": "2026-12-06T00:41:10.120Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-006",
+        "revision_id": "0B1NnC8Uinv0BbFNhMG1GRlhHM0dhU3pIL0IxcGxldWhXYUxBPQ",
+        "path": "history/drive-text/AGCKO-DAT-006/0B1NnC8Uinv0BbFNhMG1GRlhHM0dhU3pIL0IxcGxldWhXYUxBPQ.csv",
+        "git_blob": "03e7086c137cbf65d0a642ffd9429364b5b43af8",
+        "reported_source_size": 47457,
+        "utf8_size": 47457,
+        "modified_at": "2026-12-06T00:40:14.023Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-007",
+        "revision_id": "0B1NnC8Uinv0BM2NNblA3NXBtdTNFTmZ1cVpHNlZvS3FNVW1FPQ",
+        "path": "history/drive-text/AGCKO-DAT-007/0B1NnC8Uinv0BM2NNblA3NXBtdTNFTmZ1cVpHNlZvS3FNVW1FPQ.csv",
+        "git_blob": "370356cc3699684b80b703d8b17485c17cc14c87",
+        "reported_source_size": 66565,
+        "utf8_size": 66565,
+        "modified_at": "2026-12-06T00:51:08.216Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-007",
+        "revision_id": "0B1NnC8Uinv0BT0dxcGFFOXlBNExmMmFZZS9QbE9xbmhmNk4wPQ",
+        "path": "history/drive-text/AGCKO-DAT-007/0B1NnC8Uinv0BT0dxcGFFOXlBNExmMmFZZS9QbE9xbmhmNk4wPQ.csv",
+        "git_blob": "4bd98eda586c393b88bd7a11275824e0974f8088",
+        "reported_source_size": 63559,
+        "utf8_size": 63559,
+        "modified_at": "2026-12-06T00:26:22.386Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-007",
+        "revision_id": "0B1NnC8Uinv0BU1NGc0NUVVE2djQvaHlqTWhMbmwxT0hLNzRvPQ",
+        "path": "history/drive-text/AGCKO-DAT-007/0B1NnC8Uinv0BU1NGc0NUVVE2djQvaHlqTWhMbmwxT0hLNzRvPQ.csv",
+        "git_blob": "c38884976d124a02f325ca523a42f686ecd569f6",
+        "reported_source_size": 92359,
+        "utf8_size": 92359,
+        "modified_at": "2026-12-06T01:12:33.452Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-007",
+        "revision_id": "0B1NnC8Uinv0BYktENnZ2ZVdtMHMzbkZPdXd1cTFad2JDNThNPQ",
+        "path": "history/drive-text/AGCKO-DAT-007/0B1NnC8Uinv0BYktENnZ2ZVdtMHMzbkZPdXd1cTFad2JDNThNPQ.csv",
+        "git_blob": "e9917a3c7aa0acd01389bd37c0a9a3717128d5bd",
+        "reported_source_size": 72191,
+        "utf8_size": 72191,
+        "modified_at": "2026-12-06T01:00:20.507Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-007",
+        "revision_id": "0B1NnC8Uinv0BcktqaFNISnRTR1YzdENQVzh6RFhROXgzenZzPQ",
+        "path": "history/drive-text/AGCKO-DAT-007/0B1NnC8Uinv0BcktqaFNISnRTR1YzdENQVzh6RFhROXgzenZzPQ.csv",
+        "git_blob": "620789b23a61f4f460b264ab5d116f5b2e607f09",
+        "reported_source_size": 49765,
+        "utf8_size": 49765,
+        "modified_at": "2026-12-05T21:19:46.410Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-008",
+        "revision_id": "0B1NnC8Uinv0BNWp6YWJQdWFkRUxWYVVGZjVoaTQ0RGhHQVcwPQ",
+        "path": "history/drive-text/AGCKO-DAT-008/0B1NnC8Uinv0BNWp6YWJQdWFkRUxWYVVGZjVoaTQ0RGhHQVcwPQ.csv",
+        "git_blob": "ecfb87c663b5587a62f229b8a16e659709371271",
+        "reported_source_size": 67232,
+        "utf8_size": 67232,
+        "modified_at": "2026-12-06T01:00:23.861Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-008",
+        "revision_id": "0B1NnC8Uinv0BU3FBbVVkODRLbDNNWS9rbFQ0R0VYMEJyWU5rPQ",
+        "path": "history/drive-text/AGCKO-DAT-008/0B1NnC8Uinv0BU3FBbVVkODRLbDNNWS9rbFQ0R0VYMEJyWU5rPQ.csv",
+        "git_blob": "a99d2861945640b4534886e938f6ead8226ec25a",
+        "reported_source_size": 72132,
+        "utf8_size": 72132,
+        "modified_at": "2026-12-06T01:12:37.035Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-008",
+        "revision_id": "0B1NnC8Uinv0Bb0U5Rkg1YnBVRS9qUUxqK29NREpzdkR6OTNFPQ",
+        "path": "history/drive-text/AGCKO-DAT-008/0B1NnC8Uinv0Bb0U5Rkg1YnBVRS9qUUxqK29NREpzdkR6OTNFPQ.csv",
+        "git_blob": "4b1fb52e48e5842f5f82c6bc9a89da20fa94511f",
+        "reported_source_size": 17219,
+        "utf8_size": 17219,
+        "modified_at": "2026-12-06T00:40:19.182Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-015",
+        "revision_id": "0B1NnC8Uinv0BZ1VKTFJuRDNyMG5rc3ZFWmllL0hibHVhVTlNPQ",
+        "path": "history/drive-text/AGCKO-DAT-015/0B1NnC8Uinv0BZ1VKTFJuRDNyMG5rc3ZFWmllL0hibHVhVTlNPQ.md",
+        "git_blob": "d478a99f56705452b4e012a2b3122749725fb5f7",
+        "reported_source_size": 10599,
+        "utf8_size": 10599,
+        "modified_at": "2026-12-05T20:49:33.381Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-015",
+        "revision_id": "0B1NnC8Uinv0BdURkM1ZGQmlzaFd1T2MxWUJmMXY3ckM1MG9VPQ",
+        "path": "history/drive-text/AGCKO-DAT-015/0B1NnC8Uinv0BdURkM1ZGQmlzaFd1T2MxWUJmMXY3ckM1MG9VPQ.md",
+        "git_blob": "0579b18e5da0a702374f0a4623840f6f278a7e61",
+        "reported_source_size": 12387,
+        "utf8_size": 12387,
+        "modified_at": "2026-12-05T23:33:12.547Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-017",
+        "revision_id": "0B1NnC8Uinv0BT0VYTEdudU52bkRWTCtPWmM1TGxDZjhZeHpBPQ",
+        "path": "history/drive-text/AGCKO-DAT-017/0B1NnC8Uinv0BT0VYTEdudU52bkRWTCtPWmM1TGxDZjhZeHpBPQ.csv",
+        "git_blob": "01a3fa82830128662214a35fd97526165a7c6582",
+        "reported_source_size": 226475,
+        "utf8_size": 226475,
+        "modified_at": "2026-12-06T00:25:57.365Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-017",
+        "revision_id": "0B1NnC8Uinv0BY2tqUCtZZmNWdS82YTJZaTNPTHM2dW9vSkJrPQ",
+        "path": "history/drive-text/AGCKO-DAT-017/0B1NnC8Uinv0BY2tqUCtZZmNWdS82YTJZaTNPTHM2dW9vSkJrPQ.csv",
+        "git_blob": "f6a80958455c2874bd9ac7c431018bb5797e8c9f",
+        "reported_source_size": 323678,
+        "utf8_size": 323678,
+        "modified_at": "2026-12-06T00:41:17.322Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-017",
+        "revision_id": "0B1NnC8Uinv0BcCtURy9pNWdySU9ncjdXdWRvWmd3TkR0U3BNPQ",
+        "path": "history/drive-text/AGCKO-DAT-017/0B1NnC8Uinv0BcCtURy9pNWdySU9ncjdXdWRvWmd3TkR0U3BNPQ.csv",
+        "git_blob": "729e00168c25a85f886f5fabb06d03bd7e38c797",
+        "reported_source_size": 283432,
+        "utf8_size": 283432,
+        "modified_at": "2026-12-06T00:34:41.998Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-021",
+        "revision_id": "0B1NnC8Uinv0BMFVDUzhNSnY0bFh1T0psQytMc0ZnVFpKR2o4PQ",
+        "path": "history/drive-text/AGCKO-DAT-021/0B1NnC8Uinv0BMFVDUzhNSnY0bFh1T0psQytMc0ZnVFpKR2o4PQ.md",
+        "git_blob": "9664575caceeff5fe12692c42a498b8f5a5e2650",
+        "reported_source_size": 2161,
+        "utf8_size": 2161,
+        "modified_at": "2026-12-05T22:10:49.391Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-021",
+        "revision_id": "0B1NnC8Uinv0BNVRGRHpRdUlMMkphSk9tWnJEOU9sNWx6d3EwPQ",
+        "path": "history/drive-text/AGCKO-DAT-021/0B1NnC8Uinv0BNVRGRHpRdUlMMkphSk9tWnJEOU9sNWx6d3EwPQ.md",
+        "git_blob": "ce489369866e3ce8ab7b669d8b3dade57f3e874b",
+        "reported_source_size": 6498,
+        "utf8_size": 6498,
+        "modified_at": "2026-12-05T23:33:15.781Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-021",
+        "revision_id": "0B1NnC8Uinv0BWVdGYzVUN0FNbmFnNU9Ga3BqcXkrdWZmQTZ3PQ",
+        "path": "history/drive-text/AGCKO-DAT-021/0B1NnC8Uinv0BWVdGYzVUN0FNbmFnNU9Ga3BqcXkrdWZmQTZ3PQ.md",
+        "git_blob": "67a0a5aabbf06f197dbd16fc7c9950d1a82dbce0",
+        "reported_source_size": 4209,
+        "utf8_size": 4209,
+        "modified_at": "2026-12-05T23:11:49.936Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-022",
+        "revision_id": "0B1NnC8Uinv0BL1k4enpOSW12eGlLSWdvbk52M29xaDNrU0F3PQ",
+        "path": "history/drive-text/AGCKO-DAT-022/0B1NnC8Uinv0BL1k4enpOSW12eGlLSWdvbk52M29xaDNrU0F3PQ.md",
+        "git_blob": "1e3346a1bb34869d94f9faf2a21c6846c8aaee66",
+        "reported_source_size": 2361,
+        "utf8_size": 2361,
+        "modified_at": "2026-12-05T22:13:09.099Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-DAT-022",
+        "revision_id": "0B1NnC8Uinv0BNTFRQzc5KzJSamh5bU94S2FvamNqbTFIVnFVPQ",
+        "path": "history/drive-text/AGCKO-DAT-022/0B1NnC8Uinv0BNTFRQzc5KzJSamh5bU94S2FvamNqbTFIVnFVPQ.md",
+        "git_blob": "88286a2d4bfb90de38fbe955345179a62cfe7f2e",
+        "reported_source_size": 3467,
+        "utf8_size": 3467,
+        "modified_at": "2026-12-05T23:11:45.546Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-EVD-002",
+        "revision_id": "0B1NnC8Uinv0BVUtVZmU4Q0d4bFJUYTQyNWtJYmlaOFFJUkdjPQ",
+        "path": "history/drive-text/AGCKO-EVD-002/0B1NnC8Uinv0BVUtVZmU4Q0d4bFJUYTQyNWtJYmlaOFFJUkdjPQ.md",
+        "git_blob": "fb7220e051f596489ec59759ec27d239f96df21c",
+        "reported_source_size": 3834,
+        "utf8_size": 3834,
+        "modified_at": "2026-12-05T21:19:36.068Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-GOV-002",
+        "revision_id": "0B1NnC8Uinv0BSlhSRUF1NVF5ZzRWNTJjUzhqcUp5bmg5ZlprPQ",
+        "path": "history/drive-text/AGCKO-GOV-002/0B1NnC8Uinv0BSlhSRUF1NVF5ZzRWNTJjUzhqcUp5bmg5ZlprPQ.md",
+        "git_blob": "fac369c82221a05f2ba704c52a80e212c877b5fb",
+        "reported_source_size": 10990,
+        "utf8_size": 10990,
+        "modified_at": "2026-12-06T00:05:23.049Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-GOV-002",
+        "revision_id": "0B1NnC8Uinv0BUEV3RW8wSjNMbGVpdTRTY1NzWHplckgyWk0wPQ",
+        "path": "history/drive-text/AGCKO-GOV-002/0B1NnC8Uinv0BUEV3RW8wSjNMbGVpdTRTY1NzWHplckgyWk0wPQ.md",
+        "git_blob": "f60dd22e0d82d6fc3116d99ea540160eb78b5d5f",
+        "reported_source_size": 8275,
+        "utf8_size": 8275,
+        "modified_at": "2026-12-05T20:49:23.108Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-GOV-002",
+        "revision_id": "0B1NnC8Uinv0BZndvak05c0x0QzFNcTJsbkJDWDgwVVdiWkdRPQ",
+        "path": "history/drive-text/AGCKO-GOV-002/0B1NnC8Uinv0BZndvak05c0x0QzFNcTJsbkJDWDgwVVdiWkdRPQ.md",
+        "git_blob": "bab2daacaedba3866a6afdcc9444dd7a4165060a",
+        "reported_source_size": 10063,
+        "utf8_size": 10063,
+        "modified_at": "2026-12-05T23:34:00.167Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-GOV-003",
+        "revision_id": "0B1NnC8Uinv0BeWp0eHRaSWdVNGNuaEV0aGxrWmpRT2g2di8wPQ",
+        "path": "history/drive-text/AGCKO-GOV-003/0B1NnC8Uinv0BeWp0eHRaSWdVNGNuaEV0aGxrWmpRT2g2di8wPQ.md",
+        "git_blob": "f4c00a55a0bdc7211e19bac7f492bcd028e5ff3d",
+        "reported_source_size": 3940,
+        "utf8_size": 3940,
+        "modified_at": "2026-12-05T20:49:38.579Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-001",
+        "revision_id": "0B1NnC8Uinv0BV2t3b3R4S1RzN1JRdy9uT3BCNUdpVmlBaERBPQ",
+        "path": "history/drive-text/AGCKO-NOR-001/0B1NnC8Uinv0BV2t3b3R4S1RzN1JRdy9uT3BCNUdpVmlBaERBPQ.md",
+        "git_blob": "86eccd2e89494284745c3f98a9843faa06e57d0d",
+        "reported_source_size": 20751,
+        "utf8_size": 20751,
+        "modified_at": "2026-12-05T21:20:34.760Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-001",
+        "revision_id": "0B1NnC8Uinv0BVklaNUFYQWdoMGk3bjFEMlNUVXFvMkZkb2FvPQ",
+        "path": "history/drive-text/AGCKO-NOR-001/0B1NnC8Uinv0BVklaNUFYQWdoMGk3bjFEMlNUVXFvMkZkb2FvPQ.md",
+        "git_blob": "cd9ec369bef697f8f17a7ef90a12b62ae7c178fd",
+        "reported_source_size": 17106,
+        "utf8_size": 17106,
+        "modified_at": "2026-12-05T19:19:18.778Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-001",
+        "revision_id": "0B1NnC8Uinv0BVnlCK1BlKzBTT2FRdnc5dk1LRTNVN251bnBNPQ",
+        "path": "history/drive-text/AGCKO-NOR-001/0B1NnC8Uinv0BVnlCK1BlKzBTT2FRdnc5dk1LRTNVN251bnBNPQ.md",
+        "git_blob": "c608651d02258093ce9ad56a1dac03feb0b29e80",
+        "reported_source_size": 19848,
+        "utf8_size": 19848,
+        "modified_at": "2026-12-05T19:56:11.806Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-002",
+        "revision_id": "0B1NnC8Uinv0BRVU0cWRwUjVQUXk4TitJaXpMQW5FYmhhVktnPQ",
+        "path": "history/drive-text/AGCKO-NOR-002/0B1NnC8Uinv0BRVU0cWRwUjVQUXk4TitJaXpMQW5FYmhhVktnPQ.md",
+        "git_blob": "09272feb6806bed6cd4d130c855b2cebf9346f4f",
+        "reported_source_size": 2829,
+        "utf8_size": 2829,
+        "modified_at": "2026-12-05T21:18:34.192Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-002",
+        "revision_id": "0B1NnC8Uinv0BUExXYkNzMm1sK1lHZFZ6aHl0ODlJOVRFdGxZPQ",
+        "path": "history/drive-text/AGCKO-NOR-002/0B1NnC8Uinv0BUExXYkNzMm1sK1lHZFZ6aHl0ODlJOVRFdGxZPQ.md",
+        "git_blob": "a14b23eccc8e1a56c2347a94c653fc25e9e17df5",
+        "reported_source_size": 4916,
+        "utf8_size": 4916,
+        "modified_at": "2026-12-05T20:46:02.367Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-003",
+        "revision_id": "0B1NnC8Uinv0BaDZDam1MZXdZZVQzZFljVzdTdVpkbGZHcEFNPQ",
+        "path": "history/drive-text/AGCKO-NOR-003/0B1NnC8Uinv0BaDZDam1MZXdZZVQzZFljVzdTdVpkbGZHcEFNPQ.md",
+        "git_blob": "ab8383a85c23e0af1da27e7cfc3c3fb862875c35",
+        "reported_source_size": 4715,
+        "utf8_size": 4715,
+        "modified_at": "2026-12-05T20:46:56.867Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-004",
+        "revision_id": "0B1NnC8Uinv0BYXFXZk42NHZIVHFaZEJzNTZOUWhjS2Y0QkRjPQ",
+        "path": "history/drive-text/AGCKO-NOR-004/0B1NnC8Uinv0BYXFXZk42NHZIVHFaZEJzNTZOUWhjS2Y0QkRjPQ.md",
+        "git_blob": "df728ed8c7032872c0ec79b121260e98a3163b01",
+        "reported_source_size": 4403,
+        "utf8_size": 4403,
+        "modified_at": "2026-12-05T20:47:40.686Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-004",
+        "revision_id": "0B1NnC8Uinv0BcVU3VVlub21FNVB2L1lVZ3IrMVRPbmtRMm1FPQ",
+        "path": "history/drive-text/AGCKO-NOR-004/0B1NnC8Uinv0BcVU3VVlub21FNVB2L1lVZ3IrMVRPbmtRMm1FPQ.md",
+        "git_blob": "d3e112c049ac7e80ecd41f5221ae8bd6306e02d3",
+        "reported_source_size": 3192,
+        "utf8_size": 3192,
+        "modified_at": "2026-12-05T21:18:41.180Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-005",
+        "revision_id": "0B1NnC8Uinv0BL3lYa296aFpJZi84dm1tM1d0aTVTV243MExvPQ",
+        "path": "history/drive-text/AGCKO-NOR-005/0B1NnC8Uinv0BL3lYa296aFpJZi84dm1tM1d0aTVTV243MExvPQ.md",
+        "git_blob": "ef6d4b6fcff09609c23ba00c9a2afef34562c9c2",
+        "reported_source_size": 4002,
+        "utf8_size": 4002,
+        "modified_at": "2026-12-05T20:49:17.889Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-005",
+        "revision_id": "0B1NnC8Uinv0Bai8vVENHbGFLcmlCY0JwUzB3Z0JkL0E3b3k0PQ",
+        "path": "history/drive-text/AGCKO-NOR-005/0B1NnC8Uinv0Bai8vVENHbGFLcmlCY0JwUzB3Z0JkL0E3b3k0PQ.md",
+        "git_blob": "9e7121ade8ce8f950557795cd25701c7686622c6",
+        "reported_source_size": 3142,
+        "utf8_size": 3142,
+        "modified_at": "2026-12-05T21:18:37.692Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-006",
+        "revision_id": "0B1NnC8Uinv0BS1VLSEFQUFRaVE1rUVJDMnI2SHVZQ1BlNENvPQ",
+        "path": "history/drive-text/AGCKO-NOR-006/0B1NnC8Uinv0BS1VLSEFQUFRaVE1rUVJDMnI2SHVZQ1BlNENvPQ.md",
+        "git_blob": "91ead284192df4ea8504112fcb1c2b4c7fbd68c2",
+        "reported_source_size": 4465,
+        "utf8_size": 4465,
+        "modified_at": "2026-12-05T20:50:57.373Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-006",
+        "revision_id": "0B1NnC8Uinv0BcXJPTW9GN09YRFlERkhhRVFoOEZBUlBiTzFFPQ",
+        "path": "history/drive-text/AGCKO-NOR-006/0B1NnC8Uinv0BcXJPTW9GN09YRFlERkhhRVFoOEZBUlBiTzFFPQ.md",
+        "git_blob": "b465591065456c9c9992d05d56cf2eedaff8dd46",
+        "reported_source_size": 3007,
+        "utf8_size": 3007,
+        "modified_at": "2026-12-05T21:19:05.111Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-007",
+        "revision_id": "0B1NnC8Uinv0BMXhtNjI4aGhxV0lQQTV4VklRRno2RHdEd3FzPQ",
+        "path": "history/drive-text/AGCKO-NOR-007/0B1NnC8Uinv0BMXhtNjI4aGhxV0lQQTV4VklRRno2RHdEd3FzPQ.md",
+        "git_blob": "1390c1f72051d61c0ead0e9eeb08017c05963132",
+        "reported_source_size": 4198,
+        "utf8_size": 4198,
+        "modified_at": "2026-12-05T20:52:14.049Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-007",
+        "revision_id": "0B1NnC8Uinv0BVzNFclFPRm9UK3VvSlp3ZzZnL0E3SjE2TjlvPQ",
+        "path": "history/drive-text/AGCKO-NOR-007/0B1NnC8Uinv0BVzNFclFPRm9UK3VvSlp3ZzZnL0E3SjE2TjlvPQ.md",
+        "git_blob": "6db00040577323ba5536686b1704a9f91b3588cb",
+        "reported_source_size": 3064,
+        "utf8_size": 3064,
+        "modified_at": "2026-12-05T21:19:08.684Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-008",
+        "revision_id": "0B1NnC8Uinv0BSXJ0VmV0N2t2a1dDMURqdytEQU1JUnlVaFVNPQ",
+        "path": "history/drive-text/AGCKO-NOR-008/0B1NnC8Uinv0BSXJ0VmV0N2t2a1dDMURqdytEQU1JUnlVaFVNPQ.md",
+        "git_blob": "19240a7f441419a19f58bf8bc339f6c99a0dc819",
+        "reported_source_size": 2934,
+        "utf8_size": 2934,
+        "modified_at": "2026-12-05T23:11:57.316Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-008",
+        "revision_id": "0B1NnC8Uinv0Bb2QxVEF5ZjRwL0oxM3JqL21TcFRyZUp6bTZrPQ",
+        "path": "history/drive-text/AGCKO-NOR-008/0B1NnC8Uinv0Bb2QxVEF5ZjRwL0oxM3JqL21TcFRyZUp6bTZrPQ.md",
+        "git_blob": "eaffd73e5a4ae299e1c8d01e66398e9947677c10",
+        "reported_source_size": 3439,
+        "utf8_size": 3439,
+        "modified_at": "2026-12-05T22:05:28.528Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-OPA-002",
+        "revision_id": "0B1NnC8Uinv0BUEkyOGZ5VzBLdEdCTmFtcjVER0ZudnNVZUlvPQ",
+        "path": "history/drive-text/AGCKO-OPA-002/0B1NnC8Uinv0BUEkyOGZ5VzBLdEdCTmFtcjVER0ZudnNVZUlvPQ.md",
+        "git_blob": "fe8177f598fb551e60b75e9c93d6732623b1f8e2",
+        "reported_source_size": 4305,
+        "utf8_size": 4305,
+        "modified_at": "2026-12-05T22:56:31.001Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-OPA-002",
+        "revision_id": "0B1NnC8Uinv0BcUo4Vlc0OTVxYWMwUnJIK3dSK24rRjM0YkdBPQ",
+        "path": "history/drive-text/AGCKO-OPA-002/0B1NnC8Uinv0BcUo4Vlc0OTVxYWMwUnJIK3dSK24rRjM0YkdBPQ.md",
+        "git_blob": "29bd50568a558a01694671cc08d9da900d032545",
+        "reported_source_size": 5025,
+        "utf8_size": 5025,
+        "modified_at": "2026-12-05T23:12:34.165Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-OPA-002",
+        "revision_id": "0B1NnC8Uinv0BdUVIQXpsOG1GVlRjcVFNRTF1QUYyWFVWT3hJPQ",
+        "path": "history/drive-text/AGCKO-OPA-002/0B1NnC8Uinv0BdUVIQXpsOG1GVlRjcVFNRTF1QUYyWFVWT3hJPQ.md",
+        "git_blob": "343592785293a9fcbc803cea7438dd529b50206a",
+        "reported_source_size": 1309,
+        "utf8_size": 1309,
+        "modified_at": "2026-12-05T21:33:58.469Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-PRI-001",
+        "revision_id": "0B1NnC8Uinv0BK1lzcmc1SC85TXRReno0NXhlZjBkaGpQUDlNPQ",
+        "path": "history/drive-text/AGCKO-PRI-001/0B1NnC8Uinv0BK1lzcmc1SC85TXRReno0NXhlZjBkaGpQUDlNPQ.md",
+        "git_blob": "b76b50b2a71aaebfa5678228d05b44f7c5bc063f",
+        "reported_source_size": 6601,
+        "utf8_size": 6601,
+        "modified_at": "2026-12-05T19:56:46.019Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-PRI-001",
+        "revision_id": "0B1NnC8Uinv0BM1lvYzBweFkzejNDcjA5M0ZuVFdTK0xQOE5ZPQ",
+        "path": "history/drive-text/AGCKO-PRI-001/0B1NnC8Uinv0BM1lvYzBweFkzejNDcjA5M0ZuVFdTK0xQOE5ZPQ.md",
+        "git_blob": "f351fb7a2acde1fd4db116c92576cd0f9d7db838",
+        "reported_source_size": 4860,
+        "utf8_size": 4860,
+        "modified_at": "2026-12-05T19:14:26.782Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-REQ-002",
+        "revision_id": "0B1NnC8Uinv0BYjAvKytLQjB4dTMzMHhHSVJtMFRjcHEySDNNPQ",
+        "path": "history/drive-text/AGCKO-REQ-002/0B1NnC8Uinv0BYjAvKytLQjB4dTMzMHhHSVJtMFRjcHEySDNNPQ.csv",
+        "git_blob": "ad7a2d1cc3abfb9369b8e0647e1089eb859babc9",
+        "reported_source_size": 14348,
+        "utf8_size": 14348,
+        "modified_at": "2026-12-05T23:39:10.678Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-RET-001",
+        "revision_id": "0B1NnC8Uinv0BeEJ4T1JhTC9zKzJnQTlEQkNpSHJyczZHdGUwPQ",
+        "path": "history/drive-text/AGCKO-RET-001/0B1NnC8Uinv0BeEJ4T1JhTC9zKzJnQTlEQkNpSHJyczZHdGUwPQ.md",
+        "git_blob": "95acda69b162fe695a145a4b5ba764ed2ae76eb0",
+        "reported_source_size": 4045,
+        "utf8_size": 4045,
+        "modified_at": "2026-12-05T20:49:49.338Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-RSK-002",
+        "revision_id": "0B1NnC8Uinv0BTkZWUzQ0a3VSNzEyT093VjBpdjNRRnBrQ0hzPQ",
+        "path": "history/drive-text/AGCKO-RSK-002/0B1NnC8Uinv0BTkZWUzQ0a3VSNzEyT093VjBpdjNRRnBrQ0hzPQ.md",
+        "git_blob": "664bdadd88a5236b89cc358fb0d49b136ceab782",
+        "reported_source_size": 9675,
+        "utf8_size": 9675,
+        "modified_at": "2026-12-05T23:36:22.971Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-RSK-002",
+        "revision_id": "0B1NnC8Uinv0BZXZ6WEdsZEVaSjh5K0UvUDcyenV4QWZPY0ZrPQ",
+        "path": "history/drive-text/AGCKO-RSK-002/0B1NnC8Uinv0BZXZ6WEdsZEVaSjh5K0UvUDcyenV4QWZPY0ZrPQ.md",
+        "git_blob": "01a3deba54c34eb271bd70748d360ff1f1a784f7",
+        "reported_source_size": 7887,
+        "utf8_size": 7887,
+        "modified_at": "2026-12-05T20:49:28.203Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-RSK-003",
+        "revision_id": "0B1NnC8Uinv0BdEsySTRSdGZyOWV3eUthZ0xGNlEwMjVqNTV3PQ",
+        "path": "history/drive-text/AGCKO-RSK-003/0B1NnC8Uinv0BdEsySTRSdGZyOWV3eUthZ0xGNlEwMjVqNTV3PQ.md",
+        "git_blob": "eedf9ec7addd0e53e28f980ba8dfa16db658d024",
+        "reported_source_size": 6028,
+        "utf8_size": 6028,
+        "modified_at": "2026-12-05T21:19:30.742Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-RSK-004",
+        "revision_id": "0B1NnC8Uinv0BakVhbzRET2hqZU1VZkxWQjlDNmZhSGhBdmcwPQ",
+        "path": "history/drive-text/AGCKO-RSK-004/0B1NnC8Uinv0BakVhbzRET2hqZU1VZkxWQjlDNmZhSGhBdmcwPQ.md",
+        "git_blob": "efdf9a968ddcb57fdfc7dd85a7bb06473ddfeed8",
+        "reported_source_size": 6390,
+        "utf8_size": 6390,
+        "modified_at": "2026-12-05T23:12:56.722Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-RSK-004",
+        "revision_id": "0B1NnC8Uinv0BejkwM3NJMk9haytnU1FJc0FjK2dLYUp5cGl3PQ",
+        "path": "history/drive-text/AGCKO-RSK-004/0B1NnC8Uinv0BejkwM3NJMk9haytnU1FJc0FjK2dLYUp5cGl3PQ.md",
+        "git_blob": "91680047bdb95f051253ab510025142c66d727fd",
+        "reported_source_size": 5289,
+        "utf8_size": 5289,
+        "modified_at": "2026-12-05T22:56:50.411Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-SRC-002",
+        "revision_id": "0B1NnC8Uinv0BSWtNS2FZbVJvZ1owemRSazJjV1l3SnNteEZRPQ",
+        "path": "history/drive-text/AGCKO-SRC-002/0B1NnC8Uinv0BSWtNS2FZbVJvZ1owemRSazJjV1l3SnNteEZRPQ.csv",
+        "git_blob": "e1f2e3b3ef2b9b8fe507eab22382e59ab4a03b05",
+        "reported_source_size": 23158,
+        "utf8_size": 23158,
+        "modified_at": "2026-12-05T19:56:39.580Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-SRC-002",
+        "revision_id": "0B1NnC8Uinv0BdzAvQ1BXcXlEWlk0MVJuWGRwVEdwOUsyQW5FPQ",
+        "path": "history/drive-text/AGCKO-SRC-002/0B1NnC8Uinv0BdzAvQ1BXcXlEWlk0MVJuWGRwVEdwOUsyQW5FPQ.csv",
+        "git_blob": "df39d9d6d0b9231987678d36f691d15e3b93bf30",
+        "reported_source_size": 4548,
+        "utf8_size": 4548,
+        "modified_at": "2026-12-05T19:10:52.199Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
       }
     ],
     "exact_historical_hash_verified": 0,
@@ -1767,27 +2427,93 @@
         "artifact_id": "AGCKO-REL-001",
         "revision": "previous",
         "reason": "Connector rejects revision MIME type (including application/json)"
+      },
+      {
+        "artifact_id": "AGCKO-EVD-001",
+        "count": 4,
+        "reason": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION"
+      },
+      {
+        "artifact_id": "AGCKO-NOR-003",
+        "count": 1,
+        "reason": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION"
+      },
+      {
+        "artifact_id": "AGCKO-LIC-003",
+        "count": 1,
+        "reason": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION"
+      },
+      {
+        "artifact_id": "AGCKO-SRC-002",
+        "count": 4,
+        "reason": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION"
+      },
+      {
+        "format": "json",
+        "reason": "Connector rejected representative historical revision MIME type; no broad recovery claimed"
+      },
+      {
+        "format": "sql",
+        "reason": "Connector rejected representative historical revision MIME type; no broad recovery claimed"
+      },
+      {
+        "format": "py",
+        "reason": "Connector rejected representative historical revision MIME type; no broad recovery claimed"
       }
     ],
     "last_recovery_batch": {
       "scope": "TEXT_RECOVERY_NOT_ORIGINAL_HASH_VERIFICATION",
-      "prior_count": 12,
-      "new_count": 89,
-      "cumulative_count": 101,
-      "pending_count": 151,
-      "utf8_bytes": 2206014,
+      "prior_count": 101,
+      "new_count": 66,
+      "cumulative_count": 167,
+      "pending_count": 85,
+      "utf8_bytes": 1889389,
       "documents": {
-        "AGCKO-PMO-001": 29,
-        "AGCKO-AUD-004": 18,
-        "AGCKO-DAT-001": 11,
-        "AGCKO-TPL-STD-001": 8,
-        "AGCKO-AUD-001": 7,
-        "AGCKO-GOV-001": 6,
-        "AGCKO-LIC-001": 5,
-        "AGCKO-SRC-001": 5
+        "AGCKO-AUD-006": 3,
+        "AGCKO-BCP-001": 1,
+        "AGCKO-CMP-001": 4,
+        "AGCKO-CMP-003": 2,
+        "AGCKO-DAT-003": 2,
+        "AGCKO-DAT-006": 1,
+        "AGCKO-DAT-007": 5,
+        "AGCKO-DAT-008": 3,
+        "AGCKO-DAT-015": 2,
+        "AGCKO-DAT-017": 3,
+        "AGCKO-DAT-021": 3,
+        "AGCKO-DAT-022": 2,
+        "AGCKO-EVD-002": 1,
+        "AGCKO-GOV-002": 3,
+        "AGCKO-GOV-003": 1,
+        "AGCKO-NOR-001": 3,
+        "AGCKO-NOR-002": 2,
+        "AGCKO-NOR-003": 1,
+        "AGCKO-NOR-004": 2,
+        "AGCKO-NOR-005": 2,
+        "AGCKO-NOR-006": 2,
+        "AGCKO-NOR-007": 2,
+        "AGCKO-NOR-008": 2,
+        "AGCKO-OPA-002": 3,
+        "AGCKO-PRI-001": 2,
+        "AGCKO-REQ-002": 1,
+        "AGCKO-RET-001": 1,
+        "AGCKO-RSK-002": 2,
+        "AGCKO-RSK-003": 1,
+        "AGCKO-RSK-004": 2,
+        "AGCKO-SRC-002": 2
       },
       "source_mutated": false,
-      "original_hash_verified": 0
+      "original_hash_verified": 0,
+      "format_counts": {
+        "md": 47,
+        "csv": 19
+      },
+      "withheld_secret_pattern": 10,
+      "unsupported_format_pending": {
+        "json": 64,
+        "sql": 3,
+        "py": 8
+      },
+      "note": "Secret patterns are screening results, not proof of live credentials. SQL/Python/JSON sample requests rejected by connector; remaining records unattempted except samples."
     }
   },
   "legacy_library": {

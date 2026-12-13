@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.92 — 2026-12-13 (candidate)
+
+- Consolidated remaining readable history: 66 new revisions (47 Markdown, 19 CSV) across 31 documents; 1,889,389 UTF-8 bytes, cumulative 167/252.
+- Withhold 10 revisions with credential-like patterns; representative JSON/SQL/Python reads rejected by connector, 75 revisions remain in those formats. No source mutation or original hash certification.
+- Keep canonical files and independent closure controls unchanged.
+
 ## v0.38.0-rc.91 — 2026-12-13 (candidate)
 
 - Consolidated historical recovery: 89 new text revisions across eight documents, 2,206,014 recovered UTF-8 bytes with source size reconciliation. Total 101/252, 151 pending; no original hash verification.

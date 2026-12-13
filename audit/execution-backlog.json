@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "1a930209a37b40d3f3540284c4eb663799197db6",
-  "observed_run": 49068967787,
+  "observed_commit": "243145c90fcc0e274c8e65577084bc899a943ffe",
+  "observed_run": 49069367788,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -67,8 +67,8 @@
       "priority": "P1",
       "title": "Revisões históricas",
       "status": "PARTIAL",
-      "evidence": "rc.91: 89 additional text revisions, eight complete document histories within the observed inventory; 101/252 recovered. All new Git blob sizes matched Drive revision metadata; original byte hashes unavailable.",
-      "remaining": "151 historical revisions, original hash evidence, retention authorization and independent review."
+      "evidence": "rc.92: 66 additional text revisions (47 Markdown, 19 CSV), 1,889,389 UTF-8 bytes; 167/252 recovered; source revision identity, size and Git blob reconciled. 10 withheld by credential pattern screening; 75 pending JSON/SQL/Python (sample formats rejected by connector). No original hash verification.",
+      "remaining": "85 historical revisions; safe access path for other formats, credential pattern review, source hashes, retention authorization and independent review."
     },
     {
       "id": "B03",
