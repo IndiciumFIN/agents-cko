@@ -4120,20 +4120,22 @@
         "blob": "512470c43d6e49d8495555383f74765c3269f2f9",
         "artifact_id": "AGCKO-LIC-004",
         "classification": "ADMINISTRATIVE_SIGNED_LEDGER",
-        "basis": "Registro administrativo real, atualmente vazio de eventos/identidades; não é modelo. Preservação da cadeia assinada, ausência de aprovação e restrições de autorização.",
-        "current_path": "administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json",
+        "basis": "Registro administrativo real, atualmente vazio de eventos/identidades; não é modelo. Preservação da cadeia assinada, ausência de aprovação e restrições de autorização. Correção de domínio autorizada: governança da engenharia GitHub, não administração funcional da plataforma.",
+        "current_path": ".github/administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json",
         "decision": "MOVED_CI_PENDING",
-        "byte_identity_preserved": true
+        "byte_identity_preserved": true,
+        "previous_path": "administration/licensing/AGCKO-LIC-004_REGISTRO_DECISOES_ASSINADAS.json"
       },
       {
         "path": "audit/license-reviewer-registry.json",
         "blob": "d3e92a34adf5ad7cb6848b01c876d3ae6b31a122",
         "artifact_id": "AGCKO-LIC-005",
         "classification": "ADMINISTRATIVE_IDENTITY_REGISTER",
-        "basis": "Registro administrativo real, atualmente vazio de eventos/identidades; não é modelo. Preservação da cadeia assinada, ausência de aprovação e restrições de autorização.",
-        "current_path": "administration/licensing/AGCKO-LIC-005_REGISTRO_IDENTIDADES_REVISORES.json",
+        "basis": "Registro administrativo real, atualmente vazio de eventos/identidades; não é modelo. Preservação da cadeia assinada, ausência de aprovação e restrições de autorização. Correção de domínio autorizada: governança da engenharia GitHub, não administração funcional da plataforma.",
+        "current_path": ".github/administration/licensing/AGCKO-LIC-005_REGISTRO_IDENTIDADES_REVISORES.json",
         "decision": "MOVED_CI_PENDING",
-        "byte_identity_preserved": true
+        "byte_identity_preserved": true,
+        "previous_path": "administration/licensing/AGCKO-LIC-005_REGISTRO_IDENTIDADES_REVISORES.json"
       },
       {
         "path": "audit/lote02-revision-metadata-rc103.json",
@@ -4195,7 +4197,7 @@
       "archive_sha256": "102d2a90716f27019454cdbae6c059e5c9a9f056db1418e4fd1bea0de1057db2",
       "dynamic_references_require_review": true
     },
-    "last_reviewed_commit": "5c77077c84ef6cbc6e8efd38532657a66631481e",
+    "last_reviewed_commit": "93c277779493c02fbf1ab5169c05ad863e73e3f4",
     "physical_moves": 14,
     "github_administrative_naming": {
       "namespace": "AGCKO-GH",
