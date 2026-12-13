@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scope": "PROSPECTIVE_PLATFORM_ACCEPTANCE_NOT_HISTORICAL_RECONSTRUCTION",
+  "effective_date": "2026-12-13",
+  "source_commit": "f2c5d337c38225bcbd970b079e715b485feb19ad",
+  "baseline_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
+  "criteria": [
+    {
+      "id": "F02.C01",
+      "description": "Exact installed identity population reconciled to current SBOM; historical reference 176, not a fixed threshold"
+    },
+    {
+      "id": "F02.C02",
+      "description": "All retrievable current package binaries observed; exclude only reconciled virtual identities; historical reference 175"
+    },
+    {
+      "id": "F02.C03",
+      "description": "Virtual metapackage identity and dependency relationships verified, without invented binary"
+    },
+    {
+      "id": "F02.C04",
+      "description": "Current build inputs cryptographically authenticated and content hashes verified"
+    },
+    {
+      "id": "F02.C05",
+      "description": "Durable immutable snapshot of exact required inputs, not entire historical repositories"
+    },
+    {
+      "id": "F02.C06",
+      "description": "Prospective lock reconstituted from exact base, target and authenticated package inputs"
+    },
+    {
+      "id": "F02.C07",
+      "description": "Two independently executed no-cache offline builds per required image, equal digests, populations and smoke"
+    },
+    {
+      "id": "F02.C08",
+      "description": "Both same-run evidence gates pass on attested sources; no approval or Medium+ bypass"
+    }
+  ],
+  "historical_deferrals": [
+    {
+      "id": "F17-H01",
+      "origin": "ENG-015",
+      "description": "Recover historical upstream bytes not consumed by current builds",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "F17-H02",
+      "origin": "ENG-016",
+      "description": "Recover original historical transaction locks",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "F17-H03",
+      "origin": "ENG-017",
+      "description": "Recover historical repository snapshots",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "F17-H04",
+      "origin": "ENG-018",
+      "description": "Investigate historical build divergence",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "F17-H05",
+      "origin": "ENG-019",
+      "description": "Reproduce historical builds",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "F17-H06",
+      "origin": "LIC-009 / DOC-008",
+      "description": "Preservation and rights review of legacy-only files not included in current platform; no distribution until cleared",
+      "status": "DEFERRED"
+    }
+  ],
+  "mandatory_current_controls": [
+    "F02 current input authentication, immutable custody and reproducibility",
+    "F03 authenticity and applicability of current normative sources",
+    "F04 Medium+ without exceptions",
+    "F05 rights for every component actually used or distributed",
+    "F06 prospective signed ledger and durable custody",
+    "F08 current immutable artifact custody and adoption",
+    "F09 current data mappings and policies",
+    "F14 current restore and continuity",
+    "F15/F16 actual homologation and release gates"
+  ],
+  "historical_custody_is_release_dependency": false,
+  "formal_approval": false,
+  "production_authorized": false,
+  "promotion_authorized": false
+}

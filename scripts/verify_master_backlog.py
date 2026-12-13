@@ -30,7 +30,16 @@ def main():
     require({r["id"] for r in m["f01_criteria"]}=={f"F01.{i:02d}" for i in range(1,13)},"F01 criteria")
     if m["version"]=="R1.3":
         require(m["r13"]["observed_commit"]=="fe8822b577388658e85ddaf1368990e62296f50f" and m["r13"]["run_id"]=="49123212563","R1.2 source")
-        require({r["id"] for r in rows if r["status"]=="TECHNICALLY_CLOSED_SCOPE"}=={"GOV-001","ENG-012","ENG-013"},"unsupported closure")
+        # R1.3 is a historical observation, not a permanent whitelist of later closures.
+        require({"GOV-001","ENG-012","ENG-013"}<={r["id"] for r in rows if r["status"]=="TECHNICALLY_CLOSED_SCOPE"},"historical closures missing")
         require(m["r13"]["formal_closure"]=="FAIL" and m["r13"]["binary_observations"]["original_build_inputs_verified"] is False,"historical scope")
+    scope=read("prospective-acceptance-scope.json")
+    require(scope==m["scope_revision"] and scope["baseline_commit"]==m["baseline_commit"] and scope["historical_custody_is_release_dependency"] is False,"prospective scope identity")
+    require(all(scope[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"scope authority")
+    require([r["id"] for r in scope["criteria"]]==[f"F02.C{i:02d}" for i in range(1,9)],"criterion population")
+    require([r["id"] for r in scope["historical_deferrals"]]==[f"F17-H{i:02d}" for i in range(1,7)] and all(r["status"]=="DEFERRED" for r in scope["historical_deferrals"]),"historical deferral")
+    require(all("F17" not in r["dependencies"] for k,r in lots.items() if k!="F17"),"history release dependency")
+    require({r["id"] for r in rows if r["status"]=="TECHNICALLY_CLOSED_SCOPE"}=={"GOV-001","ENG-011","ENG-012","ENG-013","ENG-014","DOC-004"},"unsupported closure")
+    require(m["f01_closure"]==read("f01-technical-closure.json") and lots["F01"]["status"]=="TECHNICALLY_CLOSED_SCOPE" and lots["F02"]["status"]=="OPEN","scoped closure")
     print("Master backlog: 98 items, 15 modules, 14 official fronts, 17 lots; no approval")
 if __name__=="__main__":main()

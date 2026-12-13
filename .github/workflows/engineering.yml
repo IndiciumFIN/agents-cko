@@ -743,7 +743,7 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/compare_evidence_gates.py --sources master-inputs --verify master-execution-evidence.json --output two-gates-evidence.json
+        run: python3 scripts/compare_evidence_gates.py --sources master-inputs --verify master-execution-evidence.json --output two-gates-evidence.json --f02-output f02-completion-check.json
       - name: Generate unsigned license batches from attested packets
         if: ${{ always() }}
         env:
@@ -759,6 +759,7 @@ jobs:
           path: |
             master-execution-evidence.json
             two-gates-evidence.json
+            f02-completion-check.json
             license-batch-drafts.json
             seed-license-batch-drafts.json
           retention-days: 30

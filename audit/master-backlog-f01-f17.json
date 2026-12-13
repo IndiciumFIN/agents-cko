@@ -108,39 +108,51 @@
     },
     {
       "id": "ENG-015",
-      "title": "Verificar bytes upstream",
+      "title": "Verificar criptograficamente os insumos da construção atual",
       "lot": "F02",
-      "status": "TOTAL"
+      "status": "TOTAL",
+      "previous_title": "Verificar bytes upstream",
+      "scope_limit": "Current inputs, authenticated source indexes, verified exact bytes; historical upstream source bytes deferred F17-H01."
     },
     {
       "id": "ENG-016",
-      "title": "Lock de insumos originais",
+      "title": "Lock criptográfico prospectivo dos insumos atuais",
       "lot": "F02",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "previous_title": "Lock de insumos originais",
+      "scope_limit": "Exact base digest, authenticated package bytes, indexes, recipe, tools and build environment; historical transaction lock deferred F17-H02."
     },
     {
       "id": "ENG-017",
-      "title": "Fixar snapshots de repositórios",
+      "title": "Snapshot imutável e durável dos insumos necessários à construção atual",
       "lot": "F02",
-      "status": "TOTAL"
+      "status": "TOTAL",
+      "previous_title": "Fixar snapshots de repositórios",
+      "scope_limit": "Retain exact required inputs in authorized durable custody; full historical repository snapshot deferred F17-H03."
     },
     {
       "id": "ENG-018",
-      "title": "Eliminar divergência de rebuilds",
+      "title": "Eliminar divergências das reconstruções prospectivas",
       "lot": "F02",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "previous_title": "Eliminar divergência de rebuilds",
+      "scope_limit": "Current image recipe and inputs; historical divergence analysis deferred F17-H04."
     },
     {
       "id": "ENG-019",
-      "title": "Reprodução independente",
+      "title": "Reprodução independente da construção atual",
       "lot": "F02",
-      "status": "TOTAL"
+      "status": "TOTAL",
+      "previous_title": "Reprodução independente",
+      "scope_limit": "Two isolated independently executed offline no-cache builds per required image; historical reproduction deferred F17-H05."
     },
     {
       "id": "ENG-020",
-      "title": "Custódia privada durável",
+      "title": "Custódia privada durável dos artefatos e insumos atuais",
       "lot": "F08",
-      "status": "HOLD_ADMIN"
+      "status": "HOLD_ADMIN",
+      "previous_title": "Custódia privada durável",
+      "scope_limit": "Current build and release materials mandatory, not recovery of historical Drive archives."
     },
     {
       "id": "ENG-021",
@@ -204,9 +216,11 @@
     },
     {
       "id": "LIC-009",
-      "title": "Custódia 5 arquivos restritos",
+      "title": "Custódia e direitos dos arquivos restritos efetivamente utilizados",
       "lot": "F05",
-      "status": "HOLD_REVIEW"
+      "status": "HOLD_REVIEW",
+      "previous_title": "Custódia 5 arquivos restritos",
+      "scope_limit": "Legacy-only files remain in F17-H06; no unapproved legacy bytes published; current usage/distribution rights remain mandatory."
     },
     {
       "id": "LIC-010",
@@ -294,9 +308,11 @@
     },
     {
       "id": "NOR-014",
-      "title": "Custódia de fontes normativas",
+      "title": "Custódia das fontes normativas usadas na avaliação atual",
       "lot": "F08",
-      "status": "HOLD_ADMIN"
+      "status": "HOLD_ADMIN",
+      "previous_title": "Custódia de fontes normativas",
+      "scope_limit": "Authenticity, version and retention of current normative evidence remain required."
     },
     {
       "id": "GOV-001",
@@ -362,9 +378,11 @@
     },
     {
       "id": "GOV-011",
-      "title": "Custódia externa do histórico",
+      "title": "Custódia externa do histórico de decisões da plataforma atual",
       "lot": "F06",
-      "status": "HOLD_ADMIN"
+      "status": "HOLD_ADMIN",
+      "previous_title": "Custódia externa do histórico",
+      "scope_limit": "Prospective signed ledger retention remains mandatory; legacy-only archive recovery F17."
     },
     {
       "id": "GOV-012",
@@ -458,9 +476,11 @@
     },
     {
       "id": "ADM-015",
-      "title": "Retenção permanente",
+      "title": "Retenção permanente das evidências e artefatos atuais",
       "lot": "F08",
-      "status": "HOLD_ADMIN"
+      "status": "HOLD_ADMIN",
+      "previous_title": "Retenção permanente",
+      "scope_limit": "Prospective retention required; legacy-only archival recovery F17."
     },
     {
       "id": "ADM-016",
@@ -520,27 +540,35 @@
     },
     {
       "id": "DOC-007",
-      "title": "Hashes originais históricos",
+      "title": "Hashes originais históricos — preservação e recuperação F17",
       "lot": "F17",
-      "status": "DEFERRED"
+      "status": "DEFERRED",
+      "previous_title": "Hashes originais históricos",
+      "scope_limit": "Not a dependency for prospective build closure."
     },
     {
       "id": "DOC-008",
-      "title": "Direitos 5 arquivos restritos",
+      "title": "Direitos dos arquivos restritos incorporados à plataforma atual",
       "lot": "F05",
-      "status": "HOLD_REVIEW"
+      "status": "HOLD_REVIEW",
+      "previous_title": "Direitos 5 arquivos restritos",
+      "scope_limit": "Legacy-only rights review deferred F17-H06; exclusion must be proven; retain HOLD_REVIEW until classification."
     },
     {
       "id": "DOC-009",
-      "title": "Custódia originais longo prazo",
+      "title": "Custódia de originais históricos de longo prazo — F17",
       "lot": "F17",
-      "status": "HOLD_ADMIN"
+      "status": "HOLD_ADMIN",
+      "previous_title": "Custódia originais longo prazo",
+      "scope_limit": "Retain unresolved administrative status, not release dependency."
     },
     {
       "id": "DOC-010",
-      "title": "Desativação fontes antigas",
+      "title": "Desativação controlada das fontes antigas — F17",
       "lot": "F17",
-      "status": "HOLD_ADMIN"
+      "status": "HOLD_ADMIN",
+      "previous_title": "Desativação fontes antigas",
+      "scope_limit": "No destructive deletion or automatic migration; historical preservation."
     },
     {
       "id": "DAT-001",
@@ -592,9 +620,11 @@
     },
     {
       "id": "DAT-009",
-      "title": "Custódia e restauração operacional",
+      "title": "Custódia e restauração operacional dos dados atuais",
       "lot": "F14",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "previous_title": "Custódia e restauração operacional",
+      "scope_limit": "Current restore test remains mandatory; no dependency on historic backups."
     },
     {
       "id": "DAT-010",
@@ -631,7 +661,8 @@
         "F01"
       ],
       "status": "OPEN",
-      "approval": false
+      "approval": false,
+      "criteria_ref": "audit/prospective-acceptance-scope.json"
     },
     {
       "id": "F03",
@@ -774,7 +805,15 @@
       "title": "Histórico diferido",
       "dependencies": [],
       "status": "DEFERRED",
-      "approval": false
+      "approval": false,
+      "historical_subregister": [
+        "F17-H01",
+        "F17-H02",
+        "F17-H03",
+        "F17-H04",
+        "F17-H05",
+        "F17-H06"
+      ]
     }
   ],
   "official": [
@@ -1322,7 +1361,7 @@
       "virtual": ".postgresql-rundeps"
     },
     "apt_binary_observations": 130,
-    "original_inputs": "HOLD",
+    "original_inputs": "DEFERRED_F17_H02",
     "durable_snapshot": "HOLD",
     "snapshot_scope": "EPHEMERAL_EXACT_DELTA_ONLY",
     "offline_repeats": "CI_PENDING",
@@ -1375,6 +1414,23 @@
         }
       ],
       "upstream_bytes_verified": false
+    },
+    "scope_revision": "PROSPECTIVE_CURRENT_BUILD",
+    "latest_postgres_observation": {
+      "run_id": "49134758735",
+      "artifact_id": 16685420316,
+      "sha256": "1a511b7c82800dd27c4ded79ea062c1e68139142690e617689a6085d9e12fbc6",
+      "captured_hashes": 45,
+      "index_files": 2,
+      "stage": "CAPTURE",
+      "status": "HOLD",
+      "offline_builds": 0,
+      "layer_changes": {
+        "position": 10,
+        "metadata_only": 37,
+        "content_changed": 1,
+        "content_path": "var/log/apk.log"
+      }
     }
   },
   "f01_closure": {
@@ -1415,6 +1471,100 @@
       "GOV-002: explicit volume isolation lifecycle evidence remains partial",
       "DOC-003: global engineering closure remains blocked"
     ],
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
+  },
+  "scope_revision": {
+    "schema_version": 1,
+    "scope": "PROSPECTIVE_PLATFORM_ACCEPTANCE_NOT_HISTORICAL_RECONSTRUCTION",
+    "effective_date": "2026-12-13",
+    "source_commit": "f2c5d337c38225bcbd970b079e715b485feb19ad",
+    "baseline_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
+    "criteria": [
+      {
+        "id": "F02.C01",
+        "description": "Exact installed identity population reconciled to current SBOM; historical reference 176, not a fixed threshold"
+      },
+      {
+        "id": "F02.C02",
+        "description": "All retrievable current package binaries observed; exclude only reconciled virtual identities; historical reference 175"
+      },
+      {
+        "id": "F02.C03",
+        "description": "Virtual metapackage identity and dependency relationships verified, without invented binary"
+      },
+      {
+        "id": "F02.C04",
+        "description": "Current build inputs cryptographically authenticated and content hashes verified"
+      },
+      {
+        "id": "F02.C05",
+        "description": "Durable immutable snapshot of exact required inputs, not entire historical repositories"
+      },
+      {
+        "id": "F02.C06",
+        "description": "Prospective lock reconstituted from exact base, target and authenticated package inputs"
+      },
+      {
+        "id": "F02.C07",
+        "description": "Two independently executed no-cache offline builds per required image, equal digests, populations and smoke"
+      },
+      {
+        "id": "F02.C08",
+        "description": "Both same-run evidence gates pass on attested sources; no approval or Medium+ bypass"
+      }
+    ],
+    "historical_deferrals": [
+      {
+        "id": "F17-H01",
+        "origin": "ENG-015",
+        "description": "Recover historical upstream bytes not consumed by current builds",
+        "status": "DEFERRED"
+      },
+      {
+        "id": "F17-H02",
+        "origin": "ENG-016",
+        "description": "Recover original historical transaction locks",
+        "status": "DEFERRED"
+      },
+      {
+        "id": "F17-H03",
+        "origin": "ENG-017",
+        "description": "Recover historical repository snapshots",
+        "status": "DEFERRED"
+      },
+      {
+        "id": "F17-H04",
+        "origin": "ENG-018",
+        "description": "Investigate historical build divergence",
+        "status": "DEFERRED"
+      },
+      {
+        "id": "F17-H05",
+        "origin": "ENG-019",
+        "description": "Reproduce historical builds",
+        "status": "DEFERRED"
+      },
+      {
+        "id": "F17-H06",
+        "origin": "LIC-009 / DOC-008",
+        "description": "Preservation and rights review of legacy-only files not included in current platform; no distribution until cleared",
+        "status": "DEFERRED"
+      }
+    ],
+    "mandatory_current_controls": [
+      "F02 current input authentication, immutable custody and reproducibility",
+      "F03 authenticity and applicability of current normative sources",
+      "F04 Medium+ without exceptions",
+      "F05 rights for every component actually used or distributed",
+      "F06 prospective signed ledger and durable custody",
+      "F08 current immutable artifact custody and adoption",
+      "F09 current data mappings and policies",
+      "F14 current restore and continuity",
+      "F15/F16 actual homologation and release gates"
+    ],
+    "historical_custody_is_release_dependency": false,
     "formal_approval": false,
     "production_authorized": false,
     "promotion_authorized": false

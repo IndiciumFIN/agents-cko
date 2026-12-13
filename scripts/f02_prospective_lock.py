@@ -68,7 +68,13 @@ def snapshot(directory,manifest,binary,rr,ident):
             files={p.name:file_hash(p) for p in sorted((capture/"packages").iterdir()) if p.is_file() and not p.is_symlink()}
             result["packages"]=lock_rows(binary["records"],captured,files,kind)
             result["indexes"]=[{"name":p.name,"sha256":file_hash(p),"bytes":p.stat().st_size} for p in sorted((capture/"indexes").iterdir()) if p.is_file() and not p.is_symlink() and p.stat().st_size>0]
-            base=package_database(image_id(rr["base"]),key);target=package_database(manifest["local_image_id"],key)
+            result["stage"]="BASE_RESOLUTION"
+            from evaluate_container_candidates import resolve
+            from rebuild_candidate_images import resolve_development_base
+            base_ref=resolve("postgres") if key=="postgres" else resolve_development_base()
+            require(base_ref==rr["base"],"pinned base resolution drift")
+            result["stage"]="DATABASE_DELTA"
+            base=package_database(image_id(base_ref),key);target=package_database(manifest["local_image_id"],key)
             result["required_delta"]=[list(k) for k in needed(base["identities"],target["identities"])]
             result["base_database"]=base
             result["target_database"]=target
