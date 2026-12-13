@@ -41,3 +41,5 @@ rc.65: four experimental entities; 30 SQL scenarios pending reexecution. Canonic
 rc.66: rc.65 SQL 30/30 confirmed; closure candidate evidence reconciliation added. CI pending; no waiver.
 
 rc.67: seven experimental entities, 46 SQL scenarios (30 prior confirmed), canonical 19/77 unchanged. Engineering closure remains fail-closed.
+
+rc.68 B04.4–7: test independent expiry and revocation boundaries, single-hop derivations and retained evidence (T47–T56). A05/A06 expose license and branch observations in closure logs. No promotion or production approval.

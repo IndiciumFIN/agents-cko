@@ -12,6 +12,17 @@ from datetime import datetime, timezone
 import json
 
 class ClosureTests(unittest.TestCase):
+    def test_observations(self):
+        from close_engineering import closure_observations
+        self.assertEqual(closure_observations({"id":"P0-02"})["status"], "HOLD")
+        self.assertIsNone(closure_observations({"id":"P0-04"})["ruleset_count"])
+        self.assertEqual(closure_observations({"id":"P0-04","protected":False,"ruleset_count":0}),
+                         {"protected":False,"ruleset_count":0})
+        item = validate_package(*self.package_fixture(),"postgres","a"*40,"123","1")
+        report = closure_observations({"id":"P0-02","retained_package_evidence":{"rows":[item]}})
+        self.assertEqual(report["images"][0]["license_approval"], "HOLD")
+        self.assertIs(report["images"][0]["promotion_authorized"], False)
+
     def package_fixture(self):
         sbom=json.dumps({"spdxVersion":"SPDX-2.3","packages":[{"SPDXID":"SPDXRef-fixture","name":"fixture"}]}).encode()
         b={"image_key":"postgres","commit":"a"*40,"run_id":"123","run_attempt":"1","promotion_authorized":False,

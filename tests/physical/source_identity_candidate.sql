@@ -400,6 +400,7 @@ DECLARE a constant uuid:='00000000-0000-0000-0000-000000000001';
  w constant uuid:='10000000-0000-0000-0000-000000000001';
  ed constant uuid:='20000000-0000-0000-0000-000000000001';
  d constant uuid:='50000000-0000-0000-0000-000000000001';
+ expiry_d constant uuid:='50000000-0000-0000-0000-000000000003';
  deny_d constant uuid:='50000000-0000-0000-0000-000000000002';
  g constant uuid:='60000000-0000-0000-0000-000000000001';
  lo constant timestamptz:='2026-12-01 00:00:00+00';
@@ -407,7 +408,9 @@ DECLARE a constant uuid:='00000000-0000-0000-0000-000000000001';
 BEGIN
  INSERT INTO rights_candidate.usage_decisions VALUES
  (a,d,w,ed,'fixture-subject','READ','TEST','CTX','BR','fixture-reviewer','PERMIT_CANDIDATE',lo,hi),
+ (a,expiry_d,w,ed,'expiry-only','READ','TEST','CTX','BR','fixture-reviewer','PERMIT_CANDIDATE',lo,hi),
  (a,deny_d,w,ed,'fixture-subject','READ','TEST','CTX','BR','fixture-reviewer','DENY','2026-12-10 00:00:00+00','2026-12-12 00:00:00+00');
+ INSERT INTO rights_candidate.authorizations VALUES(a,gen_random_uuid(),expiry_d,'PERMIT_CANDIDATE',lo,hi,'fixture-grant-reviewer',lo,'2026-12-25 00:00:00+00');
  INSERT INTO rights_candidate.authorizations VALUES(a,g,d,'PERMIT_CANDIDATE',lo,hi,'fixture-grant-reviewer','2026-12-05 00:00:00+00','2026-12-25 00:00:00+00');
  INSERT INTO rights_candidate.revocations VALUES(a,gen_random_uuid(),g,'2026-12-20 00:00:00+00',NULL,'fixture revocation');
  RAISE NOTICE 'PASS T31 synthetic decision authorization and revocation references';
@@ -450,7 +453,12 @@ BEGIN
  IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-20 00:00:00+00') THEN RAISE EXCEPTION 'effective revocation ignored'; END IF;
  RAISE NOTICE 'PASS T41 effective revocation denied';
  IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-25 00:00:00+00') THEN RAISE EXCEPTION 'expired grant accepted'; END IF;
- RAISE NOTICE 'PASS T42 expired grant denied';
+ RAISE NOTICE 'PASS T42 expired revoked grant denied';
+ IF rights_candidate.fixture_eligible(ed,'fixture-subject','READ','TEST','CTX','BR','2026-12-19 23:59:59.999999+00') IS NOT TRUE THEN RAISE EXCEPTION 'premature revocation'; END IF;
+ RAISE NOTICE 'PASS T47 valid immediately before T41 revocation';
+ IF rights_candidate.fixture_eligible(ed,'expiry-only','READ','TEST','CTX','BR','2026-12-24 23:59:59.999999+00') IS NOT TRUE OR
+    rights_candidate.fixture_eligible(ed,'expiry-only','READ','TEST','CTX','BR','2026-12-25 00:00:00+00') IS NOT FALSE THEN RAISE EXCEPTION 'expiry boundary'; END IF;
+ RAISE NOTICE 'PASS T48 unrevoked grant expires while decision remains valid';
  BEGIN
  UPDATE rights_candidate.usage_decisions SET decision_state='HOLD';
  RAISE EXCEPTION 'fixture decision write accepted';
@@ -478,6 +486,95 @@ BEGIN
  IF EXISTS(SELECT 1 FROM rights_candidate.usage_decisions) OR rights_candidate.fixture_eligible('20000000-0000-0000-0000-000000000001','fixture-subject','READ','TEST','CTX','BR','2026-12-07 00:00:00+00')
  THEN RAISE EXCEPTION 'unmapped principal eligible'; END IF;
  RAISE NOTICE 'PASS T46 unmapped principal denied';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+-- B04.5–7. One-hop attribution only. Derived outputs are not input editions.
+ALTER TABLE source_candidate.verifications ADD UNIQUE(tenant_id,verification_id,edition_id,observed_sha256);
+CREATE TABLE source_candidate.derivations (
+ tenant_id uuid NOT NULL, output_id uuid NOT NULL, edition_id uuid NOT NULL,
+ transform_ref text NOT NULL CHECK (btrim(transform_ref)<>''),
+ PRIMARY KEY(tenant_id,output_id), UNIQUE(tenant_id,output_id,edition_id),
+ FOREIGN KEY(tenant_id,edition_id) REFERENCES source_candidate.editions(tenant_id,edition_id)
+);
+CREATE TABLE source_candidate.evidence (
+ tenant_id uuid NOT NULL, output_id uuid NOT NULL, edition_id uuid NOT NULL,
+ verification_id uuid NOT NULL, observed_sha256 text NOT NULL,
+ captured_at timestamptz NOT NULL CHECK(isfinite(captured_at)),
+ retain_until timestamptz NOT NULL CHECK(isfinite(retain_until) AND retain_until>captured_at),
+ legal_hold boolean NOT NULL DEFAULT true,
+ PRIMARY KEY(tenant_id,output_id,verification_id),
+ FOREIGN KEY(tenant_id,output_id,edition_id) REFERENCES source_candidate.derivations(tenant_id,output_id,edition_id),
+ FOREIGN KEY(tenant_id,verification_id,edition_id,observed_sha256)
+ REFERENCES source_candidate.verifications(tenant_id,verification_id,edition_id,observed_sha256)
+);
+ALTER TABLE source_candidate.derivations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.derivations FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON source_candidate.derivations FOR SELECT USING (tenant_id=source_candidate.current_tenant());
+GRANT SELECT ON source_candidate.derivations TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+ALTER TABLE source_candidate.evidence ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.evidence FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON source_candidate.evidence FOR SELECT USING (tenant_id=source_candidate.current_tenant());
+GRANT SELECT ON source_candidate.evidence TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a uuid:='00000000-0000-0000-0000-000000000001';
+ b uuid:='00000000-0000-0000-0000-000000000002';
+ ed uuid:='20000000-0000-0000-0000-000000000001';
+ v uuid:='40000000-0000-0000-0000-000000000001';
+ o uuid:=gen_random_uuid();
+ t timestamptz:='2026-12-12 00:00:00+00';
+BEGIN
+ INSERT INTO source_candidate.derivations VALUES(a,o,ed,'fixture-v1');
+ INSERT INTO source_candidate.evidence VALUES(a,o,ed,v,repeat('a',64),t,t+interval '1 day',DEFAULT);
+ RAISE NOTICE 'PASS T49 evidence bound to verified edition';
+ BEGIN
+ DELETE FROM source_candidate.evidence WHERE tenant_id=a AND output_id=o;
+ INSERT INTO source_candidate.evidence VALUES(b,o,ed,v,repeat('a',64),t,t+interval '1 day',DEFAULT);
+ RAISE EXCEPTION 'foreign tenant accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T50 foreign tenant rejected'; END;
+ BEGIN
+ DELETE FROM source_candidate.evidence WHERE tenant_id=a AND output_id=o;
+ INSERT INTO source_candidate.evidence VALUES(a,o,ed,v,repeat('b',64),t,t+interval '1 day',DEFAULT);
+ RAISE EXCEPTION 'digest mismatch accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T51 digest mismatch rejected'; END;
+ BEGIN
+ DELETE FROM source_candidate.evidence WHERE tenant_id=a AND output_id=o;
+ INSERT INTO source_candidate.evidence VALUES(a,o,ed,v,repeat('a',64),t,t,DEFAULT);
+ RAISE EXCEPTION 'empty retention accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T52 empty retention rejected'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM source_candidate.derivations d JOIN source_candidate.evidence e USING(tenant_id,output_id,edition_id)
+ JOIN source_candidate.verifications v USING(tenant_id,edition_id,verification_id,observed_sha256)
+ WHERE e.legal_hold AND e.retain_until<'2027-01-01 00:00:00+00' AND v.authorization_effect='NONE')<>1
+ THEN RAISE EXCEPTION 'lineage or hold missing'; END IF;
+ RAISE NOTICE 'PASS T53 lineage joined and hold persists beyond deadline';
+ BEGIN
+ DELETE FROM source_candidate.evidence;
+ RAISE EXCEPTION 'evidence deletion accepted';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T54 reader cannot delete evidence'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM source_candidate.derivations) OR EXISTS(SELECT FROM source_candidate.evidence)
+ THEN RAISE EXCEPTION 'lineage exposed'; END IF;
+ RAISE NOTICE 'PASS T55 lineage hidden from b';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM source_candidate.derivations) OR EXISTS(SELECT FROM source_candidate.evidence)
+ THEN RAISE EXCEPTION 'lineage exposed'; END IF;
+ RAISE NOTICE 'PASS T56 lineage hidden from unmapped';
 END
 $test$;
 RESET SESSION AUTHORIZATION;

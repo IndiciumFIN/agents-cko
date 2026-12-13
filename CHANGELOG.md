@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.68 — 2026-12-12 (candidate)
+
+- rc.68 B04.4–7: test independent expiry and revocation boundaries, single-hop derivations and retained evidence (T47–T56). A05/A06 expose license and branch observations in closure logs. No promotion or production approval.
+
 ## v0.38.0-rc.67 — 2026-12-12 (candidate)
 
 - B04.3/B04.4: add three rollback-only rights entities, composite FK, exact synthetic scope, finite half-open validity, deny/hold precedence, effective revocation and read-only fixture RLS. 16 additional scenarios, 46 accumulated, CI pending. Inherits rc.66 engineering closure evidence reconciliation. No operational authorization or canonical DDL change.

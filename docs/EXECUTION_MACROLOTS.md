@@ -122,3 +122,11 @@ rc.65 B04.2: two additional disposable observation entities; 30 SQL scenarios, 1
 rc.66 A05: closure now reconciles retained candidate package evidence against exact rebuild reports; no archive retention, promotion or rights approval. P0-02 FAIL remains until accepted image remediation.
 
 rc.67 B04.3/B04.4: three rights fixture entities; 46 SQL scenarios, exact scope, finite intervals, revocation, deny precedence and read-only tenant RLS. CI pending; no production authorization.
+
+rc.68 B04.4–7: test independent expiry and revocation boundaries, single-hop derivations and retained evidence (T47–T56). A05/A06 expose license and branch observations in closure logs. No promotion or production approval.
+
+Integration prerequisites
+- Map derivations by tenant, output and edition. Require a versioned transformation reference and verify output bytes separately before migration.
+- Map evidence by tenant, output and verification. Preserve edition and observed input SHA-256. Reject unmatched rows. No implied rights.
+- The fixture gives readers SELECT only. Hold defaults to true. No privileged purge protection, clock enforcement, archive retention or release workflow is implemented. Require policy review and a tested restore before canonical migration.
+- Reproduce with ddl-smoke in a disposable database. T18 checks rollback. No canonical DDL is applied.

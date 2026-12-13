@@ -64,6 +64,18 @@ def query(endpoint, pages=False):
     except (OSError,ValueError,subprocess.TimeoutExpired):
         return None
 
+def closure_observations(row):
+    if row["id"] == "P0-04":
+        return {"protected": row.get("protected"), "ruleset_count": row.get("ruleset_count")}
+    if row["id"] == "P0-02":
+        evidence = row.get("retained_package_evidence") or {}
+        fields = ("image_key", "evidence_status", "package_records", "declared_unresolved",
+                  "concluded_unresolved", "license_approval", "archive_bytes_retained", "promotion_authorized")
+        return {"status": evidence.get("status", "HOLD"),
+                "images": [{k: item.get(k) for k in fields} for item in evidence.get("rows", [])]}
+    return {}
+
+
 def array_count(value):
     if not isinstance(value,list) or any(not isinstance(x,list) for x in value):
         return None
@@ -229,6 +241,9 @@ def main():
     if "rows" in result:
         for row in result["rows"]:
             print(row["id"],row["area"],row["status"])
+            observation = closure_observations(row)
+            if observation:
+                print("Observation", row["id"], json.dumps(observation, sort_keys=True))
         print("Closure:",result["status"])
         return 1 if result["status"]=="FAIL" else 0
     print(a.image_key,result["result"],json.dumps(result["counts"]))

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "08355115a07b0383495bc77d8920c3cd36e9a8e4",
-  "observed_run": 49057074347,
+  "observed_commit": "8520c22391d6684c5c8d1299d46c114939595564",
+  "observed_run": 49057435569,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,8 +83,8 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "19/77 canonical unchanged; rc.65 30/30 SQL notices confirmed; rc.67 seven experimental entities, 46 scenarios; rights decisions, authorizations and revocations candidate.",
-      "remaining": "Native CI rc.67, real IAM, scope and evidence review, provenance, retention and canonical integration. No operational grants."
+      "evidence": "rc.67 46/46 SQL confirmed. rc.68 adds two rollback-only entities and T47–T56. Canonical 19/77 unchanged.",
+      "remaining": "Native CI, real IAM, retention enforcement, canonical mapping and independent review."
     },
     {
       "id": "B05",
