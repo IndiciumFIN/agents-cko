@@ -1,0 +1,1839 @@
+{
+  "schema_version": 1,
+  "scope": "R02_R03_REVIEW_HYPOTHESES_NOT_APPROVAL",
+  "observed_commit": "543abf322fec5d4649f83d2b2d4ef932fa8e8b8d",
+  "observed_run": 49070487945,
+  "observed_job": 150942666789,
+  "counts": {
+    "logical_fields": 290,
+    "exact_name_hypotheses": 74,
+    "previously_without_name_match": 216,
+    "new_review_hypotheses": 84,
+    "without_explicit_hypothesis": 132,
+    "identity_review_contracts": 8,
+    "formal_semantic_approvals": 0
+  },
+  "formal_approval": false,
+  "production_authorized": false,
+  "fields": [
+    {
+      "logical_field_id": "LF-6b7a825cef7a74a033fc70ea",
+      "source_object": "logical.access",
+      "source_field": "expiry",
+      "entity": "identity.access_grants",
+      "table": "identity_candidate.access_grants",
+      "column": "valid_until",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "exclusive expiry boundary"
+    },
+    {
+      "logical_field_id": "LF-43a9ebeb2ef1306e902611d4",
+      "source_object": "logical.access",
+      "source_field": "resource",
+      "entity": "identity.access_grants",
+      "table": "identity_candidate.access_grants",
+      "column": "resource_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "resource namespace and identifier"
+    },
+    {
+      "logical_field_id": "LF-55fd7a46d165d59e2cb24348",
+      "source_object": "logical.access",
+      "source_field": "subject",
+      "entity": "identity.access_grants",
+      "table": "identity_candidate.access_grants",
+      "column": "subject_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "subject namespace and identifier"
+    },
+    {
+      "logical_field_id": "LF-d459580a277afddefc14cc30",
+      "source_object": "logical.access",
+      "source_field": "tenant",
+      "entity": "identity.access_grants",
+      "table": "identity_candidate.access_grants",
+      "column": "tenant_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "trusted tenant identity, never caller assertion"
+    },
+    {
+      "logical_field_id": "LF-bd35b1824f998066315b7a47",
+      "source_object": "logical.action",
+      "source_field": "digest",
+      "entity": "agents.action_requests",
+      "table": "agent_candidate.action_requests",
+      "column": "action_digest",
+      "type": "text",
+      "not_null": true,
+      "review": "digest algorithm and canonical action bytes"
+    },
+    {
+      "logical_field_id": "LF-c5377a897fea28c29731020c",
+      "source_object": "logical.action",
+      "source_field": "id",
+      "entity": "agents.action_requests",
+      "table": "agent_candidate.action_requests",
+      "column": "request_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "request identity versus action identity"
+    },
+    {
+      "logical_field_id": "LF-182a824f4b6a592e072bbc35",
+      "source_object": "logical.action",
+      "source_field": "resource_id",
+      "entity": "agents.action_requests",
+      "table": "agent_candidate.action_requests",
+      "column": "resource_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "resource identity namespace"
+    },
+    {
+      "logical_field_id": "LF-a02a287507c9590d7a60ec15",
+      "source_object": "logical.agent",
+      "source_field": "version",
+      "entity": "agents.agent_versions",
+      "table": "agent_candidate.agent_versions",
+      "column": "version_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "immutable version reference versus version label"
+    },
+    {
+      "logical_field_id": "LF-6f6e04f415b6780420b9fff9",
+      "source_object": "logical.anonymization",
+      "source_field": "anonymization_method",
+      "entity": "privacy.anonymization_assessments",
+      "table": "governance_candidate.anonymization_assessments",
+      "column": "method_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "method reference versus method definition"
+    },
+    {
+      "logical_field_id": "LF-df46ed3218fc56079064ac79",
+      "source_object": "logical.anonymization",
+      "source_field": "reidentification_assessment_ref",
+      "entity": "privacy.anonymization_assessments",
+      "table": "governance_candidate.anonymization_assessments",
+      "column": "risk_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "specific reidentification assessment versus generic risk reference"
+    },
+    {
+      "logical_field_id": "LF-95998594a3eb14f3b59a5c64",
+      "source_object": "logical.data_processing",
+      "source_field": "lawful_basis",
+      "entity": "privacy.processing_activities",
+      "table": "governance_candidate.processing_activities",
+      "column": "basis_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "legal basis authority and applicable processing scope"
+    },
+    {
+      "logical_field_id": "LF-8fc7fffd25c3e24c24ce89fb",
+      "source_object": "logical.data_processing",
+      "source_field": "purpose",
+      "entity": "privacy.processing_activities",
+      "table": "governance_candidate.processing_activities",
+      "column": "purpose_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "purpose vocabulary and scope"
+    },
+    {
+      "logical_field_id": "LF-442c123ffa63edb4f1dc68a6",
+      "source_object": "logical.dataset",
+      "source_field": "classification",
+      "entity": "data_governance.datasets",
+      "table": "governance_candidate.datasets",
+      "column": "classification_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "classification vocabulary and version"
+    },
+    {
+      "logical_field_id": "LF-16923c3eab83b2f9a1208e25",
+      "source_object": "logical.dataset",
+      "source_field": "id",
+      "entity": "data_governance.datasets",
+      "table": "governance_candidate.datasets",
+      "column": "dataset_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "dataset identity and version grain"
+    },
+    {
+      "logical_field_id": "LF-60fe43b94e15d4ca95b1347f",
+      "source_object": "logical.dataset",
+      "source_field": "owner_id",
+      "entity": "data_governance.datasets",
+      "table": "governance_candidate.datasets",
+      "column": "owner_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "owner principal namespace"
+    },
+    {
+      "logical_field_id": "LF-f763feb9771eaeb4e8324a36",
+      "source_object": "logical.decision_logs",
+      "source_field": "policy_version",
+      "entity": "policy.decision_events",
+      "table": "agent_candidate.decision_observations",
+      "column": "policy_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "immutable policy version versus general reference"
+    },
+    {
+      "logical_field_id": "LF-f8d8903700ccc4634db3251c",
+      "source_object": "logical.decision_logs",
+      "source_field": "timestamp",
+      "entity": "policy.decision_events",
+      "table": "agent_candidate.decision_observations",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "event time versus observation time"
+    },
+    {
+      "logical_field_id": "LF-25fd9d24cf136604c3d81823",
+      "source_object": "logical.delegation",
+      "source_field": "delegate",
+      "entity": "identity.delegations",
+      "table": "identity_candidate.delegations",
+      "column": "delegate_version_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "delegate identity versus agent version"
+    },
+    {
+      "logical_field_id": "LF-0d23f7434d552de0c4b3354f",
+      "source_object": "logical.delegation",
+      "source_field": "expiry",
+      "entity": "identity.delegations",
+      "table": "identity_candidate.delegations",
+      "column": "valid_until",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "delegation expiry boundary"
+    },
+    {
+      "logical_field_id": "LF-cca6f56bd7c612d2a96a2a89",
+      "source_object": "logical.ingestion_use",
+      "source_field": "purpose",
+      "entity": "provenance.ingestions",
+      "table": "release_candidate.ingestions",
+      "column": "purpose_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "purpose vocabulary and authorization scope"
+    },
+    {
+      "logical_field_id": "LF-fd3d7c5246fa1d029d0cc1a8",
+      "source_object": "logical.ingestion_use",
+      "source_field": "source_edition_id",
+      "entity": "provenance.ingestions",
+      "table": "release_candidate.ingestions",
+      "column": "edition_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "edition identity and tenant binding"
+    },
+    {
+      "logical_field_id": "LF-d81980b00dbcde9480df567c",
+      "source_object": "logical.ingestion_use",
+      "source_field": "usage_decision_id",
+      "entity": "provenance.ingestions",
+      "table": "release_candidate.ingestions",
+      "column": "decision_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "usage decision identity and immutable scope"
+    },
+    {
+      "logical_field_id": "LF-d28247c378eb33080644ee3b",
+      "source_object": "logical.permission",
+      "source_field": "agent_version",
+      "entity": "identity.agent_entitlements",
+      "table": "identity_candidate.agent_entitlements",
+      "column": "agent_version_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "version identity versus version string"
+    },
+    {
+      "logical_field_id": "LF-1230668ba00f6e7e99a2eb55",
+      "source_object": "logical.permission",
+      "source_field": "resource",
+      "entity": "identity.agent_entitlements",
+      "table": "identity_candidate.agent_entitlements",
+      "column": "resource_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "resource namespace and identifier"
+    },
+    {
+      "logical_field_id": "LF-3b1e1bc452ba72d8e922f98c",
+      "source_object": "logical.permission",
+      "source_field": "tenant",
+      "entity": "identity.agent_entitlements",
+      "table": "identity_candidate.agent_entitlements",
+      "column": "tenant_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "trusted tenant identity, never caller assertion"
+    },
+    {
+      "logical_field_id": "LF-902074bd4405ccd3c87177e9",
+      "source_object": "logical.privileged_access",
+      "source_field": "actor_id",
+      "entity": "identity.privileged_access_reviews",
+      "table": "identity_candidate.privileged_access_reviews",
+      "column": "subject_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "review subject versus acting principal"
+    },
+    {
+      "logical_field_id": "LF-7beff624e1b4663312f370dd",
+      "source_object": "logical.retention_class",
+      "source_field": "duration",
+      "entity": "data_governance.retention_rules",
+      "table": "governance_candidate.retention_rules",
+      "column": "retention_days",
+      "type": "integer",
+      "not_null": true,
+      "review": "days versus calendar duration and trigger"
+    },
+    {
+      "logical_field_id": "LF-dad4c592d2271f7c690881d0",
+      "source_object": "logical.retention_class",
+      "source_field": "retention_basis",
+      "entity": "data_governance.retention_rules",
+      "table": "governance_candidate.retention_rules",
+      "column": "basis_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "legal basis and retention rule version"
+    },
+    {
+      "logical_field_id": "LF-34d9408f763082e5c4a38418",
+      "source_object": "logical.retention_class",
+      "source_field": "trigger_event",
+      "entity": "data_governance.retention_rules",
+      "table": "governance_candidate.retention_rules",
+      "column": "trigger_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "trigger vocabulary and occurrence semantics"
+    },
+    {
+      "logical_field_id": "LF-046007ba3bf5b85edd94e344",
+      "source_object": "logical.risk_assessment",
+      "source_field": "methodology_version",
+      "entity": "risk.assessments",
+      "table": "risk_candidate.assessments",
+      "column": "method_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "immutable methodology version versus method reference"
+    },
+    {
+      "logical_field_id": "LF-13dd7a9225d20557703d65a4",
+      "source_object": "logical.risk_assessment",
+      "source_field": "owner_id",
+      "entity": "risk.assessments",
+      "table": "risk_candidate.assessments",
+      "column": "owner_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "owner principal namespace"
+    },
+    {
+      "logical_field_id": "LF-42b2ebef5ba90654c592a7f3",
+      "source_object": "logical.risk_assessment",
+      "source_field": "scenario",
+      "entity": "risk.assessments",
+      "table": "risk_candidate.assessments",
+      "column": "scenario_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "scenario reference versus description"
+    },
+    {
+      "logical_field_id": "LF-101a924cd968ee151cc31bad",
+      "source_object": "logical.risk_exception",
+      "source_field": "expires_at",
+      "entity": "risk.exceptions",
+      "table": "risk_candidate.exceptions",
+      "column": "valid_to",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "expiry boundary and interval semantics"
+    },
+    {
+      "logical_field_id": "LF-fec80a098975f873a1bfe540",
+      "source_object": "logical.risk_exception",
+      "source_field": "scope",
+      "entity": "risk.exceptions",
+      "table": "risk_candidate.exceptions",
+      "column": "scope_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "scope namespace and granularity"
+    },
+    {
+      "logical_field_id": "LF-3fe47dbc57333f3599084a69",
+      "source_object": "logical.risk_review",
+      "source_field": "review_at",
+      "entity": "risk.reviews",
+      "table": "risk_candidate.reviews",
+      "column": "reviewed_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "planned review versus actual review time"
+    },
+    {
+      "logical_field_id": "LF-4591917d9aa0c13f8aaf8026",
+      "source_object": "logical.risk_treatment",
+      "source_field": "treatment",
+      "entity": "risk.treatments",
+      "table": "risk_candidate.treatments",
+      "column": "treatment_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "treatment definition versus reference"
+    },
+    {
+      "logical_field_id": "LF-bbf6385c91a0f38cc0114d4e",
+      "source_object": "logical.risk_treatment",
+      "source_field": "treatment_owner",
+      "entity": "risk.treatments",
+      "table": "risk_candidate.treatments",
+      "column": "owner_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "owner identity namespace"
+    },
+    {
+      "logical_field_id": "LF-f9667a76b19aa7bcd9c6e3e2",
+      "source_object": "logical.tool",
+      "source_field": "version",
+      "entity": "tools.tool_versions",
+      "table": "security_candidate.tool_versions",
+      "column": "version_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "immutable tool version reference"
+    },
+    {
+      "logical_field_id": "LF-e0bf6d8776f6b60047a48a11",
+      "source_object": "logical.tools",
+      "source_field": "scope",
+      "entity": "tools.tool_versions",
+      "table": "security_candidate.tool_versions",
+      "column": "scope_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "tool scope vocabulary and granularity"
+    },
+    {
+      "logical_field_id": "LF-c2ffb12a1744839d190c7f0e",
+      "source_object": "rights.usage_decisions",
+      "source_field": "action_code",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "action_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "action vocabulary and version"
+    },
+    {
+      "logical_field_id": "LF-67d77f1a4dfb3f912bf3ae50",
+      "source_object": "rights.usage_decisions",
+      "source_field": "beneficiary",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "beneficiary_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "beneficiary identity and namespace"
+    },
+    {
+      "logical_field_id": "LF-8c14075953cfd9685cc95848",
+      "source_object": "rights.usage_decisions",
+      "source_field": "context_scope",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "context_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "context granularity and exact scope"
+    },
+    {
+      "logical_field_id": "LF-d23e125fafec897a08329aec",
+      "source_object": "rights.usage_decisions",
+      "source_field": "jurisdiction",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "jurisdiction_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "jurisdiction vocabulary"
+    },
+    {
+      "logical_field_id": "LF-82bcd9450c62d2658a963cd0",
+      "source_object": "rights.usage_decisions",
+      "source_field": "outcome",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "decision_state",
+      "type": "text",
+      "not_null": true,
+      "review": "decision outcome versus lifecycle state"
+    },
+    {
+      "logical_field_id": "LF-5152367b299473548691247b",
+      "source_object": "rights.usage_decisions",
+      "source_field": "purpose_code",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "purpose_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "purpose vocabulary and version"
+    },
+    {
+      "logical_field_id": "LF-f38557a0c4ecd53ecbd70202",
+      "source_object": "source.authority_assessments",
+      "source_field": "assessment",
+      "entity": "source.authority_assessments",
+      "table": "source_candidate.authority_assessments",
+      "column": "assessment_note",
+      "type": "text",
+      "not_null": true,
+      "review": "assessment record versus descriptive note"
+    },
+    {
+      "logical_field_id": "LF-e917fee7666f11b6cf2a661d",
+      "source_object": "source.authority_assessments",
+      "source_field": "evidence_class",
+      "entity": "source.authority_assessments",
+      "table": "source_candidate.authority_assessments",
+      "column": "reported_evidence_class",
+      "type": "text",
+      "not_null": true,
+      "review": "reported evidence class versus verified authority"
+    },
+    {
+      "logical_field_id": "LF-db89b46e445d52f61bff6953",
+      "source_object": "source.citations",
+      "source_field": "claim_id",
+      "entity": "source.citations",
+      "table": "release_candidate.citations",
+      "column": "claim_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "claim identity and namespace"
+    },
+    {
+      "logical_field_id": "LF-c2c058744146ebf4fe741a8c",
+      "source_object": "source.citations",
+      "source_field": "localizer",
+      "entity": "source.citations",
+      "table": "release_candidate.citations",
+      "column": "locator_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "locator format and edition binding"
+    },
+    {
+      "logical_field_id": "LF-c9da468d5dba8c7e44b608f8",
+      "source_object": "logical.access",
+      "source_field": "permission",
+      "entity": "identity.access_grants",
+      "table": "identity_candidate.access_grants",
+      "column": "operation",
+      "type": "text",
+      "not_null": true,
+      "review": "Confirm operation vocabulary; permission may include additional conditions.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-8535e98a70df227765b55cd7",
+      "source_object": "logical.agent",
+      "source_field": "id",
+      "entity": "agents.agent_versions",
+      "table": "agent_candidate.agent_versions",
+      "column": "agent_id",
+      "type": "text",
+      "not_null": true,
+      "review": "Stable agent identifier versus agent version identity.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-9cd22a4f08bd8f1d8d1565bf",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "purpose",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "purpose_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Purpose in scoped usage decision, not transformation execution.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-d1581b3bec94fc7ca8b18886",
+      "source_object": "logical.approval",
+      "source_field": "agent_id",
+      "entity": "human_oversight.action_approvals",
+      "table": "security_candidate.action_approvals",
+      "column": "agent_version_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Agent version identity is narrower than agent identity.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-5b17fa279656b5d1954c9c49",
+      "source_object": "logical.approval",
+      "source_field": "decision",
+      "entity": "human_oversight.action_approvals",
+      "table": "security_candidate.action_approvals",
+      "column": "outcome",
+      "type": "text",
+      "not_null": true,
+      "review": "Review outcome versus formal decision.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-09126044303fa13cf085689b",
+      "source_object": "logical.approval_version_group",
+      "source_field": "approved_at",
+      "entity": "documents.approvals",
+      "table": "documents.approvals",
+      "column": "decided_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "Decision time equals approval time only for an approved decision.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-dd30fada1638299c434a175f",
+      "source_object": "logical.approval_version_group",
+      "source_field": "status",
+      "entity": "documents.versions",
+      "table": "documents.versions",
+      "column": "document_state",
+      "type": "text",
+      "not_null": true,
+      "review": "Version lifecycle state distinct from approval and effectiveness.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-3e625258de176053c8a54976",
+      "source_object": "logical.decision",
+      "source_field": "policy_version",
+      "entity": "policy.decisions",
+      "table": "security_candidate.policy_decisions",
+      "column": "policy_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Resolve immutable policy version, not a mutable policy alias.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-12fd71c6b916e950c7c8ba85",
+      "source_object": "logical.decision_logs",
+      "source_field": "correlation_id",
+      "entity": "policy.decision_events",
+      "table": "agent_candidate.decision_observations",
+      "column": "run_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Run identity is not necessarily the correlation identifier; review correlation across runs.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-9534b160644d81622adc7bfd",
+      "source_object": "logical.delegation",
+      "source_field": "issuer",
+      "entity": "identity.delegations",
+      "table": "identity_candidate.delegations",
+      "column": "issuer_version_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Issuer version versus issuing principal; review authority.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-2e9c857ba5b982643fd03627",
+      "source_object": "logical.distribution_acknowledgement_group",
+      "source_field": "acknowledgement_at",
+      "entity": "documents.acknowledgements",
+      "table": "release_candidate.acknowledgements",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "Observation time versus actual recipient acknowledgement time.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-25f20371e1ff497e23bfcf8a",
+      "source_object": "logical.distribution_acknowledgement_group",
+      "source_field": "audience_id",
+      "entity": "documents.distributions",
+      "table": "release_candidate.distributions",
+      "column": "recipient_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Single recipient reference versus audience membership.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-1d1d600654e4bf6c3bc248c7",
+      "source_object": "logical.distribution_rights",
+      "source_field": "beneficiary",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "beneficiary_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Beneficiary namespace and authorization scope.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-a98a082b06a5b47f4630e65c",
+      "source_object": "logical.distribution_rights",
+      "source_field": "territory",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "jurisdiction_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Jurisdiction versus geographic territory; legal review required.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-a95f29de1f62e1548658ede1",
+      "source_object": "logical.incident",
+      "source_field": "id",
+      "entity": "incidents.records",
+      "table": "security_candidate.incident_records",
+      "column": "incident_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Incident identity and tenant namespace.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-f7a0972b5c0c407e88b3783f",
+      "source_object": "logical.incident",
+      "source_field": "status",
+      "entity": "incidents.records",
+      "table": "security_candidate.incident_records",
+      "column": "state",
+      "type": "text",
+      "not_null": true,
+      "review": "Incident lifecycle vocabulary and allowed transitions.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-8f70b44c4a96cb95e2c59127",
+      "source_object": "logical.legal_hold",
+      "source_field": "active_from",
+      "entity": "data_governance.legal_holds",
+      "table": "source_candidate.legal_holds",
+      "column": "imposed_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "Imposition time versus legal effectiveness start.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-c60368168bbbe652be744f45",
+      "source_object": "logical.model_version",
+      "source_field": "column",
+      "entity": "metadata.column_registry",
+      "table": "metadata.column_registry",
+      "column": "column_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Column identity versus physical name and version grain.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-5cf480d832ef92118fa1fec4",
+      "source_object": "logical.model_version",
+      "source_field": "constraint",
+      "entity": "metadata.constraint_registry",
+      "table": "release_candidate.constraint_registry",
+      "column": "constraint_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Constraint identity and scope.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-8e1b90ebacedc370b1e79959",
+      "source_object": "logical.model_version",
+      "source_field": "schema",
+      "entity": "metadata.schema_registry",
+      "table": "metadata.schema_registry",
+      "column": "schema_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Schema identity bound to model version.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-e01ecee8a934d5bbab11d341",
+      "source_object": "logical.model_version",
+      "source_field": "table",
+      "entity": "metadata.table_registry",
+      "table": "metadata.table_registry",
+      "column": "table_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Table identity bound to schema and model version.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-4df8feb70fed9d990395f527",
+      "source_object": "logical.obligation_attribution_group",
+      "source_field": "evidence_ref",
+      "entity": "rights.obligation_fulfillments",
+      "table": "rights_candidate.obligation_fulfillments",
+      "column": "evidence_sha256",
+      "type": "text",
+      "not_null": true,
+      "review": "Digest is not a dereferenceable evidence identity.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-7023ac5e6abc2f793203ce3e",
+      "source_object": "logical.obligation_attribution_group",
+      "source_field": "fulfillment_status",
+      "entity": "rights.obligation_fulfillments",
+      "table": "rights_candidate.obligation_fulfillments",
+      "column": "review_state",
+      "type": "text",
+      "not_null": true,
+      "review": "Review state distinct from fulfillment lifecycle.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-f10500ee85c3038d8963d7d9",
+      "source_object": "logical.processing_retention",
+      "source_field": "end_trigger",
+      "entity": "data_governance.retention_rules",
+      "table": "governance_candidate.retention_rules",
+      "column": "trigger_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Retention trigger vocabulary versus occurrence.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-aff7356e9d9ea1eef723f908",
+      "source_object": "logical.processing_retention",
+      "source_field": "legal_basis",
+      "entity": "privacy.processing_activities",
+      "table": "governance_candidate.processing_activities",
+      "column": "basis_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Processing basis distinct from retention basis.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-692fdd20920b76683548d679",
+      "source_object": "logical.processing_retention",
+      "source_field": "processing_id",
+      "entity": "privacy.processing_activities",
+      "table": "governance_candidate.processing_activities",
+      "column": "activity_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Stable activity identity versus processing version grain.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-a8ea269c8455e649dee6b175",
+      "source_object": "logical.processing_retention",
+      "source_field": "purpose",
+      "entity": "privacy.processing_activities",
+      "table": "governance_candidate.processing_activities",
+      "column": "purpose_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Purpose vocabulary and processing scope.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-ae11181151b2c7590f48a177",
+      "source_object": "logical.provenance_group",
+      "source_field": "timestamp",
+      "entity": "provenance.activities",
+      "table": "release_candidate.activities",
+      "column": "observed_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "review": "Activity observation time versus actual execution time.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-f3f8332b7ee37cf02879bb85",
+      "source_object": "logical.quality_result",
+      "source_field": "result",
+      "entity": "metadata.quality_results",
+      "table": "release_candidate.quality_results",
+      "column": "outcome",
+      "type": "text",
+      "not_null": true,
+      "review": "Outcome vocabulary versus numerical quality measurement.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-7bcdfdfad191e89a4e3fabea",
+      "source_object": "logical.rights",
+      "source_field": "decision",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "decision_state",
+      "type": "text",
+      "not_null": true,
+      "review": "Decision state versus decision object and evidence.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    },
+    {
+      "logical_field_id": "LF-da0603853d894516a24e65e2",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "outcome",
+      "entity": "rights.usage_decisions",
+      "table": "rights_candidate.usage_decisions",
+      "column": "decision_state",
+      "type": "text",
+      "not_null": true,
+      "review": "Decision outcome not authorization or revocation state.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-d01076f73cdf508a824b29c0",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "revocation_event",
+      "entity": "rights.revocations",
+      "table": "rights_candidate.revocations",
+      "column": "revocation_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Revocation identity distinct from event payload and time.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-37d0eca5e52598d6f6e29c83",
+      "source_object": "logical.rights_identity_group",
+      "source_field": "version",
+      "entity": "rights.license_versions",
+      "table": "rights_candidate.license_versions",
+      "column": "version_ref",
+      "type": "text",
+      "not_null": true,
+      "review": "Immutable version reference versus version label.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-1f6fd7b7dab83fedb8f650c4",
+      "source_object": "logical.source_document_revision_group",
+      "source_field": "version",
+      "entity": "source.editions",
+      "table": "source_candidate.editions",
+      "column": "edition_label",
+      "type": "text",
+      "not_null": true,
+      "review": "Edition label versus source or document version; no implicit equivalence.",
+      "owner_basis": "FROZEN_SINGLE_OWNER_PROPOSAL"
+    },
+    {
+      "logical_field_id": "LF-3f541b76a7c1dbd428fd1f84",
+      "source_object": "logical.tool",
+      "source_field": "id",
+      "entity": "tools.tool_versions",
+      "table": "security_candidate.tool_versions",
+      "column": "tool_version_id",
+      "type": "uuid",
+      "not_null": true,
+      "review": "Version identity versus stable tool identity; require explicit mapping.",
+      "owner_basis": "DIRECT_CANDIDATE"
+    }
+  ],
+  "identity_contracts": [
+    {
+      "entity": "agents.agent_action_rules",
+      "alias": "rule_id",
+      "proposal": "Confirm rule versus rule-version grain; retain separate immutable version and scope if required.",
+      "negative_case": "Two versions/scopes of one rule must not collapse.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    },
+    {
+      "entity": "evidence.items",
+      "alias": null,
+      "proposal": "Evaluate a dedicated evidence_id plus unique observation key; do not equate output/verification tuple with evidence identity.",
+      "negative_case": "Two evidence observations of one output/verification must not silently overwrite.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    },
+    {
+      "entity": "policy.decision_events",
+      "alias": "decision_id",
+      "proposal": "Distinguish decision identity from event/observation identity; evaluate explicit event key.",
+      "negative_case": "Two observations of one decision must not collapse.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    },
+    {
+      "entity": "privacy.processing_activities",
+      "alias": "activity_id",
+      "proposal": "Confirm stable activity identity versus versioned processing grain.",
+      "negative_case": "Two versions of one activity must preserve their own scope and basis.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    },
+    {
+      "entity": "provenance.derivations",
+      "alias": null,
+      "proposal": "Evaluate dedicated derivation_id or approved edge key; preserve multiple inputs and outputs.",
+      "negative_case": "Two input edges for one output must not collapse into one derivation.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    },
+    {
+      "entity": "rights.takedown_requests",
+      "alias": "request_id",
+      "proposal": "Confirm request namespace and immutable request identity; retain lifecycle events separately.",
+      "negative_case": "Two requests for one edition must remain distinguishable.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    },
+    {
+      "entity": "rights.usage_decisions",
+      "alias": "decision_id",
+      "proposal": "Confirm independent decision identity and exact beneficiary/action/purpose/context/jurisdiction/interval.",
+      "negative_case": "Two differently scoped decisions must not authorize by identity coincidence.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    },
+    {
+      "entity": "rights.violations",
+      "alias": "incident_id",
+      "proposal": "Separate incident and violation identities unless approved one-to-one business rule.",
+      "negative_case": "Two violations in one incident must remain distinguishable.",
+      "approval": "PENDING",
+      "migration_state": "HOLD"
+    }
+  ],
+  "remaining_fields": [
+    {
+      "logical_field_id": "LF-84bfc12c37db1da940d1c085",
+      "source_object": "documents.artifacts",
+      "source_field": "audience",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-57c0e2ddb58a66d980054532",
+      "source_object": "documents.artifacts",
+      "source_field": "classification",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-452c923cfa760eab86727bb3",
+      "source_object": "documents.artifacts",
+      "source_field": "folder",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-ced923f3f9cf847007a5a55f",
+      "source_object": "documents.versions",
+      "source_field": "disposition",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-09489febbb2fb89a606f008c",
+      "source_object": "documents.versions",
+      "source_field": "legal_hold",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-d3b9cf687d0693d8034d2e72",
+      "source_object": "documents.versions",
+      "source_field": "previous_version_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-c7132c2c5e8719d1aee3cc88",
+      "source_object": "documents.versions",
+      "source_field": "retention_rule_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-a6fe818537cdd2353015ee83",
+      "source_object": "documents.versions",
+      "source_field": "retention_status",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-79d5b1f2163dbadf336099d9",
+      "source_object": "logical.action",
+      "source_field": "contractual",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-08c2dead628d06cc08aa37fd",
+      "source_object": "logical.action",
+      "source_field": "financial",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-4b313747484f470a1c16a523",
+      "source_object": "logical.action",
+      "source_field": "irreversible",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-02da24b9bf186758dca7b184",
+      "source_object": "logical.action",
+      "source_field": "prohibited",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-54f8c375aa754cf33bee1d81",
+      "source_object": "logical.action",
+      "source_field": "risk_level",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-2c52f93fbb4ca5393a6fe3ce",
+      "source_object": "logical.action_requests",
+      "source_field": "approval_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-9e5beda1bc4670ee0a3490e4",
+      "source_object": "logical.action_requests",
+      "source_field": "expires_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-b0aa6ec67329ea69591e4d06",
+      "source_object": "logical.action_requests",
+      "source_field": "impact_class",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-474e52f28ff711c19d4bb039",
+      "source_object": "logical.action_requests",
+      "source_field": "irreversible",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-313decf882ff0e9d48e73212",
+      "source_object": "logical.agent",
+      "source_field": "status",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-b5052c13a6048c2732715098",
+      "source_object": "logical.agents",
+      "source_field": "allowed_actions",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-518d7160f65e662242304980",
+      "source_object": "logical.agents",
+      "source_field": "prohibited_actions",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-618616bc6b359d9aa04bbdf3",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "derivative_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-d2d5bffa771cb31e0ebd943d",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "execution_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-5a1eea504573db7bc184926c",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "source_edition_id",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-9608e0ec9b197067994975e6",
+      "source_object": "logical.approval",
+      "source_field": "approver",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-cddbc5ce98d645bc4da2bf8d",
+      "source_object": "logical.approval",
+      "source_field": "expires_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-fd9ecc519478dc405d61f617",
+      "source_object": "logical.approval",
+      "source_field": "verified",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-5fb3887378c8d32994ed834a",
+      "source_object": "logical.controls",
+      "source_field": "verified",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-52d20a569a4153df7b0baccf",
+      "source_object": "logical.controls",
+      "source_field": "within_limits",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-c5bbfa094cc4842277ecf1d8",
+      "source_object": "logical.data_processing",
+      "source_field": "categories",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-419cf59b980c88f683911245",
+      "source_object": "logical.data_processing",
+      "source_field": "retention_rule_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-395d3df50f4418bd1ad02a7e",
+      "source_object": "logical.dataset",
+      "source_field": "purpose",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-5bb880f9889d00c690bc87ad",
+      "source_object": "logical.decision",
+      "source_field": "action_digest",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-d7bf9c14489f3564fb3b87e3",
+      "source_object": "logical.decision_logs",
+      "source_field": "actor_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-1597366e304e2b368f5fcf74",
+      "source_object": "logical.decision_logs",
+      "source_field": "source_edition_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-0060ea879f9c92de67b2cd73",
+      "source_object": "logical.delegation",
+      "source_field": "scope",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-098edab48cd5ebfa3af9b0e0",
+      "source_object": "logical.deployments",
+      "source_field": "kill_switch_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-de0c119f2d1bb6804b5459d0",
+      "source_object": "logical.deployments",
+      "source_field": "rollback_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-c6eab98ac6d10c35f59bcef1",
+      "source_object": "logical.disposition",
+      "source_field": "approval_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-5cdf34f3b06dbdc325075666",
+      "source_object": "logical.disposition",
+      "source_field": "completed_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-8935af8c95a0656f5c0ec9e5",
+      "source_object": "logical.disposition",
+      "source_field": "method",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-22ab0b09e618f0a686f6a96b",
+      "source_object": "logical.disposition",
+      "source_field": "residual_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-8401f97e0603502d67534d0e",
+      "source_object": "logical.disposition_group",
+      "source_field": "disposition",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-6e8f1650496d176f0407c0a3",
+      "source_object": "logical.disposition_group",
+      "source_field": "evidence",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-d04a5b03624163ed24f75e63",
+      "source_object": "logical.disposition_group",
+      "source_field": "retention_rule",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-1be71e8e3a440d561c18d92d",
+      "source_object": "logical.distribution_acknowledgement_group",
+      "source_field": "delivered_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-86e520cdd6886f605c936d3a",
+      "source_object": "logical.distribution_rights",
+      "source_field": "attribution",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-b4258c3b07d0eae5a590cabd",
+      "source_object": "logical.distribution_rights",
+      "source_field": "audience",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-6195d26080edec4e764a7b22",
+      "source_object": "logical.drive_permission",
+      "source_field": null,
+      "reason": "EXTERNAL_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-efb24f334f84b251f58e79b2",
+      "source_object": "logical.drive_revision",
+      "source_field": null,
+      "reason": "EXTERNAL_CONTRACT_HOLD"
+    },
+    {
+      "logical_field_id": "LF-e5ff1f5a8538aaa2ad850186",
+      "source_object": "logical.drive_revision",
+      "source_field": "preservation_rule_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-bc5c7a0539635381465e54bb",
+      "source_object": "logical.drive_revision",
+      "source_field": "preservation_verified_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-56e08ab86d03f95debe0834b",
+      "source_object": "logical.evidence_retention",
+      "source_field": "case_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-8e92f30eb146c6ee0ea23f4a",
+      "source_object": "logical.evidence_retention",
+      "source_field": "evidence_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-a319917acba752b2e25f49b0",
+      "source_object": "logical.incident",
+      "source_field": "dataset_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-ebbcdca513da96abd5066ab6",
+      "source_object": "logical.incident",
+      "source_field": "severity",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-74ff68061e4dced9e929da77",
+      "source_object": "logical.ingestion_use",
+      "source_field": "personal_data",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-d1d11c8a87800b9e74bc1892",
+      "source_object": "logical.legal_hold",
+      "source_field": "basis_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-05c41d9c222844a05846dbc6",
+      "source_object": "logical.legal_hold",
+      "source_field": "released_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-07e43d55775a6482f18fa188",
+      "source_object": "logical.legal_hold",
+      "source_field": "scope_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-b111e86790325f26c4f14901",
+      "source_object": "logical.lineage",
+      "source_field": "activity",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-024d35b0c1c5209b9a3037ae",
+      "source_object": "logical.lineage",
+      "source_field": "source_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-5a463129a4b0a5a5aa724512",
+      "source_object": "logical.lineage",
+      "source_field": "source_version",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-608333f748864c4775bd9686",
+      "source_object": "logical.obligation_attribution_group",
+      "source_field": "condition",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-66765234b33c0c6e936c2cc3",
+      "source_object": "logical.privileged_access",
+      "source_field": "delegation_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-50ef95a795f50f199187123a",
+      "source_object": "logical.privileged_access",
+      "source_field": "role_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-a76b012088179fbc2bece49c",
+      "source_object": "logical.privileged_access",
+      "source_field": "training_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-827a2e564588bb34c4d63b53",
+      "source_object": "logical.provenance_group",
+      "source_field": "actor_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-a18e4dc703fdca9da67875d2",
+      "source_object": "logical.provenance_group",
+      "source_field": "execution_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-39713a01e05d4603349cc0aa",
+      "source_object": "logical.provenance_group",
+      "source_field": "input_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-1f55964cfc515cbfe0212023",
+      "source_object": "logical.provenance_group",
+      "source_field": "tool_version",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-9ce822d4aec4e62f280813c1",
+      "source_object": "logical.quality_result",
+      "source_field": "denominator",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-e8181259efcaca9a0a7629a7",
+      "source_object": "logical.quality_result",
+      "source_field": "numerator",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-cafa512a0c4795c5afcc7b59",
+      "source_object": "logical.quality_result",
+      "source_field": "observed_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-1f36d1889ba0dc4a886fc937",
+      "source_object": "logical.quality_result",
+      "source_field": "rule_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-421b44ad3954ee4564d40709",
+      "source_object": "logical.retention_class",
+      "source_field": "approved_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-92c1e577adfa86e790dcc7f6",
+      "source_object": "logical.retention_class",
+      "source_field": "class_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-a4ed811e0208ef6a8a9d75a7",
+      "source_object": "logical.rights",
+      "source_field": "scope",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-22e02243c404e6e7b02c71c6",
+      "source_object": "logical.rights",
+      "source_field": "valid",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-04e249b4199ea2d8c003b0dc",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "reviewer",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-c2c4795d1cfb6cb1f13327ae",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "scope",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-399ea8c0cba947a3c10f2dff",
+      "source_object": "logical.rights_identity_group",
+      "source_field": "effective_from",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-6afd7ba1abf93224c1d1ff95",
+      "source_object": "logical.rights_identity_group",
+      "source_field": "effective_to",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-230e50eff824ef78bc5a04f5",
+      "source_object": "logical.rights_identity_group",
+      "source_field": "terms_uri",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-6ed90b06b9bf8b74f0c66b0a",
+      "source_object": "logical.risk_assessment",
+      "source_field": "impact",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-9c64b6d0676d8b3a0e3cb419",
+      "source_object": "logical.risk_assessment",
+      "source_field": "likelihood",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-17ed3f6d9fd38fcf797da7fe",
+      "source_object": "logical.risk_assessment",
+      "source_field": "risk_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-1e609f44cf56f0e7f9b1ec82",
+      "source_object": "logical.risk_exception",
+      "source_field": "compensating_control",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-54ec34b5537fd0b7191c67bc",
+      "source_object": "logical.risk_impact_assessment",
+      "source_field": "affected_groups",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-346d5287d71e42c47ee606d1",
+      "source_object": "logical.risk_impact_assessment",
+      "source_field": "residual_risk",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-89661823c8f7a83646ad8b68",
+      "source_object": "logical.risk_review",
+      "source_field": "risk_version",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-fcb2c389dec1913ded5c0428",
+      "source_object": "logical.risk_review",
+      "source_field": "trigger",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-9e81f5ff472433514507a749",
+      "source_object": "logical.risk_score",
+      "source_field": "control_refs",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-64be71d2665c3a858b54a44e",
+      "source_object": "logical.risk_score",
+      "source_field": "evidence_refs",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-7489a177532c495278c3159d",
+      "source_object": "logical.risk_score",
+      "source_field": "inherent_score",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-d54a5204ca27e883e11b3f32",
+      "source_object": "logical.risk_score",
+      "source_field": "residual_score",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-ded72d5621945c32ed670adf",
+      "source_object": "logical.risk_treatment",
+      "source_field": "acceptance_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-c0c9a6d07fbbca240dc9a6c4",
+      "source_object": "logical.run_trace",
+      "source_field": "decision_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-503b4632a99f49e1d1863e75",
+      "source_object": "logical.run_trace",
+      "source_field": "model_version_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-da65a8af3df7a7bcadca2099",
+      "source_object": "logical.run_trace",
+      "source_field": "policy_version_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-1e512b0c782291d8ec95a10f",
+      "source_object": "logical.security_state",
+      "source_field": "kill_switch",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-ae853a86839a5c238ee0bdad",
+      "source_object": "logical.security_state",
+      "source_field": "policy_version",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-91cbec59b2c062bbf9f9221d",
+      "source_object": "logical.security_state",
+      "source_field": "verified",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-e307633966c74012eee84759",
+      "source_object": "logical.source_document_revision_group",
+      "source_field": "hash",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-86b85d28bc09da9fe0900e5e",
+      "source_object": "logical.source_document_revision_group",
+      "source_field": "revision_id",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-726c8c5182aed62f93a50fbf",
+      "source_object": "logical.source_edition_verification_group",
+      "source_field": "change_event",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-907418b5c537756155ead9e1",
+      "source_object": "logical.source_edition_verification_group",
+      "source_field": "publication_status",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-7b5f209f793955003b15939b",
+      "source_object": "logical.source_identity_group",
+      "source_field": "external_id",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-dc29a4c23088575cae1bcb54",
+      "source_object": "logical.source_review_group",
+      "source_field": "author_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-4dff45b4ab84b008772a7acf",
+      "source_object": "logical.source_review_group",
+      "source_field": "decision",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-881c258b292e4ae5e476d6ec",
+      "source_object": "logical.source_review_group",
+      "source_field": "reviewed_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-8e8ac44101ace8a5fa6b1fb9",
+      "source_object": "logical.source_review_group",
+      "source_field": "reviewer_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-e995293e6ff0d4b1a26a3e23",
+      "source_object": "logical.source_rights_verification_group",
+      "source_field": "applicability",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-077d2d7db7391df270bc2d80",
+      "source_object": "logical.source_rights_verification_group",
+      "source_field": "rights_decision_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-ea148bb10f5bb557d32b00f4",
+      "source_object": "logical.systems",
+      "source_field": "intended_purpose",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-f2fa3eca91f33ef889de908b",
+      "source_object": "logical.systems",
+      "source_field": "owner_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-930c57a7512e99a0ce5ef093",
+      "source_object": "logical.systems",
+      "source_field": "risk_class",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-67f5d81b2f2a047ef51c4133",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "affected_derivatives",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-0d46c75fdcae4b7cbfd16dd1",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "containment",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-bc9b6fb069d37aa8fc8094e3",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "owner",
+      "reason": "DECOMPOSITION_HOLD"
+    },
+    {
+      "logical_field_id": "LF-8bc501a5f3ba0eaa1b4adf9b",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "resolution_evidence",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-4475e597b2a4f921674ff788",
+      "source_object": "release.artifacts",
+      "source_field": "dependencies",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-76e6e4205d933fba2323f796",
+      "source_object": "rights.usage_decisions",
+      "source_field": "basis",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-8b5e0400b56f3e7b15692d70",
+      "source_object": "rights.usage_decisions",
+      "source_field": "evidence_ref",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-44b7a18b10fed41fff36344d",
+      "source_object": "source.citations",
+      "source_field": "purpose",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-bf874db4e43a510da3f8452a",
+      "source_object": "source.metadata",
+      "source_field": "access_status",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-24e6f13925f2e243d8ec29a6",
+      "source_object": "source.metadata",
+      "source_field": "canonical_url",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-0a40fba90b8f5ea1e9fd8c14",
+      "source_object": "source.metadata",
+      "source_field": "checked_at",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-cf7932ad2f1754171740201a",
+      "source_object": "source.metadata",
+      "source_field": "language",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-0bfd4fabd95709f34917e9d6",
+      "source_object": "source.metadata",
+      "source_field": "metadata_sha256",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-193ae04652be8c48f61f9f87",
+      "source_object": "source.metadata",
+      "source_field": "publication_status",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-181288b22e0fd7615c11857b",
+      "source_object": "source.metadata",
+      "source_field": "publisher_id",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    },
+    {
+      "logical_field_id": "LF-c9f513b6ba5f9304b40cf882",
+      "source_object": "source.metadata",
+      "source_field": "title",
+      "reason": "NO_EXPLICIT_COLUMN_HYPOTHESIS"
+    }
+  ]
+}

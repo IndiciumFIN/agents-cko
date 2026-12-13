@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.94 — 2026-12-13 (candidate)
+
+- R02: 35 additional field hypotheses, including composite fields restricted to frozen single-owner allocations. Retain all 49 prior explicit hypotheses and inventory 132 residual fields without explicit column hypothesis.
+- R03: compare all eight divergent fixture keys against validated native primary-key metadata; reject missing tenant keys and drift. Three regression tests; no business-grain collision test or semantic approval claimed.
+- Preserve frozen canonical sources, native DDL, Drive and production HOLD.
+
 ## v0.38.0-rc.93 — 2026-12-13 (candidate)
 
 - R02/R03: 49 new explicit single-owner column hypotheses derived from rc.92 native metadata; 74 prior name hypotheses and 167 remaining without explicit hypothesis. All 290 semantic approvals remain pending.

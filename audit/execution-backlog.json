@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "109296243ac051ddb33c41351e97e72498059c1c",
-  "observed_run": 49069922526,
+  "observed_commit": "543abf322fec5d4649f83d2b2d4ef932fa8e8b8d",
+  "observed_run": 49070487945,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.93 candidate: 49 explicit hypotheses checked against rc.92 native metadata; 74 prior name hypotheses, 167 without explicit hypothesis; eight identity review contracts; 0/290 semantic approvals. New CI pending.",
+      "evidence": "rc.94: 35 additional explicit review hypotheses (cumulative 84), 74 name hypotheses, 132 residual fields individually inventoried; eight identity contracts now checked against native PK metadata. All 290 semantic approvals pending. New CI pending.",
       "remaining": "Review all 290 field definitions, including explicit hypotheses, independent identity/grain approval for eight divergences, external scope contracts, physical equivalence and IAM; no authorization."
     },
     {

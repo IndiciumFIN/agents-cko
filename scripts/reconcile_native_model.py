@@ -67,6 +67,7 @@ def reconcile(native):
                                "status":"NAME_MATCH_ONLY" if matches else "SEMANTIC_MAPPING_REQUIRED"})
         fields.append({"logical_field_id":logical["logical_field_id"],"source_field":logical["source_field"],
                        "source_object":logical["source_object"],"mapping_ids":logical["mapping_ids"],
+                       "scope":logical["scope"],"allocation_review":logical.get("allocation_review",{}),
                        "candidates":candidates,"semantic_approval":"PENDING","physical_equivalence":"HOLD"})
     require(len(fields)==290 and len({i for f in fields for i in f["mapping_ids"]})==503,"logical population drift")
     from field_identity_review import apply_review, load_register

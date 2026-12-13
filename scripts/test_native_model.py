@@ -35,6 +35,7 @@ class NativeModelTests(unittest.TestCase):
                    "source_field": row["source_field"], "candidates": [{"entity":row["entity"],
                    "table":row["table"],"name_matches":[]}]}]
         native = {row["table"]: {"columns":[{"name":row["column"],"type":row["type"],"not_null":row["not_null"]}]}}
+        register.pop("remaining_fields", None)
         register["fields"] = [row]
         register["identity_contracts"] = []
         register["counts"] = {"logical_fields":1,"exact_name_hypotheses":0,
@@ -77,6 +78,37 @@ class NativeModelTests(unittest.TestCase):
         args[1].append({"entity_ref":"missing"})
         with self.assertRaises(ValueError):
             apply_review(*args)
+
+    def test_review_composite_owner(self):
+        from field_identity_review import apply_review
+        fields, keys, native, register = self.review_inputs()
+        row = register["fields"][0]
+        row["owner_basis"] = "FROZEN_SINGLE_OWNER_PROPOSAL"
+        fields[0]["candidates"].append({"entity":"other","table":"other","name_matches":[]})
+        fields[0]["allocation_review"] = {"state":"SINGLE_OWNER_PROPOSED","entity_ref":row["entity"],"approval":"PENDING"}
+        self.assertEqual(apply_review(fields, keys, native, register)["counts"]["new_review_hypotheses"],1)
+        fields[0]["allocation_review"]["entity_ref"] = "other"
+        with self.assertRaises(ValueError):
+            apply_review(fields, keys, native, register)
+    def test_review_native_identity_key(self):
+        from field_identity_review import apply_review
+        fields, keys, native, register = self.review_inputs()
+        keys.append({"entity_ref":"e","fixture":"f","alias_hypothesis":"id","catalog_key":["other"],"fixture_primary_key":["tenant_id","id"]})
+        register["identity_contracts"] = [{"entity":"e","alias":"id","approval":"PENDING","migration_state":"HOLD","proposal":"review","negative_case":"collision"}]
+        register["counts"]["identity_review_contracts"] = 1
+        native["f"] = {"constraints":[{"kind":"p","validated":True,"definition":"PRIMARY KEY (tenant_id, id)"}]}
+        self.assertEqual(len(apply_review(fields, keys, native, register)["identity_contracts"]),1)
+        native["f"]["constraints"][0]["definition"] = "PRIMARY KEY (id)"
+        with self.assertRaises(ValueError):
+            apply_review(fields, keys, native, register)
+    def test_review_remaining_population(self):
+        from field_identity_review import apply_review
+        fields, keys, native, register = self.review_inputs()
+        register["remaining_fields"] = []
+        self.assertEqual(apply_review(fields, keys, native, register)["counts"]["without_explicit_hypothesis"],0)
+        register["remaining_fields"] = [{"logical_field_id":"unknown"}]
+        with self.assertRaises(ValueError):
+            apply_review(fields, keys, native, register)
 
 if __name__=="__main__":
     unittest.main()
