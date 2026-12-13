@@ -26,8 +26,8 @@ A migração física autorizada está concluída. Os testes técnicos e nativos 
 
 ## Plano de execução
 
-Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano diretor](docs/EXECUTION_MACROLOTS.md) e [diagnóstico de engenharia](audit/github-engineering-baseline.json).
+Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano diretor](docs/EXECUTION_MACROLOTS.md) e [diagnóstico de engenharia](administration/github/github-engineering-baseline.json).
 
 ## Direitos e revisão documental
 
-A visibilidade pública do repositório não constitui por si só concessão de licença de uso. A definição do licenciamento permanece pendente de decisão do titular e análise dos direitos de terceiros; não se presume autorização de redistribuição. Consulte o [tratamento da revisão documental](docs/CONSULTATION_REVIEW_REMEDIATION.md), a [observação administrativa atualizada](audit/github-admin-observation-20261213.json) e o [índice de artefatos extensos](docs/CANONICAL_LARGE_FILE_INDEX.md).
+A visibilidade pública do repositório não constitui por si só concessão de licença de uso. A definição do licenciamento permanece pendente de decisão do titular e análise dos direitos de terceiros; não se presume autorização de redistribuição. Consulte o [tratamento da revisão documental](docs/CONSULTATION_REVIEW_REMEDIATION.md), a [observação administrativa atualizada](administration/github/github-admin-observation-20261213.json) e o [índice de artefatos extensos](docs/CANONICAL_LARGE_FILE_INDEX.md).

@@ -1,6 +1,6 @@
 # Tratamento da revisão em modo consulta — 13/12/2026
 
-Registro derivado dos achados A1–A10 e recomendações R1–R9 do relatório recebido pelo proprietário, referente ao commit dd27d98. O PDF não é republicado. Identidade e matriz completa: [registro de tratamento](../audit/consultation-review-remediation.json). Não constitui revisão independente formal.
+Registro derivado dos achados A1–A10 e recomendações R1–R9 do relatório recebido pelo proprietário, referente ao commit dd27d98. O PDF não é republicado. Identidade e matriz completa: [registro de tratamento](../management/consultation-review-remediation.json). Não constitui revisão independente formal.
 
 | Achado | Estado | Próximo ponto de controle proposto |
 |---|---|---|
@@ -15,4 +15,4 @@ Registro derivado dos achados A1–A10 e recomendações R1–R9 do relatório r
 | A9 / R9 | OWNER_DECISION_REQUIRED | 2027-01-15 |
 | A10 / R8 | COVERAGE_DECISION_DOCUMENTED | 2027-01-15 |
 
-As datas são propostas de acompanhamento, não prazos aprovados pelo proprietário. A manutenção de FAIL para P0-02 continua obrigatória enquanto não satisfeitos os critérios existentes. Não aceitar risco, publicar material restrito, conceder licença, modificar ruleset, excluir originais do Drive ou publicar tag/release por meio deste plano. A observação de administração é datada e separada da baseline histórica; ver [registro](../audit/github-admin-observation-20261213.json). O ensaio descartável do Dev Container passou na CI 49108048472, mas não equivale a adoção oficial ou aprovação upstream. B02 permanece diferido conforme decisão da Versão Zero.
+As datas são propostas de acompanhamento, não prazos aprovados pelo proprietário. A manutenção de FAIL para P0-02 continua obrigatória enquanto não satisfeitos os critérios existentes. Não aceitar risco, publicar material restrito, conceder licença, modificar ruleset, excluir originais do Drive ou publicar tag/release por meio deste plano. A observação de administração é datada e separada da baseline histórica; ver [registro](../administration/github/github-admin-observation-20261213.json). O ensaio descartável do Dev Container passou na CI 49108048472, mas não equivale a adoção oficial ou aprovação upstream. B02 permanece diferido conforme decisão da Versão Zero.

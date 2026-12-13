@@ -3969,8 +3969,10 @@
         "path": "audit/consultation-review-remediation.json",
         "blob": "a26147b2ad264bcedbbb770523bcacb4778b19ab",
         "classification": "MANAGEMENT_REMEDIATION_TRACKER",
-        "decision": "HOLD_REFERENCE_CENSUS",
-        "basis": "Registro preenchido de achados e ações; destino proposto management/."
+        "decision": "MOVED_CI_PENDING",
+        "basis": "Registro preenchido de achados e ações; destino proposto management/.",
+        "current_path": "management/consultation-review-remediation.json",
+        "byte_identity_preserved": true
       },
       {
         "path": "audit/container-package-observation-rc47.json",
@@ -4013,12 +4015,73 @@
         "classification": "QA_CLOSURE_REPORT",
         "decision": "HOLD_QUALITY_DESTINATION_AND_REFERENCE_CENSUS",
         "basis": "Relatório de encerramento E09, sem aprovação."
+      },
+      {
+        "path": "audit/engineering-observation-rc66.json",
+        "blob": "bc786155adfe40955c9b35ccf84eca990f78214e",
+        "classification": "QA_OBSERVATION",
+        "decision": "HOLD_QUALITY_DESTINATION",
+        "basis": "Registro histórico de scan, SBOM e fechamento FAIL; escopo declara RC64, nome RC66 preservado."
+      },
+      {
+        "path": "audit/execution-backlog.json",
+        "blob": "8a73805141eaffa6b42d466e1b80c0f3745a62b3",
+        "classification": "MANAGEMENT_BACKLOG",
+        "decision": "HOLD_CONSUMER_RECONCILIATION",
+        "basis": "Backlog preenchido; referências em scripts, testes e evidências vinculadas a hashes."
+      },
+      {
+        "path": "audit/f01-technical-closure.json",
+        "blob": "da7b8e3e8a4dbcc7901f920f35932b881dd34611",
+        "classification": "QA_TECHNICAL_CLOSURE",
+        "decision": "HOLD_QUALITY_DESTINATION_AND_CONSUMERS",
+        "basis": "Decisão técnica restrita a 12 critérios, sem aprovação formal."
+      },
+      {
+        "path": "audit/field-identity-review-rc93.json",
+        "blob": "34c33ac75bc00012227974737f2f131903b4c1a1",
+        "classification": "QA_HYPOTHESIS_REVIEW",
+        "decision": "HOLD_QUALITY_DESTINATION",
+        "basis": "Registro histórico de hipóteses de identidade de campos; sem aprovação semântica."
+      },
+      {
+        "path": "audit/field-identity-review-rc94.json",
+        "blob": "2dc648d1beddb1b74aa2a9562036d516661b604c",
+        "classification": "QA_HYPOTHESIS_REVIEW",
+        "decision": "HOLD_QUALITY_DESTINATION_AND_CONSUMERS",
+        "basis": "Revisão ampliada de hipóteses; insumo consumido por contratos e validadores."
+      },
+      {
+        "path": "audit/github-admin-observation-20261213.json",
+        "blob": "3844bf0f16c353689a9214a48a2913424908aa3e",
+        "classification": "ADMINISTRATIVE_OBSERVATION",
+        "decision": "MOVED_CI_PENDING",
+        "basis": "Registro administrativo datado, não autorização.",
+        "current_path": "administration/github/github-admin-observation-20261213.json",
+        "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/github-engineering-baseline.json",
+        "blob": "5b517087d254758b0f432d45bc6b87eea7d5f257",
+        "classification": "HISTORICAL_ADMINISTRATIVE_OBSERVATION",
+        "decision": "MOVED_CI_PENDING",
+        "basis": "Diagnóstico de administração GitHub de 06/12; não baseline normativa de versão zero.",
+        "current_path": "administration/github/github-engineering-baseline.json",
+        "byte_identity_preserved": true
       }
     ],
-    "next_path": "audit/engineering-observation-rc66.json",
+    "next_path": "audit/legacy-inventory.json",
     "reference_census": {
-      "status": "PENDING_CI",
-      "purpose": "read-only consumer census before manual physical moves; no relocation or approval by CI"
-    }
+      "status": "PASS_STATIC_SCOPE",
+      "purpose": "read-only consumer census before manual physical moves; no relocation or approval by CI",
+      "commit": "b3a4acc09b87f3b601add44d9c677c6e124f1b8a",
+      "run_id": 49154425278,
+      "artifact_id": 16692971678,
+      "archive_sha256": "963a92332405ceccc52cdd76d3149800c9173e5284c917a121cb96835ce069f9",
+      "files": 128,
+      "dynamic_references_require_review": true
+    },
+    "last_reviewed_commit": "b3a4acc09b87f3b601add44d9c677c6e124f1b8a",
+    "physical_moves": 3
   }
 }
