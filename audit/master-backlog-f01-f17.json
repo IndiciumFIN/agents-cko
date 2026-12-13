@@ -1,0 +1,1046 @@
+{
+  "schema_version": 1,
+  "version": "R1.1",
+  "scope": "MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL",
+  "base_commit": "aa5f5871d6b60fbed8189df59dba0a0e14e56143",
+  "prior_ci": {
+    "P01_P12": "49117082073",
+    "T01_T12": "49117563927"
+  },
+  "baseline_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
+  "formal_approval": false,
+  "production_authorized": false,
+  "promotion_authorized": false,
+  "items": [
+    {
+      "id": "ENG-001",
+      "title": "Remediar vulnerabilidades baseline",
+      "lot": "F04",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-002",
+      "title": "Resolver 3 Medium PostgreSQL",
+      "lot": "F04",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-003",
+      "title": "Resolver 252 Medium Development",
+      "lot": "F04",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-004",
+      "title": "Investigar 196 fornecedor/aplicabilidade",
+      "lot": "F04",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-005",
+      "title": "Revisar 47 não afetadas segundo fornecedor",
+      "lot": "F04",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-006",
+      "title": "Avaliar 9 ESM e autorizar acesso",
+      "lot": "F04",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ENG-007",
+      "title": "Investigar 3 versões corrigidas instaladas",
+      "lot": "F04",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-008",
+      "title": "Validar receitas alternativas",
+      "lot": "F04",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-009",
+      "title": "Rescan de artefatos finais imutáveis",
+      "lot": "F08",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-010",
+      "title": "Reconciliar eliminação de bloqueantes",
+      "lot": "F04",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-011",
+      "title": "Recuperar APK restante",
+      "lot": "F02",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-012",
+      "title": "Corrigir recuperação APT",
+      "lot": "F02",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-013",
+      "title": "Observar hashes de 130 APT",
+      "lot": "F02",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-014",
+      "title": "Identificar 4 publicações restantes",
+      "lot": "F02",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-015",
+      "title": "Verificar bytes upstream",
+      "lot": "F02",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-016",
+      "title": "Lock de insumos originais",
+      "lot": "F02",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-017",
+      "title": "Fixar snapshots de repositórios",
+      "lot": "F02",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-018",
+      "title": "Eliminar divergência de rebuilds",
+      "lot": "F02",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ENG-019",
+      "title": "Reprodução independente",
+      "lot": "F02",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-020",
+      "title": "Custódia privada durável",
+      "lot": "F08",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ENG-021",
+      "title": "Identidade manifesto distribuição",
+      "lot": "F08",
+      "status": "TOTAL"
+    },
+    {
+      "id": "ENG-022",
+      "title": "Adoção controlada por digest",
+      "lot": "F08",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "LIC-001",
+      "title": "Revisão 72 registros P0",
+      "lot": "F05",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "LIC-002",
+      "title": "Revisão 107 registros P1",
+      "lot": "F05",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "LIC-003",
+      "title": "157 conclusões não determinadas",
+      "lot": "F05",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "LIC-004",
+      "title": "26 declarações não determinadas",
+      "lot": "F05",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "LIC-005",
+      "title": "116 obrigações copyleft",
+      "lot": "F05",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "LIC-006",
+      "title": "99 referências personalizadas",
+      "lot": "F05",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "LIC-007",
+      "title": "Textos e expressões de licença",
+      "lot": "F05",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "LIC-008",
+      "title": "Direitos de distribuição candidatos",
+      "lot": "F05",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "LIC-009",
+      "title": "Custódia 5 arquivos restritos",
+      "lot": "F05",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "LIC-010",
+      "title": "Aprovação de artefatos exatos",
+      "lot": "F05",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "NOR-001",
+      "title": "Avaliador OVAL",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-002",
+      "title": "Condições OVAL imagem exata",
+      "lot": "F03",
+      "status": "TOTAL"
+    },
+    {
+      "id": "NOR-003",
+      "title": "Investigar OSV ausentes",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-004",
+      "title": "USN completos",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-005",
+      "title": "Cobertura Alpine",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-006",
+      "title": "Validação CSAF",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-007",
+      "title": "Schemas CVSS auxiliares",
+      "lot": "F03",
+      "status": "TOTAL"
+    },
+    {
+      "id": "NOR-008",
+      "title": "Autenticidade publicadores CSAF",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-009",
+      "title": "Reconciliação CPE/PURL/SPDX",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-010",
+      "title": "Divergências normativas",
+      "lot": "F03",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "NOR-011",
+      "title": "Benchmark SCAP/XCCDF aprovado",
+      "lot": "F03",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "NOR-012",
+      "title": "Execução SCAP isolada",
+      "lot": "F03",
+      "status": "TOTAL"
+    },
+    {
+      "id": "NOR-013",
+      "title": "Decisões de aplicabilidade",
+      "lot": "F06",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "NOR-014",
+      "title": "Custódia de fontes normativas",
+      "lot": "F08",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "GOV-001",
+      "title": "Corrigir execução ssh-keygen",
+      "lot": "F01",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "GOV-002",
+      "title": "Isolamento volumes PostgreSQL",
+      "lot": "F01",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "GOV-003",
+      "title": "Runtime imagens oficiais",
+      "lot": "F07",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "GOV-004",
+      "title": "Cadastrar revisores independentes",
+      "lot": "F06",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "GOV-005",
+      "title": "Cadastrar administradores",
+      "lot": "F06",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "GOV-006",
+      "title": "Comprovar independência e identidade",
+      "lot": "F06",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "GOV-007",
+      "title": "Exclusões e segregação",
+      "lot": "F06",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "GOV-008",
+      "title": "Recomendações assinadas reais",
+      "lot": "F06",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "GOV-009",
+      "title": "Expiração decisões e autorizações",
+      "lot": "F06",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "GOV-010",
+      "title": "Revogação e encadeamento",
+      "lot": "F06",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "GOV-011",
+      "title": "Custódia externa do histórico",
+      "lot": "F06",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "GOV-012",
+      "title": "Procedimento de revisão e aprovação",
+      "lot": "F06",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ADM-001",
+      "title": "Revisão independente CodeQL",
+      "lot": "F07",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "ADM-002",
+      "title": "Confirmar Secret Scanning",
+      "lot": "F07",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-003",
+      "title": "Confirmar Push Protection",
+      "lot": "F07",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-004",
+      "title": "Revisar alertas privados",
+      "lot": "F07",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "ADM-005",
+      "title": "Regras de revisão independente",
+      "lot": "F07",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-006",
+      "title": "Cinco checks estritos",
+      "lot": "F07",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-007",
+      "title": "Bypass e publicadores confiáveis",
+      "lot": "F07",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-008",
+      "title": "Inventário Projects",
+      "lot": "F07",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-009",
+      "title": "Inventário Packages",
+      "lot": "F07",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-010",
+      "title": "Autorizar staging",
+      "lot": "F14",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-011",
+      "title": "Proteção de ambientes",
+      "lot": "F14",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-012",
+      "title": "Promoção e rollback staging",
+      "lot": "F14",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ADM-013",
+      "title": "Lock Dev Container Features",
+      "lot": "F07",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ADM-014",
+      "title": "Codespaces ou não aplicabilidade",
+      "lot": "F14",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-015",
+      "title": "Retenção permanente",
+      "lot": "F08",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-016",
+      "title": "Assinatura release",
+      "lot": "F16",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-017",
+      "title": "Tag baseline se autorizado",
+      "lot": "F16",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "ADM-018",
+      "title": "Release após homologação",
+      "lot": "F16",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "DOC-001",
+      "title": "Aprovação formal arquitetura",
+      "lot": "F15",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "DOC-002",
+      "title": "Homologação contratos documentais",
+      "lot": "F15",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DOC-003",
+      "title": "Atualizar registros engineering closure",
+      "lot": "F01",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DOC-004",
+      "title": "Consolidar evidências no backlog",
+      "lot": "F01",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "DOC-005",
+      "title": "75 revisões formatos",
+      "lot": "F17",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "DOC-006",
+      "title": "10 revisões screening",
+      "lot": "F17",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "DOC-007",
+      "title": "Hashes originais históricos",
+      "lot": "F17",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "DOC-008",
+      "title": "Direitos 5 arquivos restritos",
+      "lot": "F05",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "DOC-009",
+      "title": "Custódia originais longo prazo",
+      "lot": "F17",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "DOC-010",
+      "title": "Desativação fontes antigas",
+      "lot": "F17",
+      "status": "HOLD_ADMIN"
+    },
+    {
+      "id": "DAT-001",
+      "title": "290 definições de campos",
+      "lot": "F09",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-002",
+      "title": "8 divergências identidade/granularidade",
+      "lot": "F09",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "DAT-003",
+      "title": "Equivalência lógica e física",
+      "lot": "F09",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-004",
+      "title": "Contratos escopo externo",
+      "lot": "F09",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-005",
+      "title": "Titularidade e segregação",
+      "lot": "F09",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "DAT-006",
+      "title": "IAM real persistência",
+      "lot": "F10",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-007",
+      "title": "Migrations canônicas",
+      "lot": "F09",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-008",
+      "title": "RLS e isolamento tenants",
+      "lot": "F09",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-009",
+      "title": "Custódia e restauração operacional",
+      "lot": "F14",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-010",
+      "title": "Mapeamento semântico políticas",
+      "lot": "F09",
+      "status": "HOLD_REVIEW"
+    },
+    {
+      "id": "DAT-011",
+      "title": "Políticas ligadas a evidências reais",
+      "lot": "F09",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "DAT-012",
+      "title": "Enforcement operacional",
+      "lot": "F09",
+      "status": "PARTIAL"
+    }
+  ],
+  "lots": [
+    {
+      "id": "F01",
+      "title": "Estabilização CI",
+      "dependencies": [],
+      "status": "IMPLEMENTED_CI_PENDING",
+      "approval": false
+    },
+    {
+      "id": "F02",
+      "title": "Binários e reprodutibilidade",
+      "dependencies": [
+        "F01"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F03",
+      "title": "Integração normativa",
+      "dependencies": [
+        "F01"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F04",
+      "title": "Remediação Medium+",
+      "dependencies": [
+        "F02",
+        "F03"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F05",
+      "title": "Licenciamento e direitos",
+      "dependencies": [
+        "F01"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F06",
+      "title": "Governança e decisões",
+      "dependencies": [
+        "F01"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F07",
+      "title": "Segurança administrativa",
+      "dependencies": [
+        "F01"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F08",
+      "title": "Custódia, adoção e closure",
+      "dependencies": [
+        "F04",
+        "F05",
+        "F06",
+        "F07"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F09",
+      "title": "Dados, DDL e políticas",
+      "dependencies": [
+        "F01"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F10",
+      "title": "Backend, IAM, kernel e sandbox",
+      "dependencies": [
+        "F09"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F11",
+      "title": "Agentes e orquestração",
+      "dependencies": [
+        "F10"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F12",
+      "title": "IA, conhecimento e conectores",
+      "dependencies": [
+        "F10"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F13",
+      "title": "Portal e telemetria",
+      "dependencies": [
+        "F10"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F14",
+      "title": "Infraestrutura e continuidade",
+      "dependencies": [
+        "F01"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F15",
+      "title": "Homologação integral",
+      "dependencies": [
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F16",
+      "title": "Release e encerramento",
+      "dependencies": [
+        "F15"
+      ],
+      "status": "OPEN",
+      "approval": false
+    },
+    {
+      "id": "F17",
+      "title": "Histórico diferido",
+      "dependencies": [],
+      "status": "DEFERRED",
+      "approval": false
+    }
+  ],
+  "official": [
+    {
+      "id": "A01",
+      "status": "TECHNICALLY_CLOSED",
+      "lots": []
+    },
+    {
+      "id": "A02",
+      "status": "TECHNICALLY_CLOSED",
+      "lots": []
+    },
+    {
+      "id": "A03",
+      "status": "TECHNICALLY_CLOSED",
+      "lots": []
+    },
+    {
+      "id": "A04",
+      "status": "TECHNICALLY_CLOSED",
+      "lots": []
+    },
+    {
+      "id": "A05",
+      "status": "FAIL",
+      "lots": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F08"
+      ]
+    },
+    {
+      "id": "A06",
+      "status": "HOLD_ADMIN",
+      "lots": [
+        "F06",
+        "F07"
+      ]
+    },
+    {
+      "id": "B01",
+      "status": "PARTIAL",
+      "lots": [
+        "F05",
+        "F17"
+      ]
+    },
+    {
+      "id": "B02",
+      "status": "PARTIAL",
+      "lots": [
+        "F17"
+      ]
+    },
+    {
+      "id": "B03",
+      "status": "PARTIAL",
+      "lots": [
+        "F09"
+      ]
+    },
+    {
+      "id": "B04",
+      "status": "PARTIAL",
+      "lots": [
+        "F09",
+        "F10",
+        "F14"
+      ]
+    },
+    {
+      "id": "B05",
+      "status": "PARTIAL",
+      "lots": [
+        "F09"
+      ]
+    },
+    {
+      "id": "B06",
+      "status": "PARTIAL",
+      "lots": [
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "id": "C01",
+      "status": "HOLD",
+      "lots": [
+        "F15"
+      ]
+    },
+    {
+      "id": "C02",
+      "status": "HOLD",
+      "lots": [
+        "F16"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "P01",
+      "title": "Backend e APIs",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F10"
+    },
+    {
+      "id": "P02",
+      "title": "Persistência e dados",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F09"
+    },
+    {
+      "id": "P03",
+      "title": "Identidade e acesso",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F10"
+    },
+    {
+      "id": "P04",
+      "title": "Kernel e sandbox",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F10"
+    },
+    {
+      "id": "P05",
+      "title": "Políticas executáveis",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F09"
+    },
+    {
+      "id": "P06",
+      "title": "Motor de agentes",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F11"
+    },
+    {
+      "id": "P07",
+      "title": "Orquestração",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F11"
+    },
+    {
+      "id": "P08",
+      "title": "Modelos de IA",
+      "implementation_state": "PLANNED",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F12"
+    },
+    {
+      "id": "P09",
+      "title": "Conhecimento e memória",
+      "implementation_state": "PLANNED",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F12"
+    },
+    {
+      "id": "P10",
+      "title": "Ferramentas e conectores",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F12"
+    },
+    {
+      "id": "P11",
+      "title": "Interface administrativa",
+      "implementation_state": "PLANNED",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F13"
+    },
+    {
+      "id": "P12",
+      "title": "Auditoria e telemetria",
+      "implementation_state": "CANDIDATE",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F13"
+    },
+    {
+      "id": "P13",
+      "title": "Infraestrutura e continuidade",
+      "implementation_state": "PLANNED",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F14"
+    },
+    {
+      "id": "P14",
+      "title": "Homologação",
+      "implementation_state": "PLANNED",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F15"
+    },
+    {
+      "id": "P15",
+      "title": "Release e ciclo de vida",
+      "implementation_state": "PLANNED",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING",
+      "lot": "F16"
+    }
+  ],
+  "historical_populations": {
+    "medium": 255,
+    "license_records": 179,
+    "license_approved": 0,
+    "rebuilds_equal": 0,
+    "rebuilds_tested": 2,
+    "history_deferred": 85
+  },
+  "f01_criteria": [
+    {
+      "id": "F01.01",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.02",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.03",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.04",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.05",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.06",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.07",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.08",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.09",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.10",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.11",
+      "status": "IMPLEMENTED_CI_PENDING"
+    },
+    {
+      "id": "F01.12",
+      "status": "IMPLEMENTED_CI_PENDING"
+    }
+  ]
+}

@@ -41,6 +41,11 @@ def main():
         raise SystemExit("HOLD: bootstrap supports CPython 3.12 Linux x86_64 only")
     if not shutil.which("git"):
         raise SystemExit("HOLD: Git is required")
+    # The portable bootstrap does not perform host cryptographic proof.
+    # Record the actual runtime environment without modifying NSS or pretending PASS.
+    from f01_runtime_stabilizer import diagnostic
+    import json
+    print("F01 portable runtime: "+json.dumps(diagnostic(),sort_keys=True),flush=True)
     directory = Path(tempfile.mkdtemp(prefix="agcko-dev-"))
     env = os.environ.copy()
     env.pop("PYTHONOPTIMIZE",None)
@@ -57,7 +62,7 @@ def main():
     finally:
         # The raw report is not retained or uploaded, even on failure.
         (directory/"pip-report.json").unlink(missing_ok=True)
-    print("PASS: isolated hash-locked development bootstrap; native jobs not run")
+    print("PASS: isolated hash-locked development bootstrap; native and mandatory host signature checks not run here")
     print("Activate: source "+str(directory/"venv/bin/activate"))
 
 if __name__=="__main__":

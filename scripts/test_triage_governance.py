@@ -1,8 +1,3 @@
-import copy
-import base64
-import subprocess
-import tempfile
-from pathlib import Path
 from datetime import datetime,timezone
 import unittest
 from triage_governance import evaluate,registry_index,verify_signature,canonical,NAMESPACE
@@ -36,16 +31,13 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(self.run_events([self.event])["active_recommendations"],{})
         self.reg["excluded_principals"].append("reviewer")
         with self.assertRaises(ValueError):registry_index(self.reg)
-    def test_actual_signature_roundtrip_and_tamper(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp); key=p/"test-key"; message=p/"payload"
-            subprocess.run(["ssh-keygen","-q","-t","ed25519","-N","","-f",str(key)],check=True,capture_output=True)
-            message.write_bytes(canonical(self.event))
-            subprocess.run(["ssh-keygen","-Y","sign","-f",str(key),"-n",NAMESPACE,str(message)],check=True,capture_output=True)
-            sig=base64.b64encode((p/"payload.sig").read_bytes()).decode()
-            signer={"principal":"reviewer","public_key":" ".join(key.with_suffix(".pub").read_text().split()[:2])}
-            verify_signature(self.event,sig,signer)
-            with self.assertRaises(ValueError):verify_signature(dict(self.event,recommendation="PROPOSE_FIXED"),sig,signer)
+    def test_signature_verifier_missing_is_failure(self):
+        from unittest.mock import patch
+        import base64
+        signer={"principal":"reviewer","public_key":"ssh-ed25519 AAAA"}
+        signature=base64.b64encode(b"-----BEGIN SSH SIGNATURE-----\nfixture").decode()
+        with patch("triage_governance.subprocess.run",side_effect=FileNotFoundError("ssh-keygen")):
+            with self.assertRaises(FileNotFoundError):verify_signature(self.event,signature,signer)
     def test_runtime_mismatch(self):
         m={k:"x" for k in ("commit","run_id","run_attempt","image_key","local_image_id","archive_sha256","config_sha256","diff_ids")}
         with self.assertRaises(ValueError):verify(dict(m,local_image_id="y"),m)

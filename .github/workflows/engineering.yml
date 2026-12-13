@@ -62,6 +62,17 @@ jobs:
           python -m pip install --isolated --ignore-installed --require-hashes --only-binary=:all:
           --index-url https://pypi.org/simple --report python-install-report.json
           -r requirements/ci-python312-linux-x86_64.txt
+      - name: Mandatory real Ed25519 signature verification on CI host
+        run: |
+          python scripts/f01_runtime_stabilizer.py --output f01-crypto-evidence.json
+          python scripts/f01_runtime_stabilizer.py --verify f01-crypto-evidence.json
+      - name: Retain mandatory same-run cryptographic evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: f01-crypto-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: f01-crypto-evidence.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Run all eight macrolot static checks
         run: python scripts/run_macrolots.py --all --static-only --ci-identity --report macrolot-report.json --pip-report python-install-report.json --sbom python-sbom.json
       - name: Execute and reconcile native integration evidence
@@ -299,6 +310,15 @@ jobs:
               raise SystemExit("Evidence does not match successful current run")
           print("PASS: exact four evidence files, current run and scoped results")
           PY
+      - name: Retrieve mandatory F01 cryptographic evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: f01-crypto-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: signed-f01
+      - name: Generate F01 provenance attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: signed-f01/f01-crypto-evidence.json
       - name: Generate provenance attestation
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
@@ -309,7 +329,7 @@ jobs:
         run: |
           set -euo pipefail
           gh --version
-          for file in signed-evidence/*.json; do
+          for file in signed-evidence/*.json signed-f01/f01-crypto-evidence.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" \
               --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
@@ -528,6 +548,19 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
+      - name: Retrieve mandatory F01 proof for independent revalidation
+        if: ${{ always() }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: f01-crypto-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: f01-evidence
+      - name: Independently verify mandatory F01 proof and attestation
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/f01_runtime_stabilizer.py --verify f01-evidence/f01-crypto-evidence.json
+          gh attestation verify f01-evidence/f01-crypto-evidence.json --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
       - name: Revalidate retained VEX interoperability
         if: ${{ always() }}
         env:
@@ -576,6 +609,7 @@ jobs:
             medium-review-queues.json
             triage-review-packet.json
             triage-governance.json
+            f01-evidence/f01-crypto-evidence.json
           retention-days: 30
           if-no-files-found: error
 
