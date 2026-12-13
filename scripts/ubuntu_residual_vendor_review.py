@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 BASE="https://ubuntu.com/security/cves/"
@@ -50,6 +51,47 @@ def source_index(publication):
     return index
 
 
+DEB_VERSION=re.compile(r"[0-9][A-Za-z0-9.+:~_-]{0,199}")
+
+
+def compare_debian(installed,fixed):
+    if not all(isinstance(v,str) and DEB_VERSION.fullmatch(v) for v in (installed,fixed)):
+        return None
+    try:
+        for version in (installed,fixed):
+            p=subprocess.run(["dpkg","--validate-version",version],capture_output=True,timeout=5)
+            if p.returncode!=0:
+                return None
+        p=subprocess.run(["dpkg","--compare-versions",installed,"ge",fixed],capture_output=True,timeout=5)
+        return {0:True,1:False}.get(p.returncode)
+    except (OSError,subprocess.TimeoutExpired):
+        return None
+
+
+def classify(row,compare=compare_debian):
+    statuses=row["vendor_statuses"]
+    labels={s["status"] for s in statuses}
+    if labels=={"not-affected"}:
+        return {"state":"VENDOR_NOT_AFFECTED_REQUIRES_APPLICABILITY_REVIEW","comparisons":[]}
+    if labels!={"released"}:
+        return {"state":"HOLD_MIXED_OR_UNRESOLVED_VENDOR_STATUS","comparisons":[]}
+    observations=[]
+    for status in statuses:
+        fixed=status["description"].strip()
+        result=compare(row.get("source_version"),fixed)
+        observations.append({"fixed_source_version":fixed,"pocket":status.get("pocket"),
+                             "installed_at_or_above_fixed":result})
+    if any(x["installed_at_or_above_fixed"] is None for x in observations):
+        state="HOLD_FIXED_VERSION_UNVERIFIED"
+    elif all(x["installed_at_or_above_fixed"] for x in observations):
+        state="INSTALLED_AT_OR_ABOVE_VENDOR_FIX_RESCAN_REQUIRED"
+    elif all(not x["installed_at_or_above_fixed"] for x in observations):
+        state="UPDATE_REQUIRES_AUTHORIZED_ESM_ACCESS" if all(x["pocket"] in ("esm-apps","esm-infra") for x in observations) else "UPDATE_CANDIDATE_REQUIRES_APT_VERIFICATION"
+    else:
+        state="HOLD_CONFLICTING_FIXED_VERSIONS"
+    return {"state":state,"comparisons":observations}
+
+
 def check(residual,pub,get=fetch):
     require(residual["image_key"]==pub["image_key"]=="development","only Ubuntu candidate")
     require(residual["commit"]==pub["commit"],"commit mismatch")
@@ -82,18 +124,22 @@ def check(residual,pub,get=fetch):
                     if statuses:
                         row.update(state="PASS_VENDOR_STATUS_OBSERVED_ONLY",vendor_statuses=statuses,
                                    vendor_response_sha256=digest,vendor_url=BASE+f["vulnerability_id"]+".json")
+        row["version_applicability"]=classify(row)
         rows.append(row)
     status_counts=Counter()
+    applicability_counts=Counter()
     for r in rows:
         labels=sorted(set(x["status"] for x in r["vendor_statuses"]))
         status_counts["+".join(labels) if labels else r["state"]]+=r["match_count"]
+        applicability_counts[r["version_applicability"]["state"]]+=r["match_count"]
     return {"scope":"VENDOR_STATUS_OBSERVATION_NOT_APPLICABILITY_OR_RISK_ACCEPTANCE",
             "commit":residual["commit"],"scan_sha256":residual["scan_sha256"],
             "source_sbom_sha256":pub["sbom_sha256"],"image_key":"development",
             "unique_cve_ids":len(cves),"observed_cve_documents":sum(doc is not None for doc,_ in docs.values()),
             "match_total":sum(r["match_count"] for r in rows),
             "vendor_status_matches":sum(r["match_count"] for r in rows if r["state"]=="PASS_VENDOR_STATUS_OBSERVED_ONLY"),
-            "status_counts":dict(sorted(status_counts.items())),"rows":rows,
+            "status_counts":dict(sorted(status_counts.items())),
+            "applicability_counts":dict(sorted(applicability_counts.items())),"rows":rows,
             "risk_accepted":0,"promotion_authorized":False}
 
 
@@ -108,7 +154,7 @@ def main():
         out.write("\n")
     print("Ubuntu vendor statuses:",result["vendor_status_matches"],"/",result["match_total"],
           "; CVE documents:",result["observed_cve_documents"],"/",result["unique_cve_ids"],
-          "; statuses:",result["status_counts"],"; no risk accepted")
+          "; statuses:",result["status_counts"],"; applicability:",result["applicability_counts"],"; no risk accepted")
 
 
 if __name__=="__main__":

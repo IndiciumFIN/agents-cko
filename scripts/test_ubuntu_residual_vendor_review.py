@@ -1,6 +1,6 @@
 import json
 import unittest
-from ubuntu_residual_vendor_review import check
+from ubuntu_residual_vendor_review import check, classify, compare_debian
 
 
 class VendorReviewTests(unittest.TestCase):
@@ -22,6 +22,34 @@ class VendorReviewTests(unittest.TestCase):
         self.assertEqual(result["vendor_status_matches"],2)
         self.assertEqual(result["status_counts"],{"deferred":2})
         self.assertEqual(result["risk_accepted"],0)
+
+    def test_released_at_installed_version(self):
+        row={"source_version":"14.2.0-4ubuntu2~24.04.2","vendor_statuses":[{"status":"released","pocket":"security","description":"14.2.0-4ubuntu2~24.04.2"}]}
+        result=classify(row,lambda a,b:a==b)
+        self.assertEqual(result["state"],"INSTALLED_AT_OR_ABOVE_VENDOR_FIX_RESCAN_REQUIRED")
+
+    def test_esm_is_not_assumed_available(self):
+        row={"source_version":"24.0+dfsg-1ubuntu1.3","vendor_statuses":[{"status":"released","pocket":"esm-apps","description":"24.0+dfsg-1ubuntu1.3+esm5"}]}
+        self.assertEqual(classify(row,lambda a,b:False)["state"],"UPDATE_REQUIRES_AUTHORIZED_ESM_ACCESS")
+
+    def test_unknown_and_mixed_hold(self):
+        row={"source_version":"1","vendor_statuses":[{"status":"released","pocket":"security","description":"unknown"}]}
+        self.assertEqual(classify(row,lambda a,b:None)["state"],"HOLD_FIXED_VERSION_UNVERIFIED")
+        row["vendor_statuses"].append({"status":"needed"})
+        self.assertEqual(classify(row)["state"],"HOLD_MIXED_OR_UNRESOLVED_VENDOR_STATUS")
+        self.assertIsNone(compare_debian("1","--help"))
+
+    def test_not_affected_not_auto_waived(self):
+        self.assertEqual(classify({"vendor_statuses":[{"status":"not-affected"}]})["state"],
+                         "VENDOR_NOT_AFFECTED_REQUIRES_APPLICABILITY_REVIEW")
+
+    def test_native_debian_ordering(self):
+        import shutil
+        if shutil.which("dpkg") is None:
+            self.skipTest("dpkg unavailable")
+        self.assertTrue(compare_debian("1:1.0-1","2.0-1"))
+        self.assertFalse(compare_debian("24.0+dfsg-1ubuntu1.3","24.0+dfsg-1ubuntu1.3+esm5"))
+        self.assertTrue(compare_debian("14.2.0-4ubuntu2~24.04.2","14.2.0-4ubuntu2~24.04.2"))
 
     def test_wrong_source_is_hold(self):
         a,b=self.fixture()
