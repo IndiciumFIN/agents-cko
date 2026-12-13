@@ -4134,9 +4134,29 @@
         "current_path": "administration/licensing/AGCKO-LIC-005_REGISTRO_IDENTIDADES_REVISORES.json",
         "decision": "MOVED_CI_PENDING",
         "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/lote02-revision-metadata-rc103.json",
+        "blob": "211db71091c99c08db434b0307b273cc76803cbd",
+        "artifact_id": "AGCKO-VER-002",
+        "classification": "VERSION_RECORD",
+        "basis": "Metadados históricos de 85 revisões pendentes; não equivale a recuperação ou homologação.",
+        "current_path": "versioning/AGCKO-VER-002_METADADOS_REVISOES_PENDENTES.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/main-ruleset-candidate.json",
+        "blob": "40f575f5fa71af19f4f85e2e5e75917809f67931",
+        "artifact_id": "AGCKO-GH-003",
+        "classification": "DERIVED_TEMPLATE",
+        "basis": "Modelo candidato de configuração GitHub; não é regra ativa, não altera administração.",
+        "current_path": "templates/github/AGCKO-GH-003_MODELO_RULESET_MAIN.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
       }
     ],
-    "next_path": "audit/lote02-revision-metadata-rc103.json",
+    "next_path": "audit/master-backlog-f01-f17.json",
     "reference_census": {
       "status": "PASS_STATIC_SCOPE",
       "commit": "e8ef06c2eb211ab8ec04388496cdd11f3c4ac539",
@@ -4145,8 +4165,8 @@
       "archive_sha256": "102d2a90716f27019454cdbae6c059e5c9a9f056db1418e4fd1bea0de1057db2",
       "dynamic_references_require_review": true
     },
-    "last_reviewed_commit": "e8ef06c2eb211ab8ec04388496cdd11f3c4ac539",
-    "physical_moves": 9,
+    "last_reviewed_commit": "c553fb84e41c66c5c774a9c1934bc8cddf8bed9a",
+    "physical_moves": 11,
     "github_administrative_naming": {
       "namespace": "AGCKO-GH",
       "scope": "GitHub infrastructure administrative documents, distinct from GH-01…GH-14 control IDs",

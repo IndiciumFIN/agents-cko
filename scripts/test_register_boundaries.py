@@ -11,7 +11,7 @@ class RegisterTests(unittest.TestCase):
         cls.sources=read_csv("AGCKO-SRC-002_INVENTARIO_FONTES.csv")
         cls.rights=read_csv("AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv")
         cls.history=read("audit/cutover.json")
-        cls.report=read("audit/lote02-revision-metadata-rc103.json")
+        cls.report=read("versioning/AGCKO-VER-002_METADADOS_REVISOES_PENDENTES.json")
         cls.manifest=read("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json")
 
     def test_exact_source_actions(self):
