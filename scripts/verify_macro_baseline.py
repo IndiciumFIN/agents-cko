@@ -13,7 +13,9 @@ def require(condition, message):
         raise ValueError(message)
 
 def read_csv(name):
-    with resolve(ROOT,"canonical/"+name).open(encoding="utf-8-sig", newline="") as f:
+    active = {"AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv": "management/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv", "AGCKO-SRC-002_INVENTARIO_FONTES.csv": "normative/AGCKO-SRC-002_INVENTARIO_FONTES.csv"}
+    path = ROOT / active[name] if name in active else resolve(ROOT,"canonical/"+name)
+    with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 ACTIONS = {"CATALOG_METADATA","READ","QUOTE","STORE_CACHE","INDEX_EMBED_RAG",

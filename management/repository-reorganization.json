@@ -13337,5 +13337,3027 @@
     "functional_validation": "PENDING",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "global_naming_review": {
+    "scope": "ORG_GLOBAL_NAME_AND_LOCATION_CENSUS_NOT_CONTENT_HOMOLOGATION",
+    "source_commit": "d37674ff500d8cb80c773c52a156d9fcac35e422",
+    "source_tree": "a1f68510212ef2c1392eda4d5ddda5e4c6b8c976",
+    "source_files": 426,
+    "records": [
+      {
+        "path": ".devcontainer/devcontainer.json",
+        "git_blob": "5c46cc13b3dbb868296b3cc52a5c26903351d33a",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".gitattributes",
+        "git_blob": "e1186f01c4ad60e7e257b64bf8291a7c1f5ac93f",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-001_BASELINE_ENGENHARIA_GITHUB.json",
+        "git_blob": "5b517087d254758b0f432d45bc6b87eea7d5f257",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-002_OBSERVACAO_ADMINISTRATIVA_GITHUB.json",
+        "git_blob": "3844bf0f16c353689a9214a48a2913424908aa3e",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-004_REGISTRO_DECISOES_ASSINADAS.json",
+        "git_blob": "512470c43d6e49d8495555383f74765c3269f2f9",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-005_REGISTRO_IDENTIDADES_REVISORES.json",
+        "git_blob": "d3e92a34adf5ad7cb6848b01c876d3ae6b31a122",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json",
+        "git_blob": "ff5a17c3efd4a14bc58ffa7709c3929c3e7d7bca",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-011_REGISTRO_DECISOES_TRIAGEM.json",
+        "git_blob": "c723091a093c4086bf7b6d65da546b9fe062f66c",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/administration/AGCKO-GH-012_REGISTRO_REVISORES_TRIAGEM.json",
+        "git_blob": "8084283ab73b9b7a599e4ae35224ad45f569a414",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/dependabot.yml",
+        "git_blob": "a779a7b17264845cb3a6beb840fa948601e7eb80",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/workflows/engineering.yml",
+        "git_blob": "c27ead836e1f75a5c83a85fcf60d4a94b726964b",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".github/workflows/licensing.yml",
+        "git_blob": "2a3606bc932e3e85395566534bd6c88d6960dbb7",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": ".gitignore",
+        "git_blob": "3fd2da598dc2aeca262a237daf884f4f4de62892",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "git_blob": "7ff2cceac4c026850607041d768a4527d72c08f7",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "git_blob": "1f115fa36ca96294c528d650ef043d320e59c42a",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "README.md",
+        "git_blob": "7d826694682cc535f78b151dbdfc22e61ca332a8",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "SECURITY.md",
+        "git_blob": "09d4ca8fef3319d4fd8cd95c3cc83bb6235221fe",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "administration/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+        "git_blob": "622963e1339f06f16da6616d9a9bcd42e4767436",
+        "mode": "100644",
+        "classification": "MISPLACED_ACTIVE_INPUT",
+        "disposition": "MOVE_APPLIED"
+      },
+      {
+        "path": "database/README.md",
+        "git_blob": "efafb8d40c2aa9fdaa19d759a1e18ce20c7e6dc8",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "docs/CANONICAL_LARGE_FILE_INDEX.md",
+        "git_blob": "13ff61fd1d1c5f0814ff005ec6f5adaf4ce6b88e",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/CANONICAL_MIGRATION_README.md",
+        "git_blob": "902c45d35e85d95940effe8fd2e3ead7ebdc31f3",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/CLI_RUNBOOK.md",
+        "git_blob": "45314ccb01fea2c3f91659567430a8565e2598b1",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/CONSULTATION_REVIEW_REMEDIATION.md",
+        "git_blob": "cc30780a738ee157fa3a11f6dd1b56c379bf494e",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/DOIS-PORTOES-R1.4.md",
+        "git_blob": "8e530869da0dcb9d849edbf4763b4cc55a17086b",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_ACCEPTANCE.md",
+        "git_blob": "c8b3152fdb9ce12afe3299e5a395c74905f07b12",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_BINARY_AND_LIFECYCLE_EVIDENCE.md",
+        "git_blob": "cbdb8d9ea4a44115edfd6ce3da2dbd96dc7be7c1",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_CLOSURE.md",
+        "git_blob": "c7db73883d06cc81c55624971148497ea25ca3f0",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_CORRECTIVE_MACROLOT.md",
+        "git_blob": "972f42d00127d33254c12677ec0db113f472492f",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_DEVCONTAINER_LIFECYCLE.md",
+        "git_blob": "32caa705aac3ee851897f921f0b33f28f52e829d",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_MEDIUM_REMEDIATION.md",
+        "git_blob": "3cc82cd956fa52d6f6eaf29823d2d9d320f442f5",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_P002_CORRECTIVE.md",
+        "git_blob": "6990785743a58e176189e18cb56ab256eeeccc4e",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_PACKAGE_INVENTORY.md",
+        "git_blob": "56c2d438d556f2fd9757e15a146ec409d66ef7ff",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/ENGINEERING_REMEDIATION_EVIDENCE.md",
+        "git_blob": "9ea282477b01c8125cfb2d80e4ca7c5824424536",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/EVOLUTION_V01.md",
+        "git_blob": "bb816dff902505432a8d98b2313c7146f7c5c515",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/EXECUTION_MACROLOTS.md",
+        "git_blob": "7208c0de1f0503cff6ad4ad142f5a577a9305096",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/F01_TECHNICAL_CLOSURE.md",
+        "git_blob": "dcbe9d4b0edd22b3c1ce89e280245712ccb47874",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/F02_PROSPECTIVE_LOCK.md",
+        "git_blob": "ae0a373ad59e23573629bd4fb68c8a5bc711dc5f",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/F03_NORMATIVE_INTEGRATION.md",
+        "git_blob": "011a81351f91245b0f8f657ab20bf663ab185800",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/F04_MEDIUM_EVIDENCE_R1.6.md",
+        "git_blob": "278f9fa4df5f30ab4f09d3b020271ca66844d3d5",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/GAPS_FINALIZACAO_INTEGRATION.md",
+        "git_blob": "5f1847d32603a6e5d00aa7ca6d5e04243b8ed00d",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/GITHUB_CAPABILITIES.md",
+        "git_blob": "b73e570765e2dd7781f156d4920883718fc1054f",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/GITHUB_SECURITY_ACCEPTANCE.md",
+        "git_blob": "c0ca93b75d3134c308182b47239bf1c206cb7552",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/LEGACY_PREFLIGHT_RUNBOOK.md",
+        "git_blob": "5d8a9c3be14ca4d643a09d562928d809da59f496",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/LICENSE_APPROVAL_FLOW.md",
+        "git_blob": "92e90744811bdad6637040b5729032fdd0591312",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/LOTE02_PRIVATE_CUSTODY_RUNBOOK.md",
+        "git_blob": "30956eeff651b5fb5b09e5dc4d97eeb178d4cda8",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/R17_RUNTIME_AND_EVIDENCE.md",
+        "git_blob": "095cd33ea8ae0f92d470731bc73229f04b89cf47",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/RELEASE_CANDIDATE.md",
+        "git_blob": "9c8027cba0b17ebe70e881ec1c9ba5d7deabd221",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/SUPPLY_CHAIN_GUARD.md",
+        "git_blob": "f7dcb167f8da1417c4e375e53b3017210d2f5a3d",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/VERSION_ZERO.md",
+        "git_blob": "aa4d07b2905549499dcd628264753f9d10a514b4",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/architecture/ACCEPTANCE_AND_OPERATIONS.md",
+        "git_blob": "11b80dc2d11dea81dd162eff6ecd9e8ff5d2eb6b",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/architecture/ADR_REGISTER.md",
+        "git_blob": "0a644e473a632ecda83fd00f69a2b1f18c7f4144",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "git_blob": "2140626788e1aa4a1403b4417b60cb24a78eda7d",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "docs/architecture/RUNTIME_CONTRACTS.md",
+        "git_blob": "8e2d6c9cba450e9016a98691c229caf91056b04b",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "management/AGCKO-PMO-001_PLANO_DIRETOR.md",
+        "git_blob": "086f509041c3a41b91121fbddf110afb5da78c33",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json",
+        "git_blob": "8087005a4841318aeecb64ced653504b42acd29b",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json",
+        "git_blob": "8a73805141eaffa6b42d466e1b80c0f3745a62b3",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "management/AGCKO-PMO-004_ROTEIRO_EXECUCAO.json",
+        "git_blob": "ed9ebb3ae1eaed1dbf18c386bfcc9f8887604a19",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "management/consultation-review-remediation.json",
+        "git_blob": "a26147b2ad264bcedbbb770523bcacb4778b19ab",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "management/f01-technical-closure.json",
+        "git_blob": "da7b8e3e8a4dbcc7901f920f35932b881dd34611",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "management/repository-reorganization.json",
+        "git_blob": "63c5d567ced40f214cd98e2c689b5b65ed120fd9",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-001_REFERENCIAL_TECNICO.md",
+        "git_blob": "7b71647a00313879e5d8638e4255f756973b38ee",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-002_EXPLORACAO_ISO_23894.md",
+        "git_blob": "3f20096f0fc7f4bccf5bae331ed8bc134d0f5f75",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-003_ESTUDO_NIST_AI_RMF.md",
+        "git_blob": "5e02afb320b768bdb89a68ab85d0c6e254190257",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-004_COMPARACAO_NIST_AI_RMF_ISO_42001.md",
+        "git_blob": "b376f1bede2aff668d4aa18e696fce165490e199",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-005_EXPLORACAO_ISO_27001_ANEXO_A.md",
+        "git_blob": "91c9f255880bd33efdf06fa085355df3c95fd39a",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-006_EXPLORACAO_NIST_CSF_2.0.md",
+        "git_blob": "5d2f749804dfe2ec04fc409dd0aca9d8f66dc5c1",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-007_ALINHAMENTO_ISO_27001.md",
+        "git_blob": "63df515f581a1aa894ad4fb6652d59d90d8dc8a5",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-008_ANALISE_NORMATIVO_BANCO_DADOS.md",
+        "git_blob": "66d99f1afe3206701f089cfcb47ceb944ac258d9",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-009_RECONCILIACAO_REFERENCIAIS.json",
+        "git_blob": "12fc49d1a8de07b7a285e4ffc2e1eb4255bf2b33",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-NOR-010_PERFIS_NORMATIVOS_SEGURANCA.json",
+        "git_blob": "0ce8f586b84301b48f4e57cf0b575877aa21da27",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/AGCKO-SRC-002_INVENTARIO_FONTES.csv",
+        "git_blob": "ce204af4adf5d2525808175619cfdb6f48312891",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "normative/README.md",
+        "git_blob": "858770a5727de30fac69bc3a8e58d1406916482f",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "policies/AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md",
+        "git_blob": "aceb16658eb19a5138b14d1ee9c6fedefcb3fed8",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+        "git_blob": "ae7958a3754ba4ac9d44ed277b4027c3e333bc9b",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-DAT-015_POLITICA_RETENCAO.md",
+        "git_blob": "26251ac52184aacb5a90ee2476ddee459c3964e4",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-DAT-021_POLITICA_GOVERNANCA_DADOS.md",
+        "git_blob": "9dd312c47011be12cf221937143030c55fc57c26",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md",
+        "git_blob": "b1fcba97a3c24e727b0d41bb83b5956acb2ada70",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-GOV-002_POLITICA_IA.md",
+        "git_blob": "3ad3a23ce07249be4ca6fcb04ffec7a2460e2059",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-GOV-003_CHARTER_AIMS.md",
+        "git_blob": "c716d328d29f51d97667cd3f8b0d3f00ec4c1237",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-LIC-001_POLITICA_DIREITOS.md",
+        "git_blob": "bc1ed494e59f415c17dabddc5394804a0075e6f4",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md",
+        "git_blob": "82ebf3c1f96dcfef7a40dbc0a1abe812de8d2ef4",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-SRC-001_POLITICA_FONTES.md",
+        "git_blob": "7b2490edae4a7d20f07327aa9d930cca127f823a",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md",
+        "git_blob": "14fa0d4c8bcd75a1915c582257d52250c683811f",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "policies/README.md",
+        "git_blob": "d0efebcde1d6916983f3715ad32c0933a04c4c36",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "releases/AGCKO-REL-001_MANIFESTO_RELEASE.json",
+        "git_blob": "2b8dea2fecad30fda2866308eff3473a1ce8806c",
+        "mode": "100644",
+        "classification": "VERSIONED_REGISTER",
+        "disposition": "PRESERVE_FROZEN_REFERENCE"
+      },
+      {
+        "path": "requirements/.python-version",
+        "git_blob": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+        "mode": "100644",
+        "classification": "MISPLACED_ACTIVE_INPUT",
+        "disposition": "MOVE_APPLIED"
+      },
+      {
+        "path": "requirements/ci-python312-linux-x86_64.txt",
+        "git_blob": "6abac46e31c14cfa19f010862e3b6403c3c6fd54",
+        "mode": "100644",
+        "classification": "HASH_LOCKED_PLATFORM_INPUT",
+        "disposition": "PRESERVE_FROZEN_INVENTORY_REFERENCE"
+      },
+      {
+        "path": "scripts/alpine_source_recipe.py",
+        "git_blob": "936d163c65f74a1500c26fc863b6993a90afbc8d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/apk_virtual_reconciliation.py",
+        "git_blob": "e7d24c020f30d2ca33dcf716e9c1fa79436c896d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/archive_recovery.py",
+        "git_blob": "d0b81e94a2b2e199fc69b8680482d6658677fc01",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/audit_python_supply_chain.py",
+        "git_blob": "ec5dd7e979995fe8a8a77c6a121b8eeb5b8bca41",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/bootstrap_dev.py",
+        "git_blob": "796c0059e4321cff22f7656b6611336bb5f25f6d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/bootstrap_result.py",
+        "git_blob": "c219c9f500c5e6289c9f6fb24f05c379109c447b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/close_engineering.py",
+        "git_blob": "5b2652f05e5312cde3fc2614dba682766251c496",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/compare_evidence_gates.py",
+        "git_blob": "52cd3e55763aa6c3459dc442b006a19a19aa9767",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/compare_medium_candidate_alternatives.py",
+        "git_blob": "cc1857977485534f7a30e27505ab762e5ebddc32",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/compare_retained_archive_scans.py",
+        "git_blob": "ba1bdb51d98526ee1c8fbf1280f445e345ac7183",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/complementary_sbom_scan.py",
+        "git_blob": "5a66d7fed26335b6e153bfb6ade9a5b2d891dbab",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/container_layer_diagnostics.py",
+        "git_blob": "7f4622322bf5d5859d78d82451d6ea513e4e05eb",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/corrective_macrolot_evidence.py",
+        "git_blob": "bd758f5de04cb18ef3a7c822c9ace30bda7318b2",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/devcontainer_feature_lock.py",
+        "git_blob": "a25a694ac367956fbe09b5682d3eb00a12f197d7",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/document_representation_review.py",
+        "git_blob": "98498f10c566b25d5fc5820fb349214aa87dc52c",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/document_requirement_ci_links.py",
+        "git_blob": "7d6ee65c14d4bfb1336acccc0553eed3eb020ca4",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/evaluate_container_candidates.py",
+        "git_blob": "02e7bd5ab3369700577be8f82ceb9d62380b9bd2",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/field_identity_review.py",
+        "git_blob": "63bbb866b66596a24cffb72f8c004bdc3ac3308f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/generate_candidate_runtime_evidence.py",
+        "git_blob": "54345365c2b0cea34b98d105d1ad309955cc7fe9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/generate_independent_review_packet.py",
+        "git_blob": "d3be8a050bffb48ef69b09caaa5cd620456cf68c",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/generate_medium_base_ancestry_evidence.py",
+        "git_blob": "9a07aebb3e0c9356eddf4a97831df081c451be5d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/generate_normative_runtime_evidence.py",
+        "git_blob": "8c3364ca027add8b2e6e603ca31a2bf84e1fb4a4",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/generate_package_license_review_matrix.py",
+        "git_blob": "c4c39048214b3117730b54f73f40608fd0c4845a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/generate_python_sbom.py",
+        "git_blob": "98ad8166191ebc88d0e0b090235678235743ea65",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/generate_supply_chain_review_queue.py",
+        "git_blob": "00fd26125769c595ce8ae9691eaf2b79a26f2753",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/global_execution_evidence.py",
+        "git_blob": "ce87777b5b262c8cc70a9afce8fac0611a0bc892",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/identity_migration_candidates.py",
+        "git_blob": "6234d92380c45869bc532cbf8a50367f5115abf3",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/inspect_installed_package_rights.py",
+        "git_blob": "88d0806149ca2f86c6fe16cfb1b85e618e2b415f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/integration_evidence.py",
+        "git_blob": "139b4ea156f125a0b0d50ffa53ef0c5e00838dd8",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/integration_evidence_contract.py",
+        "git_blob": "41eb458a655e82d8e6e9523057418900598006e8",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/kev_triage.py",
+        "git_blob": "cb5871ba06244b5936f66945e8bd9ba61c1da551",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/license_batch_drafts.py",
+        "git_blob": "109d99038955198ecb1cdfbe23cb688c6f62f8ff",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/license_governance.py",
+        "git_blob": "630094317c136e903078dc156915f67c3121cd9f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/lifecycle_closure_evidence.py",
+        "git_blob": "ce81e748e12ae2db870f67f7df3c26dd95ae665a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/logical_restore_rehearsal.py",
+        "git_blob": "e9ebc9e6e90fe934f217b9a54f94db5f46d4894e",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/main_rules.py",
+        "git_blob": "825c74c3e07cb9b4d172ccbd37dc9592fdfff8aa",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/master_execution_evidence.py",
+        "git_blob": "e84c66836cb7925057974b1b54f3d8070a44380f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/medium_plus_policy.py",
+        "git_blob": "a63fea28d5a80381b3c0742d3334e6e06d5fa5ca",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/medium_residual_plan.py",
+        "git_blob": "f3fb07db9e3de129b4bb84d8bdede550c5056f03",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/medium_review_queues.py",
+        "git_blob": "53fcc0b48146e784a11236d875d69e654e16a104",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_cpe.py",
+        "git_blob": "8ad04a650a3ae6b03b8d79134acc1afce7b2e5b6",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_csaf.py",
+        "git_blob": "cdfe607d38b0609c6d4db266af21de07997edc3a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_cvss.py",
+        "git_blob": "78cbe7eb32f01b529512700ff08d343cffdff417",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_identity.py",
+        "git_blob": "6cd135abac085e00c289e7292cd4ac76cda7b505",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_oval.py",
+        "git_blob": "aea555f1896c68dcb8139162fac5bb1584b09b99",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_reconciliation.py",
+        "git_blob": "109aa86c59d3f379b7b02a70c4518083a8001593",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_scap.py",
+        "git_blob": "aed4cc118a0e578d184000cf37888fffd8485b5e",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_security_evidence.py",
+        "git_blob": "b4d079dce7735f0fd938b8c1472040fa29e499ef",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_sources.py",
+        "git_blob": "324bac12e035443f195b46c16e717cba306a0bd0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/normative_usn.py",
+        "git_blob": "2a109ff9ccdc8ed0b6814987c687b4653a739f72",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/observe_apt_update_candidates.py",
+        "git_blob": "b21ea0c71bf793cfe2d2d1233f60c1b363101926",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/observe_common_license_evidence.py",
+        "git_blob": "ba7afe5676d2a5b58ad5e4c6cd415ab208084cb3",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/observe_package_binaries.py",
+        "git_blob": "058be39e7aea4d42311cf84d9e94228c1bb77ad7",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/observe_package_binaries.sh",
+        "git_blob": "ca5985bc6a5dc83216f7c3e3bb0ce6360b15218d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/observe_pip_wheel_license_evidence.py",
+        "git_blob": "d86e017e6876fcc813c1a6e99b27658b5afbe231",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/openvex_investigation.py",
+        "git_blob": "ec357c51504dbd170eeb4c418481989a1800cc0e",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/physical_ci_evidence.py",
+        "git_blob": "59b21444befdafff1935c5825b8de0efc7747081",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/pinned_pip_seed.py",
+        "git_blob": "5f2e8fc272744fe0271c83c57d123d4a3a327db9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/policy_bound_evidence.py",
+        "git_blob": "c5870311fb63fa0add3375a240356d98bd9ef15e",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/prepare_dependency_migration.py",
+        "git_blob": "0e04b8c8027895afd96e7717b6b231922210a551",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/prepare_document_requirement_review.py",
+        "git_blob": "4f411abed3001c1f5746adeccf74dd20136c86ef",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/prepare_independent_review_queue.py",
+        "git_blob": "f271a67cc9506d4f7298e4a44ab50a09fbed3645",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/prepare_model_migration_review.py",
+        "git_blob": "0cc6411911207b3a5a5befc41c69b160234a2d5b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/rebuild_candidate_images.py",
+        "git_blob": "1448041f6397d4e0c745252966eb6dfc17837ce9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/reconcile_container_packages.py",
+        "git_blob": "c9c9a69fa624ed55e529148ed490b6e2678bb54f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/reconcile_native_model.py",
+        "git_blob": "f2b4421ae4493b1ec08aca520b0f10949e9cd235",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/residual_container_review.py",
+        "git_blob": "b3331d92c78b64ff1d4b5edb910e42f32a185abd",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/residual_migration_review.py",
+        "git_blob": "5539555ce74f28534b17fc2ee72dc571097ff858",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/review_container_licenses.py",
+        "git_blob": "0362b5228e8f1237df0a41469bdfe477a9ae9889",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/review_ubuntu_vendor_vulnerabilities.py",
+        "git_blob": "d574e38f9460f4bb18f394956d36e2b3f4688a38",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/run_macrolots.py",
+        "git_blob": "59630b9f2012a21cbc79946230af2ea71650574d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/scan_source_reconciliation.py",
+        "git_blob": "fd8fb342cce373f87beccf3cff53a04bfe1973e9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/scorecard_observation.sh",
+        "git_blob": "cfe95085b8ddef280edd4e89c2ecd2f1660dd0e6",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/secondary_evidence_core.py",
+        "git_blob": "6f8f44a21c4106b25e9d7124c4be653276e613dc",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/source_package_publications.py",
+        "git_blob": "ef6032fa287d51a3f1f9ff565a42d760430c57b5",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/triage_governance.py",
+        "git_blob": "ce35dab11b270b4297505066b7343397bd3889a0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_action_pins.py",
+        "git_blob": "dbe3eb9e369f9e6b2181d4df90af511e96fa0cc9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_alternative_closure_evidence.py",
+        "git_blob": "a6e7f9103349d590b72609d587a095de73a7af60",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_candidate_policy_register.py",
+        "git_blob": "ca8c9051ccde424cc20f54ae52d83073c03026fe",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_collaboration_templates.py",
+        "git_blob": "cbb9119323b328e723debc286b2ffce89476edda",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_container_pins.py",
+        "git_blob": "c06cc8ceca408f3aecc2bd48dc6c725543a7e5b0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_container_transaction_lock.py",
+        "git_blob": "f3720c9629af0247c0b1dc4208ef2dc5483b2c42",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_execution_backlog.py",
+        "git_blob": "0624f7c3a00c3ab11a8b65839a1daa69b791df62",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_host_crypto_runtime.py",
+        "git_blob": "54043666d522358ff35822c61aab46af349b9afe",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_legacy_rights.py",
+        "git_blob": "52eb3baf53bcfbf67a044549e56a59f326d91fe2",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_macro_baseline.py",
+        "git_blob": "6864e9fe58d7d5ab36c1e3ee94ae29617307f66a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_master_backlog.py",
+        "git_blob": "e2b760e704e39ccf8502d57f97c85b105e0f533b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_migration.py",
+        "git_blob": "87cfc25aed58fa40c3d4b8b73c9504ea2f1d1ea0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_physical_coverage.py",
+        "git_blob": "16b13efed8f28e41767ea756bd73e988c56e5926",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_policy_scope.py",
+        "git_blob": "23bcc6fa6d4e29c39710da389c33d7a674a925d9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_product_architecture.py",
+        "git_blob": "d9a2bb37c394431f016b45292a16cbc643794456",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_scorecard_observation.py",
+        "git_blob": "a55d9173e7f1028638ab0b4e6c732705f4ceb8c4",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_secondary_evidence.py",
+        "git_blob": "bde67cc71d1dec00d7855054576cc46038a572f5",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_semantic_contracts.py",
+        "git_blob": "9fbc1128c6cfe9ba6e0996261d3008b68b3735bf",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_semantic_reconciliation.py",
+        "git_blob": "f10f0f1b65f9fbc202a427c31668684899119909",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/verify_spdx_attestation.py",
+        "git_blob": "dcb3cef8b8337c071e7a0de06c426aa5d3a65b1f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/vex_interoperability.py",
+        "git_blob": "77414693c58474bd69882a54cc87239783e4b4ad",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "scripts/vulnerability_triage.py",
+        "git_blob": "84f3c81d5ca2c52aae7284776a800af1b29eed32",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-AGT-001_ESPECIFICACAO_AGENTE.json",
+        "git_blob": "7cf34888fab1a7f431eaa9a113c626834c20df9e",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-AGT-002_MATRIZ_AUTONOMIA_AUTORIDADE.md",
+        "git_blob": "27c9318c6f7d75d464a2143f67e4c1182071f131",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-ARC-001_ARQUITETURA.json",
+        "git_blob": "45fa3a051d55dfbff1da0c20ec6509db016e2524",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-AUD-001_MODELO_AUDITORIA_DOCUMENTAL.json",
+        "git_blob": "4ef5524a68d26f9665faff65dc4254af681de532",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-AUD-002_PROGRAMA_AUDITORIA_IA.json",
+        "git_blob": "6833a4ddd2c9d224dd6d02e89427c186b8ed2008",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-AUD-003_POLITICA_AUDITORIA_ASSURANCE.json",
+        "git_blob": "b06fa0982470a85e5ef5a676cfa33ee4c657ff9b",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-AUD-004_MODELO_VALIDACAO_DDL.json",
+        "git_blob": "4f936214003b9fe3fd7630d8eee42a3fea3711c3",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-AUD-006_MODELO_AUDITORIA_NORMATIVA.json",
+        "git_blob": "2ba42d8ab1b989e7a2536911e7c14b37673be715",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-BCP-001_PLANO_CONTINUIDADE_RECUPERACAO.md",
+        "git_blob": "5c2ba3b9338a95daab44783cd60c1da08b971d95",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-CHG-001_REGISTRO_MUDANCA.json",
+        "git_blob": "01fa130ac6109229f191ddecb128c7c2b511d756",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-CHG-002_POLITICA_MUDANCAS_RELEASES.json",
+        "git_blob": "8ec45c8881b2abb1f2012578045df93f885dfbb8",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-CMP-001_MATRIZ_RECONCILIACAO_CICLO_VIDA.csv",
+        "git_blob": "ef08542a4bb4c1dbe1d14d7bbc08d895323e500c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-CMP-002_DECLARACAO_APLICABILIDADE.json",
+        "git_blob": "79f0ada9376936dc53c912970bbb12822d19da96",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-CMP-003_APLICABILIDADE_SEGURANCA_TEMATICA.md",
+        "git_blob": "6faf2c15d7ca556d204fc1b8f290a902710f7c9c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-002_CONTRATO_COLUNA.json",
+        "git_blob": "9f568b85bb92e88520d87afc3719662104d978ae",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-003_MODELO_CONCEITUAL.md",
+        "git_blob": "0c69d7e5bad74d9c0d8f27299c5f7d2c8c12f759",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-004_MODELO_LOGICO.json",
+        "git_blob": "4dfed391bcbc9665ad9705d401629b466fb37467",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-006_CATALOGO_SCHEMAS_ENTIDADES.csv",
+        "git_blob": "0d4e7fd3ab7735706c3df84b8c6901d839e4ea8c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-007_DICIONARIO_DADOS.csv",
+        "git_blob": "3575f245713ce46444c20272561251beae3553b5",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-008_DOMINIOS_VALORES.csv",
+        "git_blob": "728d8d81b2bf0923c518d356ac1acd6f2f3e4e6a",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-009_MATRIZ_CONSTRAINTS.csv",
+        "git_blob": "46bb6da6e7f4131576335de98c287bdcf6bfbdd3",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-010_MATRIZ_RELACIONAMENTOS.csv",
+        "git_blob": "fbd2f3a060729f9a3dbb6a0c6186635e202368fe",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-011_CATALOGO_INDICES.json",
+        "git_blob": "6fccd47d7016c619211f63ecc5a7a8e4bfe073a7",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-012_MATRIZ_RBAC_RLS.json",
+        "git_blob": "55693eb3db236768061947c399dc8bb555ef39ab",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-013_MATRIZ_LINEAGE_PROVENIENCIA.json",
+        "git_blob": "22aad9f97428707728097d85f85f6ae9d3efb0f1",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-017_MATRIZ_INCIDENCIA_POLITICAS_CAMPOS.csv",
+        "git_blob": "c398d0cc4cd81ae2824f45df99b5c5f3e17787ba",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json",
+        "git_blob": "377fe8e0bd05ee2f209e9f2e51d65965444d241c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-020_MODELO_PARECER_HOMOLOGACAO.json",
+        "git_blob": "4408d364116c3060cc8ba007c1eddb147663fb0f",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-DAT-022_METRICAS_QUALIDADE_DADOS.md",
+        "git_blob": "69897ec0c800ca5a7c9a3076fe4bb3e6a5bf8ad7",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-EVD-001_MODELO_AUDITORIA_FONTES.json",
+        "git_blob": "a4a6ae2e5d1375bac976fa2a0db3eeeda165e74c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-EVD-002_GESTAO_EVIDENCIAS.md",
+        "git_blob": "8103f3398b7a7b09a44e69e4bfee56730860b58a",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-EVL-001_PLANO_AVALIACAO.json",
+        "git_blob": "00675f7d787717ec667d0b54b754dbbcdc355fa7",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-EVL-002_POLITICA_AVALIACOES.json",
+        "git_blob": "0b5cf771ea233b17c58e83f8a75d02eebf05e125",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-GH-003_MODELO_RULESET_MAIN.json",
+        "git_blob": "40f575f5fa71af19f4f85e2e5e75917809f67931",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-GH-008_MODELO_PAYLOAD_DECISAO_LICENCA.json",
+        "git_blob": "5ec4644b7976c9edcd4bf03476706966e36eff2c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-GH-009_MODELO_REGISTRO_DECISAO_LICENCA.md",
+        "git_blob": "ebca595e6b25f1231536b005955521d94774df4f",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-GOV-004_INVENTARIO_SISTEMAS.json",
+        "git_blob": "8c49402494c64d7554fffe1e780ce8d98bac1037",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-GOV-005_RACI_SOD.json",
+        "git_blob": "2c6d0939fe0d92826135ea20f15c09d59caafe53",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-GOV-006_LETRAMENTO.json",
+        "git_blob": "9a683de4a25e86a14da0986d15a1c12dfb0350ea",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-HUM-001_SUPERVISAO_HUMANA.json",
+        "git_blob": "b5af151473584f0682914a5c8ffa749aeb9176d7",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-HUM-002_POLITICA_SUPERVISAO_HUMANA.json",
+        "git_blob": "9578ca297307cbc4c7cd224453860ff19175b867",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-IAM-001_ARQUITETURA_IDENTIDADE.json",
+        "git_blob": "36675b21b451b2a19fa3a2c9553ef28159213af4",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-IAM-002_MODELO_AUTORIZACAO.json",
+        "git_blob": "167cc29f503de799c818bd8f6d49ee52e9482b9c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-IAM-003_POLITICA_IDENTIDADES_ACESSO.json",
+        "git_blob": "e91fadb53f40cc4e08e55485d6dfca3caec71410",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-IMP-001_AVALIACAO_IMPACTO.json",
+        "git_blob": "fe6c9f4fc7099e30dff87f91719b54ef418b1dad",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-INC-001_POLITICA_INCIDENTES_CRISE.json",
+        "git_blob": "c2c988515e7b671a399c173459e1762074912794",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-INC-002_PLAYBOOK_INCIDENTES.json",
+        "git_blob": "b25bd81c55a1776ed6d3905d11a5af44e82a52ac",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-KRN-001_ESPECIFICACAO_KERNEL.json",
+        "git_blob": "9e22d8c9c7c97539901a1e9bfa019db05ab06f6c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-MAS-001_TOPOLOGIA_MULTIAGENTE.json",
+        "git_blob": "3845919d448a9b06d903d93057d6a248668f0955",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-MAS-002_CONTRATO_A2A.json",
+        "git_blob": "713b53a8cd5910696abdf558b5579734993072e0",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-MDL-001_REGISTRO_MODELOS.json",
+        "git_blob": "45a81857ebff920a558cdba474b552b8d33e453e",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-MDL-002_POLITICA_MODELOS.json",
+        "git_blob": "b4bf3d17fd900cc07779dcf68c340b71d249c6a4",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-MEM-001_POLITICA_MEMORIA.json",
+        "git_blob": "4572c6e39a605307d7e1642c64c39a164b2d98e9",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json",
+        "git_blob": "24a2b29050eb8a35a2fb631a56c20840858d9dac",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-OBS-002_CATALOGO_SLO_KRI.json",
+        "git_blob": "61fd6976e5b9303f83216fcafc47fd60dd7c575b",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-OBS-003_MONITORAMENTO_POS_IMPLANTACAO.json",
+        "git_blob": "c8aef688492d5974cf10b7f9240c5d1b2c39f698",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-OBS-004_POLITICA_OBSERVABILIDADE.json",
+        "git_blob": "d707bfa4540053ae0ab802d469272c9f022884ce",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-OPA-001_CONTRATO_POLICY_AS_CODE.json",
+        "git_blob": "e3604d038feab0309f9a730426ee308c5aa31340",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-OPA-002_POLITICAS_EXECUTAVEIS_BASE.md",
+        "git_blob": "e743b23f88565ba6bfe9d95fbf49063c85f749e0",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-OPA-004_CONTRATO_ENTRADA_AUTORIZACAO.json",
+        "git_blob": "821fdb2472a0e6766a3ec7237b6900b74700bd1c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-PMT-001_CATALOGO_PROMPTS.json",
+        "git_blob": "845dc550a5199ffb689267779e4bff8ca7d4b6a9",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-PMT-002_POLITICA_PROMPTS.json",
+        "git_blob": "64431f92d48b6cce2db06de52f51ef6356582284",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-PRC-001_RUNBOOK_OPERACIONAL.json",
+        "git_blob": "8f4e40a0c4fbc3e0f3f41271686d8e0d7f34f179",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-PRI-001_RIPD.md",
+        "git_blob": "e59c062c43cfdfbee865f4f54c74b648c4d5ec42",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-PRI-002_REGISTRO_OPERACOES_TRATAMENTO.json",
+        "git_blob": "72ff2d3c72a621d62f68f13e902b2fb337d41eda",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-PRI-003_AVALIACAO_IMPACTO_PRIVACIDADE.json",
+        "git_blob": "47f51402af77dd2f147fa6f8c7d4c246949e50fe",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-PRI-004_POLITICA_PROTECAO_DADOS.json",
+        "git_blob": "e1cf77c203d1101a26c24c618007c40cc10d34c1",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RED-001_PLANO_RED_TEAM.json",
+        "git_blob": "22c3324497c069dfb5d7de5b71101f32161c750a",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-REL-002_DOSSIÊ_ACEITE.json",
+        "git_blob": "9198ef51db39f2652330b8b7fd52572b0c8232fb",
+        "mode": "100644",
+        "classification": "DOCUMENT_ID_WITH_NON_ASCII_FILENAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-REQ-001_REGISTRO_REQUISITOS_PROJETO.json",
+        "git_blob": "0eeb7e3755b7a01a1ae1a4afba374a8a6b727539",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv",
+        "git_blob": "53b15e29c653db37291b86b3f3a587727b5e420c",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RET-001_PLANO_DESATIVACAO.md",
+        "git_blob": "585cfcbc05906987e743a1fcd63a9db9e4023e1b",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RET-002_EVIDENCIA_REVOGACAO.json",
+        "git_blob": "3ae3b0ded91b995e6343cf460c92447e83a3bf63",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RET-003_RELATORIO_ENCERRAMENTO.json",
+        "git_blob": "e3e1ea1cc200bbd86307c18d2801a0adcfad6b73",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RET-004_POLITICA_DESCOMISSIONAMENTO.json",
+        "git_blob": "51e90f92b1941f82b86d8e930478c8a544f14dcb",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RSK-001_REGISTRO_RISCOS.json",
+        "git_blob": "acbd233b222179cc9a11590ce7cd88646e4404d6",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RSK-003_MAPA_RISCOS_IA_EMERGENTES.md",
+        "git_blob": "4a4bdf268b0145ead6340b01a143f2ac495db51f",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-RSK-004_MATRIZ_RISCOS_IA.md",
+        "git_blob": "f85d86445c209644d40416a5e73c912e56721623",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-SEC-001_THREAT_MODEL.json",
+        "git_blob": "b6db506fdf32af3c9820e395b729730b0d44bfa2",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-SEC-002_DESENVOLVIMENTO_SEGURO.json",
+        "git_blob": "7702800d666da8e8a160a866306fcd85c561a8e4",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-SEC-003_POLITICA_SEGURANCA.json",
+        "git_blob": "ea152db2432608db1e13d9094fb2c1596378b81b",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-STR-001_BUSINESS_CASE.json",
+        "git_blob": "ee74f1055ecd071b6b4d02ea29c14c57adbb64ad",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
+        "git_blob": "524648eda32244da50c7b91728653b0438498fe6",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-SUP-002_DOSSIÊ_FORNECEDOR.json",
+        "git_blob": "3150550ee94865ce770ff99a8cf40f66febb9d2d",
+        "mode": "100644",
+        "classification": "DOCUMENT_ID_WITH_NON_ASCII_FILENAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json",
+        "git_blob": "139658e593f4872904071b4469b27f842b2f8ddb",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-TOL-002_PERFIL_MCP.json",
+        "git_blob": "9b28564d313c6c6756aab72a13e991a2f6f8333b",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json",
+        "git_blob": "b22d5e8e3fdc6a0af1285e4ec59e94249bd2a221",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/AGCKO-TST-001_CASOS_RESULTADOS.json",
+        "git_blob": "396942548a3e892e70601c55b9ce7b29cd74c121",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/architecture-product-v1.json",
+        "git_blob": "439de7de0a9236d462c235e7b229a14088ef1904",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/container-pin-policy.json",
+        "git_blob": "c301c93c6fbbe25e60f323478e1100655ccf8b89",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/container-remediation.json",
+        "git_blob": "6fb8da1046c6878a73201a6f1725b0e8a8045fcf",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/cvss-score.schema.json",
+        "git_blob": "8c3a2b1e2ba738e4ffa40be7a40ade6bb791d877",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/divergence-class.schema.json",
+        "git_blob": "7a74382bbebf42ef1d621d199935bbe996d4243a",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/engineering_template.yml",
+        "git_blob": "90223e89036cfb96e0cc22ff97be72415039c6b8",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/field-identity-review-rc94.json",
+        "git_blob": "2dc648d1beddb1b74aa2a9562036d516661b604c",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/normative-observations.schema.json",
+        "git_blob": "e8d58a6e28af90b5cf985c29db70d4155edab060",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/prospective-acceptance-scope.json",
+        "git_blob": "422387323e4445771d1056eaf9e73e2d22109c92",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/pull_request_template.md",
+        "git_blob": "c2ec18fb1cd8630ec26f2566ac25b7ba0ac44c5d",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/residual-contracts-rc95.json",
+        "git_blob": "c126492d42d4d1e8ecc05cbabcba84ed2f3cc8de",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/semantic-contracts-rc63.json",
+        "git_blob": "46c0af5375c826dd96936a7fa9aca01ac06d0980",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/semantic-reconciliation-rc62.json",
+        "git_blob": "61a7d33b1d33286b07656b07dd6e522b139cc24a",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/source-observation.schema.json",
+        "git_blob": "0b54dfa6e6d64a45bd7e34ced1dae1e225b0ad9a",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "templates/vex-interoperability-contract.json",
+        "git_blob": "4e8ec84f2912bf93227f602baaeb5457227850ac",
+        "mode": "100644",
+        "classification": "FUNCTIONAL_DOCUMENT_OR_REGISTER_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/AGCKO-DAT-014_CONTROLES_QUALIDADE.py",
+        "git_blob": "ca1707c85c02906f3d09f4fc767fed6eb86e6288",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/AGCKO-DAT-016_PLANO_TESTES_BANCO.py",
+        "git_blob": "9d8926548579674b095d8c3120421db83ff68e1e",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/AGCKO-OPA-005_VALIDADOR_SCHEMA.py",
+        "git_blob": "1570ecf811cfb33a9399d3c6a6a40cca798631f5",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/AGCKO-TST-DAT-001_VALIDAR_CONTRATO_COLUNA.py",
+        "git_blob": "42208b7cd856fcf0ab6f090d6a33d422a0d94e19",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py",
+        "git_blob": "826f34c775a54ad8899d338379b1bb8cbe00d136",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/AGCKO-TST-STD-001_VALIDAR_CONTRATO_DOCUMENTAL.py",
+        "git_blob": "b7c6557227ac4339e057d27cc95848f3c1c01b00",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/authorization/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+        "git_blob": "5cabe70c3786d8e0d2ceafb278d11b3274492a52",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/authorization/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego",
+        "git_blob": "5895d7a9d85cae76baac0e348e77f7ff86dd985e",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/authorization/candidate_gateway.rego",
+        "git_blob": "b18f2ca6cf5875d79feafcc05e7414cd7e94db70",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/authorization/candidate_gateway_test.rego",
+        "git_blob": "f4e405746f714cba76409544f60a7d13cd9bd402",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/authorization/receipt_gateway_candidate.rego",
+        "git_blob": "39267930f393a005bdd4b3b1a60cf9c1769ceca0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/authorization/receipt_gateway_candidate_test.rego",
+        "git_blob": "71b4f4e29b336b253f5a12789d5bbf2b8e0c2676",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_admin_runtime.py",
+        "git_blob": "c7db3f9984efb169f0c58ce06a56ff6e6adab6ca",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_agent_journal.py",
+        "git_blob": "e4b47ee73c92bea9523f3ca856123a29586d7fe4",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_authenticated_gateway.py",
+        "git_blob": "16214034bb7499b30e999c0da4f4032983cccdb4",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_journal_read.py",
+        "git_blob": "782bbe09f9b5f545846265c560db027370ded3c0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_knowledge_runtime.py",
+        "git_blob": "4a127ddce78ca91d07a03cb79117b9ef905ef500",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_observation_transport.py",
+        "git_blob": "0c78f9951fd4f1d893511194e65e1a930f913ae9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_runtime_identity.py",
+        "git_blob": "9241dc8e840ebe5fc0f972b4bdb5f96c556f8c88",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/candidate_runtime_observations.py",
+        "git_blob": "05cdba247a25bf99111b59e8b259321f6de716a4",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_candidate_agent_boundary.py",
+        "git_blob": "914959c060a498c71c86a3c5cf702d9e174530cc",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_candidate_integrated_flow.py",
+        "git_blob": "8beec26b6b05514702a22b5ba22e764236465283",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_candidate_orchestration.py",
+        "git_blob": "95bcaf0743ec4407e254987efdf7ab8a5cb7f0b5",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_candidate_policy_evidence.py",
+        "git_blob": "db0228d18de6a766770daa47f07058fdce89b410",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_decomposed_role_candidates.py",
+        "git_blob": "651bd5aa5b2f6ec5b379a0c658ebd61f929320ad",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_document_race.py",
+        "git_blob": "3118a4710d0dfd73c45f332558891f09031260d8",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_f02_completion.py",
+        "git_blob": "1e81ba9fa3577f3e84c5d1cbe42fe376d1af518e",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_journal_opa_integration.py",
+        "git_blob": "ede10a9592000219ba95fcf14195210370a6d325",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/check_native_receipt_integration.py",
+        "git_blob": "8f1ce79ae417429d7349ac8a7c0a574d059e6da8",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/devcontainer_lifecycle_candidate.sh",
+        "git_blob": "00a11178eb02da7a7c942d6981352df1b9353bd3",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/development_pip_seed_experiment.py",
+        "git_blob": "28750c1ed7cb27548f51a80fe6b272f933b50311",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/document_distribution_candidate.py",
+        "git_blob": "50fd97df51df7105d3809e698dc90f6e36e4d4d3",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/package_container_candidate.py",
+        "git_blob": "5bf78e74c7586e871968df6234fcec189043bea2",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/physical/AGCKO-DAT-005_DDL_INICIAL.sql",
+        "git_blob": "074082019fd49d65335fd425533f5f884a016482",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/physical/AGCKO-DAT-023_EXTRACAO_METADADOS.sql",
+        "git_blob": "fe31bd7458e2900ef4f5ecfc0921b3d17fccefdd",
+        "mode": "100644",
+        "classification": "DOCUMENT_IDENTITY",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/physical/ddl_constraints.sql",
+        "git_blob": "74066279b94f65503c1cff78c051744edecfc5dc",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/physical/source_identity_candidate.sql",
+        "git_blob": "30dffc69867a783f947d7356cfbd28081ec6e99b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/release_candidate.py",
+        "git_blob": "588ee2208bba2722504dba516973cdf7390dd416",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/reorganization_layout.py",
+        "git_blob": "e02fbc740b8296145ddebf2db1eca7218d4d10ee",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/reorganization_reference_census.py",
+        "git_blob": "a645d04811363027d911caa36ae8c285dd859046",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/representation_candidate.py",
+        "git_blob": "c8633c4167afcef934029651e70522f7750e20ea",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/seed_optional_dependency_experiment.py",
+        "git_blob": "81d82c92fbae448beb3daa2a5c4df442ac3fdfd8",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/seed_verified_update_experiment.py",
+        "git_blob": "146f7857dd32fbe3b3d420505ec0b223acc0a702",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/semantic_cross_field_candidate.py",
+        "git_blob": "258e1caa472f95201b8e6c02fd3b1c93bf002c3b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_action_pins.py",
+        "git_blob": "feb359197a0f8d50869c6c11776a53f25623770d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_alpine_source_recipe.py",
+        "git_blob": "8b61b72ff7d529d35a66625603a9175b1a233762",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_bootstrap_dev.py",
+        "git_blob": "9e24bf0e3cdc29b8fcb960dd546dd5c9d3afa647",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_candidate_agent_journal.py",
+        "git_blob": "ed60c6e5f57e8f2614a8b4784f5df1167759d291",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_candidate_authenticated_gateway.py",
+        "git_blob": "f93137a9cf9085eca814e86f7c5be2c2f30bdd7a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_candidate_images.py",
+        "git_blob": "5ea3f3493920c3405e26bc6520bd9ee1e4033a58",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_candidate_observation_transport.py",
+        "git_blob": "23a43b92173183fe084bbe1d2e7d4b09c0b54be5",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_candidate_policy_register.py",
+        "git_blob": "b5e7c844ef409b789271637790b546e6ca99d96b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_close_engineering.py",
+        "git_blob": "380ce01f30bf985d8b36db5c76c24da655bd9a68",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_container_pins.py",
+        "git_blob": "6ac42f1a7b6f2bf31242bfd74280b7f8c688809b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_corrective_macrolot_evidence.py",
+        "git_blob": "4312f3c66cb236957c64e11fc69c59ade14d2f40",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_decomposed_role_candidates.py",
+        "git_blob": "99709a628917bbdf6625e7b4f05c53b57dee408e",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_dependency_migration.py",
+        "git_blob": "eea92a9171f52314e6f3c55b15396b65d904c98f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_devcontainer_feature_lock.py",
+        "git_blob": "d97dd24b75b83fe9e522991ecdcc53cb625f4623",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_document_lifecycle_candidates.py",
+        "git_blob": "940409f1344864892e0b6bfa3afd45afaf050322",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_document_requirement_review.py",
+        "git_blob": "10da52b657855bc1b9100ddf0f5a5b1a0656e515",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_f01_stabilizer.py",
+        "git_blob": "ea372646beda4fc3f850e205ca8c39834ec2909b",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_f02_completion.py",
+        "git_blob": "d7474d64ae00aa18d786c75dea70fd851db4ea55",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_f02_prospective.py",
+        "git_blob": "026ad24681f342276ec08257ca39e8943622269f",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_f03_integration.py",
+        "git_blob": "bcc2c91ea7cd9ad73d79a054b6c41f2c128a20ea",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_f04_alternative_comparison.py",
+        "git_blob": "b4f6984fc70f1e19dcd55e95c3c5ac0a24909c17",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_f04_next_step.py",
+        "git_blob": "98d47ede045b2a10b9b20318aa9b7dc47b4cedc1",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_gaps_runtime.py",
+        "git_blob": "6aa9b63edb414b942cf53f17613bff2cb0b7e0b2",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_git_rollback.py",
+        "git_blob": "eeef88524e60a4867042d655e3d5dee98c6d8aeb",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_global_execution_evidence.py",
+        "git_blob": "f3ca0d57c354936115c5aa6808ab6b7d108ee466",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_identity_migration_candidates.py",
+        "git_blob": "bc9a7fff0bdef3bfd4eb2de9e5a475935cc09cfa",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_installed_package_rights.py",
+        "git_blob": "916bb39dcde6c7e65eaab0787a513115831714d1",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_integration_evidence.py",
+        "git_blob": "c09c8e60ad5851bb27fcbf90bdecd25c1f20009a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_legacy_rights.py",
+        "git_blob": "535dd85742c0fe1f85ce24ac010f8636891e43cf",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_license_batch_drafts.py",
+        "git_blob": "5399e86da4e7cbbe784068c1ed475ba87c493486",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_license_governance.py",
+        "git_blob": "2be0387981f0a358990007165f69e0c8fdd6dce2",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_license_signature_host.py",
+        "git_blob": "2b84b28de89a26c4f8675734d272ba01ede7fc76",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_lifecycle_closure_evidence.py",
+        "git_blob": "9a8367a4c26a2769d8659c256ede4fa778bc9574",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_logical_restore_rehearsal.py",
+        "git_blob": "223de041cededf6525bc5f837b6d811fce358e36",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_macrolots.py",
+        "git_blob": "e0204a8b5773f3002fea3d305b5af02355fcfbc0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_medium_plus_policy.py",
+        "git_blob": "626c9d66f32b6985782122d6946348ef8de365b8",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_medium_residual_plan.py",
+        "git_blob": "6cc276d1e40e6ce1210d0517320232913942a0ad",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_model_migration_review.py",
+        "git_blob": "7fd8a75a384ff29ffdc0a1a39a0fa2a901b6417d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_native_model.py",
+        "git_blob": "1db17fc5f6f2598d7d7d6e68aef91442cbe2ba4b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_normative_security_evidence.py",
+        "git_blob": "591f86852b57bc576145f7050c8088500bb3ebee",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_observe_package_binaries.py",
+        "git_blob": "47f4ac67e3af24bb976b4cd549df155bbdbacf0d",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_openvex_investigation.py",
+        "git_blob": "182961cfbedbeed9e8a85f8294857ae7cf7dc2a8",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_p002_corrective.py",
+        "git_blob": "c1c222088db84adf71ba72a73190e2338ef8b2e6",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_physical_ci_evidence.py",
+        "git_blob": "9f3708aaf1e322f309b3df222ee6e66184cc0b6f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_physical_coverage.py",
+        "git_blob": "29df97fea4435af0f1313a9c35600f4adacd7636",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_pip_seed_experiment.py",
+        "git_blob": "55ccc11cceac16c5ca8cbc5c84c7ed4b16823e79",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_pip_seed_license_evidence.py",
+        "git_blob": "dabc1917b2a23930cadd055c14c12545e12b6b3a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_policy_bound_evidence.py",
+        "git_blob": "629eeda6bb1aff8b2e9f11457fd5a14d39c5ee9c",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_policy_scope.py",
+        "git_blob": "e4c9e48ea49df4ce62642bf23792bac58280a872",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_product_architecture.py",
+        "git_blob": "35860db8bb9bbcf8576b1115e4e0340b9d8a40e4",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_python_sbom.py",
+        "git_blob": "c9c9c73a5fce1eb13b9db5d13e073e3110397f2f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_python_supply_chain.py",
+        "git_blob": "f5fc88f4c56f883cc54b2439c20f26b636a8c46a",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_r12_evidence.py",
+        "git_blob": "1027b143c9cc2a50f095fb3e2b7f0e6fac108deb",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_r13.py",
+        "git_blob": "df3e2ac34c80722b8dce54a79c02ce36777272c0",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_r14_evidence.py",
+        "git_blob": "0ede645029eccadde5b615f796d69aa04c3b22bb",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_r17_candidate_runtime.py",
+        "git_blob": "026ec0295ea9a6fb848acf79147d164249236a56",
+        "mode": "100644",
+        "classification": "TEMPORARY_EXECUTION_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_rebuild_candidate_images.py",
+        "git_blob": "78f15ac822b67c3b66f31b511490672e6a392cd1",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_register_boundaries.py",
+        "git_blob": "2f6da86ce57c5cdc83fb64d1d383251c5ed290d1",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_release_candidate.py",
+        "git_blob": "18cb511d07a42874a00aaa111a3c68f753842b94",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_representation_candidate.py",
+        "git_blob": "fdd939e68e4a8b532884a34518e6e75777481533",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_residual_container_review.py",
+        "git_blob": "3925432d9ba11bfcfaab847aeac137b837e29bca",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_residual_migration_review.py",
+        "git_blob": "5868f738831a69eb84e8bed815565824f5ec01bb",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_apt_update_review.py",
+        "git_blob": "c7c4e31d1c4e0637ec240e71fa60f770a21fcfe0",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_archive_rescan.py",
+        "git_blob": "7d505101c327cb54dceb77f2e65b8e5bb3f108ce",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_closure_evidence.py",
+        "git_blob": "c068a339c3351daacf610d1bc50c4130917999ca",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_common_license_evidence.py",
+        "git_blob": "35904728abec77aa869b5ae24f7df29534f8c4a9",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_homologation_queue.py",
+        "git_blob": "87129822dd027c5c551d0799c77aa18b560c5610",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_independent_review_packet.py",
+        "git_blob": "467b8a952e971613213383d3c12962e8f7301d3f",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_license_packet.py",
+        "git_blob": "382321b84e0dd9b58c7605830dbe5995ac684cee",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_license_review_matrix.py",
+        "git_blob": "181f7bd80c2631be2e8b2f40449d83bbaa4b0455",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_missing_license_review.py",
+        "git_blob": "2760e819f2754f33d233e336ac2336821b935d57",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_optional_dependency_experiment.py",
+        "git_blob": "5ffa6a2ad8dc6dc60d94f374713f3ac465ebdfe2",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_seed_verified_update_experiment.py",
+        "git_blob": "ebcf98074705752231e6e01e5e9b1830e367b388",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_semantic_contracts.py",
+        "git_blob": "c4ff4d49a661e804481eb6f93f8fdfe3ead85d6c",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_semantic_cross_field_candidate.py",
+        "git_blob": "15b12da84d5c756ab9b114cede85942105207fdd",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_semantic_reconciliation.py",
+        "git_blob": "633c19c7905d38bcdaa5e391cc479fb72b198072",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_source_package_publications.py",
+        "git_blob": "b0f5252a9c5ea92204c838cc36f289571a1cfe8b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_triage_governance.py",
+        "git_blob": "bc566b994ce658fb72da83ac83898c5a81762eda",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_ubuntu_residual_vendor_review.py",
+        "git_blob": "149ab061bf1bd7fc61eeea233bd9134b00d0f241",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_verify_collaboration_templates.py",
+        "git_blob": "b7492dd1acc37a7621e94469e2583dee992f5c6e",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_verify_scorecard_observation.py",
+        "git_blob": "e09d2fab8e91baffbd3ee12cb0c4ff15367f3e4b",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_verify_spdx_attestation.py",
+        "git_blob": "b0f76fae5008b1d508d0e36ffcdda103a9fddfdc",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "tests/test_vex_interoperability.py",
+        "git_blob": "9ade8ed3ab3c307d962363b78fb4cab3e449d7ca",
+        "mode": "100644",
+        "classification": "TECHNICAL_NAME",
+        "disposition": "REVIEW_CONTENT_AND_CONSUMERS"
+      },
+      {
+        "path": "vendor/normative/cvss4/LICENSE",
+        "git_blob": "2414303531f03f8f1ecb6e3217e7303ee376f0b0",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "vendor/normative/cvss4/PROVENANCE.json",
+        "git_blob": "360276d832cab89993e961fd303e51019d9f2c5d",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "vendor/normative/cvss4/cvss_lookup.js",
+        "git_blob": "aecacfc340aac0061308903d07ea60624d81f55a",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "vendor/normative/cvss4/cvss_score.js",
+        "git_blob": "80ba4bade603324eec196f1fac1c736e22dd63a5",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "vendor/normative/cvss4/max_composed.js",
+        "git_blob": "fc62609dcfa5bac5a74bc3d7fd908cf491d4817b",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "vendor/normative/cvss4/max_severity.js",
+        "git_blob": "f96f4076ef911542b0765232f05978e3874d7205",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "vendor/normative/cvss4/metrics.js",
+        "git_blob": "2c0f237525d542cad32b8ab405b91a512321ab0b",
+        "mode": "100644",
+        "classification": "TOOL_CONVENTION_OR_CONTROLLED_PATH",
+        "disposition": "PRESERVE_UNLESS_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "versioning/AGCKO-DAT-019_REGISTRO_MUDANCAS_ESTRUTURAIS.json",
+        "git_blob": "c14226d103fa7ca586de178815b9badb9d0a58f8",
+        "mode": "100644",
+        "classification": "VERSIONED_REGISTER",
+        "disposition": "PRESERVE_FROZEN_REFERENCE"
+      },
+      {
+        "path": "versioning/AGCKO-VER-001_REGISTRO_REVISOES_HISTORICAS.json",
+        "git_blob": "37fcad999fbda281e4ce7cec7a5df6d6f1d0a62a",
+        "mode": "100644",
+        "classification": "VERSIONED_REGISTER",
+        "disposition": "PRESERVE_FROZEN_REFERENCE"
+      },
+      {
+        "path": "versioning/AGCKO-VER-002_METADADOS_REVISOES_PENDENTES.json",
+        "git_blob": "211db71091c99c08db434b0307b273cc76803cbd",
+        "mode": "100644",
+        "classification": "VERSIONED_REGISTER",
+        "disposition": "PRESERVE_FROZEN_REFERENCE"
+      },
+      {
+        "path": "versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json",
+        "git_blob": "c3ef9d28b84f3fcf46aa57609885d6c2eed1d78f",
+        "mode": "100644",
+        "classification": "VERSIONED_REGISTER",
+        "disposition": "PRESERVE_FROZEN_REFERENCE"
+      }
+    ],
+    "moves": [
+      {
+        "source": "requirements/.python-version",
+        "destination": ".python-version",
+        "git_blob": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+        "mode": "100644",
+        "reference_commit": "d37674ff500d8cb80c773c52a156d9fcac35e422",
+        "state": "RECLASSIFIED_BYTE_IDENTICAL"
+      },
+      {
+        "source": "administration/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+        "destination": "management/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+        "git_blob": "622963e1339f06f16da6616d9a9bcd42e4767436",
+        "mode": "100644",
+        "reference_commit": "d37674ff500d8cb80c773c52a156d9fcac35e422",
+        "state": "RECLASSIFIED_BYTE_IDENTICAL"
+      }
+    ],
+    "requirements": {
+      "python_version": "root .python-version is conventional runtime selector, identical bytes",
+      "lock": "requirements/ci-python312-linux-x86_64.txt retained: pinned platform and immutable GH-010 dependency inventory; no dependency or hash change"
+    },
+    "rights_register": {
+      "path": "management/AGCKO-LIC-003_REGISTRO_DIREITOS_USO.csv",
+      "role": "active source/action rights register, not blank template or GitHub administration",
+      "authorization": "unchanged HOLD",
+      "format": "CSV preserved"
+    },
+    "reference_census": "KNOWN_CONSUMERS_ONLY",
+    "functional_validation": "PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

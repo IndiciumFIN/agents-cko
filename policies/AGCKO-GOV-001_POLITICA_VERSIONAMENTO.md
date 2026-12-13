@@ -194,3 +194,7 @@ Para consolidar ou retirar, inventariar consumidores (imports, CLI, workflows, t
 
 ### Revisão 0.9.0 — 2026-12-13
 Nomenclatura e ciclo de vida de scripts; proposta interna DRAFT/PENDING/NOT_EFFECTIVE. Projeção POL e validação funcional ainda pendentes. Sem alteração de autoridade, versão zero ou gates.
+
+## Nomenclatura transversal e exceções técnicas
+
+Identidade documental AGCKO permanece estável; novos nomes de documentos controlados usam identificador único e descrição ASCII em maiúsculas, sem sufixos de rodada. Documentação técnica não controlada usa nome funcional estável; testes e pilotos seguem a nomenclatura técnica definida acima. Configurações com nome convencional exigido pela ferramenta (README.md, .gitignore, .python-version, devcontainer.json, dependabot.yml) não recebem identificadores artificiais. Locks de dependências identificam runtime/plataforma e não são renomeados sem atualizar as referências protegidas. Registros preenchidos vigentes de direitos e decisões ficam em gestão, não em templates vazios; o registro de direitos LIC-003 permanece CSV com estado HOLD. Conteúdo de terceiros e referências congeladas são preservados. O inventário de nomenclatura é preliminar e não representa aprovação ou verificação de conteúdo.
