@@ -52,6 +52,37 @@ class InstalledRightsTests(unittest.TestCase):
         self.assertEqual(result["unparsed_file_stanzas"],2)
         self.assertEqual(result["labels"],[])
 
+    def test_dep5_ambiguity_diagnostics(self):
+        header=b"Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\n"
+        paragraphs=[b"Files: a\nCopyright: fixture",b"Files: b\nLicense: MIT\nLicense: GPL-2+",
+                    b"Files: c\nLicense: ",b"Files: d\nLicense: MIT; custom"]
+        result=copyright_summary(header+b"\n\n".join(paragraphs))
+        details=result["unparsed_details"]
+        self.assertEqual([d["reason"] for d in details],
+                         ["LICENSE_FIELD_MISSING","LICENSE_FIELD_MULTIPLE",
+                          "LICENSE_FIELD_EMPTY","LICENSE_LABEL_OUTSIDE_CONSERVATIVE_SYNTAX"])
+        self.assertEqual([d["paragraph_index"] for d in details],[2,3,4,5])
+        self.assertEqual([d["paragraph_sha256"] for d in details],
+                         [hashlib.sha256(x).hexdigest() for x in paragraphs])
+        self.assertTrue(all(d["state"]=="HOLD_INTERPRETATION" for d in details))
+        self.assertNotIn("Copyright: fixture",json.dumps(details))
+
+    def test_dep5_repeat_occurrences_preserved(self):
+        header=b"Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\n"
+        paragraph=b"Files: a\nCopyright: fixture"
+        result=copyright_summary(header+paragraph+b"\n\n"+paragraph)
+        first,second=result["unparsed_details"]
+        self.assertEqual(first["paragraph_sha256"],second["paragraph_sha256"])
+        self.assertNotEqual(first["paragraph_index"],second["paragraph_index"])
+        self.assertEqual(result["unparsed_file_stanzas"],2)
+
+    def test_dep5_recognized_labels_not_diagnostics(self):
+        raw=b"Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\nFiles: *\nLicense: MIT"
+        result=copyright_summary(raw)
+        self.assertEqual(result["labels"],["MIT"])
+        self.assertEqual(result["unparsed_details"],[])
+        self.assertEqual(copyright_summary(b"unstructured")["unparsed_details"],[])
+
     def test_reconcile(self):
         pkg={"name":"x","SPDXID":"SPDXRef-x","versionInfo":"2","licenseDeclared":"NOASSERTION",
              "licenseConcluded":"NOASSERTION","filesAnalyzed":True,

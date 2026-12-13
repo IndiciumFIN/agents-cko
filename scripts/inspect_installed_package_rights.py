@@ -98,7 +98,8 @@ def read_file(container,path,optional=False):
 def copyright_summary(raw):
     """Observe declared file-scope license labels, not SPDX conclusions."""
     result={"format":"UNSTRUCTURED_OR_UNRECOGNIZED","file_stanzas":0,
-            "file_stanzas_with_label":0,"labels":[],"unparsed_file_stanzas":0}
+            "file_stanzas_with_label":0,"labels":[],"unparsed_file_stanzas":0,
+            "unparsed_details":[]}
     try:
         data=raw.decode("utf-8")
     except UnicodeError:
@@ -107,7 +108,7 @@ def copyright_summary(raw):
         return result
     result["format"]="DEP5_1_0_DECLARATIONS_ONLY"
     labels=set()
-    for block in re.split(r"\n[ \t]*\n",data):
+    for index,block in enumerate(re.split(r"\n[ \t]*\n",data),1):
         if not re.search(r"(?m)^Files:",block):
             continue
         result["file_stanzas"]+=1
@@ -117,6 +118,22 @@ def copyright_summary(raw):
             result["file_stanzas_with_label"]+=1
         else:
             result["unparsed_file_stanzas"]+=1
+            reason=("LICENSE_FIELD_MISSING" if not declarations else
+                    "LICENSE_FIELD_MULTIPLE" if len(declarations)>1 else
+                    "LICENSE_FIELD_EMPTY" if not declarations[0].strip() else
+                    "LICENSE_LABEL_OUTSIDE_CONSERVATIVE_SYNTAX")
+            # Bind each unresolved occurrence to the installed copyright file without
+            # publishing its text or inferring license obligations.
+            result["unparsed_details"].append({
+                "paragraph_index":index,
+                "paragraph_sha256":sha(block.encode("utf-8")),
+                "license_field_count":len(declarations),
+                "reason":reason,
+                "state":"HOLD_INTERPRETATION"
+            })
+    require(result["file_stanzas"]==result["file_stanzas_with_label"]+result["unparsed_file_stanzas"]
+            and result["unparsed_file_stanzas"]==len(result["unparsed_details"]),
+            "DEP5 stanza accounting mismatch")
     result["labels"]=sorted(labels)
     return result
 
@@ -187,6 +204,11 @@ def main():
     print(f"Installed identities: {report['installed_identity_matches']}/{report['package_records']}; "
           f"copyright hashes: {report['copyright_files_hashed']}; "
           f"installed declarations: {report['installed_license_declarations']}; upstream/approval HOLD")
+    summaries=[r.get("copyright_declarations",{}) for r in report["records"]]
+    print("DEP5 file stanzas:",sum(r.get("file_stanzas",0) for r in summaries),
+          "; unresolved:",sum(r.get("unparsed_file_stanzas",0) for r in summaries),
+          "; diagnostic records:",sum(len(r.get("unparsed_details",[])) for r in summaries),
+          "; interpretation HOLD")
 
 if __name__=="__main__":
     main()

@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.118 — 2026-12-13 (candidate)
+
+- L03 only: rc.117 CI 16/16 technical PASS; six vendored launcher identities matched and 217/217 vendor status observations (93/93 CVE documents). Closure FAIL remains.
+- Preserve an individually hash-bound diagnostic for each unresolved DEP5 file stanza, including reason and paragraph position. Three regression tests; no raw copyright paragraph publication, SPDX conclusion, redistribution approval, risk acceptance or promotion.
+
 ## v0.38.0-rc.117 — 2026-12-13 (candidate)
 
 - L03 only: rc.116 CI 16/16 technical PASS; reconcile retained alternative inventory (135 records, 127 distro matches, 87/87 source groups, 107 DEP5 records, 42/42 wheel notices, 216/217 vendor status observations). Record six vendored Windows launcher file relationships.
