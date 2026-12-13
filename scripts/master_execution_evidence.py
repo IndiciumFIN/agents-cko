@@ -131,7 +131,7 @@ def project(d,h,ident,z,backlog):
     ids=[x["id"] for x in backlog["items"]]; require(len(ids)==len(set(ids))==98,"master population")
     mods=backlog["modules"]; require(len(mods)==15 and {x["id"] for x in mods}=={f"P{i:02d}" for i in range(1,16)},"module population")
     from f01_runtime_stabilizer import validate as validate_crypto
-    from r17_runtime_evidence import validate as validate_runtime
+    from generate_candidate_runtime_evidence import validate as validate_runtime
     validate_crypto(d["f01"],dict(zip(("commit","run_id","run_attempt"),ident),repository=REPO))
     f12=validate_runtime(d["f12"],"f12",ident);f13=validate_runtime(d["f13"],"f13",ident)
     f01_close=backlog["f01_closure"]

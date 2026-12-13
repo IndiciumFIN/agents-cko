@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-GOV-001 |
-| Versão | 0.8.0 |
+| Versão | 0.9.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1Q0HP1ydjMxTGw06OQB_gG4mmp-XVDVl5 |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Consolidação de critérios de auditoria e segregação entre modelos e evidências |
+| Motivo da revisão | Nomenclatura e ciclo de vida dos scripts |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Ampliação controlada da fundação; escopo interno E5; sem homologação |
@@ -183,3 +183,14 @@ Nenhum relatório preenchido deve ser publicado automaticamente no repositório.
 
 ### Revisão 0.8.0 — 2026-12-13
 Revisão de trabalho no Git, DRAFT / PENDING / NOT_EFFECTIVE. Não altera a versão zero, a representação histórica no Drive ou a aprovação. Reconciliação de incidência complementar, contratos, manifestos e validação funcional pendentes.
+
+## Nomenclatura e ciclo de vida dos scripts
+
+Código executável operacional: `scripts/<verbo>_<dominio>_<objeto>.py` ou `.sh`. Verbos controlados: verify, validate, generate, reconcile, inspect, observe, compare, evaluate, review, prepare, rebuild, restore, recover, run, close, bootstrap, scan, audit, collect, plan. Bibliotecas reutilizáveis: `<dominio>_<responsabilidade>.py`, sem verbo artificial, sem execução por importação. Usar inglês técnico, ASCII, lowercase snake_case, sem versões, datas, rc, números de lote ou nomes genéricos como next_step. Identificadores F01–F17, R17, L01–L08 e COR permanecem no registro, nos contratos de evidência e nos argumentos, não no nome do executável. IDs documentais AGCKO de artefatos congelados não são renomeados por esta regra.
+
+Pilotos e fixtures ficam em tests/ com prefixo candidate_ ou fixture_; testes automatizados usam test_; verificações de integração descartáveis usam check_. Uma biblioteca compartilhada com justificativa não é redundância. Verificadores primário e secundário independentes, controles de direitos, autorização e Medium+ não devem ser fundidos por semelhança textual. Evidência sintética não torna um piloto operacional.
+
+Para consolidar ou retirar, inventariar consumidores (imports, CLI, workflows, testes, manifestos, referências dinâmicas, hashes), comprovar equivalência do comportamento e manter os IDs e as fronteiras de aprovação. Registrar nome anterior, destino, blob, commit, justificativa, testes e situação. Ausência de referência na busca indexada não prova desuso. Preservar versões congeladas; atualizar somente referências ativas, sem copiar o legado para outra pasta. Nenhum wrapper de compatibilidade permanente sem necessidade comprovada.
+
+### Revisão 0.9.0 — 2026-12-13
+Nomenclatura e ciclo de vida de scripts; proposta interna DRAFT/PENDING/NOT_EFFECTIVE. Projeção POL e validação funcional ainda pendentes. Sem alteração de autoridade, versão zero ou gates.

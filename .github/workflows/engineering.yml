@@ -714,7 +714,7 @@ jobs:
       - name: Execute candidate runtime tests and actual local operations
         env:
           FRONT: ${{ matrix.front }}
-        run: python3 scripts/r17_runtime_evidence.py --front "$FRONT" --output "$FRONT-runtime-evidence.json"
+        run: python3 scripts/generate_candidate_runtime_evidence.py --front "$FRONT" --output "$FRONT-runtime-evidence.json"
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: ${{ matrix.front }}-runtime-evidence.json

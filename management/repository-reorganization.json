@@ -12315,5 +12315,800 @@
     "functional_validation": "PENDING",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "script_naming_and_inventory": {
+    "scope": "ORG02.05_SCRIPT_NAMING_AND_FIRST_PILOT_CONSOLIDATION_NOT_HOMOLOGATION",
+    "source_commit": "f30d112de713405f3e1592bc3ea4bd52f82b0ae8",
+    "source_tree": "94725e53afc91676dc57ecc9ac11e5b7563f4c70",
+    "policy_ref": "AGCKO-GOV-001 v0.9.0",
+    "source_script_population": 107,
+    "records": [
+      {
+        "path": "scripts/alpine_source_recipe.py",
+        "git_blob": "936d163c65f74a1500c26fc863b6993a90afbc8d",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/alpine_source_recipe.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/apk_virtual_reconciliation.py",
+        "git_blob": "e7d24c020f30d2ca33dcf716e9c1fa79436c896d",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/apk_virtual_reconciliation.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/archive_recovery.py",
+        "git_blob": "d0b81e94a2b2e199fc69b8680482d6658677fc01",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/archive_recovery.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/audit_python_supply_chain.py",
+        "git_blob": "ec5dd7e979995fe8a8a77c6a121b8eeb5b8bca41",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/audit_python_supply_chain.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/bootstrap_dev.py",
+        "git_blob": "a786de7c885fd5ca8d914a3bb690b03f3f6081c4",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/bootstrap_development_environment.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/bootstrap_result.py",
+        "git_blob": "c219c9f500c5e6289c9f6fb24f05c379109c447b",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/bootstrap_result.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/close_engineering.py",
+        "git_blob": "5b2652f05e5312cde3fc2614dba682766251c496",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/close_engineering.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/compare_evidence_gates.py",
+        "git_blob": "52cd3e55763aa6c3459dc442b006a19a19aa9767",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/compare_evidence_gates.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/complementary_sbom_scan.py",
+        "git_blob": "5a66d7fed26335b6e153bfb6ade9a5b2d891dbab",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/complementary_sbom_scan.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/corrective_macrolot_evidence.py",
+        "git_blob": "d55409518b218fe4c7b9b074d82c2d564c84821f",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/corrective_macrolot_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/devcontainer_feature_lock.py",
+        "git_blob": "a25a694ac367956fbe09b5682d3eb00a12f197d7",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/devcontainer_feature_lock.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/document_representation_review.py",
+        "git_blob": "98498f10c566b25d5fc5820fb349214aa87dc52c",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/document_representation_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/document_requirement_ci_links.py",
+        "git_blob": "7a2d7d95a1fd596528a50bb35cb6ef431384974b",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/document_requirement_ci_links.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/evaluate_container_candidates.py",
+        "git_blob": "02e7bd5ab3369700577be8f82ceb9d62380b9bd2",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/evaluate_container_candidates.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/f01_runtime_stabilizer.py",
+        "git_blob": "2182613eb0a52d83a0e4dc159230b049a4012744",
+        "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
+        "proposed_path": "scripts/verify_host_crypto_runtime.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/f02_layer_diagnostics.py",
+        "git_blob": "7f4622322bf5d5859d78d82451d6ea513e4e05eb",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/container_layer_diagnostics.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/f02_prospective_lock.py",
+        "git_blob": "f3720c9629af0247c0b1dc4208ef2dc5483b2c42",
+        "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
+        "proposed_path": "scripts/verify_container_transaction_lock.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/f03_runtime_evidence.py",
+        "git_blob": "8de8be3aec9b97fb6606af42aafd3a512ed68eb9",
+        "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
+        "proposed_path": "scripts/generate_normative_runtime_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/f04_alternative_comparison.py",
+        "git_blob": "cc1857977485534f7a30e27505ab762e5ebddc32",
+        "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
+        "proposed_path": "scripts/compare_medium_candidate_alternatives.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/f04_next_step.py",
+        "git_blob": "9a07aebb3e0c9356eddf4a97831df081c451be5d",
+        "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
+        "proposed_path": "scripts/generate_medium_base_ancestry_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/f12_evidence.py",
+        "git_blob": "3d3b522ec7ea2a5a0af81ccec74d37f4f55788f3",
+        "classification": "PILOT",
+        "proposed_path": "tests/candidate_runtime_observations.py",
+        "state": "CONSOLIDATED_OR_RENAMED_THIS_COMMIT"
+      },
+      {
+        "path": "scripts/f13_evidence.py",
+        "git_blob": "86f654c347e263f89a76b75146f58ee4d3dbe1c0",
+        "classification": "PILOT",
+        "proposed_path": "tests/candidate_runtime_observations.py",
+        "state": "CONSOLIDATED_OR_RENAMED_THIS_COMMIT"
+      },
+      {
+        "path": "scripts/field_identity_review.py",
+        "git_blob": "63bbb866b66596a24cffb72f8c004bdc3ac3308f",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/field_identity_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/generate_python_sbom.py",
+        "git_blob": "98ad8166191ebc88d0e0b090235678235743ea65",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/generate_python_sbom.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/global_execution_evidence.py",
+        "git_blob": "ce87777b5b262c8cc70a9afce8fac0611a0bc892",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/global_execution_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/identity_migration_candidates.py",
+        "git_blob": "6234d92380c45869bc532cbf8a50367f5115abf3",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/identity_migration_candidates.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/inspect_installed_package_rights.py",
+        "git_blob": "88d0806149ca2f86c6fe16cfb1b85e618e2b415f",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/inspect_installed_package_rights.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/integration_evidence.py",
+        "git_blob": "139b4ea156f125a0b0d50ffa53ef0c5e00838dd8",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/integration_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/integration_evidence_contract.py",
+        "git_blob": "41eb458a655e82d8e6e9523057418900598006e8",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/integration_evidence_contract.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/kev_triage.py",
+        "git_blob": "cb5871ba06244b5936f66945e8bd9ba61c1da551",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/kev_triage.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/license_batch_drafts.py",
+        "git_blob": "109d99038955198ecb1cdfbe23cb688c6f62f8ff",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/license_batch_drafts.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/license_governance.py",
+        "git_blob": "630094317c136e903078dc156915f67c3121cd9f",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/license_governance.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/lifecycle_closure_evidence.py",
+        "git_blob": "ce81e748e12ae2db870f67f7df3c26dd95ae665a",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/lifecycle_closure_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/logical_restore_rehearsal.py",
+        "git_blob": "e9ebc9e6e90fe934f217b9a54f94db5f46d4894e",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/logical_restore_rehearsal.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/main_rules.py",
+        "git_blob": "825c74c3e07cb9b4d172ccbd37dc9592fdfff8aa",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/main_rules.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/master_execution_evidence.py",
+        "git_blob": "a2f1fc26a371695fd066b104bb883b753b09b666",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/master_execution_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/medium_plus_policy.py",
+        "git_blob": "a63fea28d5a80381b3c0742d3334e6e06d5fa5ca",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/medium_plus_policy.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/medium_residual_plan.py",
+        "git_blob": "f3fb07db9e3de129b4bb84d8bdede550c5056f03",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/medium_residual_plan.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/medium_review_queues.py",
+        "git_blob": "53fcc0b48146e784a11236d875d69e654e16a104",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/medium_review_queues.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_cpe.py",
+        "git_blob": "8ad04a650a3ae6b03b8d79134acc1afce7b2e5b6",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_cpe.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_csaf.py",
+        "git_blob": "cdfe607d38b0609c6d4db266af21de07997edc3a",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_csaf.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_cvss.py",
+        "git_blob": "78cbe7eb32f01b529512700ff08d343cffdff417",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_cvss.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_identity.py",
+        "git_blob": "6cd135abac085e00c289e7292cd4ac76cda7b505",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_identity.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_oval.py",
+        "git_blob": "aea555f1896c68dcb8139162fac5bb1584b09b99",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_oval.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_reconciliation.py",
+        "git_blob": "109aa86c59d3f379b7b02a70c4518083a8001593",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_reconciliation.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_scap.py",
+        "git_blob": "aed4cc118a0e578d184000cf37888fffd8485b5e",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_scap.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_security_evidence.py",
+        "git_blob": "b4d079dce7735f0fd938b8c1472040fa29e499ef",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/normative_security_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_sources.py",
+        "git_blob": "324bac12e035443f195b46c16e717cba306a0bd0",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_sources.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/normative_usn.py",
+        "git_blob": "2a109ff9ccdc8ed0b6814987c687b4653a739f72",
+        "classification": "NORMATIVE_LIBRARY",
+        "proposed_path": "scripts/normative_usn.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/observe_package_binaries.py",
+        "git_blob": "058be39e7aea4d42311cf84d9e94228c1bb77ad7",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/observe_package_binaries.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/observe_package_binaries.sh",
+        "git_blob": "ca5985bc6a5dc83216f7c3e3bb0ce6360b15218d",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/observe_package_binaries.sh",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/openvex_investigation.py",
+        "git_blob": "ec357c51504dbd170eeb4c418481989a1800cc0e",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/openvex_investigation.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/physical_ci_evidence.py",
+        "git_blob": "59b21444befdafff1935c5825b8de0efc7747081",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/physical_ci_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/pinned_pip_seed.py",
+        "git_blob": "5f2e8fc272744fe0271c83c57d123d4a3a327db9",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/pinned_pip_seed.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/pip_seed_license_evidence.py",
+        "git_blob": "d86e017e6876fcc813c1a6e99b27658b5afbe231",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/pip_seed_license_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/policy_bound_evidence.py",
+        "git_blob": "c5870311fb63fa0add3375a240356d98bd9ef15e",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/policy_bound_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/prepare_dependency_migration.py",
+        "git_blob": "0e04b8c8027895afd96e7717b6b231922210a551",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/prepare_dependency_migration.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/prepare_document_requirement_review.py",
+        "git_blob": "4f411abed3001c1f5746adeccf74dd20136c86ef",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/prepare_document_requirement_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/prepare_independent_review_queue.py",
+        "git_blob": "f271a67cc9506d4f7298e4a44ab50a09fbed3645",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/prepare_independent_review_queue.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/prepare_model_migration_review.py",
+        "git_blob": "0cc6411911207b3a5a5befc41c69b160234a2d5b",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/prepare_model_migration_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/private_revision_recovery.py",
+        "git_blob": "b4d4fef441a4023141bdb2fd499e6b09c634fe5e",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/private_revision_recovery.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/private_revision_retention.py",
+        "git_blob": "44ee9e7ad39be8d22ae73e1f8607798ab6f49ab5",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/private_revision_retention.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/r17_runtime_evidence.py",
+        "git_blob": "ee15446cb4f7b6407e1d8252f1a3443908f9e862",
+        "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
+        "proposed_path": "scripts/generate_candidate_runtime_evidence.py",
+        "state": "CONSOLIDATED_OR_RENAMED_THIS_COMMIT"
+      },
+      {
+        "path": "scripts/rebuild_candidate_images.py",
+        "git_blob": "7b00e3b6179b241d828de3ea8be97c003117c68a",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/rebuild_candidate_images.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/reconcile_container_packages.py",
+        "git_blob": "c9c9a69fa624ed55e529148ed490b6e2678bb54f",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/reconcile_container_packages.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/reconcile_native_model.py",
+        "git_blob": "f2b4421ae4493b1ec08aca520b0f10949e9cd235",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/reconcile_native_model.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/residual_container_review.py",
+        "git_blob": "b3331d92c78b64ff1d4b5edb910e42f32a185abd",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/residual_container_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/residual_migration_review.py",
+        "git_blob": "5539555ce74f28534b17fc2ee72dc571097ff858",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/residual_migration_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/review_container_licenses.py",
+        "git_blob": "0362b5228e8f1237df0a41469bdfe477a9ae9889",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/review_container_licenses.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/run_macrolots.py",
+        "git_blob": "d5bc1f640cd6a1d4bdd6c76384de72e9fb1e0c20",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/run_macrolots.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/scan_source_reconciliation.py",
+        "git_blob": "fd8fb342cce373f87beccf3cff53a04bfe1973e9",
+        "classification": "REVIEW_OR_EVIDENCE",
+        "proposed_path": "scripts/scan_source_reconciliation.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/scorecard_observation.sh",
+        "git_blob": "cfe95085b8ddef280edd4e89c2ecd2f1660dd0e6",
+        "classification": "SECURITY_OR_RIGHTS_CONTROL",
+        "proposed_path": "scripts/observe_repository_scorecard.sh",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/secondary_evidence_core.py",
+        "git_blob": "2d917d89c4d436cf63abd379ac9efbf6675b1c65",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/secondary_evidence_core.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_apt_update_review.py",
+        "git_blob": "6a2907f0173d247c58a611f51d3c331dcc3fe1dc",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_apt_update_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_archive_rescan.py",
+        "git_blob": "ba1bdb51d98526ee1c8fbf1280f445e345ac7183",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_archive_rescan.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_closure_evidence.py",
+        "git_blob": "a6e7f9103349d590b72609d587a095de73a7af60",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_closure_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_common_license_evidence.py",
+        "git_blob": "80b6f6d19e992f2d28d80edd55d966f92b16ef22",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_common_license_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_homologation_queue.py",
+        "git_blob": "00fd26125769c595ce8ae9691eaf2b79a26f2753",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_homologation_queue.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_independent_review_packet.py",
+        "git_blob": "fa646e807b2aa530b28d5c9f1b28200607309c4a",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_independent_review_packet.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_license_review_matrix.py",
+        "git_blob": "c4c39048214b3117730b54f73f40608fd0c4845a",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_license_review_matrix.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/seed_missing_license_review.py",
+        "git_blob": "56cff606b3e16dd3220808edc2ba8e7792124e50",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/seed_missing_license_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/source_package_publications.py",
+        "git_blob": "ef6032fa287d51a3f1f9ff565a42d760430c57b5",
+        "classification": "OPERATIONAL_SUPPORT",
+        "proposed_path": "scripts/source_package_publications.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/triage_governance.py",
+        "git_blob": "ce35dab11b270b4297505066b7343397bd3889a0",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/triage_governance.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/ubuntu_residual_vendor_review.py",
+        "git_blob": "d574e38f9460f4bb18f394956d36e2b3f4688a38",
+        "classification": "SUPPLY_CHAIN_REVIEW",
+        "proposed_path": "scripts/ubuntu_residual_vendor_review.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_action_pins.py",
+        "git_blob": "dbe3eb9e369f9e6b2181d4df90af511e96fa0cc9",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_action_pins.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_candidate_policy_register.py",
+        "git_blob": "ca8c9051ccde424cc20f54ae52d83073c03026fe",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_candidate_policy_register.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_collaboration_templates.py",
+        "git_blob": "cbb9119323b328e723debc286b2ffce89476edda",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_collaboration_templates.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_container_pins.py",
+        "git_blob": "c06cc8ceca408f3aecc2bd48dc6c725543a7e5b0",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_container_pins.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_cutover.py",
+        "git_blob": "f66a41c9732f20ea7f6f1f7b53660f5c9b80b34d",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_cutover.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_execution_backlog.py",
+        "git_blob": "0624f7c3a00c3ab11a8b65839a1daa69b791df62",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_execution_backlog.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_legacy.py",
+        "git_blob": "9ca5ed422c132a9df64f3a69dbb416b0eb4630e7",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_legacy.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_legacy_census.py",
+        "git_blob": "3c54bc041c8c69869547d673752b943bd1b2125f",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_legacy_census.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_legacy_rights.py",
+        "git_blob": "52eb3baf53bcfbf67a044549e56a59f326d91fe2",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_legacy_rights.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_lote02_revision_metadata.py",
+        "git_blob": "a5ba69505785f215950c8cc9cc5a655fffd951ab",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_historical_revision_metadata.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_macro_baseline.py",
+        "git_blob": "6864e9fe58d7d5ab36c1e3ee94ae29617307f66a",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_macro_baseline.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_master_backlog.py",
+        "git_blob": "e2b760e704e39ccf8502d57f97c85b105e0f533b",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_master_backlog.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_migration.py",
+        "git_blob": "d6404ad3036b95447992785e677a34f5dd095704",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_migration.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_physical_coverage.py",
+        "git_blob": "16b13efed8f28e41767ea756bd73e988c56e5926",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_physical_coverage.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_policy_scope.py",
+        "git_blob": "23bcc6fa6d4e29c39710da389c33d7a674a925d9",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_policy_scope.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_product_architecture.py",
+        "git_blob": "d9a2bb37c394431f016b45292a16cbc643794456",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_product_architecture.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_scorecard_observation.py",
+        "git_blob": "a55d9173e7f1028638ab0b4e6c732705f4ceb8c4",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_scorecard_observation.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_secondary_evidence.py",
+        "git_blob": "bde67cc71d1dec00d7855054576cc46038a572f5",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_secondary_evidence.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_semantic_contracts.py",
+        "git_blob": "9fbc1128c6cfe9ba6e0996261d3008b68b3735bf",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_semantic_contracts.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_semantic_reconciliation.py",
+        "git_blob": "f10f0f1b65f9fbc202a427c31668684899119909",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_semantic_reconciliation.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/verify_spdx_attestation.py",
+        "git_blob": "dcb3cef8b8337c071e7a0de06c426aa5d3a65b1f",
+        "classification": "VALIDATOR",
+        "proposed_path": "scripts/verify_spdx_attestation.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/vex_interoperability.py",
+        "git_blob": "77414693c58474bd69882a54cc87239783e4b4ad",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/vex_interoperability.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      },
+      {
+        "path": "scripts/vulnerability_triage.py",
+        "git_blob": "84f3c81d5ca2c52aae7284776a800af1b29eed32",
+        "classification": "SHARED_LIBRARY",
+        "proposed_path": "scripts/vulnerability_triage.py",
+        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+      }
+    ],
+    "first_moves": [
+      {
+        "source": "scripts/f12_evidence.py",
+        "destination": "tests/candidate_runtime_observations.py",
+        "git_blob": "3d3b522ec7ea2a5a0af81ccec74d37f4f55788f3",
+        "mode": "100644",
+        "reference_commit": "f30d112de713405f3e1592bc3ea4bd52f82b0ae8",
+        "state": "MERGED_PILOT"
+      },
+      {
+        "source": "scripts/f13_evidence.py",
+        "destination": "tests/candidate_runtime_observations.py",
+        "git_blob": "86f654c347e263f89a76b75146f58ee4d3dbe1c0",
+        "mode": "100644",
+        "reference_commit": "f30d112de713405f3e1592bc3ea4bd52f82b0ae8",
+        "state": "MERGED_PILOT"
+      },
+      {
+        "source": "scripts/r17_runtime_evidence.py",
+        "destination": "scripts/generate_candidate_runtime_evidence.py",
+        "git_blob": "ee15446cb4f7b6407e1d8252f1a3443908f9e862",
+        "mode": "100644",
+        "reference_commit": "f30d112de713405f3e1592bc3ea4bd52f82b0ae8",
+        "state": "RENAMED_RUNNER"
+      }
+    ],
+    "known_consumers": [
+      "scripts/master_execution_evidence.py",
+      "scripts/secondary_evidence_core.py",
+      "tests/test_gaps_runtime.py",
+      ".github/workflows/engineering.yml",
+      "docs/GAPS_FINALIZACAO_INTEGRATION.md"
+    ],
+    "reference_census": "PARTIAL_KNOWN_CONSUMERS_REVIEWED",
+    "functional_validation": "PENDING",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

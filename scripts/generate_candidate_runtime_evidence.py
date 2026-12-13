@@ -7,20 +7,20 @@ from pathlib import Path
 import re
 import unittest
 from test_r17_candidate_runtime import KnowledgeTests,AdminTests
-import f12_evidence
-import f13_evidence
-OPERATIONS={"f12":f12_evidence,"f13":f13_evidence}
+from types import SimpleNamespace
+from candidate_runtime_observations import execute_knowledge, expected_knowledge, execute_admin, expected_admin
+OPERATIONS={"f12":SimpleNamespace(execute=execute_knowledge, expected=expected_knowledge),"f13":SimpleNamespace(execute=execute_admin, expected=expected_admin)}
 
 ROOT=Path(__file__).resolve().parents[1]
 CONFIG={
- "f12":(KnowledgeTests,("tests/candidate_knowledge_runtime.py","tests/test_r17_candidate_runtime.py","scripts/r17_runtime_evidence.py","templates/AGCKO-MDL-001_REGISTRO_MODELOS.json","templates/AGCKO-MEM-001_POLITICA_MEMORIA.json","templates/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json")),
- "f13":(AdminTests,("tests/candidate_admin_runtime.py","tests/candidate_journal_read.py","tests/candidate_agent_journal.py","tests/check_candidate_agent_boundary.py","tests/check_candidate_orchestration.py","tests/test_candidate_agent_journal.py","tests/test_r17_candidate_runtime.py","scripts/r17_runtime_evidence.py","templates/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json"))}
+ "f12":(KnowledgeTests,("tests/candidate_knowledge_runtime.py","tests/test_r17_candidate_runtime.py","scripts/generate_candidate_runtime_evidence.py","templates/AGCKO-MDL-001_REGISTRO_MODELOS.json","templates/AGCKO-MEM-001_POLITICA_MEMORIA.json","templates/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json")),
+ "f13":(AdminTests,("tests/candidate_admin_runtime.py","tests/candidate_journal_read.py","tests/candidate_agent_journal.py","tests/check_candidate_agent_boundary.py","tests/check_candidate_orchestration.py","tests/test_candidate_agent_journal.py","tests/test_r17_candidate_runtime.py","scripts/generate_candidate_runtime_evidence.py","templates/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json"))}
 def require(ok,why):
     if not ok:raise ValueError(why)
 def facts(front):
     cls,paths=CONFIG[front]
     names=unittest.defaultTestLoader.getTestCaseNames(cls)
-    paths=(*paths,"scripts/"+front+"_evidence.py")
+    paths=(*paths,"tests/candidate_runtime_observations.py")
     return {"test_ids":names,"tests_executed":len(names),"source_sha256":{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},
             "local_candidate_executed":True,"external_operation_verified":False,"production_iam_verified":False,"formal_approval":False,"production_authorized":False,"promotion_authorized":False}
 def validate(d,front,ident):

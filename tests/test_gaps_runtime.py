@@ -1,8 +1,7 @@
 import copy
 import sqlite3
 import unittest
-from f12_evidence import execute as f12,expected as exp12,rank
-from f13_evidence import execute as f13,expected as exp13
+from candidate_runtime_observations import execute_knowledge as f12, expected_knowledge as exp12, rank, execute_admin as f13, expected_admin as exp13
 from candidate_knowledge_runtime import initialize
 class Tests(unittest.TestCase):
     def test_f12_real_local(self):self.assertEqual(f12(),exp12())
