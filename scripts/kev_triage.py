@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 import urllib.request
-from vulnerability_triage import validate_triage
+from medium_plus_policy import validate as validate_medium
 
 SOURCES = (
     "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -67,28 +67,31 @@ def correlate(closure, index):
     for kind,rows in groups.items():
         for row in rows:
             try:
-                t=validate_triage(row)
+                t=validate_medium(row)
             except (ValueError,KeyError,TypeError,AttributeError):
                 result.append({"kind":kind,"image_key":row.get("image_key"),"status":"HOLD_MISSING_TRIAGE"})
                 continue
             ids=set()
             unresolved=0
             hits=[]
-            for finding in t["findings"]:
-                candidates=[finding["vulnerability_id"],*finding["related_ids"]]
+            by_hash={hashlib.sha256(json.dumps({k:v for k,v in f.items() if k!="match_count"},sort_keys=True,separators=(",",":")).encode()).hexdigest():f for f in t["findings"]}
+            for group in t["occurrence_aliases"]:
+                finding=by_hash[group["finding_sha256"]]
+                candidates=[finding["vulnerability_id"],*group["related_ids"]]
                 exact={x for x in candidates if isinstance(x,str) and CVE.fullmatch(x)}
                 ids.update(exact)
                 if not exact:
-                    unresolved+=finding["match_count"]
+                    unresolved+=group["match_count"]
                 matched=sorted(exact & index.keys())
                 if matched:
                     hits.append({"package":finding["package"],"installed_version":finding["installed_version"],
                                  "severity":finding["severity"],"namespace":finding["namespace"],
-                                 "match_count":finding["match_count"],
+                                 "match_count":group["match_count"],"finding_sha256":group["finding_sha256"],
                                  "kev":[{"cve":c,**index[c]} for c in matched]})
             result.append({"kind":kind,"image_key":row["image_key"],"image":row["image"],
                            "status":"MATCHED_KEV" if hits else "NO_EXACT_KEV_MATCH",
-                           "high_critical_matches":t["high_critical_matches"],
+                           "high_critical_matches":t["counts"]["High"]+t["counts"]["Critical"],
+                           "medium_matches":t["counts"]["Medium"],"blocking_matches":t["blocking_matches"],
                            "distinct_cves_observed":len(ids),"unresolved_cve_matches":unresolved,
                            "kev_cves":sorted(ids & index.keys()),"findings":hits})
     return result
@@ -103,9 +106,10 @@ def main():
             "promotion_authorized":False,"status":"HOLD","rows":[]}
     try:
         closure=json.loads(a.closure.read_text(encoding="utf-8"))
-        report.update(commit=closure["commit"],run_id=closure["run_id"])
+        report.update(commit=closure["commit"],run_id=closure["run_id"],run_attempt=closure["run_attempt"])
         index,meta=fetch(datetime.now(timezone.utc))
-        report.update(catalog=meta,rows=correlate(closure,index),status="OBSERVED")
+        rows=correlate(closure,index)
+        report.update(catalog=meta,rows=rows,status="HOLD" if not rows or any(r["status"].startswith("HOLD") for r in rows) else "OBSERVED")
     except (OSError,ValueError,KeyError,TypeError,AttributeError,StopIteration) as exc:
         report["reason"]=type(exc).__name__
     with a.output.open("x",encoding="utf-8") as out:

@@ -1,0 +1,7 @@
+# P01–P12 — correções P0-02 e evidências complementares
+
+Base ad1218aaa3107ab6d5a0dbb25ccb1ed86f45c09c, CI 49114998629: 18/19 jobs PASS; closure FAIL e revalidação VEX não executada (python3.12 não encontrado). Reaproveita os três pacotes enviados, não aplica patch literalmente.
+
+P01: setup-python fixado e verificação de plataforma no closure. P02: reexecuta ambos schemas e atestações. P03–P04: KEV Medium+ e aliases segregados por identidade integral do finding e conjunto exato de aliases, sem duplicar High/Critical; ausência no KEV não significa não afetado. P05–P06: reconstituição integral da fila por imagem/execução, hashes, rejeição de duplicidade e ausência; falha explícita. P07–P08: SPDX, VEX CycloneDX e grafo real, distingue ausência, identidade ambígua ou divergente, relacionamento e caminho, sem inferir instalação ou arquitetura não observada. P09: verificação textual ampliada para scripts, workflows e devcontainer, referências de tags aceitas; não é auditoria universal de referências dinâmicas ou de tags candidatas. P10: segundo scan real Grype 0.110.0 do SPDX exato, registra hash do descritor da base corrente (não comprova snapshot idêntico), não é segundo motor independente, sem supressão. P11: testes adversariais. P12: reconstituição e atestação, preserva o gate formal.
+
+Nenhuma imagem promovida, pin modificado, licença aprovada ou risco aceito. Versão zero preservada. Evidências novas sujeitas à confirmação da CI.

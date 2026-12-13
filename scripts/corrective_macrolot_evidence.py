@@ -12,6 +12,8 @@ from observe_package_binaries import reconcile as reconcile_binaries
 from openvex_investigation import SCHEMA_BLOB, SCHEMA_COMMIT
 from verify_scorecard_observation import REPO, VERSION
 from medium_plus_policy import summary as medium_summary
+from verify_container_pins import pin_sources, reference_files
+from complementary_sbom_scan import verify as verify_complementary
 from medium_residual_plan import derive as derive_medium_plan
 from normative_security_evidence import verify_retained as verify_normative
 KEYS=("postgres","development")
@@ -29,10 +31,11 @@ def adoption(baseline,m,verified):
     require(m["promotion_authorized"] is False and m["public_archive_distribution_authorized"] is False,"authority")
     require(m["archive_sha256"]==verified["archive_sha256"] and m["sbom"]["sha256"]==verified["sbom_sha256"],"artifact identity")
     require(re.fullmatch(r"sha256:[a-f0-9]{64}",m["local_image_id"]) and re.fullmatch(r"[a-f0-9]{64}",m["archive_sha256"]),"digest")
-    files=(".github/workflows/engineering.yml","scripts/run_macrolots.py",".devcontainer/devcontainer.json","audit/action-dependencies.json")
+    files=reference_files(baseline,pin_sources(ROOT))
+    files=sorted(set(files+["audit/action-dependencies.json"]))
     return {"image_key":m["image_key"],"current_pin":baseline,"candidate_local_image_id":m["local_image_id"],
             "candidate_archive_sha256":m["archive_sha256"],"candidate_registry_manifest_digest":None,
-            "scoped_reference_files":[f for f in files if baseline in (ROOT/f).read_text() or f=="audit/action-dependencies.json"],
+            "scoped_reference_files":files,
             "required_gates":["INDEPENDENT_LICENSE_REVIEW","AUTHORIZED_DURABLE_CUSTODY","REGISTRY_MANIFEST_IDENTITY","ADMIN_AUTHORIZATION","FULL_RESCAN_AND_COMPATIBILITY"],
             "medium_plus":m["medium_plus"],"status":"HOLD","promotion_authorized":False}
 
@@ -91,6 +94,7 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         require(bridge["rebuild_sha256"]==sha((rebuilds/f"rebuilt-{key}-{ident[1]}-{ident[2]}"/"rebuild-result.json").read_bytes()),"VEX rebuild digest")
         require(bridge["coverage"]==crosswalk(plan,m,load(p/"candidate-openvex.json"),load(p/"candidate-cyclonedx-vex.json"),load(CONTRACT)),"VEX crosswalk drift")
         observation["vex_interoperability"]={"status":"PASS_SCOPE","target_cves":bridge["coverage"]["target_cves"],"medium_cve_matches":bridge["coverage"]["medium_cve_matches"],"independent_review":"HOLD"}
+        observation["complementary_scan"]=verify_complementary(read(p/"complementary-sbom-scan.json"),m,rr)
         normative.append(observation)
         medium_plans.append({k:plan[k] for k in ("image_key","medium_matches","scanner_fix_reported_matches","exact_spdx_matches","source_identity_observed_matches","dependency_path_matches","vendor_bound_matches","actions","recipe_decision","license_approved","medium_plus_status","evidence_status")})
     if any(p["medium_matches"] for p in medium_plans):

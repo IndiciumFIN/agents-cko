@@ -523,12 +523,18 @@ jobs:
         with:
           name: scorecard-observation-${{ github.run_id }}-${{ github.run_attempt }}
           path: scorecard-evidence
+      - name: Configure reviewed Python for independent revalidation
+        if: ${{ always() }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
       - name: Revalidate retained VEX interoperability
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3.12 -m venv "$RUNNER_TEMP/vex-verify"
+          python -c 'import platform,sys; assert sys.version_info[:2] == (3,12) and sys.platform == "linux" and platform.machine() == "x86_64"'
+          python -m venv "$RUNNER_TEMP/vex-verify"
           "$RUNNER_TEMP/vex-verify/bin/python" -m pip install --isolated --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r requirements/ci-python312-linux-x86_64.txt
           mkdir -p "$RUNNER_TEMP/vex-schemas"
           curl --fail --silent --show-error --proto '=https' --max-time 60 https://raw.githubusercontent.com/openvex/spec/93139bd2c65390b504e47f82f11c50451289f93a/openvex_json_schema.json -o "$RUNNER_TEMP/vex-schemas/openvex-schema.json"
@@ -539,13 +545,16 @@ jobs:
             directory="candidate-package-evidence/candidate-image-evidence-$key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             rebuild="rebuilt-results/rebuilt-$key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/rebuild-result.json"
             "$RUNNER_TEMP/vex-verify/bin/python" scripts/vex_interoperability.py --directory "$directory" --rebuild "$rebuild" --schemas "$RUNNER_TEMP/vex-schemas" --verify
-            for file in candidate-openvex.json candidate-cyclonedx-vex.json candidate-sbom.spdx.json vex-interoperability-evidence.json; do
+            for file in candidate-openvex.json candidate-cyclonedx-vex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json; do
               gh attestation verify "$directory/$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
             done
           done
       - name: Reconcile seven corrective lots
         if: ${{ always() }}
         run: python3 scripts/corrective_macrolot_evidence.py --packages candidate-package-evidence --rebuilds rebuilt-results --scorecard scorecard-evidence/scorecard-observation.json --closure engineering-closure.json --global-report global-execution-evidence.json --output corrective-macrolot-evidence.json
+      - name: Reconstitute Medium review queues and dependency gaps
+        if: ${{ always() }}
+        run: python3 scripts/medium_review_queues.py --packages candidate-package-evidence --rebuilds rebuilt-results --output medium-review-queues.json
       - name: Cross-reference sanitized findings with CISA KEV
         if: ${{ always() }}
         run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json
@@ -561,6 +570,7 @@ jobs:
             independent-review-packet.json
             global-execution-evidence.json
             corrective-macrolot-evidence.json
+            medium-review-queues.json
           retention-days: 30
           if-no-files-found: error
 
@@ -957,6 +967,23 @@ jobs:
           cp "$RUNNER_TEMP/openvex-schema.json" "$RUNNER_TEMP/agcko-cdx/openvex-schema.json"
           "$RUNNER_TEMP/agcko-vex/bin/python" scripts/vex_interoperability.py --directory . --rebuild rebuild-result.json --schemas "$RUNNER_TEMP/agcko-cdx"
           "$RUNNER_TEMP/agcko-vex/bin/python" scripts/vex_interoperability.py --directory . --rebuild rebuild-result.json --schemas "$RUNNER_TEMP/agcko-cdx" --verify
+      - name: Complementary real Grype scan of exact SPDX inventory
+        id: sbom_scan
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          sbom: candidate-sbom.spdx.json
+          output-format: json
+          fail-build: false
+          severity-cutoff: medium
+          only-fixed: false
+          cache-db: false
+          grype-version: 'v0.110.0'
+      - name: Bind complementary scan and compare populations
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        env:
+          SCAN_JSON: ${{ steps.sbom_scan.outputs.json }}
+        run: python3 scripts/complementary_sbom_scan.py --scan "$SCAN_JSON" --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --rebuild rebuild-result.json --output complementary-sbom-scan.json
       - name: Attest normative diagnostic evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
@@ -967,12 +994,13 @@ jobs:
             candidate-openvex.json
             candidate-sbom.spdx.json
             vex-interoperability-evidence.json
+            complementary-sbom-scan.json
       - name: Verify normative diagnostic attestations
         if: ${{ steps.package.outputs.eligible == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in normative-observations.json candidate-cyclonedx-vex.json candidate-openvex.json candidate-sbom.spdx.json vex-interoperability-evidence.json; do
+          for file in normative-observations.json candidate-cyclonedx-vex.json candidate-openvex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
           done
       - name: Retain Ubuntu vendor review evidence
@@ -1040,6 +1068,7 @@ jobs:
             normative-observations.json
             candidate-cyclonedx-vex.json
             vex-interoperability-evidence.json
+            complementary-sbom-scan.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

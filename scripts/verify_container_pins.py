@@ -6,6 +6,33 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"postgres": "17", "openpolicyagent/opa": "1.23.0-static"}
 
+def pin_sources(root=ROOT):
+    paths=set()
+    for folder, patterns in ((root/".github/workflows",("*.yml","*.yaml")),
+                             (root/"scripts",("*.py","*.sh")),
+                             (root/".devcontainer",("*.json","*.sh","Dockerfile*"))):
+        for pattern in patterns:
+            paths.update(p for p in folder.rglob(pattern) if p.is_file() and not p.name.startswith("test_"))
+    return {str(p.relative_to(root)):p.read_text(encoding="utf-8") for p in sorted(paths)}
+
+def reference_files(reference,sources):
+    return sorted(path for path,text in sources.items() if reference in text)
+
+def verify_consumers(inventory,sources):
+    rows=inventory["ci_container_images"]+[inventory["development_image"]]
+    if len(rows)!=3 or not sources:
+        raise ValueError("missing pin population")
+    for row in rows:
+        ref=row["name"]+":"+row["tag"]+"@"+row["digest"]
+        pattern=r"(?<![A-Za-z0-9_./-])"+re.escape(row["name"]+":"+row["tag"])+r"(?![A-Za-z0-9._-])(?:@sha256:[A-Za-z0-9]+)?"
+        for path,text in sources.items():
+            for match in re.finditer(pattern,text):
+                if match.group(0)!=ref:
+                    raise ValueError(path+": stale or mutable accepted pin")
+        if not reference_files(ref,sources):
+            raise ValueError("missing accepted image consumer")
+    return len(rows)
+
 def verify(inventory, workflow, runner):
     rows = inventory["ci_container_images"]
     if len(rows) != len(EXPECTED) or {x["name"]:x["tag"] for x in rows} != EXPECTED:
@@ -63,6 +90,7 @@ def main():
                    (ROOT/"scripts/run_macrolots.py").read_text())
     count += verify_development(inv, (ROOT/".github/workflows/engineering.yml").read_text(),
                                 json.loads((ROOT/".devcontainer/devcontainer.json").read_text()))
+    verify_consumers(inv,pin_sources())
     print(f"PASS: {count} observed images pinned across scoped execution configurations")
 
 if __name__ == "__main__":
