@@ -416,6 +416,11 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_seed_closure_evidence.py
           python3 scripts/seed_closure_evidence.py --directory alternative-evidence --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$ALTERNATIVE_STATUS" --output alternative-closure-evidence.json
+      - name: Generate independent review packet
+        if: ${{ always() }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_independent_review_packet.py
+          python3 scripts/seed_independent_review_packet.py --directory alternative-evidence --companion alternative-closure-evidence.json --closure engineering-closure.json --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output independent-review-packet.json
       - name: Cross-reference sanitized findings with CISA KEV
         if: ${{ always() }}
         run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json
@@ -428,6 +433,7 @@ jobs:
             engineering-closure.json
             kev-triage.json
             alternative-closure-evidence.json
+            independent-review-packet.json
           retention-days: 30
           if-no-files-found: error
 

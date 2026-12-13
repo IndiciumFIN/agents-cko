@@ -21,3 +21,7 @@ OPA revalidado na CI 47618845916 (35/35 Rego e zero ocorrências). Dois builds e
 ## rc.127 — evidência alternativa no encerramento
 
 O job engineering-closure aguarda também o experimento development-pip-seed e verifica o artefato da mesma execução/tentativa. O arquivo alternative-closure-evidence.json acompanha os nove gates originais, sem substituir a baseline nem modificar o limiar de segurança. PASS_SCOPE significa apenas evidência reconciliada; HOLD mantém aprovação independente de licenças, revisão de riscos residuais, custódia privada durável e adoção autorizada por digest com nova varredura. Ausência ou inconsistência de evidência reprova a etapa de verificação. Não há publicação de bytes da imagem. O comando de execução continua o mesmo.
+
+## rc.128 — pacote de revisão independente
+
+A CI produz independent-review-packet.json com identidade de commit, execução e tentativa, hashes dos insumos, pendências agrupadas de licenças compartilhadas, fila de componentes e riscos, e os nove gates baseline. Decisões permanecem nulas; a revisão independente exige identificação, escopo, justificativa e evidências exatas. Inventários somente leitura, testes sintéticos e revisão de desenho não autorizam produção. Custódia privada durável continua HOLD; nenhuma chave de criptografia foi validada nesta rodada.

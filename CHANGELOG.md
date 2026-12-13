@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.128 — 2026-12-13 (candidate)
+
+- rc.126/127 technical 16/16 PASS each; 297 explicit reference stanzas, 263 observed, 34 unavailable; 14/25 common files. Alternative closure PASS_SCOPE; baseline closure FAIL.
+- Generate independent review packet from verified same-run evidence, group missing references by exact filename and component, preserve license and security decisions as null, reconcile all nine baseline gates. Five tests. No approval, promotion, publication, or durable custody. Read-only inventory, synthetic contract tests and non-production design review do not imply release authorization.
+
 ## v0.38.0-rc.127 — 2026-12-13 (candidate)
 
 - L03: integrate the alternative seed job as an explicit engineering-closure dependency; verify same-run/attempt archive, SBOM, scan, license and security populations from its retained evidence and report a separate closure companion. Missing or invalid evidence remains HOLD and fails the verification step. Five tests. Existing nine baseline assessments remain intact; no adoption, legal approval, risk acceptance or durable custody. rc.126 CI not fully observed at implementation.
