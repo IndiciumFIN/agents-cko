@@ -10,6 +10,10 @@ A fundação do projeto foi congelada por decisão do proprietário em 13/12/202
 
 Interface candidata JSON/WSGI de observações, ligada aos ensaios nativos e à fundação imutável v0.0.0. Sem listener exposto, IdP real, despacho ou autorização produtiva. Consulte [plano de evolução](docs/EVOLUTION_V01.md).
 
+## Arquitetura do produto — desenho v1.0.0
+
+[Arquitetura instanciada](docs/architecture/PRODUCT_ARCHITECTURE.md) · [Decisões](docs/architecture/ADR_REGISTER.md) · [Interfaces](docs/architecture/RUNTIME_CONTRACTS.md) · [Aceite e operação](docs/architecture/ACCEPTANCE_AND_OPERATIONS.md) · [Matriz rastreável](audit/architecture-product-v1.json). Cobertura de desenho dos 15 módulos, sem homologação ou implantação. A versão zero e os contratos canônicos continuam congelados.
+
 ## Decisão de arquitetura
 
 - Destino canônico único: `IndiciumFIN/agents-cko`, branch `main`, repositório público por decisão do solicitante.

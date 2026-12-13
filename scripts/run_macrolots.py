@@ -62,6 +62,8 @@ CHECKS = {
         ("document_requirement_review", [PY, "scripts/prepare_document_requirement_review.py"]),
         ("document_requirement_review_tests", [PY, "scripts/test_document_requirement_review.py"]),
         ("document_representation_review", [PY, "scripts/document_representation_review.py"]),
+        ("product_architecture", [PY, "scripts/verify_product_architecture.py"]),
+        ("product_architecture_tests", [PY, "scripts/test_product_architecture.py"]),
         ("document_lifecycle_candidate_tests", [PY, "scripts/test_document_lifecycle_candidates.py"]),
     ],
     "L04": [

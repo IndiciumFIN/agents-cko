@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## Arquitetura do produto v1.0.0 — 2026-12-13 (desenho, revisão pendente)
+
+- Instanciar arquitetura, fronteiras de confiança, 12 ADRs, contratos operacionais, critérios de aceite e runbook para os 15 módulos. Matriz ligada aos blobs canônicos; seis testes de regressão do índice. Sem alterar versão funcional, fontes canônicas ou autorização produtiva. CI pendente.
+
 ## v0.1.0-alpha.1 — 2026-12-13 (evolução candidata)
 
 - Introduzir transporte JSON/WSGI limitado e autenticação anterior à resolução de contexto; integrar as duas suítes nativas ao mesmo adaptador. Treze métodos de regressão; CI pendente. Preservar a referência congelada da versão zero e os gates de produção.

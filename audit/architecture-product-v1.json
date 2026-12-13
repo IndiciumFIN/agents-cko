@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "architecture_version": "1.0.0",
+  "scope": "PRODUCT_ARCHITECTURE_DESIGN_NOT_IMPLEMENTATION_OR_APPROVAL",
+  "status": "DESIGN_SPECIFIED",
+  "source_commit": "222c40f563e637fcec3d6c8687b3054b9193a401",
+  "baseline_version": "0.0.0",
+  "baseline_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
+  "documents": [
+    "docs/architecture/PRODUCT_ARCHITECTURE.md",
+    "docs/architecture/ADR_REGISTER.md",
+    "docs/architecture/RUNTIME_CONTRACTS.md",
+    "docs/architecture/ACCEPTANCE_AND_OPERATIONS.md"
+  ],
+  "modules": [
+    {
+      "id": "P01",
+      "macro": "M01",
+      "title": "Backend e APIs",
+      "priority": "P0",
+      "proposed_owner_role": "Engenharia backend",
+      "canonical_refs": [
+        "AGCKO-ARC-001",
+        "AGCKO-KRN-001",
+        "AGCKO-TOL-001"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Servidor de aplicação com configuração validada, API versionada e readiness; /v1/observations preserva HOLD.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P02",
+      "macro": "M01",
+      "title": "Persistência e dados",
+      "priority": "P0",
+      "proposed_owner_role": "Data architect / DBA",
+      "canonical_refs": [
+        "AGCKO-DAT-004",
+        "AGCKO-DAT-005",
+        "AGCKO-DAT-012",
+        "AGCKO-DAT-018"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Migrations versionadas; testes de FK, RLS e segregação entre dois tenants; restauração verificada.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P03",
+      "macro": "M01",
+      "title": "Identidade e acesso",
+      "priority": "P0",
+      "proposed_owner_role": "IAM / Segurança",
+      "canonical_refs": [
+        "AGCKO-IAM-001",
+        "AGCKO-IAM-002",
+        "AGCKO-IAM-003",
+        "AGCKO-DAT-012"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "IdP real validado em staging; negar emissor, audiência, assinatura, expiração e tenant incorretos; revogação comprovada.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P04",
+      "macro": "M02",
+      "title": "Kernel e sandbox",
+      "priority": "P0",
+      "proposed_owner_role": "Plataforma / Segurança",
+      "canonical_refs": [
+        "AGCKO-KRN-001",
+        "AGCKO-SEC-001",
+        "AGCKO-HUM-001"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Tool gate fail-closed, quota, isolamento de rede e filesystem, kill switch e testes de bypass.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P05",
+      "macro": "M02",
+      "title": "Políticas executáveis",
+      "priority": "P0",
+      "proposed_owner_role": "Governança / Segurança",
+      "canonical_refs": [
+        "AGCKO-OPA-001",
+        "AGCKO-OPA-003",
+        "AGCKO-OPA-004",
+        "AGCKO-AGT-003"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Versão e digest de política ligados a ação e evidência; negar falha de avaliação; autorização segregada de observação.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P06",
+      "macro": "M03",
+      "title": "Motor de agentes",
+      "priority": "P0",
+      "proposed_owner_role": "Engenharia de agentes",
+      "canonical_refs": [
+        "AGCKO-AGT-001",
+        "AGCKO-AGT-002",
+        "AGCKO-AGT-003",
+        "AGCKO-KRN-001"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Cadastro e versão imutável de agente; executar tarefa de leitura autorizada em sandbox e registrar resultado.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P07",
+      "macro": "M03",
+      "title": "Orquestração",
+      "priority": "P0",
+      "proposed_owner_role": "Arquitetura de agentes",
+      "canonical_refs": [
+        "AGCKO-MAS-001",
+        "AGCKO-MAS-002",
+        "AGCKO-KRN-001"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Fila durável, idempotência, delegação de escopo limitado, timeout, cancelamento e falha de worker.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P08",
+      "macro": "M03",
+      "title": "Modelos de IA",
+      "priority": "P0",
+      "proposed_owner_role": "ML / Compras / Risco",
+      "canonical_refs": [
+        "AGCKO-MDL-001",
+        "AGCKO-MDL-002",
+        "AGCKO-PMT-001",
+        "AGCKO-SUP-001"
+      ],
+      "implementation_state": "PLANNED",
+      "design_state": "SPECIFIED",
+      "acceptance": "Adaptador de fornecedor aprovado, modelo/prompt versionados, contabilização de uso e limite de custo.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P09",
+      "macro": "M04",
+      "title": "Conhecimento e memória",
+      "priority": "P1",
+      "proposed_owner_role": "Data steward / Privacidade",
+      "canonical_refs": [
+        "AGCKO-MEM-001",
+        "AGCKO-SRC-001",
+        "AGCKO-LIC-001",
+        "AGCKO-DAT-013",
+        "AGCKO-DAT-015"
+      ],
+      "implementation_state": "PLANNED",
+      "design_state": "SPECIFIED",
+      "acceptance": "Ingestão de fonte autorizada; busca filtrada por tenant e ACL; citação, revogação e expiração de índice.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P10",
+      "macro": "M04",
+      "title": "Ferramentas e conectores",
+      "priority": "P1",
+      "proposed_owner_role": "Integrações / Segurança",
+      "canonical_refs": [
+        "AGCKO-TOL-001",
+        "AGCKO-TOL-002",
+        "AGCKO-MAS-002",
+        "AGCKO-IAM-002"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Conector aprovado com contrato de entrada/saída, escopo, timeout, idempotência, evidência e aprovação de efeitos.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P11",
+      "macro": "M05",
+      "title": "Interface administrativa",
+      "priority": "P1",
+      "proposed_owner_role": "Produto / UX",
+      "canonical_refs": [
+        "AGCKO-ARC-001",
+        "AGCKO-GOV-005",
+        "AGCKO-HUM-001"
+      ],
+      "implementation_state": "PLANNED",
+      "design_state": "SPECIFIED",
+      "acceptance": "Portal com projetos, agentes, execuções, fila humana e auditoria; acesso e teclado validados.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P12",
+      "macro": "M05",
+      "title": "Auditoria e telemetria",
+      "priority": "P0",
+      "proposed_owner_role": "Auditoria / SRE",
+      "canonical_refs": [
+        "AGCKO-OBS-001",
+        "AGCKO-OBS-002",
+        "AGCKO-EVD-002",
+        "AGCKO-AUD-003"
+      ],
+      "implementation_state": "CANDIDATE",
+      "design_state": "SPECIFIED",
+      "acceptance": "Trilha correlacionada e protegida; evidência de decisão, modelo, ferramenta e custo; filtros de privacidade testados.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P13",
+      "macro": "M05",
+      "title": "Infraestrutura e continuidade",
+      "priority": "P0",
+      "proposed_owner_role": "SRE / Plataforma",
+      "canonical_refs": [
+        "AGCKO-BCP-001",
+        "AGCKO-PRC-001",
+        "AGCKO-INC-002",
+        "AGCKO-SEC-002"
+      ],
+      "implementation_state": "PLANNED",
+      "design_state": "SPECIFIED",
+      "acceptance": "Staging isolado, CI/CD protegido, segredos externos, backup e restore, rollback ensaiado.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P14",
+      "macro": "M06",
+      "title": "Homologação",
+      "priority": "P0",
+      "proposed_owner_role": "Revisor independente",
+      "canonical_refs": [
+        "AGCKO-EVL-001",
+        "AGCKO-RED-001",
+        "AGCKO-TST-001",
+        "AGCKO-REL-002"
+      ],
+      "implementation_state": "PLANNED",
+      "design_state": "SPECIFIED",
+      "acceptance": "E2E representativo, red team, desempenho, revisão independente e riscos residuais decididos.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "P15",
+      "macro": "M06",
+      "title": "Release e ciclo de vida",
+      "priority": "P0",
+      "proposed_owner_role": "Release manager / aprovador",
+      "canonical_refs": [
+        "AGCKO-REL-002",
+        "AGCKO-CHG-002",
+        "AGCKO-RET-004",
+        "AGCKO-GOV-001"
+      ],
+      "implementation_state": "PLANNED",
+      "design_state": "SPECIFIED",
+      "acceptance": "Manifesto por digest, aprovação segregada, rollback, monitoramento e autorização explícita de promoção.",
+      "acceptance_state": "PENDING",
+      "approval": "PENDING"
+    }
+  ],
+  "canonical_sources": [
+    {
+      "artifact_id": "AGCKO-AGT-001",
+      "path": "canonical/AGCKO-AGT-001_ESPECIFICACAO_AGENTE.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "7cf34888fab1a7f431eaa9a113c626834c20df9e"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-002",
+      "path": "canonical/AGCKO-AGT-002_MATRIZ_AUTONOMIA_AUTORIDADE.md",
+      "semantic_version": "0.4.0",
+      "git_blob_sha": "27c9318c6f7d75d464a2143f67e4c1182071f131"
+    },
+    {
+      "artifact_id": "AGCKO-AGT-003",
+      "path": "canonical/AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md",
+      "semantic_version": "0.4.0",
+      "git_blob_sha": "aceb16658eb19a5138b14d1ee9c6fedefcb3fed8"
+    },
+    {
+      "artifact_id": "AGCKO-ARC-001",
+      "path": "canonical/AGCKO-ARC-001_ARQUITETURA.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "45fa3a051d55dfbff1da0c20ec6509db016e2524"
+    },
+    {
+      "artifact_id": "AGCKO-AUD-003",
+      "path": "canonical/AGCKO-AUD-003_POLITICA_AUDITORIA_ASSURANCE.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "b06fa0982470a85e5ef5a676cfa33ee4c657ff9b"
+    },
+    {
+      "artifact_id": "AGCKO-BCP-001",
+      "path": "canonical/AGCKO-BCP-001_PLANO_CONTINUIDADE_RECUPERACAO.md",
+      "semantic_version": "0.3.0",
+      "git_blob_sha": "5c2ba3b9338a95daab44783cd60c1da08b971d95"
+    },
+    {
+      "artifact_id": "AGCKO-CHG-002",
+      "path": "canonical/AGCKO-CHG-002_POLITICA_MUDANCAS_RELEASES.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "8ec45c8881b2abb1f2012578045df93f885dfbb8"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-004",
+      "path": "canonical/AGCKO-DAT-004_MODELO_LOGICO.json",
+      "semantic_version": "0.3.0",
+      "git_blob_sha": "4dfed391bcbc9665ad9705d401629b466fb37467"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-005",
+      "path": "canonical/AGCKO-DAT-005_DDL_INICIAL.sql",
+      "semantic_version": "0.2.0",
+      "git_blob_sha": "074082019fd49d65335fd425533f5f884a016482"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-012",
+      "path": "canonical/AGCKO-DAT-012_MATRIZ_RBAC_RLS.json",
+      "semantic_version": "0.2.0",
+      "git_blob_sha": "55693eb3db236768061947c399dc8bb555ef39ab"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-013",
+      "path": "canonical/AGCKO-DAT-013_MATRIZ_LINEAGE_PROVENIENCIA.json",
+      "semantic_version": "0.7.0",
+      "git_blob_sha": "22aad9f97428707728097d85f85f6ae9d3efb0f1"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-015",
+      "path": "canonical/AGCKO-DAT-015_POLITICA_RETENCAO.md",
+      "semantic_version": "0.4.0",
+      "git_blob_sha": "26251ac52184aacb5a90ee2476ddee459c3964e4"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-018",
+      "path": "canonical/AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json",
+      "semantic_version": "0.3.0",
+      "git_blob_sha": "377fe8e0bd05ee2f209e9f2e51d65965444d241c"
+    },
+    {
+      "artifact_id": "AGCKO-EVD-002",
+      "path": "canonical/AGCKO-EVD-002_GESTAO_EVIDENCIAS.md",
+      "semantic_version": "0.3.0",
+      "git_blob_sha": "8103f3398b7a7b09a44e69e4bfee56730860b58a"
+    },
+    {
+      "artifact_id": "AGCKO-EVL-001",
+      "path": "canonical/AGCKO-EVL-001_PLANO_AVALIACAO.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "00675f7d787717ec667d0b54b754dbbcdc355fa7"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-001",
+      "path": "canonical/AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md",
+      "semantic_version": "0.6.0",
+      "git_blob_sha": "7bd2367db873a4834f5309a25c7856826c6c73f9"
+    },
+    {
+      "artifact_id": "AGCKO-GOV-005",
+      "path": "canonical/AGCKO-GOV-005_RACI_SOD.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "2c6d0939fe0d92826135ea20f15c09d59caafe53"
+    },
+    {
+      "artifact_id": "AGCKO-HUM-001",
+      "path": "canonical/AGCKO-HUM-001_SUPERVISAO_HUMANA.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "b5af151473584f0682914a5c8ffa749aeb9176d7"
+    },
+    {
+      "artifact_id": "AGCKO-IAM-001",
+      "path": "canonical/AGCKO-IAM-001_ARQUITETURA_IDENTIDADE.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "36675b21b451b2a19fa3a2c9553ef28159213af4"
+    },
+    {
+      "artifact_id": "AGCKO-IAM-002",
+      "path": "canonical/AGCKO-IAM-002_MODELO_AUTORIZACAO.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "167cc29f503de799c818bd8f6d49ee52e9482b9c"
+    },
+    {
+      "artifact_id": "AGCKO-IAM-003",
+      "path": "canonical/AGCKO-IAM-003_POLITICA_IDENTIDADES_ACESSO.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "e91fadb53f40cc4e08e55485d6dfca3caec71410"
+    },
+    {
+      "artifact_id": "AGCKO-INC-002",
+      "path": "canonical/AGCKO-INC-002_PLAYBOOK_INCIDENTES.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "b25bd81c55a1776ed6d3905d11a5af44e82a52ac"
+    },
+    {
+      "artifact_id": "AGCKO-KRN-001",
+      "path": "canonical/AGCKO-KRN-001_ESPECIFICACAO_KERNEL.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "9e22d8c9c7c97539901a1e9bfa019db05ab06f6c"
+    },
+    {
+      "artifact_id": "AGCKO-LIC-001",
+      "path": "canonical/AGCKO-LIC-001_POLITICA_DIREITOS.md",
+      "semantic_version": "0.6.0",
+      "git_blob_sha": "246e3c2ca2acc1c5a54208144244dcd291bb6a2e"
+    },
+    {
+      "artifact_id": "AGCKO-MAS-001",
+      "path": "canonical/AGCKO-MAS-001_TOPOLOGIA_MULTIAGENTE.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "3845919d448a9b06d903d93057d6a248668f0955"
+    },
+    {
+      "artifact_id": "AGCKO-MAS-002",
+      "path": "canonical/AGCKO-MAS-002_CONTRATO_A2A.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "713b53a8cd5910696abdf558b5579734993072e0"
+    },
+    {
+      "artifact_id": "AGCKO-MDL-001",
+      "path": "canonical/AGCKO-MDL-001_REGISTRO_MODELOS.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "45a81857ebff920a558cdba474b552b8d33e453e"
+    },
+    {
+      "artifact_id": "AGCKO-MDL-002",
+      "path": "canonical/AGCKO-MDL-002_POLITICA_MODELOS.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "b4bf3d17fd900cc07779dcf68c340b71d249c6a4"
+    },
+    {
+      "artifact_id": "AGCKO-MEM-001",
+      "path": "canonical/AGCKO-MEM-001_POLITICA_MEMORIA.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "4572c6e39a605307d7e1642c64c39a164b2d98e9"
+    },
+    {
+      "artifact_id": "AGCKO-OBS-001",
+      "path": "canonical/AGCKO-OBS-001_CONTRATO_TELEMETRIA.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "24a2b29050eb8a35a2fb631a56c20840858d9dac"
+    },
+    {
+      "artifact_id": "AGCKO-OBS-002",
+      "path": "canonical/AGCKO-OBS-002_CATALOGO_SLO_KRI.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "61fd6976e5b9303f83216fcafc47fd60dd7c575b"
+    },
+    {
+      "artifact_id": "AGCKO-OPA-001",
+      "path": "canonical/AGCKO-OPA-001_CONTRATO_POLICY_AS_CODE.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "e3604d038feab0309f9a730426ee308c5aa31340"
+    },
+    {
+      "artifact_id": "AGCKO-OPA-003",
+      "path": "canonical/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "5cabe70c3786d8e0d2ceafb278d11b3274492a52"
+    },
+    {
+      "artifact_id": "AGCKO-OPA-004",
+      "path": "canonical/AGCKO-OPA-004_CONTRATO_ENTRADA_AUTORIZACAO.json",
+      "semantic_version": "0.2.0",
+      "git_blob_sha": "821fdb2472a0e6766a3ec7237b6900b74700bd1c"
+    },
+    {
+      "artifact_id": "AGCKO-PMT-001",
+      "path": "canonical/AGCKO-PMT-001_CATALOGO_PROMPTS.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "845dc550a5199ffb689267779e4bff8ca7d4b6a9"
+    },
+    {
+      "artifact_id": "AGCKO-PRC-001",
+      "path": "canonical/AGCKO-PRC-001_RUNBOOK_OPERACIONAL.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "8f4e40a0c4fbc3e0f3f41271686d8e0d7f34f179"
+    },
+    {
+      "artifact_id": "AGCKO-RED-001",
+      "path": "canonical/AGCKO-RED-001_PLANO_RED_TEAM.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "22c3324497c069dfb5d7de5b71101f32161c750a"
+    },
+    {
+      "artifact_id": "AGCKO-REL-002",
+      "path": "canonical/AGCKO-REL-002_DOSSIÊ_ACEITE.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "9198ef51db39f2652330b8b7fd52572b0c8232fb"
+    },
+    {
+      "artifact_id": "AGCKO-RET-004",
+      "path": "canonical/AGCKO-RET-004_POLITICA_DESCOMISSIONAMENTO.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "51e90f92b1941f82b86d8e930478c8a544f14dcb"
+    },
+    {
+      "artifact_id": "AGCKO-SEC-001",
+      "path": "canonical/AGCKO-SEC-001_THREAT_MODEL.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "b6db506fdf32af3c9820e395b729730b0d44bfa2"
+    },
+    {
+      "artifact_id": "AGCKO-SEC-002",
+      "path": "canonical/AGCKO-SEC-002_DESENVOLVIMENTO_SEGURO.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "7702800d666da8e8a160a866306fcd85c561a8e4"
+    },
+    {
+      "artifact_id": "AGCKO-SRC-001",
+      "path": "canonical/AGCKO-SRC-001_POLITICA_FONTES.md",
+      "semantic_version": "0.6.0",
+      "git_blob_sha": "cf5c17ab5ba9676855812966c9ea8a247419017f"
+    },
+    {
+      "artifact_id": "AGCKO-SUP-001",
+      "path": "canonical/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "524648eda32244da50c7b91728653b0438498fe6"
+    },
+    {
+      "artifact_id": "AGCKO-TOL-001",
+      "path": "canonical/AGCKO-TOL-001_CONTRATOS_FERRAMENTAS.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "139658e593f4872904071b4469b27f842b2f8ddb"
+    },
+    {
+      "artifact_id": "AGCKO-TOL-002",
+      "path": "canonical/AGCKO-TOL-002_PERFIL_MCP.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "9b28564d313c6c6756aab72a13e991a2f6f8333b"
+    },
+    {
+      "artifact_id": "AGCKO-TST-001",
+      "path": "canonical/AGCKO-TST-001_CASOS_RESULTADOS.json",
+      "semantic_version": "0.1.0",
+      "git_blob_sha": "396942548a3e892e70601c55b9ce7b29cd74c121"
+    }
+  ],
+  "formal_approval": false,
+  "production_authorized": false,
+  "history_required_for_baseline": false
+}
