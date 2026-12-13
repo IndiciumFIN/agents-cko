@@ -114,3 +114,5 @@ rc.60: UCUM 17/18 project records preserved; exact-text extraction and four exte
 rc.62 B03: 290 logical fields / 503 incidences reconciled by ID and object/field; 12 decomposition design candidates with role/grain/key and negative acceptance conditions. 89 existing single-owner proposals, 2 external scope HOLD, zero semantic approval. Historical 73/172 not yet reconciled. L04 verifies frozen sources and mutations; CI pending.
 
 rc.63: B03/B04 role contract candidate: 12 cases, 31 roles, 13 entities; tenant keys, reference targets, optionalities, bridge representation, and unresolved business/identity/RLS dependencies explicitly recorded. No DDL change; frozen DAT-004 and DAT-017 preserved. CI pending.
+
+rc.64 B04.1: isolated source registry/edition experiment; 18 SQL scenarios, composite tenant PK/FK and RLS using synthetic principals; rollback only; native CI pending. Canonical DDL unchanged.

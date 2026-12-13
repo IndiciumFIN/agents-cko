@@ -66,6 +66,8 @@ jobs:
           test "$count" = 19
       - name: Execute synthetic positive and negative constraint tests
         run: docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/ddl_constraints.sql
+      - name: Execute isolated source identity and tenant RLS candidate
+        run: docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/source_identity_candidate.sql
 
   opa-native:
     runs-on: ubuntu-latest

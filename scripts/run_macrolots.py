@@ -154,6 +154,10 @@ def runtime(lot):
             with (ROOT/"tests/physical/ddl_constraints.sql").open("rb") as fixture:
                 results.append(execute("postgres_constraints", ["docker", "exec", "-i", name, "psql",
                                "-U", "postgres", "-d", "agcko_test", "-v", "ON_ERROR_STOP=1"], stdin=fixture))
+        if results[-1]["status"] == "PASS":
+            with (ROOT/"tests/physical/source_identity_candidate.sql").open("rb") as fixture:
+                results.append(execute("source_identity_candidate", ["docker", "exec", "-i", name, "psql",
+                               "-U", "postgres", "-d", "agcko_test", "-v", "ON_ERROR_STOP=1"], stdin=fixture))
         return results
     except (OSError, subprocess.TimeoutExpired) as exc:
         results.append({"check": "postgres_runtime", "status": "FAIL", "error_type": type(exc).__name__})

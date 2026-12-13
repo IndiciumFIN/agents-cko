@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "b1b544081e49f4249ecace28d60b798cf76a8535",
-  "observed_run": 49048849909,
+  "observed_commit": "4adaf834902aa4e4c36fa3cbafb9fb6546883599",
+  "observed_run": 49050864766,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,8 +83,8 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "19/77 tabelas; 58 restantes.",
-      "remaining": "13 entidades no recorte de contratos B03 (12 conceituais e 1 DDL declarado); tenant, chaves, backfill de documentos, RLS e SQL real HOLD. 19/77 baseline inalterada."
+      "evidence": "19/77 tabelas DDL canônico; 2 entidades experimentais source.registry/editions em schemas descartáveis; 18 cenários SQL candidatos rc.64, CI pendente.",
+      "remaining": "Validar SQL/RLS em CI, identidade IAM real, escopo tenant, chaves naturais, referências e homologação; nenhuma tabela canônica adicional."
     },
     {
       "id": "B05",

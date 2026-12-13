@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.64 — 2026-12-12 (candidate)
+
+- B04.1: add rollback-only PostgreSQL source identity and edition experiment, composite tenant PK/FK, isolated fixture principal mapping, RLS and least-privilege grants. 18 positive/negative scenarios wired into existing native CI and local disposable runtime. No canonical DDL change, real IAM integration or deployment. CI pending.
+
 ## v0.38.0-rc.63 — 2026-12-12 (candidate)
 
 - B03/B04: specify candidate cardinality, representation and reference boundaries for 31 roles in 12 decompositions across 13 entities. Explicit tenant-key candidates, unresolved identity/scope contracts and bridge requirements; existing lifecycle event DDL unchanged. Add structural guard and 11 regression cases. No physical or authorization promotion; CI pending.

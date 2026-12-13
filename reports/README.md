@@ -33,3 +33,5 @@ rc.61: 892/897 physical unchanged; 5/5 withheld bytes reverified in private work
 rc.62: B03 candidate reconciliation, 290 fields / 503 incidences; 12 design cases; 0 approvals. Physical migration unchanged 892/897. CI pending.
 
 rc.63: 31 candidate role contracts, 13 entities, 12 decompositions, zero physical additions/approvals. CI pending. Physical migration 892/897 unchanged.
+
+rc.64: 2 experimental entities, 18 planned PostgreSQL scenarios, 19/77 canonical DDL unchanged. No deployment; CI pending.
