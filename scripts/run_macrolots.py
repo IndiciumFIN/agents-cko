@@ -64,6 +64,8 @@ CHECKS = {
         ("semantic_reconciliation_tests", [PY, "scripts/test_semantic_reconciliation.py"]),
         ("semantic_contracts", [PY, "scripts/verify_semantic_contracts.py"]),
         ("semantic_contract_tests", [PY, "scripts/test_semantic_contracts.py"]),
+        ("decomposed_role_candidates", [PY, "scripts/check_decomposed_role_candidates.py"]),
+        ("decomposed_role_tests", [PY, "scripts/test_decomposed_role_candidates.py"]),
         ("physical_coverage", [PY, "scripts/verify_physical_coverage.py"]),
         ("physical_coverage_tests", [PY, "scripts/test_physical_coverage.py"]),
         ("model_migration_review", [PY, "scripts/prepare_model_migration_review.py"]),
@@ -97,7 +99,8 @@ CHECKS = {
             ("integrated_flow_fixture", [PY, "scripts/check_candidate_integrated_flow.py"]),
             ("candidate_agent_journal_tests", [PY, "scripts/test_candidate_agent_journal.py"])],
     "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"]),
-            ("independent_review_queue", [PY, "scripts/prepare_independent_review_queue.py"])],
+            ("independent_review_queue", [PY, "scripts/prepare_independent_review_queue.py"]),
+            ("pending_front_reconciliation", [PY, "scripts/reconcile_pending_fronts.py"])],
 }
 PENDING = {
     "L01": ["remaining auxiliary files, external rights and historical revisions"],
@@ -144,9 +147,13 @@ def runtime(lot):
         return [{"check": "container_runtime", "status": "HOLD", "reason": "Docker unavailable"}]
     if lot == "L05":
         return [execute("opa_native", ["docker", "run", "--rm", "--network", "none",
-                "-v", str(ROOT/"canonical")+":/work:ro", "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+                "-v", str(ROOT/"canonical")+":/work:ro",
+                "-v", str(ROOT/"tests/authorization")+":/candidate:ro",
+                "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
                 "test", "-v", "/work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
-                "/work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego"])]
+                "/work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego",
+                "/candidate/candidate_gateway.rego","/candidate/candidate_gateway_test.rego",
+                "/candidate/receipt_gateway_candidate.rego","/candidate/receipt_gateway_candidate_test.rego"])]
     # No exposed ports, no production credentials, unique container and guaranteed cleanup attempt.
     name = "agcko-macrolot-" + uuid.uuid4().hex
     results = []

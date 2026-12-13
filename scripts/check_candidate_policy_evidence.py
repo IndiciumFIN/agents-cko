@@ -6,14 +6,21 @@ from verify_candidate_policy_register import ROOT, derive, require
 
 def assess(fields, instance, catalog, tenant):
     # Only synthetic scoped records. No outcome can grant authority.
+    if (not isinstance(fields,(list,tuple)) or not fields
+        or any(not isinstance(f,str) or not f.strip() for f in fields)
+        or len(set(fields))!=len(fields) or not isinstance(instance,dict)
+        or not isinstance(catalog,dict) or not isinstance(tenant,str) or not tenant.strip()):
+        return "HOLD_MISSING"
     for field in fields:
         value=instance.get(field)
         refs=value if isinstance(value,list) else [value]
         if not refs or any(not isinstance(ref,str) or not ref.strip() for ref in refs):
             return "HOLD_MISSING"
+        if len(set(refs))!=len(refs):
+            return "HOLD_MISSING"
         for ref in refs:
             item=catalog.get(ref)
-            if not item or item.get("tenant")!=tenant or item.get("verified") is not True:
+            if not isinstance(item,dict) or item.get("tenant")!=tenant or item.get("verified") is not True:
                 return "HOLD_UNVERIFIED"
     return "PASS_SCOPE"
 
@@ -44,8 +51,17 @@ def run():
                 unverified=copy.deepcopy(catalog)
                 unverified[sample[field]]["verified"]=False
                 require(assess(fields,sample,unverified,"fixture-a")=="HOLD_UNVERIFIED","unverified reference")
+                duplicate=dict(sample,**{field:[sample[field],sample[field]]})
+                require(assess(fields,duplicate,catalog,"fixture-a")=="HOLD_MISSING","duplicate reference")
+                malformed=copy.deepcopy(catalog)
+                malformed[sample[field]]="not-a-record"
+                require(assess(fields,sample,malformed,"fixture-a")=="HOLD_UNVERIFIED","malformed catalog record")
+                mixed=dict(sample,**{field:[sample[field],"missing"]})
+                require(assess(fields,mixed,catalog,"fixture-a")=="HOLD_UNVERIFIED","partially unresolved reference set")
+            require(assess([],sample,catalog,"fixture-a")=="HOLD_MISSING","empty fields")
+            require(assess(fields,sample,catalog,"")=="HOLD_MISSING","empty tenant")
             rows.append({"policy":policy["artifact_id"],"rule":rule["rule_id"],
-                         "test_ref":rule["test_ref"],"scenarios":1+3*len(fields),
+                         "test_ref":rule["test_ref"],"scenarios":3+6*len(fields),
                          "status":"PASS_SCOPE","semantic_enforcement":"HOLD"})
     require(len(rows)==56,"rule population drift")
     print(json.dumps({"scope":"SYNTHETIC_REFERENCE_CHECK_ONLY","rules":len(rows),

@@ -13,6 +13,10 @@ class RepresentationTests(unittest.TestCase):
             with self.subTest(kind=kind):
                 self.assertTrue(shape_valid(kind, good, "fixture-a"))
                 self.assertFalse(shape_valid(kind, bad, "fixture-a"))
+    def test_unrepresentable_numeric_candidate(self):
+        sample={"value":10**1000,"unit":"test","method_version":"v1"}
+        self.assertFalse(shape_valid("METHODOLOGY_BOUND_MEASURE",sample,"fixture-a"))
+
     def test_no_boolean_count(self):
         self.assertFalse(shape_valid("NONNEGATIVE_COUNT", True, "fixture-a"))
     def test_unknown_and_missing_tenant(self):

@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.142 — 2026-12-13 (candidate)
+
+- All-pending batch: execute 124 synthetic shape/cardinality checks over the 31 frozen decomposition roles in 12 cases, four regressions, and reject oversized numeric candidates (one regression). Business semantics, reference targets and physical mapping remain HOLD.
+- Harden all 56 candidate policy reference checks against duplicate references, malformed records, partially unresolved sets, empty field sets and tenant; no operational enforcement. Align one-command OPA runtime with all 74 native policy tests.
+- Reconcile all 14 backlog items against documentary, historical and physical review populations; route technical work separately from external rights, administrative and independent review decisions. Add static L04/L08 gates. Existing production and release blockers remain; no claim of closure or global percentage. rc.141 integrity PASS, closure still pending at implementation.
+
 ## v0.38.0-rc.141 — 2026-12-13 (candidate)
 
 - rc.140 CI 16/16 technical PASS, 15 integration cases and six reconciliation regressions PASS; closure FAIL.
