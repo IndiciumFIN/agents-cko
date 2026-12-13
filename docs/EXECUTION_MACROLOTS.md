@@ -178,3 +178,7 @@ As duas suítes nativas L06 passam pelo gateway candidato antes do journal SQLit
 ## rc.150 — identidade e grão
 
 O L04 deriva oito hipóteses de reconciliação de chave, preservando a chave conceitual, a chave física, o tenant, os discriminadores de negócio e os hashes dos insumos. O teste de ponte sintética rejeita colisões e ausência de campos; não autoriza mapeamento real. L08 integra a fila de decisão independente e distingue o resultado de verificações disponíveis da conclusão de cada pendência.
+
+## rc.151 — evidência nativa de identidade
+
+O job ddl-smoke confronta os oito contratos com as colunas e PKs do catálogo PostgreSQL descartável. A restauração lógica compara projeções hash-bound de chaves e discriminadores antes/depois, sem persistir os valores. Populações vazias permanecem HOLD; equivalência de negócio e migração produtiva continuam pendentes.

@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.151 — 2026-12-13 (candidate)
+
+- Bind eight candidate key/grain contracts to live disposable PostgreSQL column/PK observations, and compare hashed identity/discriminator projections before and after logical restore. Five additional regression methods; CI pending. Empty fixture populations remain HOLD; no real identity equivalence or migration authorization.
+
 ## v0.38.0-rc.150 — 2026-12-13 (candidate)
 
 - Derive explicit migration hypotheses for eight divergent conceptual/physical keys, with tenant-scoped reversible bridge tests, discriminator and collision requirements, and independent review integration. Distinguish available technical checks from individual backlog completion. Nine regression methods; CI pending. No executable DDL, business-equivalence decision or production migration.

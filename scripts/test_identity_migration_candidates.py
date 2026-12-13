@@ -1,5 +1,5 @@
 import unittest
-from identity_migration_candidates import CONTRACTS,derive_contracts,candidate_bridge
+from identity_migration_candidates import CONTRACTS,derive_contracts,candidate_bridge,bind_native,observe_rows
 from prepare_model_migration_review import derive
 
 
@@ -54,6 +54,52 @@ class IdentityTests(unittest.TestCase):
             b=dict(self.sample(entity,suffix="2"),**{k:a[k] for k in target})
             with self.assertRaises(ValueError):
                 candidate_bridge(entity,[a,b])
+
+    def native_fixture(self):
+        review=derive()
+        contracts=derive_contracts(review)
+        native={}
+        for c in contracts["records"]:
+            fields=list(dict.fromkeys(c["target_key"]+c["discriminators"]))
+            native[c["fixture"]]={"columns":[{"name":k,"type":"uuid" if k in c["target_key"] else "text",
+                                               "not_null":True} for k in fields],
+                                  "constraints":[{"kind":"p","validated":True,
+                                      "definition":"PRIMARY KEY ("+", ".join(c["target_key"])+")"}]}
+        return review,native
+
+    def test_native_binding(self):
+        r=bind_native(*self.native_fixture())
+        self.assertEqual(len(r["records"]),8)
+        self.assertTrue(all(c["physical_equivalence"]=="HOLD" for c in r["records"]))
+
+    def test_native_discriminator_missing(self):
+        review,native=self.native_fixture()
+        native["source_candidate.evidence"]["columns"].pop()
+        with self.assertRaises(ValueError):
+            bind_native(review,native)
+
+    def test_native_key_type_drift(self):
+        review,native=self.native_fixture()
+        native["source_candidate.evidence"]["columns"][0]["type"]="text"
+        with self.assertRaises(ValueError):
+            bind_native(review,native)
+
+    def test_native_projection_order_and_tenant(self):
+        c=derive_contracts(derive())["records"][0]
+        fields=set(c["target_key"]+c["discriminators"])
+        a={k:k+"-1" for k in fields}
+        b=dict(a,tenant_id="fixture-b")
+        self.assertEqual(observe_rows(c,[a,b]),observe_rows(c,[b,a]))
+        self.assertNotEqual(observe_rows(c,[a]),observe_rows(c,[a,b]))
+        with self.assertRaises(ValueError):
+            observe_rows(c,[a,a])
+
+    def test_native_empty_and_changed_projection(self):
+        c=derive_contracts(derive())["records"][0]
+        self.assertEqual(observe_rows(c,[])["observation"],"HOLD_NO_FIXTURE_ROWS")
+        a={k:k+"-1" for k in set(c["target_key"]+c["discriminators"])}
+        b=dict(a,**{c["discriminators"][0]:"changed"})
+        self.assertNotEqual(observe_rows(c,[a])["projection_sha256"],observe_rows(c,[b])["projection_sha256"])
 
     def test_tenant_is_part_of_identity(self):
         for entity in CONTRACTS:

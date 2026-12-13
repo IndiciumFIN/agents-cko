@@ -1,4 +1,5 @@
 """Explicit eight key/grain hypotheses, never production identity mappings."""
+import hashlib
 import json
 from prepare_model_migration_review import derive
 
@@ -62,6 +63,46 @@ def candidate_bridge(entity,rows):
         right.add(new)
     return {"scope":"SYNTHETIC_BRIDGE_BIJECTION_ONLY","rows":len(rows),
             "reversible_in_fixture":True,"business_equivalence":False,"migration_authorized":False}
+
+
+def bind_native(review,native):
+    """Observe live fixture metadata, preserving every business-equivalence HOLD."""
+    contracts=derive_contracts(review)
+    output=[]
+    for contract in contracts["records"]:
+        table=contract["fixture"]
+        shape=native[table]
+        cols={c["name"]:c for c in shape["columns"]}
+        require(len(cols)==len(shape["columns"]),"duplicate column")
+        keys=contract["target_key"]
+        fields=list(dict.fromkeys(keys+contract["discriminators"]))
+        require(all(k in cols and cols[k]["not_null"] is True for k in fields),"required native column drift "+table)
+        pk=[c for c in shape["constraints"] if c["kind"]=="p"]
+        require(len(pk)==1 and pk[0]["validated"] is True
+                and pk[0]["definition"]=="PRIMARY KEY ("+", ".join(keys)+")","native key drift "+table)
+        require(all(cols[k]["type"]=="uuid" for k in keys),"native identity type drift "+table)
+        output.append(dict(contract,native_columns=[cols[k] for k in fields],
+                           native_key_observed=True,physical_equivalence="HOLD"))
+    return dict(contracts,scope="NATIVE_KEY_DISCRIMINATOR_OBSERVATION_NOT_EQUIVALENCE",records=output)
+
+
+def observe_rows(contract,rows):
+    """Hash the native identity/discriminator projection, without retaining row values."""
+    fields=list(dict.fromkeys(contract["target_key"]+contract["discriminators"]))
+    require(isinstance(rows,list),"invalid native row population")
+    seen=set()
+    digests=[]
+    for row in rows:
+        require(isinstance(row,dict) and set(row)==set(fields)
+                and all(isinstance(v,str) and v.strip() for v in row.values()),"invalid native identity observation")
+        key=tuple(row[k] for k in contract["target_key"])
+        require(key not in seen,"duplicate native identity")
+        seen.add(key)
+        digests.append(hashlib.sha256(json.dumps(row,sort_keys=True,separators=(",",":")).encode()).hexdigest())
+    digest=hashlib.sha256(json.dumps(sorted(digests),separators=(",",":")).encode()).hexdigest()
+    return {"entity_ref":contract["entity_ref"],"fixture":contract["fixture"],"rows":len(rows),
+            "projection_sha256":digest,"observation":"PASS_SCOPE" if rows else "HOLD_NO_FIXTURE_ROWS",
+            "business_equivalence":False,"migration_authorized":False}
 
 
 if __name__=="__main__":

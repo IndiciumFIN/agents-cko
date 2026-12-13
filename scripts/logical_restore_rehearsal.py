@@ -247,6 +247,19 @@ def rehearse(container, output):
         require(sum(result[ROLES[0]].values()) > 0, "mapped role has no test data")
         return result
 
+    def identity_projection(db):
+        from identity_migration_candidates import derive_contracts,observe_rows
+        from prepare_model_migration_review import derive
+        result=[]
+        for contract in derive_contracts(derive())["records"]:
+            columns=list(dict.fromkeys(contract["target_key"]+contract["discriminators"]))
+            # Project only fixed catalog identifiers. Cast to text for deterministic JSON comparison.
+            selection=", ".join(identifier(k)+"::text AS "+identifier(k) for k in columns)
+            values=rows(db,"SELECT to_jsonb(p)::text FROM (SELECT "+selection+
+                        " FROM "+qualified(contract["fixture"])+") p;")
+            result.append(observe_rows(contract,values))
+        return result
+
     def verify_primary_db():
         require(query("agcko_test", "SELECT count(*) FROM pg_namespace WHERE nspname LIKE '%_candidate%'") == "0",
                 "primary CI database contains candidate schema")
@@ -266,6 +279,7 @@ def rehearse(container, output):
         before = snapshot(source)
         legacy_before = rows(source, LEGACY_CATALOG)
         boundaries_before = read_boundary(source)
+        identity_before = identity_projection(source)
         archive = cmd(["pg_dump", "-U", "postgres", "-Fc", source])
         require(bool(archive), "empty dump")
         cmd(["pg_restore", "-U", "postgres", "--exit-on-error", "--single-transaction", "-d", target], archive)
@@ -274,6 +288,7 @@ def rehearse(container, output):
         legacy = legacy_catalog_diagnosis(legacy_before, rows(target, LEGACY_CATALOG))
         print("LEGACY_CATALOG_DIAGNOSIS "+json.dumps(legacy,ensure_ascii=True), flush=True)
         compare(boundaries_before, read_boundary(target))
+        compare({'identity_projection':identity_before},{'identity_projection':identity_projection(target)})
         compare(before, snapshot(source))
         catalog = before["catalog"]
         report = {"scope":"SYNTHETIC_DISPOSABLE_LOGICAL_RESTORE",
@@ -287,6 +302,7 @@ def rehearse(container, output):
                   "role_table_read_checks":len(ROLES)*len(MAPPINGS),
                   "archive_sha256":hashlib.sha256(archive).hexdigest(),
                   "table_data":before["data"], "catalog_match":True,
+                  "identity_projection":identity_before,"identity_projection_restored":True,
                   "legacy_catalog_diagnosis":legacy,
                   "source_preserved":True,"production_authorized":False,
                   "formal_approval":False,"operational_restore":"HOLD",
