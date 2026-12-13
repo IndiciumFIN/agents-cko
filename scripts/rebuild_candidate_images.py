@@ -3,6 +3,7 @@ import argparse
 import base64
 import binascii
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
@@ -80,6 +81,48 @@ def config_fingerprint(data):
             "config_json_sha256":"sha256:"+hashlib.sha256(canonical).hexdigest(),
             "diff_ids":layers}
 
+def verify_archive_layers(archive, names, expected):
+    """Verify OCI DiffIDs from actual uncompressed bytes, without extracting files."""
+    if not isinstance(names, list) or len(names) != len(expected):
+        raise ValueError("archive layer count mismatch")
+    members = {}
+    for member in archive.getmembers():
+        members.setdefault(member.name, []).append(member)
+    for name, diffid in zip(names, expected):
+        if not isinstance(name, str) or not re.fullmatch(
+                r"(?:blobs/sha256/[a-f0-9]{64}|[a-f0-9]{64}/layer\.tar|layer\.tar)", name):
+            raise ValueError("invalid archive layer path")
+        matches = members.get(name, [])
+        if len(matches) != 1 or not matches[0].isfile() or not 0 < matches[0].size <= 8 * 1024**3:
+            raise ValueError("missing, ambiguous or oversized archive layer")
+        raw_hash = hashlib.sha256()
+        diff_hash = hashlib.sha256()
+        # Content-addressed OCI paths bind the encoded bytes as well as DiffID.
+        with archive.extractfile(matches[0]) as stream:
+            prefix = stream.read(4)
+            stream.seek(0)
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                raw_hash.update(block)
+            if name.startswith("blobs/sha256/") and raw_hash.hexdigest() != name.rsplit("/",1)[1]:
+                raise ValueError("archive layer content address mismatch")
+            stream.seek(0)
+            if prefix.startswith(b"\x28\xb5\x2f\xfd"):
+                raise ValueError("unsupported zstd layer; independent verifier required")
+            decoded = gzip.GzipFile(fileobj=stream) if prefix.startswith(b"\x1f\x8b") else stream
+            total = 0
+            try:
+                for block in iter(lambda: decoded.read(1024 * 1024), b""):
+                    total += len(block)
+                    if total > 16 * 1024**3:
+                        raise ValueError("uncompressed layer size limit")
+                    diff_hash.update(block)
+            finally:
+                if decoded is not stream:
+                    decoded.close()
+        if total == 0 or "sha256:" + diff_hash.hexdigest() != diffid:
+            raise ValueError("archive layer DiffID mismatch")
+
+
 def archive_config(path):
     """Read one Docker-save config; no extraction of paths to the filesystem."""
     with tarfile.open(path,"r:*") as archive:
@@ -98,8 +141,7 @@ def archive_config(path):
         result=config_fingerprint(read_member(config,16*1024*1024))
         if result["config_sha256"].split(":")[1]!=config.split("/")[-1].removesuffix(".json"):
             raise ValueError("archive config content address mismatch")
-        if len(manifest[0]["Layers"])!=len(result["diff_ids"]):
-            raise ValueError("archive layer count mismatch")
+        verify_archive_layers(archive, manifest[0]["Layers"], result["diff_ids"])
         return result
 
 def docker_config(tag, expected):

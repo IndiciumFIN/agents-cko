@@ -33,6 +33,8 @@ CHECKS = {
         ("candidate_package_tests", [PY, "scripts/test_release_candidate.py"]),
         ("rollback_drill", [PY, "scripts/test_git_rollback.py"]),
         ("developer_bootstrap_tests", [PY, "scripts/test_bootstrap_dev.py"]),
+        ("devcontainer_feature_lock_observation", [PY, "scripts/devcontainer_feature_lock.py"]),
+        ("devcontainer_feature_lock_tests", [PY, "scripts/test_devcontainer_feature_lock.py"]),
         ("closure_tests", [PY, "scripts/test_close_engineering.py"]),
         ("remediation_candidate_tests", [PY, "scripts/test_candidate_images.py"]),
         ("rebuild_candidate_tests", [PY, "scripts/test_rebuild_candidate_images.py"]),

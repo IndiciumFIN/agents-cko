@@ -2,6 +2,7 @@ import unittest
 from rebuild_candidate_images import recipe, KEYS, verify_scan_identity, config_fingerprint, archive_config
 import base64
 import hashlib
+import gzip
 import io
 import json
 import tarfile
@@ -65,18 +66,51 @@ class RebuildTests(unittest.TestCase):
     def test_nonimage_fails(self):
         with self.assertRaises(ValueError):
             verify_scan_identity({"source":{"type":"directory","target":"/"}}, {})
-    def test_archive_config(self):
-        data=json.dumps(self.config()).encode()
+    def archive_fixture(self, p, mode):
+        layer=io.BytesIO()
+        with tarfile.open(fileobj=layer,mode="w") as tar:
+            payload=b"fixture"
+            member=tarfile.TarInfo("fixture.txt")
+            member.size=len(payload)
+            tar.addfile(member,io.BytesIO(payload))
+        plain=layer.getvalue()
+        encoded=gzip.compress(plain) if mode in ("gzip","wrong_blob") else plain
+        layer_name="blobs/sha256/"+hashlib.sha256(encoded).hexdigest()
+        if mode=="wrong_blob":
+            layer_name="blobs/sha256/"+"f"*64
+        obj=self.config()
+        obj["rootfs"]["diff_ids"]=["sha256:"+hashlib.sha256(plain).hexdigest()]
+        if mode=="wrong_diff":
+            obj["rootfs"]["diff_ids"]=["sha256:"+"f"*64]
+        data=json.dumps(obj).encode()
         name=hashlib.sha256(data).hexdigest()+".json"
-        manifest=json.dumps([{"Config":name,"Layers":["layer.tar"]}]).encode()
-        with tempfile.TemporaryDirectory() as d:
-            p=Path(d)/"image.tar"
-            with tarfile.open(p,"w") as archive:
-                for n,b in [("manifest.json",manifest),(name,data)]:
-                    item=tarfile.TarInfo(n)
-                    item.size=len(b)
-                    archive.addfile(item,io.BytesIO(b))
-            self.assertEqual(archive_config(p),config_fingerprint(data))
+        manifest=json.dumps([{"Config":name,"Layers":[layer_name]}]).encode()
+        entries=[("manifest.json",manifest),(name,data)]
+        if mode!="missing":
+            entries.append((layer_name,encoded))
+        if mode=="duplicate":
+            entries.append((layer_name,encoded))
+        with tarfile.open(p,"w") as archive:
+            for n,b in entries:
+                item=tarfile.TarInfo(n)
+                item.size=len(b)
+                archive.addfile(item,io.BytesIO(b))
+        return config_fingerprint(data)
+
+    def test_archive_config(self):
+        for mode in ("plain","gzip"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as d:
+                p=Path(d)/"image.tar"
+                expected=self.archive_fixture(p,mode)
+                self.assertEqual(archive_config(p),expected)
+
+    def test_archive_rejects_invalid_layer_bytes(self):
+        for mode in ("wrong_blob","wrong_diff","missing","duplicate"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as d:
+                p=Path(d)/"image.tar"
+                self.archive_fixture(p,mode)
+                with self.assertRaises(ValueError):
+                    archive_config(p)
     def test_wrong_platform_fails(self):
         with self.assertRaises(ValueError):
             config_fingerprint(json.dumps(self.config() | {"architecture":"arm64"}).encode())
