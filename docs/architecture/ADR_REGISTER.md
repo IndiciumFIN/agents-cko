@@ -16,5 +16,6 @@ As decisões abaixo são propostas de engenharia para implementação, não apro
 | ADR-010 | Ambientes dev/staging/prod separados, CI/CD por digest; não promover automaticamente | Custo/risco controlados; revisão antes de promoção | Gates obrigatórios, rollback e aprovação; sem contratação automática |
 | ADR-011 | MCP e A2A como adaptadores versionados; não rede arbitrária | Ferramentas de menor privilégio e delegação limitada | Validar contrato, autorização, timeout e escopo; revisar versão do protocolo |
 | ADR-012 | Versão Zero congelada; não reabrir histórico | B02 diferido, baseline preservada | Revisão de evolução não modifica originais nem direitos |
+| ADR-013 | Classificação por finalidade e maturidade: políticas → templates derivados → código piloto/testes → operação após homologação | Elimina mistura de especificações, administração, experimentos e runtime; preserva IDs e histórico | Diretriz organizacional aceita pelo proprietário em 2026-12-13; migração física, dependências, CI e homologação continuam pendentes. Ver CONTRIBUTING.md e management/repository-reorganization.json |
 
 Responsáveis são papéis propostos conforme AGCKO-GOV-005; designação nominal e segregação de funções continuam pendentes.

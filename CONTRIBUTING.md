@@ -4,7 +4,7 @@ Git main é canônico. Não editar snapshots congelados sem alteração explíci
 
 ## Convenção de testes
 
-Testes Python ficam co-localizados em `scripts/test_*.py`; testes nativos Rego e SQL permanecem em `tests/`. Execute `python scripts/run_macrolots.py --all --static-only` no ambiente de dependências revisado; use a CI para os testes nativos. PASS técnico não substitui aprovação independente.
+Todo novo código piloto, experimental ou de teste pertence a `tests/`, independentemente da linguagem. Os 87 arquivos `scripts/test_*.py` existentes na observação inicial são passivo de reorganização, não convenção para novos arquivos; preservar sua execução até a reconciliação dos consumidores. Execute `python scripts/run_macrolots.py --all --static-only` no ambiente de dependências revisado; use a CI para os testes nativos. PASS técnico não substitui aprovação independente.
 
 ## Idioma e dependências
 
@@ -25,7 +25,7 @@ A estrutura de integração com ferramentas externas tem precedência sobre a co
 | `.devcontainer/devcontainer-lock.json` | Lock de Features | Destino previsto pelo validador atual; não criar sem resolução, verificação e homologação |
 | `CONTRIBUTING.md`, `SECURITY.md`, `README.md`, `CHANGELOG.md` | Documentação de entrada do repositório | Manter na raiz; evitar cópias concorrentes em .github/ |
 
-Para novos arquivos de workflow e formulários YAML, usar nomes descritivos em minúsculas, separados por hífen quando houver mais de uma palavra, e extensão .yml. Os modelos de colaboração usam minúsculas, sufixo `_template` e separadores underscore; não publicar cópias em `.github/`. Usar scripts/ para executores e validadores, docs/ para guias, audit/ para registros de evidência, canonical/ para contratos e documentos canônicos e templates/ para os modelos fonte do produto e da colaboração. Não mover nem renomear referências existentes apenas por estética. Qualquer migração futura deve verificar consumidores, links, IDs de checks, regras de proteção, inventário de Actions, hashes e regressões; preservar versão zero, Medium+ e histórico.
+Para novos arquivos de workflow e formulários YAML, usar nomes descritivos em minúsculas, separados por hífen quando houver mais de uma palavra, e extensão .yml. Os modelos de colaboração usam minúsculas, sufixo `_template` e separadores underscore; não publicar cópias em `.github/`. Usar scripts/ para código operacional aprovado, docs/ para guias, templates/ para artefatos derivados de políticas, tests/ para código piloto e de teste e audit/ para a função de auditoria do produto. A biblioteca canonical/ existente é uma fronteira de migração congelada, não destino geral de novos documentos administrativos ou derivados. Não mover nem renomear referências existentes apenas por estética. Qualquer migração futura deve verificar consumidores, links, IDs de checks, regras de proteção, inventário de Actions, hashes e regressões; preservar versão zero, Medium+ e histórico.
 
 Modelos de issue e PR são controles de processo, não gates executáveis. Dependabot propõe alterações; a aprovação exige os controles existentes. Não afirmar que funcionalidades administrativas estão habilitadas com base apenas na presença de arquivos. CODEOWNERS, configurações adicionais e novos ecossistemas Dependabot só devem ser adicionados com necessidade comprovada e responsáveis ou dependências validados.
 
@@ -38,3 +38,14 @@ Os arquivos `templates/engineering_template.yml` e `templates/pull_request_templ
 ### Limites do monitoramento de dependências
 
 As imagens PostgreSQL, OPA, base do Dev Container e outras imagens referenciadas em workflows e scripts continuam sob os controles de Supply Chain e de vulnerabilidades existentes. Não cadastrar um ecossistema Docker sem manifesto compatível; não cadastrar npm, Go, Cargo ou outros ecossistemas sem manifesto real. A presença de JavaScript vendorizado não constitui projeto npm. Dependabot não substitui a revisão de licenças, a política Medium+, a avaliação F02/F03/F04 ou os portões de homologação. A expansão não modifica pins, locks, regras de proteção, permissões ou configurações administrativas. Referência: https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories .
+
+### Taxonomia aprovada pelo proprietário — reorganização prospectiva
+
+- `policies/`: políticas internas, regras e padrões de autoridade; não confundir com políticas executáveis experimentais.
+- `templates/`: todos os artefatos de especificação derivados das políticas, independentemente da extensão (contratos, schemas de templates, matrizes, modelos conceituais/lógicos, dicionários, formulários e especificações). Não publicar instâncias como modelos.
+- `tests/`: todo código piloto, experimental, protótipo ou teste; fixtures associadas. Código operacional só migra ao domínio executor após homologação aplicável. Não presumir homologação por PASS da CI.
+- Diretórios operacionais: somente componentes destinados à operação e aprovados para esse fim; manter configurações nativas obrigatórias de ferramentas em seus caminhos próprios. Não criar cópias para satisfazer simultaneamente taxonomias.
+- `versioning/` e `releases/`: destinos planejados distintos para gestão de versões e entregas; resultados de execução e homologação pertencem à infraestrutura/repositório de qualidade, com custódia e direitos adequados. Não criar novo repositório nem publicar evidências sem autorização.
+- Administração do site e do repositório não pertence à biblioteca de conhecimento canônico. Registros de administração e gestão ficam em seus domínios próprios. Identificadores AGCKO não mudam pelo deslocamento físico.
+
+Inventário inicial de transição: `management/repository-reorganization.json`. O destino proposto não representa movimentação, homologação ou autorização de produção. Os verificadores atuais verify_migration.py e verify_cutover.py exigem caminhos canonical/ e hashes do manifesto de 119 artefatos; a migração exige separar verificação histórica por commit de verificação prospectiva, reconciliar referências e testar antes de mover. Não alterar a versão zero nem a política Medium+; preservar o histórico e evitar duplicação física.
