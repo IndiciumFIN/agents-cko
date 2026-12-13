@@ -717,7 +717,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install existing hash-locked dependencies
-        run: python -m pip install --isolated --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r requirements/ci-python312-linux-x86_64.txt
+        run: >-
+          python -m pip install --isolated --require-hashes --only-binary=:all:
+          --index-url https://pypi.org/simple -r requirements/ci-python312-linux-x86_64.txt
       - name: Execute F03 reference calculator and synthetic detached signature verification
         run: python scripts/f03_runtime_evidence.py --output f03-runtime-evidence.json
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
