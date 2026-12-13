@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.138 — 2026-12-13 (candidate)
+
+- rc.137 CI 16/16 technical PASS, 74/74 OPA, 298 physical cases and 85-table restore PASS; closure FAIL.
+- B05/B06: exercise real SQLite journal receipts through the pinned native OPA container. Independent fixture digest recomputation, persisted receipt lookup, read/draft HOLD, nine DENY scenarios, replay and immutable snapshot reconciliation. Eleven new native integration cases. Run in the integrity job after locked Python setup; no production gateway, authenticated store, dispatch or authorization. Expected context and synthetic action digest mapping remain fixture conventions, not an approved runtime contract.
+
 ## v0.38.0-rc.137 — 2026-12-13 (candidate)
 
 - rc.136 CI 16/16 technical PASS, 298 distinct physical tests, 33 journal tests and 48 synthetic semantic checks; engineering closure FAIL, alternative evidence PASS_SCOPE.
