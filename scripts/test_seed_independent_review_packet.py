@@ -70,7 +70,7 @@ class PacketTests(unittest.TestCase):
                     row["relational_sha256"]="b"*64
             suites.append({"cases":rows,"snapshot_sha256":"c"*64,"snapshot_verified":True,
                            "observations":2,"receipts":2,"replay_verified":True,
-                           "rollback_verified":True,"relational_match":True,"authentication_verified":True})
+                           "rollback_verified":True,"relational_match":True,"authentication_verified":True,"rule_bound_receipt_verified":True})
         hashes={name:"d"*64 for name in FILES}
         report=reconcile(*suites)
         report.update(commit="c",run_id="1",run_attempt="2",input_sha256=dict(hashes),images=dict(INTEGRATION_IMAGES))

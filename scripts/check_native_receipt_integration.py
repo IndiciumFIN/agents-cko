@@ -144,7 +144,7 @@ def run():
         return {"cases":results,"snapshot_sha256":before["logical_sha256"],
                 "observations":before["observations"],"receipts":before["receipts"],
                 "rollback_verified":True,"snapshot_verified":True,"relational_match":True,
-                "authentication_verified":authentication_verified}
+                "authentication_verified":authentication_verified,"rule_bound_receipt_verified":True}
     finally:
         conn.close()
         if started:

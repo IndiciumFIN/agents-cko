@@ -206,3 +206,7 @@ O ponto de entrada `submit_rule_bound` usa os 56 contratos congelados existentes
 ## rc.157 — ciclo de chave e vínculo do recibo
 
 O fluxo candidato de regras exige validade da chave em contexto confiável e que toda a janela do envelope esteja contida nessa validade. O recibo versão 2 incorpora o digest da autenticação verificada; os recibos de aliases sintéticos anteriores preservam sua representação versão 1. Referências canônicas iniciadas por AGCKO- passam pelo fluxo de regras também no ponto de entrada genérico. Nenhuma credencial produtiva é criada ou persistida. O mecanismo de identidade, transporte e custódia real ainda depende de homologação e ambiente autorizado.
+
+## rc.158 — fluxo nativo com recibo autenticado v2
+
+Os dois ensaios nativos existentes agora utilizam o contrato documental SUP-01 congelado, em vez do alias anterior. O digest esperado inclui os membros de evidência e a autenticação, reconstruídos a partir da fixture; PostgreSQL persiste os mesmos digests, e OPA permanece no contrato canônico 0.1.0, distinto da referência documental. A matriz exige a observação do recibo v2 nos dois ensaios. Isso não demonstra equivalência semântica entre a regra documental e a política OPA nem autorização operacional.

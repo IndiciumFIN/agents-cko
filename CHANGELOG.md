@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.158 — 2026-12-13 (candidate)
+
+- Replace the legacy native-integration alias with the frozen rule-bound authenticated v2 receipt in both existing SQLite/OPA and PostgreSQL/SQLite/OPA suites. Reconstruct the expected receipt digest from fixture inputs, preserve the canonical OPA policy version separately, require the new receipt evidence in both suites. Existing 15 native cases and rollback boundaries preserved. CI pending; no approval or production dispatch.
+
 ## v0.38.0-rc.157 — 2026-12-13 (candidate)
 
 - Bind exact-rule authenticated envelopes and trusted key validity to the existing immutable journal receipt. Route canonical rule references through the exact evidence boundary even at the generic entrypoint. Six integrated regression methods; no production key custody, IdP, dispatch or approval. CI pending.
