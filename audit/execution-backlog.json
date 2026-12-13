@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.72 physical CI 106/106 confirmed; rc.73 adds six append-only lifecycle scenarios; canonical 19/77 unchanged.",
+      "evidence": "rc.73 physical CI 112/112 confirmed; rc.74 adds ten version-bound action-request scenarios; canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -91,15 +91,15 @@
       "priority": "P1",
       "title": "Políticas restantes",
       "status": "PARTIAL",
-      "evidence": "rc.72 confirmed 14 JSON policies and 56 rule/test links; rc.73 adds synthetic missing, wrong-tenant and unverified reference tests for all 56 rules; semantic enforcement HOLD.",
+      "evidence": "rc.73 56/56 rules, 572 synthetic reference checks PASS; semantic enforcement HOLD.",
       "remaining": "B03, contratos, testes de autorização"
     },
     {
       "id": "B06",
       "priority": "P1",
       "title": "Agentes",
-      "status": "HOLD",
-      "evidence": "Contratos candidatos; sem execução operacional demonstrada.",
+      "status": "PARTIAL",
+      "evidence": "rc.74 adds five agent contract fixture checks and thirteen synthetic boundary scenarios; no dispatch or operational authorization.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {

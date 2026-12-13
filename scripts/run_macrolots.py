@@ -69,7 +69,8 @@ CHECKS = {
         ("policy_incidence", [PY, "scripts/verify_policy_scope.py", "--policies"]),
         ("policy_mutations", [PY, "scripts/verify_policy_scope.py", "--policy-mutations"]),
     ],
-    "L06": [("agent_contracts", [PY, "scripts/verify_macro_baseline.py", "agents"])],
+    "L06": [("agent_contracts", [PY, "scripts/verify_macro_baseline.py", "agents"]),
+            ("agent_boundary_fixture", [PY, "scripts/check_candidate_agent_boundary.py"])],
     "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"])],
 }
 PENDING = {

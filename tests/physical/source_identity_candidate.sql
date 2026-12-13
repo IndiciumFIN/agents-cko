@@ -1207,12 +1207,108 @@ BEGIN
  RAISE NOTICE 'PASS T112 second lifecycle observation appended without overwrite';
 END
 $test$;
+
+-- rc.74: agent identity and immutable action request fixtures. No dispatch.
+CREATE SCHEMA agent_candidate;
+REVOKE ALL ON SCHEMA agent_candidate FROM PUBLIC;
+CREATE TABLE agent_candidate.agent_versions (
+ tenant_id uuid NOT NULL, agent_version_id uuid NOT NULL,
+ agent_id text NOT NULL CHECK(btrim(agent_id)<>''),
+ version_ref text NOT NULL CHECK(btrim(version_ref)<>''),
+ manifest_sha256 text NOT NULL CHECK(manifest_sha256 ~ '^[0-9a-f]{64}$'),
+ PRIMARY KEY(tenant_id,agent_version_id),
+ UNIQUE(tenant_id,agent_id,version_ref)
+);
+CREATE TABLE agent_candidate.action_requests (
+ tenant_id uuid NOT NULL, request_id uuid NOT NULL, agent_version_id uuid NOT NULL,
+ action_digest text NOT NULL CHECK(action_digest ~ '^[0-9a-f]{64}$'),
+ resource_ref text NOT NULL CHECK(btrim(resource_ref)<>''),
+ requested_at timestamptz NOT NULL CHECK(isfinite(requested_at)),
+ PRIMARY KEY(tenant_id,request_id),
+ FOREIGN KEY(tenant_id,agent_version_id) REFERENCES agent_candidate.agent_versions(tenant_id,agent_version_id)
+);
+CREATE TRIGGER request_no_mutation BEFORE UPDATE OR DELETE ON agent_candidate.action_requests
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER request_no_truncate BEFORE TRUNCATE ON agent_candidate.action_requests
+ FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+ALTER TABLE agent_candidate.agent_versions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.agent_versions FORCE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.action_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.action_requests FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON agent_candidate.agent_versions FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+CREATE POLICY tenant_read ON agent_candidate.action_requests FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+GRANT USAGE ON SCHEMA agent_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT SELECT ON agent_candidate.agent_versions,agent_candidate.action_requests TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ av uuid:=gen_random_uuid();
+ req uuid:=gen_random_uuid();
+ stamp timestamptz:=statement_timestamp();
+BEGIN
+ INSERT INTO agent_candidate.agent_versions VALUES(a,av,'synthetic-agent','1.0',repeat('a',64));
+ INSERT INTO agent_candidate.action_requests VALUES(a,req,av,repeat('b',64),'fixture-resource',stamp);
+ IF NOT EXISTS(SELECT FROM agent_candidate.action_requests WHERE tenant_id=a AND request_id=req)
+ THEN RAISE EXCEPTION 'request absent'; END IF;
+ RAISE NOTICE 'PASS T113 version-bound request recorded without dispatch';
+ BEGIN
+ INSERT INTO agent_candidate.action_requests VALUES(b,gen_random_uuid(),av,repeat('b',64),'fixture-resource',stamp);
+ RAISE EXCEPTION 'foreign version accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T114 cross tenant agent reference blocked'; END;
+ BEGIN
+ INSERT INTO agent_candidate.action_requests VALUES(a,req,av,repeat('c',64),'other-resource',stamp);
+ RAISE EXCEPTION 'replay accepted';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T115 replay cannot replace action identity'; END;
+ INSERT INTO agent_candidate.action_requests VALUES(a,gen_random_uuid(),av,repeat('b',64),'fixture-resource',stamp);
+ IF (SELECT count(*) FROM agent_candidate.action_requests WHERE tenant_id=a AND action_digest=repeat('b',64))<>2
+ THEN RAISE EXCEPTION 'digest confused with identity'; END IF;
+ RAISE NOTICE 'PASS T116 identical digest may identify distinct requests';
+ BEGIN
+ UPDATE agent_candidate.action_requests SET resource_ref='mutated' WHERE request_id=req;
+ RAISE EXCEPTION 'request changed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T117 request immutable'; END;
+ BEGIN
+ DELETE FROM agent_candidate.agent_versions WHERE agent_version_id=av;
+ RAISE EXCEPTION 'referenced agent version removed';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T118 referenced agent version preserved'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM agent_candidate.action_requests)<>2 THEN RAISE EXCEPTION 'tenant scope incorrect'; END IF;
+ RAISE NOTICE 'PASS T119 agent requests visible in owning tenant';
+ BEGIN
+ INSERT INTO agent_candidate.action_requests VALUES(gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),repeat('a',64),'fixture',statement_timestamp());
+ RAISE EXCEPTION 'reader inserted request';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T120 reader cannot dispatch or insert'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM agent_candidate.agent_versions) OR EXISTS(SELECT FROM agent_candidate.action_requests)
+ THEN RAISE EXCEPTION 'foreign agent data visible'; END IF;
+ RAISE NOTICE 'PASS T121 agent requests isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM agent_candidate.action_requests) THEN RAISE EXCEPTION 'unmapped request visible'; END IF;
+ RAISE NOTICE 'PASS T122 unmapped principal sees no action requests';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
     IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
        EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
+       to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;
