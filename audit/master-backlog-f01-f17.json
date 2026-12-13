@@ -1306,5 +1306,22 @@
       }
     },
     "followup": "PERSISTENT_MODEL_AND_KNOWLEDGE_WSGI_AND_CI_BATCH_DRAFTS_PENDING"
+  },
+  "f02_prospective": {
+    "status": "IMPLEMENTED_CI_PENDING",
+    "virtual_reconciliation": {
+      "identities": 46,
+      "observed_binary_hashes": 45,
+      "virtual": ".postgresql-rundeps"
+    },
+    "apt_binary_observations": 130,
+    "original_inputs": "HOLD",
+    "durable_snapshot": "HOLD",
+    "snapshot_scope": "EPHEMERAL_EXACT_DELTA_ONLY",
+    "offline_repeats": "CI_PENDING",
+    "layer_diagnostics": "CI_PENDING",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }

@@ -62,6 +62,7 @@ CHECKS = {
         ("r16_seed_license_scope_tests", [PY, "scripts/test_seed_license_packet.py"]),
         ("r17_candidate_runtime_tests", [PY, "scripts/test_r17_candidate_runtime.py"]),
         ("r17_license_batch_draft_tests", [PY, "scripts/test_license_batch_drafts.py"]),
+        ("f02_prospective_tests", [PY, "scripts/test_f02_prospective.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),

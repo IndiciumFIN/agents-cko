@@ -78,7 +78,13 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         require(db["first"]["image_id"]==first["local_image_id"] and db["second"]["image_id"]==second["local_image_id"],"repeat database image binding")
         require(db["first"]["database_sha256"]==i["installed_database_sha256"] and db["first"]["identities"]==sorted([list(x[k] for k in ("name","version","architecture")) for x in i["installed_inventory"]["installed_packages"]]),"repeat first database drift")
         require(json.dumps(db,sort_keys=True)==json.dumps(compare_package_databases(db["first"],db["second"]),sort_keys=True),"repeat database comparison drift")
-        repeats.append({"image_key":key,"status":r["status"],"equal":r["equal"],"layer_comparison":calc["layer_comparison"],"database_comparison":{k:db[k] for k in ("identities_equal","database_bytes_equal","removed","added")}})
+        from f02_layer_diagnostics import validate as validate_layers
+        from f02_prospective_lock import validate as validate_lock
+        layer_details=validate_layers(r["layer_diagnostics"],calc["layer_comparison"]["different_positions"])
+        lock=read(p/"f02-prospective-lock.json")
+        require(lock["binary_report_sha256"]==sha((p/"package-binary-observations.json").read_bytes()),"prospective source digest")
+        prospective=validate_lock(lock,m,b,rr,ident)
+        repeats.append({"layer_diagnostics":layer_details,"prospective_lock":prospective,"image_key":key,"status":r["status"],"equal":r["equal"],"layer_comparison":calc["layer_comparison"],"database_comparison":{k:db[k] for k in ("identities_equal","database_bytes_equal","removed","added")}})
         proposals.append(adoption(images()[key],m,next(x for x in packages["rows"] if x["image_key"]==key)))
         e=read(p/"candidate-openvex-evidence.json"); identity(e,ident)
         d=read(p/"candidate-openvex.json")

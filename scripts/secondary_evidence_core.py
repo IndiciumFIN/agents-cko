@@ -93,6 +93,9 @@ def project(d,h,ident,z,backlog):
     for key in b:
         require(count(b[key]["observed"])<=count(b[key]["total"]),"binary count")
         require(set(repeats[key]["equal"])=={"config_json_sha256","config_sha256","diff_ids","local_image_id"} and all(type(x) is bool for x in repeats[key]["equal"].values()),"rebuild equality fields")
+        lock=repeats[key]["prospective_lock"]
+        require(lock["image_key"]==key and lock["original_build_inputs_verified"] is False and lock["durable_snapshot_verified"] is False and count(lock["offline_builds"])<=2,"prospective authority")
+        require(not lock["offline_reproducibility_verified"] or (lock["snapshot_verified_in_runner"] is True and lock["package_population_matches_candidate"] is True and lock["offline_builds"]==2),"prospective reproduction")
         require(adopt[key]["status"]=="HOLD" and adopt[key]["promotion_authorized"] is False,"adoption")
     medium={k:count(v["medium_matches"]) for k,v in plans.items()}
     f04=by_image(r["medium_macrolot"]["f04"])
@@ -129,7 +132,7 @@ def project(d,h,ident,z,backlog):
         return {"scope":SCOPES[i-1],"status":status,"facts":fields,"source_sha256":{k:h[k] for k in refs},"completion":"DEFERRED" if i==17 else "HOLD"}
     rows=[
       row(1,{"positive_verified":True,"tampering_rejected":True,"wrong_principal_rejected":True,"scope_limit":"ephemeral CI host signature only"},["f01"],"PASS_SCOPE"),
-      row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
+      row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"layer_diagnostics":{k:repeats[k]["layer_diagnostics"] for k in repeats},"prospective_locks":{k:repeats[k]["prospective_lock"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
       row(3,{"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status")} for k in norm}},["corrective"]),
       row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"f04_base_diagnostics":f04,"isolated_alternative":{k:alt[k] for k in ("candidate_medium","alternative_medium","common_medium","not_redetected_matches","new_matches","not_redetected_by_package","alternative_rescan_population_identical","alternative_repeated_medium","alternative_adoption_status")},"p0_02":gates["P0-02"]},["closure","corrective","queues","alternative"]),
       row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"],"owner_approvals_current":license["owner_approvals_current"],"independent_approvals_current":license["independent_approvals_current"],"isolated_seed":seed},["corrective","license","alternative"]),

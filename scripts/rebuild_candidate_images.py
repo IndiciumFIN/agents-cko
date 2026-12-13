@@ -301,6 +301,8 @@ def repeat(key,meta_path,output):
         second.update(docker_config(tag,second["local_image_id"]))
         smoke(key,second["local_image_id"])
         result=compare_rebuild(first,second)
+        from f02_layer_diagnostics import observe as observe_layers
+        result["layer_diagnostics"]=observe_layers(first,second,result["layer_comparison"]["different_positions"])
         result["second_smoke_status"]="success"
         result["package_database_comparison"]=compare_package_databases(package_database(first["local_image_id"],key),package_database(second["local_image_id"],key))
         with output.open("x") as out: json.dump(result,out,indent=2); out.write("\n")

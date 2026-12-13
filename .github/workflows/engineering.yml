@@ -609,7 +609,7 @@ jobs:
             directory="candidate-package-evidence/candidate-image-evidence-$key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             rebuild="rebuilt-results/rebuilt-$key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/rebuild-result.json"
             "$RUNNER_TEMP/vex-verify/bin/python" scripts/vex_interoperability.py --directory "$directory" --rebuild "$rebuild" --schemas "$RUNNER_TEMP/vex-schemas" --verify
-            for file in candidate-openvex.json candidate-cyclonedx-vex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json package-binary-observations.json repeat-build-evidence.json installed-package-rights.json f04-medium-evidence.json; do
+            for file in candidate-openvex.json candidate-cyclonedx-vex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json package-binary-observations.json repeat-build-evidence.json f02-prospective-lock.json installed-package-rights.json f04-medium-evidence.json; do
               gh attestation verify "$directory/$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
             done
           done
@@ -1057,7 +1057,7 @@ jobs:
   remediation-rebuilds:
     if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     permissions:
       contents: read
       id-token: write
@@ -1170,6 +1170,9 @@ jobs:
       - name: Observe currently retrievable package binary hashes
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/observe_package_binaries.py --manifest candidate-image-manifest.json --sbom candidate-sbom.spdx.json --installed installed-package-rights.json --output package-binary-observations.json
+      - name: Capture prospective package inputs and execute offline repeats
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: python3 scripts/f02_prospective_lock.py --directory . --output f02-prospective-lock.json
       - name: Reconcile source package publications
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/source_package_publications.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --installed installed-package-rights.json --output source-publication-review.json
@@ -1232,6 +1235,7 @@ jobs:
             candidate-runtime-identity.json
             package-binary-observations.json
             repeat-build-evidence.json
+            f02-prospective-lock.json
             installed-package-rights.json
             f04-medium-evidence.json
             candidate-image-manifest.json
@@ -1241,7 +1245,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in normative-observations.json candidate-cyclonedx-vex.json candidate-openvex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json package-binary-observations.json repeat-build-evidence.json installed-package-rights.json f04-medium-evidence.json; do
+          for file in normative-observations.json candidate-cyclonedx-vex.json candidate-openvex.json candidate-sbom.spdx.json vex-interoperability-evidence.json complementary-sbom-scan.json candidate-runtime-identity.json package-binary-observations.json repeat-build-evidence.json f02-prospective-lock.json installed-package-rights.json f04-medium-evidence.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
           done
       - name: Retain F04 evidence
@@ -1308,6 +1312,7 @@ jobs:
             installed-package-rights.json
             package-binary-observations.json
             repeat-build-evidence.json
+            f02-prospective-lock.json
             candidate-openvex.json
             candidate-openvex-evidence.json
             source-publication-review.json
