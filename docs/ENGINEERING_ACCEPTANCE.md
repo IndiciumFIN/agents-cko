@@ -1,6 +1,6 @@
-# Encerramento da engenharia — matriz candidata rc.32
+# Encerramento da engenharia — matriz histórica de escopo
 
-PASS_SCOPE não equivale a homologação. Base observada rc.31, CI 47619265556: 13/16 jobs aprovados, dois rebuilds e fechamento FAIL. Consultar matriz A/B/C `audit/execution-backlog.json`.
+PASS_SCOPE não equivale a homologação. A tabela abaixo é uma observação histórica da rc.31/32, não o estado corrente da engenharia. CI 47619265556: 13/16 jobs aprovados, dois rebuilds e fechamento FAIL. O acompanhamento atual consta no [backlog de execução](../management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json) e no [backlog mestre](../management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json); resultados devem ser confirmados em evidência da execução exata.
 
 | ID | Frente | Status | Evidência | Pendência |
 |---|---|---|---|---|

@@ -1,5 +1,7 @@
-# R1.5 — REG-LIC-001
+# REG-LIC-001 — License approval flow
 Engineering reconstitutes the canonical queue and attests license-review-packet.json and license-governance.json. No automatic distribution or release.
+
+**Current layout blocker — HOLD:** the implementation in `scripts/license_governance.py` still loads historical packets and public evidence from `audit/license-packets/` and `audit/license-evidence/`. The current baseline validator rejects creation of `audit/`. Steps involving those files below describe the existing verifier contract, not an authorized operating procedure on main. Do not recreate the retired directory, weaken hash/signature checks, or submit decisions that cannot be verified. Reconcile custody paths, the verifier and its tests before enabling signed-event intake. Empty ledger and synthetic tests do not demonstrate actual custody. Retention and publication rights remain unchanged.
 
 1. Download the exact attested packet; preserve its original bytes in audit/license-packets/<SHA256>.json. The verifier checks the source workflow and commit.
 2. Voluntary owner enrollment in .github/administration/AGCKO-GH-005_REGISTRO_IDENTIDADES_REVISORES.json: principal IndiciumFIN, role owner, public SSH Ed25519 key, UTC validity, revoked boolean, enrollment evidence SHA-256. Independent reviewers must be distinct. A registry entry alone does not prove independence.
