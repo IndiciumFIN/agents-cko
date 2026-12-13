@@ -2472,12 +2472,275 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.84 M06/M07: remaining catalog correspondences; documentary evidence only.
+CREATE SCHEMA release_candidate;
+REVOKE ALL ON SCHEMA release_candidate FROM PUBLIC;
+ALTER TABLE source_candidate.version_bindings ADD UNIQUE(tenant_id,version_id,output_sha256);
+ALTER TABLE rights_candidate.usage_decisions ADD UNIQUE(tenant_id,decision_id,edition_id,purpose_ref);
+CREATE TABLE release_candidate.manifests (
+ tenant_id uuid NOT NULL, manifest_id uuid NOT NULL, release_ref text NOT NULL CHECK(btrim(release_ref)<>''),
+ version_ref text NOT NULL CHECK(btrim(version_ref)<>''), manifest_sha256 text NOT NULL CHECK(manifest_sha256 ~ '^[0-9a-f]{64}$'),
+ state text NOT NULL CHECK(state='HOLD'), PRIMARY KEY(tenant_id,manifest_id), UNIQUE(tenant_id,release_ref,version_ref)
+);
+CREATE TABLE release_candidate.manifest_entries (
+ tenant_id uuid NOT NULL, manifest_entry_id uuid NOT NULL, manifest_id uuid NOT NULL, version_id uuid NOT NULL,
+ output_sha256 char(64) NOT NULL, PRIMARY KEY(tenant_id,manifest_entry_id), UNIQUE(tenant_id,manifest_id,version_id),
+ FOREIGN KEY(tenant_id,manifest_id) REFERENCES release_candidate.manifests(tenant_id,manifest_id),
+ FOREIGN KEY(tenant_id,version_id,output_sha256) REFERENCES source_candidate.version_bindings(tenant_id,version_id,output_sha256)
+);
+CREATE TABLE release_candidate.deployments (
+ tenant_id uuid NOT NULL, deployment_id uuid NOT NULL, manifest_id uuid NOT NULL,
+ environment_ref text NOT NULL CHECK(btrim(environment_ref)<>''), observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ state text NOT NULL CHECK(state IN ('HOLD','DENY')), PRIMARY KEY(tenant_id,deployment_id),
+ FOREIGN KEY(tenant_id,manifest_id) REFERENCES release_candidate.manifests(tenant_id,manifest_id)
+);
+CREATE TABLE release_candidate.distributions (
+ tenant_id uuid NOT NULL, distribution_id uuid NOT NULL, version_id uuid NOT NULL,
+ output_sha256 char(64) NOT NULL, recipient_ref text NOT NULL CHECK(btrim(recipient_ref)<>''),
+ state text NOT NULL CHECK(state='HOLD'), PRIMARY KEY(tenant_id,distribution_id),
+ UNIQUE(tenant_id,distribution_id,recipient_ref),
+ FOREIGN KEY(tenant_id,version_id,output_sha256) REFERENCES source_candidate.version_bindings(tenant_id,version_id,output_sha256)
+);
+CREATE TABLE release_candidate.acknowledgements (
+ tenant_id uuid NOT NULL, acknowledgement_id uuid NOT NULL, distribution_id uuid NOT NULL,
+ recipient_ref text NOT NULL, evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)), state text NOT NULL CHECK(state='HOLD'),
+ PRIMARY KEY(tenant_id,acknowledgement_id),
+ FOREIGN KEY(tenant_id,distribution_id,recipient_ref) REFERENCES release_candidate.distributions(tenant_id,distribution_id,recipient_ref)
+);
+CREATE TABLE release_candidate.preservation_checks (
+ tenant_id uuid NOT NULL, preservation_check_id uuid NOT NULL, version_id uuid NOT NULL,
+ output_sha256 char(64) NOT NULL, observed_sha256 text NOT NULL CHECK(observed_sha256 ~ '^[0-9a-f]{64}$'),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)), state text NOT NULL CHECK(state IN ('HOLD','FAIL')),
+ PRIMARY KEY(tenant_id,preservation_check_id),
+ FOREIGN KEY(tenant_id,version_id,output_sha256) REFERENCES source_candidate.version_bindings(tenant_id,version_id,output_sha256)
+);
+CREATE TABLE release_candidate.activities (
+ tenant_id uuid NOT NULL, activity_id uuid NOT NULL, output_id uuid NOT NULL, edition_id uuid NOT NULL,
+ activity_ref text NOT NULL CHECK(btrim(activity_ref)<>''), observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ PRIMARY KEY(tenant_id,activity_id), UNIQUE(tenant_id,activity_id,edition_id),
+ FOREIGN KEY(tenant_id,output_id,edition_id) REFERENCES source_candidate.derivations(tenant_id,output_id,edition_id)
+);
+CREATE TABLE release_candidate.ingestions (
+ tenant_id uuid NOT NULL, ingestion_id uuid NOT NULL, activity_id uuid NOT NULL, edition_id uuid NOT NULL,
+ decision_id uuid NOT NULL, purpose_ref text NOT NULL, state text NOT NULL CHECK(state='HOLD'),
+ PRIMARY KEY(tenant_id,ingestion_id),
+ FOREIGN KEY(tenant_id,activity_id,edition_id) REFERENCES release_candidate.activities(tenant_id,activity_id,edition_id),
+ FOREIGN KEY(tenant_id,decision_id,edition_id,purpose_ref) REFERENCES rights_candidate.usage_decisions(tenant_id,decision_id,edition_id,purpose_ref)
+);
+CREATE TABLE release_candidate.citations (
+ tenant_id uuid NOT NULL, citation_id uuid NOT NULL, edition_id uuid NOT NULL,
+ locator_ref text NOT NULL CHECK(btrim(locator_ref)<>''), claim_ref text NOT NULL CHECK(btrim(claim_ref)<>''),
+ state text NOT NULL CHECK(state='HOLD'), PRIMARY KEY(tenant_id,citation_id),
+ FOREIGN KEY(tenant_id,edition_id) REFERENCES source_candidate.editions(tenant_id,edition_id)
+);
+CREATE TABLE release_candidate.source_metadata (
+ tenant_id uuid NOT NULL, metadata_id uuid NOT NULL, edition_id uuid NOT NULL,
+ observation_ref text NOT NULL CHECK(btrim(observation_ref)<>''), version_ref text NOT NULL CHECK(btrim(version_ref)<>''),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'), state text NOT NULL CHECK(state='HOLD'),
+ PRIMARY KEY(tenant_id,metadata_id), UNIQUE(tenant_id,edition_id,observation_ref,version_ref),
+ FOREIGN KEY(tenant_id,edition_id) REFERENCES source_candidate.editions(tenant_id,edition_id)
+);
+ALTER TABLE metadata.schema_registry ADD UNIQUE(model_version_id,schema_id);
+ALTER TABLE metadata.table_registry ADD UNIQUE(schema_id,table_id);
+CREATE TABLE release_candidate.constraint_registry (
+ tenant_id uuid NOT NULL, constraint_id uuid NOT NULL, model_version_id uuid NOT NULL,
+ schema_id uuid NOT NULL, table_id uuid NOT NULL, constraint_ref text NOT NULL CHECK(btrim(constraint_ref)<>''),
+ definition_sha256 text NOT NULL CHECK(definition_sha256 ~ '^[0-9a-f]{64}$'),
+ PRIMARY KEY(tenant_id,constraint_id), UNIQUE(tenant_id,constraint_id,table_id),
+ UNIQUE(tenant_id,table_id,constraint_ref),
+ FOREIGN KEY(model_version_id,schema_id) REFERENCES metadata.schema_registry(model_version_id,schema_id),
+ FOREIGN KEY(schema_id,table_id) REFERENCES metadata.table_registry(schema_id,table_id)
+);
+CREATE TABLE release_candidate.quality_results (
+ tenant_id uuid NOT NULL, quality_result_id uuid NOT NULL, constraint_id uuid NOT NULL, table_id uuid NOT NULL,
+ object_ref text NOT NULL CHECK(btrim(object_ref)<>''), observed_from timestamptz NOT NULL CHECK(isfinite(observed_from)),
+ observed_to timestamptz NOT NULL CHECK(isfinite(observed_to) AND observed_to>observed_from),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','FAIL')), PRIMARY KEY(tenant_id,quality_result_id),
+ FOREIGN KEY(tenant_id,constraint_id,table_id) REFERENCES release_candidate.constraint_registry(tenant_id,constraint_id,table_id)
+);
+DO $setup$
+DECLARE tbl text;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY['distributions','acknowledgements','preservation_checks','constraint_registry','quality_results','activities','ingestions','deployments','manifest_entries','manifests','citations','source_metadata'] LOOP
+ EXECUTE format('ALTER TABLE release_candidate.%I ENABLE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('ALTER TABLE release_candidate.%I FORCE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('CREATE POLICY tenant_read ON release_candidate.%I FOR SELECT USING(tenant_id=source_candidate.current_tenant())',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_row BEFORE UPDATE OR DELETE ON release_candidate.%I FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_truncate BEFORE TRUNCATE ON release_candidate.%I FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ END LOOP;
+END
+$setup$;
+REVOKE ALL ON ALL TABLES IN SCHEMA release_candidate FROM PUBLIC;
+GRANT USAGE ON SCHEMA release_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT SELECT ON ALL TABLES IN SCHEMA release_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ m uuid:=gen_random_uuid(); dist uuid:=gen_random_uuid(); act uuid:=gen_random_uuid();
+ mv uuid:=gen_random_uuid(); sch uuid:=gen_random_uuid(); tb uuid:=gen_random_uuid(); cn uuid:=gen_random_uuid();
+ doc uuid; ed uuid; outid uuid; d uuid; purpose text; digest char(64);
+ t timestamptz:=statement_timestamp();
+BEGIN
+ SELECT version_id,edition_id,output_id,output_sha256 INTO STRICT doc,ed,outid,digest FROM source_candidate.version_bindings WHERE tenant_id=a;
+ SELECT decision_id,purpose_ref INTO STRICT d,purpose FROM rights_candidate.usage_decisions WHERE tenant_id=a AND edition_id=ed ORDER BY decision_id LIMIT 1;
+ INSERT INTO release_candidate.manifests VALUES(a,m,'fixture-release','1',repeat('a',64),'HOLD');
+ INSERT INTO release_candidate.manifest_entries VALUES(a,gen_random_uuid(),m,doc,digest);
+ INSERT INTO release_candidate.deployments VALUES(a,gen_random_uuid(),m,'fixture-environment',t,'HOLD');
+ INSERT INTO release_candidate.distributions VALUES(a,dist,doc,digest,'fixture-recipient','HOLD');
+ INSERT INTO release_candidate.acknowledgements VALUES(a,gen_random_uuid(),dist,'fixture-recipient',repeat('b',64),t,'HOLD');
+ INSERT INTO release_candidate.preservation_checks VALUES(a,gen_random_uuid(),doc,digest,digest,t,'HOLD');
+ INSERT INTO release_candidate.activities VALUES(a,act,outid,ed,'fixture-activity',t);
+ INSERT INTO release_candidate.ingestions VALUES(a,gen_random_uuid(),act,ed,d,purpose,'HOLD');
+ INSERT INTO release_candidate.citations VALUES(a,gen_random_uuid(),ed,'fixture-locator','fixture-claim','HOLD');
+ INSERT INTO release_candidate.source_metadata VALUES(a,gen_random_uuid(),ed,'fixture-observation','1',repeat('c',64),'HOLD');
+ INSERT INTO metadata.model_versions(model_version_id,model_id,version) VALUES(mv,'fixture-rc84','1');
+ INSERT INTO metadata.schema_registry(schema_id,model_version_id,physical_name) VALUES(sch,mv,'fixture_schema');
+ INSERT INTO metadata.table_registry(table_id,schema_id,physical_name) VALUES(tb,sch,'fixture_table');
+ INSERT INTO release_candidate.constraint_registry VALUES(a,cn,mv,sch,tb,'fixture-constraint',repeat('d',64));
+ INSERT INTO release_candidate.quality_results VALUES(a,gen_random_uuid(),cn,tb,'fixture-object',t,t+interval '1 second',repeat('e',64),'HOLD');
+ RAISE NOTICE 'PASS T248 all twelve documentary structures linked';
+ BEGIN
+ INSERT INTO release_candidate.manifests VALUES(a,gen_random_uuid(),'fixture-release','1',repeat('a',64),'HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T249';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T249 release version identity unique'; END;
+ BEGIN
+ INSERT INTO release_candidate.manifest_entries VALUES(a,gen_random_uuid(),m,doc,repeat('f',64));
+ RAISE EXCEPTION 'unexpected acceptance T250';
+ EXCEPTION WHEN foreign_key_violation OR unique_violation THEN RAISE NOTICE 'PASS T250 manifest entry cannot substitute digest or duplicate version'; END;
+ BEGIN
+ INSERT INTO release_candidate.manifest_entries VALUES(b,gen_random_uuid(),m,doc,digest);
+ RAISE EXCEPTION 'unexpected acceptance T251';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T251 foreign release entry rejected'; END;
+ BEGIN
+ INSERT INTO release_candidate.deployments VALUES(a,gen_random_uuid(),m,'fixture-environment',t,'DEPLOYED');
+ RAISE EXCEPTION 'unexpected acceptance T252';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T252 deployment cannot certify production'; END;
+ BEGIN
+ INSERT INTO release_candidate.distributions VALUES(a,gen_random_uuid(),doc,digest,'fixture-recipient','DELIVERED');
+ RAISE EXCEPTION 'unexpected acceptance T253';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T253 distribution cannot certify delivery'; END;
+ BEGIN
+ INSERT INTO release_candidate.acknowledgements VALUES(a,gen_random_uuid(),dist,'different-recipient',repeat('b',64),t,'HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T254';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T254 acknowledgement bound to recipient'; END;
+ BEGIN
+ INSERT INTO release_candidate.preservation_checks VALUES(a,gen_random_uuid(),doc,digest,digest,t,'PASS');
+ RAISE EXCEPTION 'unexpected acceptance T255';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T255 preservation observation cannot certify original'; END;
+ BEGIN
+ INSERT INTO release_candidate.preservation_checks VALUES(a,gen_random_uuid(),doc,digest,'invalid',t,'HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T256';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T256 preservation digest syntax required'; END;
+ BEGIN
+ INSERT INTO release_candidate.activities VALUES(a,gen_random_uuid(),outid,gen_random_uuid(),'fixture',t);
+ RAISE EXCEPTION 'unexpected acceptance T257';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T257 activity bound to output edition'; END;
+ BEGIN
+ INSERT INTO release_candidate.ingestions VALUES(a,gen_random_uuid(),act,ed,d,purpose||'-other','HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T258';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T258 ingestion purpose bound to usage decision'; END;
+ BEGIN
+ INSERT INTO release_candidate.ingestions VALUES(a,gen_random_uuid(),act,ed,d,purpose,'APPROVED');
+ RAISE EXCEPTION 'unexpected acceptance T259';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T259 ingestion cannot confer authority'; END;
+ BEGIN
+ INSERT INTO release_candidate.citations VALUES(a,gen_random_uuid(),ed,' ','fixture-claim','HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T260';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T260 citation requires locator'; END;
+ BEGIN
+ INSERT INTO release_candidate.source_metadata VALUES(a,gen_random_uuid(),ed,'fixture-observation','1',repeat('c',64),'HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T261';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T261 metadata observation version unique'; END;
+ BEGIN
+ INSERT INTO release_candidate.constraint_registry VALUES(a,gen_random_uuid(),gen_random_uuid(),sch,tb,'other',repeat('d',64));
+ RAISE EXCEPTION 'unexpected acceptance T262';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T262 constraint bound to model schema'; END;
+ BEGIN
+ INSERT INTO release_candidate.quality_results VALUES(a,gen_random_uuid(),cn,gen_random_uuid(),'fixture-object',t,t+interval '1 second',repeat('e',64),'HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T263';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T263 quality result bound to constraint table'; END;
+ BEGIN
+ INSERT INTO release_candidate.quality_results VALUES(a,gen_random_uuid(),cn,tb,'fixture-object',t,t,repeat('e',64),'HOLD');
+ RAISE EXCEPTION 'unexpected acceptance T264';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T264 quality measurement interval positive'; END;
+ BEGIN
+ INSERT INTO release_candidate.quality_results VALUES(a,gen_random_uuid(),cn,tb,'fixture-object',t,t+interval '1 second',repeat('e',64),'PASS');
+ RAISE EXCEPTION 'unexpected acceptance T265';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T265 quality observation cannot certify effectiveness'; END;
+ BEGIN
+ UPDATE release_candidate.manifests SET manifest_sha256=repeat('f',64) WHERE manifest_id=m;
+ RAISE EXCEPTION 'unexpected acceptance T266';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T266 manifest evidence immutable'; END;
+ BEGIN
+ DELETE FROM release_candidate.citations WHERE tenant_id=a;
+ RAISE EXCEPTION 'unexpected acceptance T267';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T267 citation evidence immutable'; END;
+ BEGIN
+ TRUNCATE release_candidate.quality_results;
+ RAISE EXCEPTION 'unexpected acceptance T268';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T268 bulk quality evidence removal blocked'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM release_candidate.manifests)<>1 OR (SELECT count(*) FROM release_candidate.quality_results)<>1 THEN RAISE EXCEPTION 'owner scope incorrect'; END IF;
+ RAISE NOTICE 'PASS T269 owning tenant sees release and metadata evidence';
+ BEGIN
+ UPDATE release_candidate.deployments SET state='DENY';
+ RAISE EXCEPTION 'reader modified deployment';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T270 reader cannot modify deployment evidence'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM release_candidate.distributions)
+ OR EXISTS(SELECT FROM release_candidate.acknowledgements)
+ OR EXISTS(SELECT FROM release_candidate.preservation_checks)
+ OR EXISTS(SELECT FROM release_candidate.constraint_registry)
+ OR EXISTS(SELECT FROM release_candidate.quality_results)
+ OR EXISTS(SELECT FROM release_candidate.activities)
+ OR EXISTS(SELECT FROM release_candidate.ingestions)
+ OR EXISTS(SELECT FROM release_candidate.deployments)
+ OR EXISTS(SELECT FROM release_candidate.manifest_entries)
+ OR EXISTS(SELECT FROM release_candidate.manifests)
+ OR EXISTS(SELECT FROM release_candidate.citations)
+ OR EXISTS(SELECT FROM release_candidate.source_metadata) THEN RAISE EXCEPTION 'foreign evidence visible'; END IF;
+ RAISE NOTICE 'PASS T271 all twelve release and metadata tables tenant isolated';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM release_candidate.distributions)
+ OR EXISTS(SELECT FROM release_candidate.acknowledgements)
+ OR EXISTS(SELECT FROM release_candidate.preservation_checks)
+ OR EXISTS(SELECT FROM release_candidate.constraint_registry)
+ OR EXISTS(SELECT FROM release_candidate.quality_results)
+ OR EXISTS(SELECT FROM release_candidate.activities)
+ OR EXISTS(SELECT FROM release_candidate.ingestions)
+ OR EXISTS(SELECT FROM release_candidate.deployments)
+ OR EXISTS(SELECT FROM release_candidate.manifest_entries)
+ OR EXISTS(SELECT FROM release_candidate.manifests)
+ OR EXISTS(SELECT FROM release_candidate.citations)
+ OR EXISTS(SELECT FROM release_candidate.source_metadata) THEN RAISE EXCEPTION 'unmapped evidence visible'; END IF;
+ RAISE NOTICE 'PASS T272 unmapped principal sees no release or metadata evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
     IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
        EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('security_candidate') IS NOT NULL OR to_regnamespace('risk_candidate') IS NOT NULL OR to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
+       to_regnamespace('release_candidate') IS NOT NULL OR to_regnamespace('security_candidate') IS NOT NULL OR to_regnamespace('risk_candidate') IS NOT NULL OR to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;

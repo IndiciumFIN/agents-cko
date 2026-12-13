@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.84 — 2026-12-13 (candidate)
+
+- M06/M07: twelve rollback-only release, document, evidence, provenance, source and metadata fixtures; 25 native cases T248–T272.
+- Expected catalog coverage: 19 canonical declarations, 58 partial fixture correspondences, zero without identified fixture. This is not semantic equivalence or deployment.
+- No authorization of release, distribution, ingestion, preservation certification or production; frozen canonical DDL unchanged.
+
 ## v0.38.0-rc.83 — 2026-12-13 (candidate)
 
 - M05/B04: six rollback-only structures for systems, security states, incidents, tool versions, policy decisions and human oversight; 23 native cases T225–T247.

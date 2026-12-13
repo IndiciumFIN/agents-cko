@@ -57,6 +57,18 @@ MAPPINGS={
     "tools.tool_versions":"security_candidate.tool_versions",
     "policy.decisions":"security_candidate.policy_decisions",
     "human_oversight.action_approvals":"security_candidate.action_approvals",
+    "documents.distributions":"release_candidate.distributions",
+    "documents.acknowledgements":"release_candidate.acknowledgements",
+    "evidence.preservation_checks":"release_candidate.preservation_checks",
+    "metadata.constraint_registry":"release_candidate.constraint_registry",
+    "metadata.quality_results":"release_candidate.quality_results",
+    "provenance.activities":"release_candidate.activities",
+    "provenance.ingestions":"release_candidate.ingestions",
+    "release.deployments":"release_candidate.deployments",
+    "release.manifest_entries":"release_candidate.manifest_entries",
+    "release.manifests":"release_candidate.manifests",
+    "source.citations":"release_candidate.citations",
+    "source.metadata":"release_candidate.source_metadata",
 }
 SUPPLEMENTAL={"documents.lifecycle_events":"source_candidate.lifecycle_evidence"}
 HELPERS={
