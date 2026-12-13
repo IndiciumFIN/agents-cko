@@ -1,9 +1,0 @@
-{
-  "schema_version": 1,
-  "scope": "OWNER_ENROLLED_TRIAGE_IDENTITIES_ONLY",
-  "enrollment_status": "HOLD_OWNER_ENROLLMENT",
-  "identities": [],
-  "excluded_principals": [],
-  "automatic_enrollment": false,
-  "production_authorized": false
-}
