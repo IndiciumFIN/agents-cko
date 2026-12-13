@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "3e2bd59ca24c24d58c8ebcd50fc1330ea0b9d0f2",
-  "observed_run": 49080016129,
+  "observed_commit": "e4c06f3bbfcb39f4a5f43b021e9d10e9f6b1c35b",
+  "observed_run": 49080183906,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.115 inventory pipeline started; full SBOM result not observed yet. rc.116 extracts conservative DEP5 file-scope license declarations from exact installed copyright files (not inferred SPDX conclusions), preserves unstructured and ambiguous records; verifies pinned pip wheel metadata and license file hashes against exact installed image, including vendored notices and matching SBOM records. Seven new fixture tests. No license approval, risk acceptance, durable archive custody or promotion.",
+      "evidence": "rc.116 CI 16/16 technical PASS; exact seed inventory artifact 16661853699: 135 SBOM records, 127 distro matches, 87/87 source groups, 107 DEP5 records, 2326 file stanzas (14 unparsed), 42/42 wheel notices, 216/217 residual vendor statuses, 0 high/critical; temporary archive restore verified. Six Simple Launcher records have exact SBOM file relationships to vendored distlib Windows executables. rc.117 verifies wheel/SBOM/installed SHA256 equality and notice evidence for six binaries; three new regression tests. No legal approval, durable custody, risk acceptance or promotion.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {

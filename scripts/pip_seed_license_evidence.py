@@ -81,6 +81,54 @@ def reconcile(raw,read,expected=SHA256):
             "license_files_total":len(rows),"reviewed_approved":0,"promotion_authorized":False}
 
 
+LAUNCHERS={f"pip/_vendor/distlib/{kind}{arch}.exe" for kind in ("t","w") for arch in ("32","64","64-arm")}
+DISTLIB_NOTICE="pip/_vendor/distlib/LICENSE.txt"
+
+
+def launcher_evidence(raw,sbom,read,wheel_report,expected=SHA256):
+    require(digest(raw)==expected and wheel_report["wheel_sha256"]==expected,"wheel identity")
+    require(wheel_report["promotion_authorized"] is False and wheel_report["reviewed_approved"]==0,"review boundary")
+    packages=sbom["packages"]
+    ids={p["SPDXID"] for p in packages}
+    require(len(ids)==len(packages),"duplicate package identity")
+    files=sbom.get("files",[])
+    by_id={f["SPDXID"]:f for f in files}
+    require(len(by_id)==len(files),"duplicate file identity")
+    notices=[x for x in wheel_report["license_files"] if x["wheel_member"]==DISTLIB_NOTICE]
+    notice_matched=len(notices)==1 and notices[0]["matches"] is True
+    rows=[]
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        for p in packages:
+            if p["name"]!="Simple Launcher":
+                continue
+            refs=[x["relatedSpdxElement"] for x in sbom.get("relationships",[])
+                  if x["spdxElementId"]==p["SPDXID"] and x["relationshipType"]=="OTHER"
+                  and x.get("comment","").startswith("evident-by:")]
+            row={"spdx_id":p["SPDXID"],"version":p.get("versionInfo"),"state":"HOLD_LAUNCHER_IDENTITY",
+                 "notice_matches":notice_matched,"license_approval":"HOLD"}
+            if len(refs)==1 and refs[0] in by_id:
+                f=by_id[refs[0]]
+                path=f["fileName"].removeprefix("/")
+                if path.startswith(SITE.lstrip("/")):
+                    member=path.removeprefix(SITE.lstrip("/"))
+                    if member in LAUNCHERS:
+                        digests=[c["checksumValue"] for c in f.get("checksums",[]) if c["algorithm"]=="SHA256"]
+                        matches=[i for i in z.infolist() if i.filename==member and i.file_size<=4*1024*1024]
+                        if len(digests)==1 and HEX.fullmatch(digests[0]) and len(matches)==1:
+                            wheel_hash=digest(z.read(matches[0]))
+                            actual=read("/"+path)
+                            actual_hash=digest(actual) if actual is not None else None
+                            row.update(member=member,sbom_sha256=digests[0],wheel_sha256=wheel_hash,installed_sha256=actual_hash)
+                            if wheel_hash==digests[0]==actual_hash and notice_matched:
+                                row["state"]="PASS_VENDORED_BINARY_IDENTITY_ONLY"
+            rows.append(row)
+    members=[r.get("member") for r in rows if r["state"]=="PASS_VENDORED_BINARY_IDENTITY_ONLY"]
+    complete=(len(rows)==len(LAUNCHERS) and len(members)==len(LAUNCHERS) and set(members)==LAUNCHERS)
+    return {"scope":"VENDORED_BINARY_IDENTITY_AND_NOTICE_NOT_LICENSE_APPROVAL","rows":rows,
+            "records":len(rows),"matched":len(members) if len(set(members))==len(members) else 0,
+            "complete":complete,"reviewed_approved":0,"promotion_authorized":False}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("wheel","manifest","sbom","output"):
@@ -98,7 +146,9 @@ def main():
     container=subprocess.check_output(["docker","create","--entrypoint","/bin/false",image],text=True,timeout=60).strip()
     require(HEX.fullmatch(container),"invalid container id")
     try:
-        result=reconcile(wheel,lambda path:read_file(container,path,optional=True))
+        read=lambda path:read_file(container,path,optional=True)
+        result=reconcile(wheel,read)
+        result["vendored_launchers"]=launcher_evidence(wheel,json.loads(sbom),read,result)
     finally:
         subprocess.run(["docker","rm","-v",container],check=True,timeout=60,capture_output=True)
     records=[p["SPDXID"] for p in json.loads(sbom)["packages"] if p["name"].lower()=="pip" and p.get("versionInfo")==VERSION]
@@ -109,6 +159,7 @@ def main():
         out.write("\n")
     print("Pip wheel license evidence:",result["license_files_matched"],"/",result["license_files_total"],
           "; SBOM records:",len(records),"; approval HOLD")
+    print("Vendored launcher identities:",result["vendored_launchers"]["matched"],"/",result["vendored_launchers"]["records"],"; approval HOLD")
 
 
 if __name__=="__main__":

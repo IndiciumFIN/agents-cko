@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.117 — 2026-12-13 (candidate)
+
+- L03 only: rc.116 CI 16/16 technical PASS; reconcile retained alternative inventory (135 records, 127 distro matches, 87/87 source groups, 107 DEP5 records, 42/42 wheel notices, 216/217 vendor status observations). Record six vendored Windows launcher file relationships.
+- Verify exact launcher byte identity across pinned wheel, installed image and SPDX SHA-256 plus matching distlib notice. Three additional tests. No redistribution, durable archive custody, legal approval, risk acceptance or promotion.
+
 ## v0.38.0-rc.116 — 2026-12-13 (candidate)
 
 - L03 only: derive conservative Debian DEP5 file-scope license declarations from installed copyright evidence and keep unstructured/ambiguous material unresolved. Bind pinned pip wheel metadata and license files, including vendored notices, to installed image bytes and SBOM records. Seven new fixture tests and CI evidence only.

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "scope": "RC116_RETAINED_INVENTORY_OBSERVATION_NOT_LICENSE_APPROVAL",
+  "commit": "e4c06f3bbfcb39f4a5f43b021e9d10e9f6b1c35b",
+  "run": 49080183906,
+  "artifact": 16661853699,
+  "technical_jobs": {
+    "passed": 16,
+    "total": 16
+  },
+  "closure": "FAIL",
+  "archive": {
+    "sha256": "53d543f132706598af480d46e2e84f3c5d9ccf62ee80494eb861e1a24fbe2ac4",
+    "bytes": 83829760,
+    "restore": "TEMPORARY",
+    "durability_verified": false
+  },
+  "sbom": {
+    "sha256": "cfd69fea8e996ec61447e87a4269bfdb33484a575b1f1bfaf8490c7f28f141e2",
+    "records": 135,
+    "ubuntu_installed": 127,
+    "ubuntu_source_groups": 87,
+    "ubuntu_source_groups_verified": 87,
+    "copyright_hashes": 127,
+    "dep5_records": 107,
+    "dep5_records_with_labels": 107,
+    "dep5_file_stanzas": 2326,
+    "unparsed_file_stanzas": 14,
+    "unresolved_declared": 27,
+    "unresolved_concluded": 115,
+    "special": {
+      "pip": 1,
+      "windows_launchers": 6,
+      "image_descriptor": 1
+    }
+  },
+  "wheel": {
+    "version": "26.3.1",
+    "declared_expression": "MIT",
+    "declared_license_files": 22,
+    "matched_license_files": 42,
+    "total_license_files": 42,
+    "distlib_notice_present": true
+  },
+  "launchers": {
+    "state": "SBOM_RELATIONSHIPS_OBSERVED_BYTE_MATCH_PENDING",
+    "paths": [
+      "opt/agcko-seed-venv/lib/python3.12/site-packages/pip/_vendor/distlib/t32.exe",
+      "opt/agcko-seed-venv/lib/python3.12/site-packages/pip/_vendor/distlib/t64.exe",
+      "opt/agcko-seed-venv/lib/python3.12/site-packages/pip/_vendor/distlib/t64-arm.exe",
+      "opt/agcko-seed-venv/lib/python3.12/site-packages/pip/_vendor/distlib/w32.exe",
+      "opt/agcko-seed-venv/lib/python3.12/site-packages/pip/_vendor/distlib/w64.exe",
+      "opt/agcko-seed-venv/lib/python3.12/site-packages/pip/_vendor/distlib/w64-arm.exe"
+    ]
+  },
+  "residual": {
+    "total": 217,
+    "observed_vendor": 216,
+    "cve_documents": 92,
+    "cve_total": 93,
+    "remaining": {
+      "cve": "CVE-2026-54369",
+      "package": "libacl1",
+      "source": "acl"
+    },
+    "status_counts": {
+      "HOLD_VENDOR_EVIDENCE": 1,
+      "deferred": 24,
+      "ignored": 34,
+      "needed": 110,
+      "needs-triage": 4,
+      "not-affected": 41,
+      "released": 3
+    }
+  },
+  "risk_accepted": 0,
+  "license_approved": 0,
+  "promotion_authorized": false
+}
