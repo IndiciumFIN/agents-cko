@@ -42,8 +42,8 @@ class GlobalTests(unittest.TestCase):
     def test_document_requirement_support(self):
         report=reconcile(*fixture())["document_requirement_support"]
         self.assertEqual(report["requirements"],24)
-        self.assertEqual(report["with_passed_supporting_checks"],22)
-        self.assertEqual(report["without_direct_evidence"],2)
+        self.assertEqual(report["with_passed_supporting_checks"],24)
+        self.assertEqual(report["without_direct_evidence"],0)
         self.assertEqual(report["full_linked_tests_executed"],0)
         self.assertTrue(all(r["acceptance"]=="HOLD" for r in report["records"]))
 

@@ -61,6 +61,8 @@ CHECKS = {
         ("document_requirements", [PY, STD, "--requirements", "canonical"]),
         ("document_requirement_review", [PY, "scripts/prepare_document_requirement_review.py"]),
         ("document_requirement_review_tests", [PY, "scripts/test_document_requirement_review.py"]),
+        ("document_representation_review", [PY, "scripts/document_representation_review.py"]),
+        ("document_lifecycle_candidate_tests", [PY, "scripts/test_document_lifecycle_candidates.py"]),
     ],
     "L04": [
         ("column_contract", [PY, C + "AGCKO-TST-DAT-001_VALIDAR_CONTRATO_COLUNA.py", C + "AGCKO-DAT-002_CONTRATO_COLUNA.json"]),

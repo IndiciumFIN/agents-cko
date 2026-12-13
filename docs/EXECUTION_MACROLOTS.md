@@ -166,3 +166,7 @@ L03 deriva a matriz de 24 requisitos, 74 incidências documentais e 68 referênc
 ## rc.147 — evidência executada por requisito
 
 O relatório `global-execution-evidence.json` passa a conter `document_requirement_support`, vinculando os 24 requisitos aos resultados observados na mesma execução e tentativa. O mapa é candidato, 22 requisitos têm verificações técnicas de apoio, DOC-10 e DOC-14 não têm evidência direta de aceitação. `PASS_SUPPORTING_SCOPE` nunca equivale à execução completa de T-DOC, conformidade ou aprovação independente. Não altera documentos congelados.
+
+## rc.148 — DOC-10 e DOC-14
+
+O L03 observa 35 Markdown canônicos, com hashes, leitura UTF-8, metadados e estrutura de títulos. Registra anomalias para revisão, sem certificação de acessibilidade. O ciclo de distribuição candidato valida escopo, versão, destinatário, sequência e evidência, sem transmissão ou revogação real. Ambos passam a compor a matriz de apoio dos 24 requisitos; aceite integral permanece HOLD.

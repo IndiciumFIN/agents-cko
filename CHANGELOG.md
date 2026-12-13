@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.148 — 2026-12-13 (candidate)
+
+- Add actual hash-bound representation observations for 35 Markdown documents and a synthetic distribution/acknowledgement/revocation lifecycle. Thirteen regression methods; DOC-10 and DOC-14 now have bounded supporting checks, not full acceptance. All 24 requirement support routes mapped; CI pending. No accessibility certification, translation equivalence, actual distribution or approval.
+
 ## v0.38.0-rc.147 — 2026-12-13 (candidate)
 
 - Link all 24 documentary requirement IDs to same-run observed supporting CI checks or explicit absence of direct evidence; 22 have proposed technical routes, two have no direct evidence. Four regression methods cover exact population, failed and missing checks, and attempt mismatch. Full acceptance criteria and independent approval remain HOLD; CI pending.

@@ -1,0 +1,72 @@
+"""Observe actual Markdown representation and language metadata, not accessibility certification."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def inspect(raw):
+    text=raw.decode("utf-8-sig",errors="strict")
+    lines=text.splitlines()
+    titles=[]
+    jumps=0
+    previous=0
+    fence=None
+    for line in lines:
+        marker=re.match(r"^ {0,3}(`{3,}|~{3,})",line)
+        if marker:
+            token=marker.group(1)
+            if fence is None:
+                fence=token
+            elif token[0]==fence[0] and len(token)>=len(fence) and not line[marker.end():].strip():
+                fence=None
+            continue
+        if fence is not None:
+            continue
+        match=re.match(r"^ {0,3}(#{1,6})[ \t]+(\S.*)$",line)
+        if match:
+            level=len(match.group(1))
+            if level>previous+1:
+                jumps+=1
+            previous=level
+            titles.append(level)
+    language=re.findall(r"^\| Idioma \| ([^|]+) \|$",text,re.M)
+    form=re.findall(r"^\| Formato \| ([^|]+) \|$",text,re.M)
+    return {"utf8_readable":True,"language_declared":language[0].strip() if len(language)==1 else None,
+            "format_declared":form[0].strip() if len(form)==1 else None,
+            "heading_count":len(titles),"h1_count":titles.count(1),"heading_level_jumps":jumps,
+            "unclosed_fence":fence is not None,"translation_equivalence":"NOT_ASSESSED",
+            "accessibility_conformance":"NOT_ASSESSED"}
+
+
+def derive(root=ROOT):
+    manifest=json.loads((root/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
+    migration=json.loads((root/"audit/migration.json").read_text(encoding="utf-8"))
+    sha={r["path"]:r["sha256"] for r in migration["records"]}
+    docs=[a for a in manifest["artifacts"] if a["name"].endswith(".md")]
+    if len(docs)!=35 or len({a["artifact_id"] for a in docs})!=35:
+        raise ValueError("Markdown population drift")
+    rows=[]
+    for doc in docs:
+        path="canonical/"+doc["name"]
+        p=root/path
+        if not p.resolve().is_relative_to(root/"canonical") or p.is_symlink():
+            raise ValueError("invalid Markdown path")
+        raw=p.read_bytes()
+        digest=hashlib.sha256(raw).hexdigest()
+        if digest!=sha[path] or digest!=doc["sha256"]:
+            raise ValueError("Markdown digest mismatch")
+        rows.append({"artifact_id":doc["artifact_id"],"sha256":digest,**inspect(raw)})
+    return {"scope":"MARKDOWN_REPRESENTATION_OBSERVATION_NOT_ACCESSIBILITY_ACCEPTANCE",
+            "documents":len(rows),"utf8_readable":sum(r["utf8_readable"] for r in rows),
+            "language_declared":sum(r["language_declared"] is not None for r in rows),
+            "heading_review_required":sum(r["h1_count"]!=1 or r["heading_level_jumps"]>0 or r["unclosed_fence"] for r in rows),
+            "formal_approval":False,"production_authorized":False,"records":rows}
+
+
+if __name__=="__main__":
+    r=derive()
+    print(json.dumps(r,ensure_ascii=False,indent=2))
+    print(f"PASS_SCOPE: {r['documents']} Markdown observations; accessibility and translation HOLD")
