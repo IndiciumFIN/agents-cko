@@ -615,7 +615,7 @@ jobs:
           done
       - name: Reconcile seven corrective lots
         if: ${{ always() }}
-        run: python3 scripts/corrective_macrolot_evidence.py --packages candidate-package-evidence --rebuilds rebuilt-results --scorecard scorecard-evidence/scorecard-observation.json --closure engineering-closure.json --global-report global-execution-evidence.json --output corrective-macrolot-evidence.json
+        run: '"$RUNNER_TEMP/vex-verify/bin/python" scripts/corrective_macrolot_evidence.py --packages candidate-package-evidence --rebuilds rebuilt-results --scorecard scorecard-evidence/scorecard-observation.json --closure engineering-closure.json --global-report global-execution-evidence.json --output corrective-macrolot-evidence.json'
       - name: Reconstitute Medium review queues and dependency gaps
         if: ${{ always() }}
         run: python3 scripts/medium_review_queues.py --packages candidate-package-evidence --rebuilds rebuilt-results --output medium-review-queues.json
