@@ -16457,6 +16457,112 @@
         "reference_commit": "08ccfaf99a7eb848cbf178291dd7793f3ab5ac81",
         "state": "FUNCTIONAL_RENAME"
       }
+    ],
+    "license_test_renames": [
+      {
+        "source": "tests/test_seed_apt_update_review.py",
+        "destination": "tests/test_apt_update_candidates.py",
+        "git_blob": "c7c4e31d1c4e0637ec240e71fa60f770a21fcfe0",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_archive_rescan.py",
+        "destination": "tests/test_retained_archive_scans.py",
+        "git_blob": "7d505101c327cb54dceb77f2e65b8e5bb3f108ce",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_closure_evidence.py",
+        "destination": "tests/test_alternative_closure_evidence.py",
+        "git_blob": "c068a339c3351daacf610d1bc50c4130917999ca",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_common_license_evidence.py",
+        "destination": "tests/test_common_license_observation.py",
+        "git_blob": "35904728abec77aa869b5ae24f7df29534f8c4a9",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_homologation_queue.py",
+        "destination": "tests/test_supply_chain_review_queue.py",
+        "git_blob": "87129822dd027c5c551d0799c77aa18b560c5610",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_independent_review_packet.py",
+        "destination": "tests/test_independent_review_packet.py",
+        "git_blob": "467b8a952e971613213383d3c12962e8f7301d3f",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_license_review_matrix.py",
+        "destination": "tests/test_package_license_review_matrix.py",
+        "git_blob": "181f7bd80c2631be2e8b2f40449d83bbaa4b0455",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_missing_license_review.py",
+        "destination": "tests/test_missing_license_diagnostics.py",
+        "git_blob": "2760e819f2754f33d233e336ac2336821b935d57",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_pip_seed_license_evidence.py",
+        "destination": "tests/test_pip_wheel_license_evidence.py",
+        "git_blob": "dabc1917b2a23930cadd055c14c12545e12b6b3a",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_ubuntu_residual_vendor_review.py",
+        "destination": "tests/test_ubuntu_vendor_vulnerabilities.py",
+        "git_blob": "149ab061bf1bd7fc61eeea233bd9134b00d0f241",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_license_packet.py",
+        "destination": "tests/test_alternative_license_packet.py",
+        "git_blob": "382321b84e0dd9b58c7605830dbe5995ac684cee",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_optional_dependency_experiment.py",
+        "destination": "tests/test_optional_dependency_candidate.py",
+        "git_blob": "5ffa6a2ad8dc6dc60d94f374713f3ac465ebdfe2",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      },
+      {
+        "source": "tests/test_seed_verified_update_experiment.py",
+        "destination": "tests/test_verified_update_candidate.py",
+        "git_blob": "ebcf98074705752231e6e01e5e9b1830e367b388",
+        "mode": "100644",
+        "reference_commit": "44696b5a9f8e51764796e166c451206a64ad78f0",
+        "state": "FUNCTIONAL_RENAME"
+      }
     ]
   }
 }
