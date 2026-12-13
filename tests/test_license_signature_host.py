@@ -3,7 +3,7 @@ import base64,copy,subprocess,tempfile,unittest
 from pathlib import Path
 from test_license_governance import fixture,ledger,NOW
 from license_governance import NAMESPACE,canonical,evaluate,report
-from f01_runtime_stabilizer import host_ready
+from verify_host_crypto_runtime import host_ready
 
 class HostLicenseSignatureTests(unittest.TestCase):
     def test_real_signature(self):

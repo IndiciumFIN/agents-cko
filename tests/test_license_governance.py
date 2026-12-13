@@ -1,7 +1,7 @@
 import base64,copy,hashlib,json,subprocess,tempfile,unittest
 from datetime import datetime,timezone
 from pathlib import Path
-from license_governance import AUTH,NAMESPACE,SCOPE,digest,canonical,evaluate,report,people_index,packet_index,evidence,verify_history
+from license_governance import AUTH,NAMESPACE,SCOPE,digest,canonical,evaluate,report,people_index,packet_index,evidence,verify_history,PUBLIC_EVIDENCE
 NOW=datetime(2026,12,13,tzinfo=timezone.utc)
 def fixture(key):
     t={"image_key":"postgres","archive_sha256":"a"*64,"sbom_sha256":"b"*64,"spdx_id":"SPDXRef-1","package":"fixture","version":"1"}
@@ -40,10 +40,16 @@ class Tests(unittest.TestCase):
         self.assertEqual(report(p,("c"*40,"1","1"),people,active,history)["owner_approvals_current"],0)
     def test_evidence_hash_real_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);d=root/"audit/license-evidence";d.mkdir(parents=True)
+            root=Path(tmp);d=root/PUBLIC_EVIDENCE;d.mkdir(parents=True)
             raw="Licença pública de teste".encode();h=hashlib.sha256(raw).hexdigest()
             p=d/(h+".txt");p.write_bytes(raw);evidence(root,h)
             p.write_bytes(raw+b" tampered")
+            with self.assertRaises(ValueError):evidence(root,h)
+    def test_retired_evidence_path_not_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);d=root/"audit/license-evidence";d.mkdir(parents=True)
+            raw=b"public fixture";h=hashlib.sha256(raw).hexdigest()
+            (d/(h+".txt")).write_bytes(raw)
             with self.assertRaises(ValueError):evidence(root,h)
     def test_history_append_and_rewrite(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -16,6 +16,8 @@ NAMESPACE="agents-cko-license-v1"
 OWNER="IndiciumFIN"
 LEDGER=".github/administration/AGCKO-GH-004_REGISTRO_DECISOES_ASSINADAS.json"
 REGISTRY=".github/administration/AGCKO-GH-005_REGISTRO_IDENTIDADES_REVISORES.json"
+PACKETS=".github/administration/license-packets"
+PUBLIC_EVIDENCE=".github/administration/license-evidence"
 SCOPE="LICENSE_REVIEW_PACKET_NOT_APPROVAL"
 SEED_SCOPE="ISOLATED_SEED_LICENSE_REVIEW_PACKET_NOT_APPROVAL"
 AUTH={"promotion_authorized":False,"distribution_authorized":False,"production_authorized":False,"formal_approval":False}
@@ -59,7 +61,7 @@ def make_packet(packages,rebuilds,ident):
     p={"schema_version":1,"scope":SCOPE,"commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],"components":sorted(rows,key=lambda r:r["component_id"]),"priorities":q["priorities"],**AUTH}
     packet_index(p);return p
 def make_seed_packet(directory,ident,verify=attest):
-    from seed_license_review_matrix import matrix
+    from generate_package_license_review_matrix import matrix
     from reconcile_container_packages import prioritize_license_records
     names={"sbom":"seed-sbom.spdx.json","manifest":"seed-manifest.json","register":"seed-license-review.json","installed":"seed-installed-rights.json","publications":"seed-publications.json","wheel":"seed-wheel-rights.json","matrix":"seed-distribution-review.json"}
     raw={}
@@ -91,16 +93,16 @@ def make_seed_packet(directory,ident,verify=attest):
     packet_index(p);return p
 def historical(root,h):
     require(goodhash(h),"packet digest")
-    p=root/"audit/license-packets"/(h+".json")
-    require(not p.parent.is_symlink(),"packet directory")
+    p=root/PACKETS/(h+".json")
+    require(not any((root/q).is_symlink() for q in (".github",".github/administration",PACKETS)),"packet directory")
     obj=read(p);raw=p.read_bytes();require(sha(raw)==h,"packet bytes")
     packet_index(obj);attest(p,(obj["commit"],obj["run_id"],obj["run_attempt"]))
     require(p.read_bytes()==raw,"packet changed")
     return obj
 def evidence(root,h):
     require(goodhash(h),"evidence hash")
-    p=root/"audit/license-evidence"/(h+".txt")
-    require(not p.parent.is_symlink() and p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=1024*1024,"public evidence file")
+    p=root/PUBLIC_EVIDENCE/(h+".txt")
+    require(not any((root/q).is_symlink() for q in (".github",".github/administration",PUBLIC_EVIDENCE)) and p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=1024*1024,"public evidence file")
     raw=p.read_bytes();require(sha(raw)==h and bool(raw.decode("utf-8").strip()),"evidence bytes")
 def evaluate(reg,ledger,now,load_packet,check_evidence,verify=verify_signature):
     people=people_index(reg)
