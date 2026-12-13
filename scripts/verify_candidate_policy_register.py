@@ -1,8 +1,11 @@
 """Reconcile JSON candidate policy rule/test references; never authorize."""
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
 EXPECTED = {"AGCKO-SUP-001","AGCKO-INC-001","AGCKO-MEM-001","AGCKO-CHG-002",
             "AGCKO-PRI-004","AGCKO-SEC-003","AGCKO-IAM-003","AGCKO-HUM-002",
             "AGCKO-PMT-002","AGCKO-MDL-002","AGCKO-OBS-004","AGCKO-EVL-002",
