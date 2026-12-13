@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "243145c90fcc0e274c8e65577084bc899a943ffe",
-  "observed_run": 49069367788,
+  "observed_commit": "109296243ac051ddb33c41351e97e72498059c1c",
+  "observed_run": 49069922526,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -75,8 +75,8 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.86 confirmed 83 native tables, 290 logical fields, 503 incidences, 74 name hypotheses and eight key divergences; semantic equivalence HOLD.",
-      "remaining": "Definições de negócio, autoridade, chaves naturais, tipos, escopo e aprovação independente; 2 escopos Drive HOLD; sem validação física dos contratos."
+      "evidence": "rc.93 candidate: 49 explicit hypotheses checked against rc.92 native metadata; 74 prior name hypotheses, 167 without explicit hypothesis; eight identity review contracts; 0/290 semantic approvals. New CI pending.",
+      "remaining": "Review all 290 field definitions, including explicit hypotheses, independent identity/grain approval for eight divergences, external scope contracts, physical equivalence and IAM; no authorization."
     },
     {
       "id": "B04",

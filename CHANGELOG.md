@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.93 — 2026-12-13 (candidate)
+
+- R02/R03: 49 new explicit single-owner column hypotheses derived from rc.92 native metadata; 74 prior name hypotheses and 167 remaining without explicit hypothesis. All 290 semantic approvals remain pending.
+- Eight identity review contracts with proposed grain and negative acceptance conditions, including two cases without direct alias. No canonical DDL or authorization change.
+- Integrate native column/type/nullability and identity drift checks into existing ddl-smoke; six new regression tests. Closure remains HOLD.
+
 ## v0.38.0-rc.92 — 2026-12-13 (candidate)
 
 - Consolidated remaining readable history: 66 new revisions (47 Markdown, 19 CSV) across 31 documents; 1,889,389 UTF-8 bytes, cumulative 167/252.

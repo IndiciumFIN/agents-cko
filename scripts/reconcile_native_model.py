@@ -69,9 +69,11 @@ def reconcile(native):
                        "source_object":logical["source_object"],"mapping_ids":logical["mapping_ids"],
                        "candidates":candidates,"semantic_approval":"PENDING","physical_equivalence":"HOLD"})
     require(len(fields)==290 and len({i for f in fields for i in f["mapping_ids"]})==503,"logical population drift")
+    from field_identity_review import apply_review, load_register
+    field_identity_review = apply_review(fields, keys, native, load_register())
     from prepare_dependency_migration import dependency_plan
     plan=dependency_plan(native,expected)
-    return {"dependency_review":plan,"scope":"NATIVE_METADATA_AND_NAME_HYPOTHESES_ONLY","entities":77,"native_tables":len(native),
+    return {"field_identity_review":field_identity_review,"dependency_review":plan,"scope":"NATIVE_METADATA_AND_NAME_HYPOTHESES_ONLY","entities":77,"native_tables":len(native),
             "logical_fields":len(fields),"incidences":503,"key_divergences":keys,
             "fields_with_name_match":sum(any(c["name_matches"] for c in f["candidates"]) for f in fields),
             "fields":fields,"native":native,"formal_approval":False,"production_authorized":False}
@@ -84,6 +86,8 @@ def main():
     with target.open("x",encoding="utf-8") as out:
         json.dump(report,out,ensure_ascii=False,indent=2)
         out.write("\n")
+    review=report["field_identity_review"]["counts"]
+    print(f"PASS: {review[\'new_review_hypotheses\']} new explicit review hypotheses; {review[\'without_explicit_hypothesis\']} without hypothesis; approval HOLD")
     plan=report["dependency_review"]
     print(f"PASS: {plan['tables']} dependency review tables; {len(plan['edges'])} FK edges; {len(plan['forward_review_waves'])} waves; migration HOLD")
     print(f"PASS: {report['entities']} entities, {report['logical_fields']} logical fields, {report['incidences']} incidences; "
