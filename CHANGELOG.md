@@ -1,6 +1,10 @@
 # Changelog — Agents-CKO
 
-This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
+Este registro distingue marcos candidatos de engenharia de releases formalmente homologadas. Os identificadores são rótulos documentais; não implicam tag Git, release assinada ou implantação produtiva. Novas entradas em português; histórico preservado.
+
+## Tratamento de revisão documental — 2026-12-13
+
+- Registrar A1–A10 e R1–R9, pontos de controle propostos, observação administrativa datada e evidência do ciclo de vida descartável. Documentar convenções e índice de artefatos extensos. Sem concessão de licença, alteração de baseline ou aprovação formal.
 
 ## Arquitetura do produto v1.0.0 — 2026-12-13 (desenho, revisão pendente)
 

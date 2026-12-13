@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "scope": "CONSULTATION_REVIEW_REMEDIATION_TRACKER_NOT_INDEPENDENT_APPROVAL",
+  "source": {
+    "name": "Revisao_Agents-CKO_Modo_Consulta.pdf",
+    "sha256": "5356254474cc2e847de266c65ff8a109dcd28f33b8c18075bb6cf9e78ac2c077",
+    "observed_commit": "dd27d98e2a8b8ee665e788cd55bf8e8b2c9935e1",
+    "report_date": "2026-12-13",
+    "pdf_publication_authorized": false
+  },
+  "revalidated_commit": "2f3e68916fc91dafb6f2907441463e19a57bab38",
+  "review_date": "2026-12-13",
+  "dates_status": "PROPOSED_CHECKPOINTS_NOT_OWNER_APPROVED_DEADLINES",
+  "findings": [
+    {
+      "id": "A1",
+      "recommendation": "R1",
+      "priority": "P0",
+      "status": "OWNER_DECISION_REQUIRED",
+      "evidence": "No LICENSE in current tree. Public visibility alone is not a grant of rights.",
+      "next_action": "Decide scope of license after rights inventory; no license inferred or granted by this register.",
+      "proposed_checkpoint": "2026-12-16"
+    },
+    {
+      "id": "A2",
+      "recommendation": "R2",
+      "priority": "P0",
+      "status": "FAIL_REMEDIATION",
+      "evidence": "Last completed closure 49107477978 FAIL; 179 candidate records, 0 approved; 175 source identities observed.",
+      "next_action": "Review exact artifacts and license obligations, obtain independent decisions and authenticated input locks; keep FAIL until gates pass.",
+      "proposed_checkpoint": "2026-12-20"
+    },
+    {
+      "id": "A3",
+      "recommendation": "R4",
+      "priority": "P1",
+      "status": "HOLD_ADMIN",
+      "evidence": "Independent review not demonstrated; current ruleset retains direct push.",
+      "next_action": "Owner designates eligible independent reviewer and authorizes rule change; no self-approval.",
+      "proposed_checkpoint": "2026-12-20"
+    },
+    {
+      "id": "A4",
+      "recommendation": "R3",
+      "priority": "P0",
+      "status": "PARTIAL_OBSERVED",
+      "evidence": "Current main protected; active ruleset 29394333; security settings unknown; CodeQL zero open alerts in last closure.",
+      "next_action": "Obtain authorized private security settings and verify required checks and bypass policy.",
+      "proposed_checkpoint": "2026-12-16"
+    },
+    {
+      "id": "A5",
+      "recommendation": "R5",
+      "priority": "P1",
+      "status": "DEFERRED_BY_OWNER",
+      "evidence": "252 revisions, 167 text recovered, 85 pending, original hashes verified 0; B02 deferred.",
+      "next_action": "Review retention and optional recovery schedule only; no deletion or reopening of baseline.",
+      "proposed_checkpoint": "2027-01-15"
+    },
+    {
+      "id": "A6",
+      "recommendation": "R7",
+      "priority": "P2",
+      "status": "INDEX_IMPLEMENTED",
+      "evidence": "Seven canonical files exceed 300000 bytes in observed tree.",
+      "next_action": "Use metadata index; generate semantic summaries on demand without modifying originals.",
+      "proposed_checkpoint": "2027-01-15"
+    },
+    {
+      "id": "A7",
+      "recommendation": "R6",
+      "priority": "P1",
+      "status": "POLICY_IMPLEMENTED",
+      "evidence": "Historical changelog bilingual.",
+      "next_action": "Portuguese for new entries, preserve historical text.",
+      "proposed_checkpoint": "2026-12-20"
+    },
+    {
+      "id": "A8",
+      "recommendation": "R6",
+      "priority": "P1",
+      "status": "DOCUMENTED",
+      "evidence": "Python tests colocated in scripts; native Rego/SQL under tests.",
+      "next_action": "Document convention and use unified executor.",
+      "proposed_checkpoint": "2026-12-20"
+    },
+    {
+      "id": "A9",
+      "recommendation": "R9",
+      "priority": "P2",
+      "status": "OWNER_DECISION_REQUIRED",
+      "evidence": "No releases; baseline commit exact; tags endpoint not reverified.",
+      "next_action": "Do not create tag until owner approves; keep documentary v0.0.0.",
+      "proposed_checkpoint": "2027-01-15"
+    },
+    {
+      "id": "A10",
+      "recommendation": "R8",
+      "priority": "P2",
+      "status": "COVERAGE_DECISION_DOCUMENTED",
+      "evidence": "Dependabot github-actions only; pip reviewed lock and SBOM/security gates.",
+      "next_action": "Retain current manual hash-lock update process pending decision on automation compatibility.",
+      "proposed_checkpoint": "2027-01-15"
+    }
+  ],
+  "formal_approval": false,
+  "production_authorized": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "DATED_ADMIN_OBSERVATION_NOT_ADMIN_APPROVAL",
+  "observed_at": "2026-12-13",
+  "commit": "2f3e68916fc91dafb6f2907441463e19a57bab38",
+  "repository": "IndiciumFIN/agents-cko",
+  "main_protected": true,
+  "rulesets": [
+    {
+      "id": 29394333,
+      "enforcement": "active",
+      "name": "Agents-CKO main - prevent deletion and force push"
+    }
+  ],
+  "last_completed_closure": {
+    "run_id": 49107477978,
+    "job_id": 151060283095,
+    "codeql_open_alerts": 0,
+    "secret_scanning": null,
+    "push_protection": null,
+    "secret_open_alerts": null,
+    "independent_review_rule": false,
+    "missing_strict_checks": [
+      "codeql-python",
+      "ddl-smoke",
+      "evidence",
+      "integrity",
+      "opa-native"
+    ],
+    "bypass_review": "HOLD_ADMIN",
+    "status": "FAIL"
+  },
+  "releases": 0,
+  "tags": "NOT_REVERIFIED",
+  "administrative_changes": false,
+  "formal_approval": false,
+  "production_authorized": false
+}
