@@ -26,6 +26,8 @@ CONTRACTS = {
     "security_predicate_policy_binding": ("logical.security_state", {"kill_switch": "EVIDENCE_BOUND_PREDICATE",
         "verified": "EVIDENCE_BOUND_PREDICATE", "policy_version": "REFERENCE"}),
     "distribution_scope_attribution": ("logical.distribution_rights", {"attribution": "REFERENCE", "audience": "RELATION_SET"}),
+    "version_reference_roles": ("documents.versions", {"previous_version_id": "REFERENCE", "retention_rule_id": "REFERENCE"}),
+    "risk_assessment_method": ("logical.risk_assessment", {"impact": "METHODOLOGY_BOUND_MEASURE", "likelihood": "METHODOLOGY_BOUND_MEASURE", "risk_id": "REFERENCE"}),
 }
 
 
@@ -80,6 +82,13 @@ def valid(rule, values, tenant=TENANT):
         a, audience = values["attribution"], values["audience"]
         return a["namespace"] == "attribution" and bool(audience) and all(
             x["namespace"] == "audience" for x in audience)
+    if rule == "version_reference_roles":
+        return (values["previous_version_id"]["namespace"], values["retention_rule_id"]["namespace"]) == (
+            "document_version", "retention_rule")
+    if rule == "risk_assessment_method":
+        # Same fixture methodology, but impact and likelihood need not share units.
+        return values["risk_id"]["namespace"] == "risk" and (
+            values["impact"]["method_version"] == values["likelihood"]["method_version"])
     return False
 
 
@@ -99,6 +108,8 @@ def samples():
     predicate = {"value": False, "evidence": role("evidence"), "rule_version": "v1"}
     security = {"kill_switch": predicate, "verified": dict(predicate, value=True), "policy_version": role("policy")}
     distribution = {"attribution": role("attribution"), "audience": [role("audience")]}
+    version = {"previous_version_id": role("document_version"), "retention_rule_id": role("retention_rule")}
+    assessment = {"impact": dict(measure, unit="impact"), "likelihood": dict(measure, unit="likelihood"), "risk_id": role("risk")}
     return {
         "quality_count_bounds": ({"numerator": 2, "denominator": 3},
             [{"numerator": 4, "denominator": 3}, {"numerator": 0, "denominator": 0},
@@ -132,6 +143,11 @@ def samples():
         "distribution_scope_attribution": (distribution, [dict(distribution, audience=[]),
             dict(distribution, attribution=role("audience")),
             dict(distribution, audience=[dict(role("audience"), tenant="fixture-b")])]),
+        "version_reference_roles": (version, [dict(version, previous_version_id=role("retention_rule")),
+            dict(version, retention_rule_id=role("document_version")),
+            dict(version, retention_rule_id=dict(role("retention_rule"), tenant="fixture-b"))]),
+        "risk_assessment_method": (assessment, [dict(assessment, likelihood=dict(measure, method_version="v2")),
+            dict(assessment, risk_id=role("artifact")), dict(assessment, impact=dict(measure, value=float("inf")))]),
     }
 
 

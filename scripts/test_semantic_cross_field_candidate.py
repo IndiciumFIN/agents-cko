@@ -7,7 +7,7 @@ from semantic_cross_field_candidate import exercise, valid, samples
 class CrossFieldTests(unittest.TestCase):
     def test_actual_register(self):
         result = exercise(load(REGISTER))
-        self.assertEqual((result["contracts"], result["fields"], result["checks"]), (10, 24, 40))
+        self.assertEqual((result["contracts"], result["fields"], result["checks"]), (12, 29, 48))
         self.assertFalse(result["production_authorized"])
 
     def test_all_negative_and_positive_cases(self):

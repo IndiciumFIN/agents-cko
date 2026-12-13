@@ -1,7 +1,7 @@
 import unittest
 import test_seed_closure_evidence as fixtures
 from seed_closure_evidence import assess
-from seed_independent_review_packet import packet
+from seed_independent_review_packet import packet, attach_filename_diagnostics
 
 
 class PacketTests(unittest.TestCase):
@@ -29,6 +29,35 @@ class PacketTests(unittest.TestCase):
         self.assertIn("OBTAIN_EXACT_REFERENCED_LICENSE_TEXT", r["license_work"][0]["tasks"])
         self.assertIsNone(r["license_work"][0]["decision"])
         self.assertFalse(r["promotion_authorized"])
+
+    def diagnostic_fixture(self):
+        r = packet(*self.fixture(), "c", "1", "2")
+        d = {"scope": "MISSING_LICENSE_FILENAME_DIAGNOSTICS_NOT_LEGAL_EQUIVALENCE",
+             "commit": "c", "archive_sha256": "a", "sbom_sha256": "s",
+             "reviewed_approved": 0, "promotion_authorized": False, "public_archive_distribution_authorized": False,
+             "missing_files": 1, "affected_stanzas": 2,
+             "state_counts": {"HOLD_NO_LOCAL_CANDIDATE": 1}, "rows": [
+                 {"original_name": "GPL-2", "occurrences": r["missing_reference_work"][0]["occurrences"],
+                  "state": "HOLD_NO_LOCAL_CANDIDATE", "substitution_authorized": False}]}
+        return r, d
+
+    def test_diagnostic_join(self):
+        r, d = self.diagnostic_fixture()
+        self.assertEqual(attach_filename_diagnostics(r, d)["filename_diagnostic_counts"],
+                         {"HOLD_NO_LOCAL_CANDIDATE": 1})
+        self.assertEqual(r["missing_reference_work"][0]["next_action"], "OBTAIN_EXACT_REFERENCED_TEXT")
+
+    def test_diagnostic_substitution_rejected(self):
+        r, d = self.diagnostic_fixture()
+        d["rows"][0]["substitution_authorized"] = True
+        with self.assertRaises(ValueError):
+            attach_filename_diagnostics(r, d)
+
+    def test_diagnostic_occurrence_drift(self):
+        r, d = self.diagnostic_fixture()
+        d["rows"][0]["occurrences"] = []
+        with self.assertRaises(ValueError):
+            attach_filename_diagnostics(r, d)
 
     def test_companion_mismatch(self):
         d, c, b = self.fixture()

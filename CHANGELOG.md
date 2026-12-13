@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.132 — 2026-12-13 (candidate)
+
+- Bind missing-license filename diagnostics and their exact input hashes to the independent review packet; route each filename to a separate review action, preserve all HOLD states and forbid automatic substitutions. Three added regression tests.
+- Parallel semantic review: add document version/retention reference roles and risk assessment methodology hypotheses. 12 contracts, 29 fields and 48 synthetic checks in total; no approved business semantics or physical mapping. rc.130 integrity previously confirmed; full rc.130/131 CI pending at implementation.
+
 ## v0.38.0-rc.131 — 2026-12-13 (candidate)
 
 - rc.130 integrity job PASS, 5 cross-field contracts / 10 fields / 20 synthetic checks verified. Full rc.129/130 engineering closure not yet observed.

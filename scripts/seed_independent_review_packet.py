@@ -87,6 +87,37 @@ def packet(docs, companion, closure, commit, run, attempt):
             "status": "HOLD"}
 
 
+def attach_filename_diagnostics(result, diagnostic):
+    """Reconcile every missing reference with its diagnostic, without substitution."""
+    require(diagnostic["scope"] == "MISSING_LICENSE_FILENAME_DIAGNOSTICS_NOT_LEGAL_EQUIVALENCE"
+            and all(diagnostic[k] == result[k] for k in ("commit", "archive_sha256", "sbom_sha256"))
+            and diagnostic["reviewed_approved"] == 0 and diagnostic["promotion_authorized"] is False
+            and diagnostic["public_archive_distribution_authorized"] is False, "diagnostic identity or approval")
+    expected = {r["name"]: r for r in result["missing_reference_work"]}
+    actual = {r["original_name"]: r for r in diagnostic["rows"]}
+    require(len(actual) == len(diagnostic["rows"]) == diagnostic["missing_files"]
+            == result["missing_reference_files"] and set(actual) == set(expected)
+            and diagnostic["affected_stanzas"] == result["missing_reference_stanzas"], "diagnostic population")
+    counts = Counter()
+    for name, row in expected.items():
+        observed = actual[name]
+        def occurrences(rows):
+            return Counter((r["spdx_id"], r["paragraph_index"], r["paragraph_sha256"]) for r in rows)
+        require(occurrences(row["occurrences"]) == occurrences(observed["occurrences"])
+                and observed["substitution_authorized"] is False, "diagnostic occurrence or substitution")
+        state = observed["state"]
+        require(state in ("HOLD_EXACT_FILE_READ_DISCREPANCY", "HOLD_FILENAME_VARIANT_REQUIRES_REVIEW",
+                          "HOLD_NO_LOCAL_CANDIDATE"), "diagnostic state")
+        counts[state] += 1
+        row["filename_diagnostic"] = observed
+        row["next_action"] = {"HOLD_EXACT_FILE_READ_DISCREPANCY": "RECONCILE_EXACT_READ",
+                              "HOLD_FILENAME_VARIANT_REQUIRES_REVIEW": "REVIEW_LITERAL_FILENAME_VARIANT",
+                              "HOLD_NO_LOCAL_CANDIDATE": "OBTAIN_EXACT_REFERENCED_TEXT"}[state]
+    require(dict(counts) == diagnostic["state_counts"], "diagnostic state population")
+    result["filename_diagnostic_counts"] = dict(sorted(counts.items()))
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("directory", "companion", "closure", "output"):
@@ -101,13 +132,22 @@ def main():
     require(companion["input_sha256"] == {k: sha(v) for k, v in raw.items()}, "companion input digests")
     result = packet({k: json.loads(v) for k, v in raw.items()}, companion, json.loads(base),
                     a.commit, a.run, a.attempt)
-    result["input_sha256"] = {**companion["input_sha256"], "companion": sha(comp), "closure": sha(base)}
+    diagnostic_raw = (a.directory / "seed-missing-license-review.json").read_bytes()
+    diagnostic = json.loads(diagnostic_raw)
+    require(diagnostic["input_sha256"]["manifest"] == sha(raw["manifest"])
+            and diagnostic["input_sha256"]["common"] == sha(raw["common"])
+            and diagnostic["input_sha256"]["installed"] == sha((a.directory / "seed-installed-rights.json").read_bytes()),
+            "diagnostic input digests")
+    result = attach_filename_diagnostics(result, diagnostic)
+    result["input_sha256"] = {**companion["input_sha256"], "companion": sha(comp), "closure": sha(base),
+                              "missing_license_diagnostic": sha(diagnostic_raw)}
     with a.output.open("x", encoding="utf-8") as out:
         json.dump(result, out, indent=2)
         out.write("\n")
     print("Independent review packet:", result["license_records"], "license records;",
           result["security_matches"], "security matches;", result["missing_reference_files"],
           "missing reference files;", result["missing_reference_stanzas"], "affected stanzas; approval HOLD")
+    print("Independent filename review:", result["filename_diagnostic_counts"], "; no substitutions")
 
 
 if __name__ == "__main__":
