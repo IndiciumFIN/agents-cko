@@ -249,6 +249,45 @@ def compare_rebuild(first, second):
             "status":"PASS_SCOPE" if all(equal.values()) else "HOLD_NON_IDENTICAL",
             "repository_snapshot_verified":False,"reproducibility_verified":False,"promotion_authorized":False}
 
+def package_database(image,key):
+    """Read installed package metadata from a stopped, exact local image."""
+    from inspect_installed_package_rights import read_file, parse_db
+    if image_id(image)!=image: raise ValueError("database image identity")
+    kind={"postgres":"apk","development":"deb"}[key]
+    container=run("docker","create","--entrypoint","/bin/false",image,capture_output=True,text=True).stdout.strip()
+    if not re.fullmatch(r"[a-f0-9]{64}",container): raise ValueError("database container identity")
+    try:
+        raw=read_file(container,{"apk":"/lib/apk/db/installed","deb":"/var/lib/dpkg/status"}[kind])
+    finally:
+        run("docker","rm","-v",container,capture_output=True)
+    return {"image_id":image,"database_sha256":hashlib.sha256(raw).hexdigest(),
+            "identities":[list(k) for k in sorted(parse_db(raw,kind))]}
+
+def compare_package_databases(first,second):
+    """Diagnostic only; no original inputs or package bytes inferred."""
+    sets=[]
+    for row in (first,second):
+        if (set(row)!={"image_id","database_sha256","identities"}
+            or not re.fullmatch(r"sha256:[a-f0-9]{64}",row["image_id"])
+            or not re.fullmatch(r"[a-f0-9]{64}",row["database_sha256"])):
+            raise ValueError("package database binding")
+        identities=row["identities"]
+        if not isinstance(identities,list) or not identities or any(
+            not isinstance(k,list) or len(k)!=3 or any(not isinstance(x,str) or not re.fullmatch(r"[A-Za-z0-9.+:~_-]{1,240}",x) for x in k)
+            for k in identities):
+            raise ValueError("invalid package population")
+        keys={tuple(k) for k in identities}
+        if len(keys)!=len(identities) or identities!=[list(k) for k in sorted(keys)]:
+            raise ValueError("duplicate or unordered package identity")
+        sets.append(keys)
+    a,b=sets
+    return {"scope":"INSTALLED_DATABASE_COMPARISON_NOT_ORIGINAL_INPUT_LOCK",
+            "first":first,"second":second,"identities_equal":a==b,
+            "database_bytes_equal":first["database_sha256"]==second["database_sha256"],
+            "removed":[list(k) for k in sorted(a-b)],"added":[list(k) for k in sorted(b-a)],
+            "reproducibility_verified":False,"promotion_authorized":False}
+
+
 def repeat(key,meta_path,output):
     first=checked_meta(key,meta_path)
     tag=TAG_PREFIX+key+":repeat"
@@ -263,6 +302,7 @@ def repeat(key,meta_path,output):
         smoke(key,second["local_image_id"])
         result=compare_rebuild(first,second)
         result["second_smoke_status"]="success"
+        result["package_database_comparison"]=compare_package_databases(package_database(first["local_image_id"],key),package_database(second["local_image_id"],key))
         with output.open("x") as out: json.dump(result,out,indent=2); out.write("\n")
         print("No-cache repeat:",key,result["status"],json.dumps(result["equal"],sort_keys=True))
     finally:

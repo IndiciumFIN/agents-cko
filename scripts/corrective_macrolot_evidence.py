@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from close_engineering import images
 from reconcile_container_packages import reconcile_packages
-from rebuild_candidate_images import compare_rebuild
+from rebuild_candidate_images import compare_rebuild, compare_package_databases
 from observe_package_binaries import reconcile as reconcile_binaries
 from apk_virtual_reconciliation import verify as verify_virtual
 from openvex_investigation import SCHEMA_BLOB, SCHEMA_COMMIT
@@ -73,7 +73,11 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         second=dict(first); first.update(r["first"]); second.update(r["second"])
         calc=compare_rebuild(first,second)
         require(all(r[k]==v for k,v in calc.items()),"repeat comparison")
-        repeats.append({"image_key":key,"status":r["status"],"equal":r["equal"],"layer_comparison":calc["layer_comparison"]})
+        db=r["package_database_comparison"]
+        require(db["first"]["image_id"]==first["local_image_id"] and db["second"]["image_id"]==second["local_image_id"],"repeat database image binding")
+        require(db["first"]["database_sha256"]==i["installed_database_sha256"] and db["first"]["identities"]==sorted([list(x[k] for k in ("name","version","architecture")) for x in i["installed_inventory"]["installed_packages"]]),"repeat first database drift")
+        require(json.dumps(db,sort_keys=True)==json.dumps(compare_package_databases(db["first"],db["second"]),sort_keys=True),"repeat database comparison drift")
+        repeats.append({"image_key":key,"status":r["status"],"equal":r["equal"],"layer_comparison":calc["layer_comparison"],"database_comparison":{k:db[k] for k in ("identities_equal","database_bytes_equal","removed","added")}})
         proposals.append(adoption(images()[key],m,next(x for x in packages["rows"] if x["image_key"]==key)))
         e=read(p/"candidate-openvex-evidence.json"); identity(e,ident)
         d=read(p/"candidate-openvex.json")

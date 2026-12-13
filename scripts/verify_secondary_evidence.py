@@ -43,6 +43,10 @@ def main():
     expected=project(d,h,ident,z,parse((ROOT/"audit/master-backlog-f01-f17.json").read_bytes()))
     actual=parse(a.verify.read_bytes())
     additional(actual,ident)
+    require(actual["source_sha256"]==h,"source digest mismatch")
+    for row in actual["rows"]:
+        require(all(k in h and h[k]==v for k,v in row["source_sha256"].items()),"row source digest mismatch")
+    require(count(actual["rows"][2]["facts"]["medium_matches"])==count(d["queues"]["medium_matches"])==count(d["triage"]["medium_matches"]),"independent Medium population check")
     verify_report(actual,expected)
     print("Secondary R1.4: PASS_SCOPE; program HOLD")
 if __name__=="__main__": main()

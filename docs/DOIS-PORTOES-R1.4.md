@@ -7,3 +7,5 @@ External experimental V4 source is not in this repository; secondary successor u
 Rebuild diagnostic compares ordered DiffIDs; R1.3 PostgreSQL had 9/10 common layers. No cause or original inputs proven. R1.4 pending CI; no review, approval, or risk acceptance closed.
 
 Independent inspection of the historical ZIP found 21 unique SPDX DEPENDENCY_OF edges to the virtual package. All 21 provider identities have current signed-name/version APK binary observations (not original input hashes). The new verifier requires the resolved direct provider population to equal the SPDX edge population; missing/extra edges remain HOLD. The raw APK database from R1.3 was not retained, so its dependency expressions cannot be independently replayed.
+
+The historical development image also had a single divergent layer (2/2 total; one matching). R1.4 adds a same-run comparison of the first and repeat installed package database digests and exact name/version/architecture populations. First-build data must match the earlier installed inventory. Identical package populations do not establish identical original inputs or image contents.

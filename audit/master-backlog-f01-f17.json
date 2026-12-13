@@ -1129,6 +1129,25 @@
     "production_authorized": false,
     "promotion_authorized": false,
     "historical_spdx_direct_dependency_count": 21,
-    "historical_spdx_dependency_binary_observations": 21
+    "historical_spdx_dependency_binary_observations": 21,
+    "historical_layer_comparison": {
+      "postgres": {
+        "first_count": 10,
+        "second_count": 10,
+        "common_prefix": 9,
+        "different_positions": [
+          10
+        ]
+      },
+      "development": {
+        "first_count": 2,
+        "second_count": 2,
+        "common_prefix": 1,
+        "different_positions": [
+          2
+        ]
+      }
+    },
+    "installed_database_comparison": "IMPLEMENTED_CI_PENDING"
   }
 }

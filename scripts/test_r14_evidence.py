@@ -1,8 +1,15 @@
+import copy
 import json
+import tempfile
+from pathlib import Path
+import subprocess
+import sys
 import unittest
 from apk_virtual_reconciliation import derive,sha
 from compare_evidence_gates import compare
-from master_execution_evidence import verify_report
+from master_execution_evidence import verify_report, ZERO, ZERO_TREE, SCOPES, collect, SOURCES
+from verify_secondary_evidence import additional
+from rebuild_candidate_images import compare_package_databases
 class R14Tests(unittest.TestCase):
     def fixture(self):
         raw=(b"P:.postgresql-rundeps\nV:1\nA:noarch\nT:virtual meta package\nD:so:libx.so\n\n"
@@ -52,4 +59,56 @@ class R14Tests(unittest.TestCase):
     def test_canonical_types(self):
         with self.assertRaises(ValueError): verify_report({"schema_version":True},{"schema_version":1})
         with self.assertRaises(ValueError): verify_report({"facts":{}},{"facts":{"n":0}})
+    def test_rebuild_db_difference(self):
+        a={"image_id":"sha256:"+"a"*64,"database_sha256":"b"*64,"identities":[["pkg","1","noarch"]]}
+        b=dict(a,image_id="sha256:"+"c"*64,database_sha256="d"*64,identities=[["pkg","2","noarch"]])
+        r=compare_package_databases(a,b)
+        self.assertFalse(r["identities_equal"])
+        self.assertEqual(r["added"],[["pkg","2","noarch"]])
+        self.assertEqual(r["removed"],[["pkg","1","noarch"]])
+        self.assertFalse(r["reproducibility_verified"])
+        self.assertFalse(compare_package_databases(a,dict(a,database_sha256="e"*64))["database_bytes_equal"])
+        with self.assertRaises(ValueError): compare_package_databases(a,dict(b,identities=b["identities"]*2))
+    def secondary_fixture(self):
+        ident=("a"*40,"123","1")
+        rows=[{"scope":s,"facts":{"n":1},"source_sha256":{"closure":"f"*64},"status":"OBSERVED_PARTIAL","completion":"HOLD"} for s in SCOPES]
+        rows[0]["facts"]={"binaries":{"postgres":{"observed":45,"total":46}},
+            "apk_virtual_reconciliation":{"binary_hash_observations":45,"installed_identities":46,
+                "reconciled_components":46,"original_build_inputs_verified":False,"reproducibility_verified":False,
+                "promotion_authorized":False}}
+        rows[2]["facts"]={"medium_matches":255,"p0_02":"FAIL"}
+        return {"schema_version":1,"commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],
+                "version_zero_preserved":True,"baseline_commit":ZERO,"baseline_tree":ZERO_TREE,
+                "verification_status":"PASS_SCOPE","program_status":"HOLD","formal_approval":False,
+                "production_authorized":False,"promotion_authorized":False,"rows":rows,
+                "observed_partial":len(rows),"hold_no_source":0},ident
+    def test_secondary_rejects_scope_identity_and_schema_mutations(self):
+        report,ident=self.secondary_fixture()
+        self.assertTrue(additional(report,ident))
+        variants=[]
+        for k,v in (("version_zero_preserved",False),("schema_version",True),("run_id",None)):
+            variants.append(dict(report,**{k:v}))
+        variants.append(dict(report,rows=report["rows"]+[report["rows"][0]]))
+        variants.append(dict(report,rows=report["rows"]+[dict(report["rows"][0],scope="F99")]))
+        empty=copy.deepcopy(report);empty["rows"][1]["facts"]={};variants.append(empty)
+        altered=copy.deepcopy(report);altered["rows"][2]["facts"]["medium_matches"]=0
+        for bad in variants:
+            with self.subTest(bad=bad),self.assertRaises((ValueError,KeyError,TypeError)):
+                additional(bad,ident)
+        with self.assertRaises(ValueError): verify_report(altered,report)
+    def test_coordinated_unattested_source_mutation_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in SOURCES.values(): (root/name).write_text('{"medium_matches":0}')
+            def reject(path,ident): raise ValueError("no authenticated source")
+            with self.assertRaises(ValueError): collect(root,("a"*40,"123","1"),verify=reject)
+    def test_comparator_cli_fails_when_sources_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);output=root/"result.json"
+            script=Path(__file__).with_name("compare_evidence_gates.py")
+            proc=subprocess.run([sys.executable,str(script),"--sources",str(root/"absent"),
+                                 "--verify",str(root/"absent.json"),"--output",str(output)],
+                                capture_output=True,timeout=30)
+            self.assertNotEqual(proc.returncode,0)
+            self.assertEqual(len(json.loads(output.read_text())["findings"]),2)
 if __name__=="__main__": unittest.main()
