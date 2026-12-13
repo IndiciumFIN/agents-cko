@@ -22,7 +22,7 @@ A estrutura de integração com ferramentas externas tem precedência sobre a co
 | `.github/pull_request_template.md` | Modelo padrão publicado | Cópia idêntica; nome nativo em minúsculas |
 | `.github/dependabot.yml` | Configuração de manutenção | Manter; cobertura atual de GitHub Actions, sem aprovação automática |
 | `.github/workflows/engineering.yml` | CI de engenharia | Manter nome, localização, IDs de jobs e contratos de evidência |
-| `.github/workflows/license-approval.yml` | Validação de decisão assinada | Manter; execução não concede aprovação jurídica |
+| `.github/workflows/licensing.yml` | Validação de decisão assinada | Manter; execução não concede aprovação jurídica |
 | `.devcontainer/devcontainer.json` | Configuração de desenvolvimento | Manter; descoberta automática e ciclo de vida na CI |
 | `.devcontainer/devcontainer-lock.json` | Lock de Features | Destino previsto pelo validador atual; não criar sem resolução, verificação e homologação |
 | `CONTRIBUTING.md`, `SECURITY.md`, `README.md`, `CHANGELOG.md` | Documentação de entrada do repositório | Manter na raiz; evitar cópias concorrentes em .github/ |
