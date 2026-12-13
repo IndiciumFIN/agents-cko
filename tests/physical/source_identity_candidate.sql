@@ -2262,12 +2262,222 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.83 M05: security and oversight observations, never execution authority.
+CREATE SCHEMA security_candidate;
+REVOKE ALL ON SCHEMA security_candidate FROM PUBLIC;
+CREATE TABLE security_candidate.systems (
+ tenant_id uuid NOT NULL, system_id uuid NOT NULL,
+ system_ref text NOT NULL CHECK(btrim(system_ref)<>''), version_ref text NOT NULL CHECK(btrim(version_ref)<>''),
+ scope_ref text NOT NULL CHECK(btrim(scope_ref)<>''),
+ PRIMARY KEY(tenant_id,system_id), UNIQUE(tenant_id,system_ref,version_ref)
+);
+CREATE TABLE security_candidate.security_states (
+ tenant_id uuid NOT NULL, security_state_id uuid NOT NULL, system_id uuid NOT NULL,
+ context_ref text NOT NULL CHECK(btrim(context_ref)<>''),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ state text NOT NULL CHECK(state IN ('HOLD','STOPPED')),
+ PRIMARY KEY(tenant_id,security_state_id), UNIQUE(tenant_id,security_state_id,system_id),
+ FOREIGN KEY(tenant_id,system_id) REFERENCES security_candidate.systems(tenant_id,system_id)
+);
+CREATE TABLE security_candidate.incident_records (
+ tenant_id uuid NOT NULL, incident_id uuid NOT NULL, system_id uuid NOT NULL, security_state_id uuid NOT NULL,
+ incident_ref text NOT NULL CHECK(btrim(incident_ref)<>''),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ state text NOT NULL CHECK(state IN ('OPEN','CONTAINMENT_HOLD')),
+ PRIMARY KEY(tenant_id,incident_id), UNIQUE(tenant_id,system_id,incident_ref),
+ FOREIGN KEY(tenant_id,security_state_id,system_id)
+ REFERENCES security_candidate.security_states(tenant_id,security_state_id,system_id)
+);
+CREATE TABLE security_candidate.tool_versions (
+ tenant_id uuid NOT NULL, tool_version_id uuid NOT NULL, system_id uuid NOT NULL,
+ tool_ref text NOT NULL CHECK(btrim(tool_ref)<>''), version_ref text NOT NULL CHECK(btrim(version_ref)<>''),
+ manifest_sha256 text NOT NULL CHECK(manifest_sha256 ~ '^[0-9a-f]{64}$'),
+ scope_ref text NOT NULL CHECK(btrim(scope_ref)<>''), review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,tool_version_id), UNIQUE(tenant_id,system_id,tool_ref,version_ref),
+ FOREIGN KEY(tenant_id,system_id) REFERENCES security_candidate.systems(tenant_id,system_id)
+);
+ALTER TABLE agent_candidate.runs ADD UNIQUE(tenant_id,run_id,request_id);
+ALTER TABLE agent_candidate.decision_observations ADD UNIQUE(tenant_id,decision_id,run_id,policy_ref,outcome);
+CREATE TABLE security_candidate.policy_decisions (
+ tenant_id uuid NOT NULL, decision_id uuid NOT NULL, run_id uuid NOT NULL, request_id uuid NOT NULL,
+ observation_id uuid NOT NULL, policy_ref text NOT NULL, outcome text NOT NULL CHECK(outcome IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,decision_id),
+ UNIQUE(tenant_id,observation_id),
+ FOREIGN KEY(tenant_id,run_id,request_id) REFERENCES agent_candidate.runs(tenant_id,run_id,request_id),
+ FOREIGN KEY(tenant_id,observation_id,run_id,policy_ref,outcome)
+ REFERENCES agent_candidate.decision_observations(tenant_id,decision_id,run_id,policy_ref,outcome)
+);
+CREATE TABLE security_candidate.action_approvals (
+ tenant_id uuid NOT NULL, approval_id uuid NOT NULL, request_id uuid NOT NULL,
+ agent_version_id uuid NOT NULL, resource_ref text NOT NULL, action_digest text NOT NULL, operation text NOT NULL,
+ requester_ref text NOT NULL CHECK(btrim(requester_ref)<>''), reviewer_ref text NOT NULL CHECK(btrim(reviewer_ref)<>''),
+ reviewed_at timestamptz NOT NULL CHECK(isfinite(reviewed_at)),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,approval_id),
+ FOREIGN KEY(tenant_id,request_id,agent_version_id,resource_ref,action_digest,operation)
+ REFERENCES agent_candidate.action_requests(tenant_id,request_id,agent_version_id,resource_ref,action_digest,operation),
+ CHECK(requester_ref<>reviewer_ref)
+);
+DO $setup$
+DECLARE tbl text;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY['systems','security_states','incident_records','tool_versions','policy_decisions','action_approvals'] LOOP
+ EXECUTE format('ALTER TABLE security_candidate.%I ENABLE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('ALTER TABLE security_candidate.%I FORCE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('CREATE POLICY tenant_read ON security_candidate.%I FOR SELECT USING(tenant_id=source_candidate.current_tenant())',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_row BEFORE UPDATE OR DELETE ON security_candidate.%I FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_truncate BEFORE TRUNCATE ON security_candidate.%I FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ END LOOP;
+END
+$setup$;
+REVOKE ALL ON ALL TABLES IN SCHEMA security_candidate FROM PUBLIC;
+GRANT USAGE ON SCHEMA security_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT SELECT ON ALL TABLES IN SCHEMA security_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ sys uuid:=gen_random_uuid();
+ sys2 uuid:=gen_random_uuid();
+ ss uuid:=gen_random_uuid();
+ tool uuid:=gen_random_uuid();
+ inc uuid:=gen_random_uuid();
+ pd uuid:=gen_random_uuid();
+ req uuid;
+ run uuid;
+ obs uuid;
+ av uuid;
+ digest text;
+ resource text;
+ policy text;
+ t timestamptz:=statement_timestamp();
+BEGIN
+ SELECT r.request_id,r.run_id,d.decision_id,r.agent_version_id,r.action_digest,r.resource_ref,d.policy_ref
+ INTO STRICT req,run,obs,av,digest,resource,policy FROM agent_candidate.runs r
+ JOIN agent_candidate.decision_observations d ON d.tenant_id=r.tenant_id AND d.run_id=r.run_id
+ WHERE r.tenant_id=a AND r.operation='read' AND d.outcome='HOLD';
+ INSERT INTO security_candidate.systems VALUES(a,sys,'fixture-system','1','fixture-scope'),(a,sys2,'other-system','1','fixture-scope');
+ INSERT INTO security_candidate.security_states VALUES(a,ss,sys,'fixture-context',repeat('a',64),t,'STOPPED');
+ INSERT INTO security_candidate.incident_records VALUES(a,inc,sys,ss,'fixture-incident',t,'OPEN');
+ INSERT INTO security_candidate.tool_versions VALUES(a,tool,sys,'fixture-tool','1',repeat('b',64),'fixture-scope','HOLD');
+ INSERT INTO security_candidate.policy_decisions VALUES(a,pd,run,req,obs,policy,'HOLD');
+ INSERT INTO security_candidate.action_approvals VALUES(a,gen_random_uuid(),req,av,resource,digest,'read','fixture-requester','fixture-reviewer',t,'HOLD');
+ RAISE NOTICE 'PASS T225 complete security and oversight documentary chain recorded';
+ BEGIN
+ INSERT INTO security_candidate.systems VALUES(a,gen_random_uuid(),'fixture-system','1','different-scope');
+ RAISE EXCEPTION 'duplicate system version';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T226 system version identity unique'; END;
+ BEGIN
+ INSERT INTO security_candidate.security_states VALUES(a,gen_random_uuid(),sys,'fixture-context',repeat('a',64),t,'RUNNING');
+ RAISE EXCEPTION 'active execution state accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T227 security fixture cannot enable execution'; END;
+ BEGIN
+ INSERT INTO security_candidate.security_states VALUES(b,gen_random_uuid(),sys,'fixture-context',repeat('a',64),t,'HOLD');
+ RAISE EXCEPTION 'foreign system linked';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T228 security state tenant bound'; END;
+ BEGIN
+ INSERT INTO security_candidate.incident_records VALUES(a,gen_random_uuid(),sys2,ss,'fixture-incident',t,'OPEN');
+ RAISE EXCEPTION 'incident system mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T229 incident bound to exact system state'; END;
+ BEGIN
+ INSERT INTO security_candidate.incident_records VALUES(a,gen_random_uuid(),sys,ss,'fixture-incident',t,'OPEN');
+ RAISE EXCEPTION 'duplicate incident';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T230 incident identity unique'; END;
+ BEGIN
+ INSERT INTO security_candidate.incident_records VALUES(a,gen_random_uuid(),sys,ss,'other-incident',t,'RESOLVED');
+ RAISE EXCEPTION 'resolution certified';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T231 incident fixture cannot certify resolution'; END;
+ BEGIN
+ INSERT INTO security_candidate.tool_versions VALUES(a,gen_random_uuid(),sys,'fixture-tool','2','invalid','fixture-scope','HOLD');
+ RAISE EXCEPTION 'invalid manifest digest';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T232 tool manifest digest required'; END;
+ BEGIN
+ INSERT INTO security_candidate.tool_versions VALUES(a,gen_random_uuid(),sys,'fixture-tool','2',repeat('b',64),'fixture-scope','APPROVED');
+ RAISE EXCEPTION 'tool approved';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T233 tool fixture cannot approve execution'; END;
+ BEGIN
+ INSERT INTO security_candidate.policy_decisions VALUES(a,gen_random_uuid(),run,gen_random_uuid(),obs,policy,'HOLD');
+ RAISE EXCEPTION 'request mismatch';
+ EXCEPTION WHEN foreign_key_violation OR unique_violation THEN RAISE NOTICE 'PASS T234 policy decision cannot bind mismatched request or reuse observation'; END;
+ BEGIN
+ INSERT INTO security_candidate.policy_decisions VALUES(a,gen_random_uuid(),run,req,gen_random_uuid(),policy,'HOLD');
+ RAISE EXCEPTION 'missing observation accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T235 policy decision requires exact observation'; END;
+ BEGIN
+ INSERT INTO security_candidate.policy_decisions VALUES(a,gen_random_uuid(),run,req,obs,policy,'ALLOW');
+ RAISE EXCEPTION 'authorization accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T236 policy decision cannot issue ALLOW'; END;
+ BEGIN
+ INSERT INTO security_candidate.action_approvals VALUES(a,gen_random_uuid(),req,av,resource,repeat('f',64),'read','requester','reviewer',t,'HOLD');
+ RAISE EXCEPTION 'action digest mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T237 oversight bound to action digest'; END;
+ BEGIN
+ INSERT INTO security_candidate.action_approvals VALUES(a,gen_random_uuid(),req,av,resource,digest,'draft','requester','reviewer',t,'HOLD');
+ RAISE EXCEPTION 'operation mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T238 oversight bound to exact operation'; END;
+ BEGIN
+ INSERT INTO security_candidate.action_approvals VALUES(a,gen_random_uuid(),req,av,resource,digest,'read','same','same',t,'HOLD');
+ RAISE EXCEPTION 'self review accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T239 identical requester and reviewer references rejected'; END;
+ BEGIN
+ INSERT INTO security_candidate.action_approvals VALUES(a,gen_random_uuid(),req,av,resource,digest,'read','requester','reviewer',t,'APPROVED');
+ RAISE EXCEPTION 'human approval issued';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T240 oversight fixture cannot confer authority'; END;
+ BEGIN
+ UPDATE security_candidate.tool_versions SET scope_ref='wider' WHERE tool_version_id=tool;
+ RAISE EXCEPTION 'tool scope rewritten';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T241 tool scope evidence immutable'; END;
+ BEGIN
+ DELETE FROM security_candidate.policy_decisions WHERE decision_id=pd;
+ RAISE EXCEPTION 'decision removed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T242 policy decision immutable'; END;
+ BEGIN
+ TRUNCATE security_candidate.action_approvals;
+ RAISE EXCEPTION 'oversight removed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T243 bulk oversight removal blocked'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM security_candidate.systems)<>2 OR (SELECT count(*) FROM security_candidate.action_approvals)<>1
+ THEN RAISE EXCEPTION 'owner scope incorrect'; END IF;
+ RAISE NOTICE 'PASS T244 owning tenant sees security evidence';
+ BEGIN
+ UPDATE security_candidate.incident_records SET state='CONTAINMENT_HOLD';
+ RAISE EXCEPTION 'reader modified incident';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T245 reader cannot modify security evidence'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM security_candidate.systems) OR EXISTS(SELECT FROM security_candidate.security_states)
+ OR EXISTS(SELECT FROM security_candidate.incident_records) OR EXISTS(SELECT FROM security_candidate.tool_versions)
+ OR EXISTS(SELECT FROM security_candidate.policy_decisions) OR EXISTS(SELECT FROM security_candidate.action_approvals)
+ THEN RAISE EXCEPTION 'foreign evidence visible'; END IF;
+ RAISE NOTICE 'PASS T246 security evidence isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM security_candidate.systems) OR EXISTS(SELECT FROM security_candidate.action_approvals)
+ THEN RAISE EXCEPTION 'unmapped evidence visible'; END IF;
+ RAISE NOTICE 'PASS T247 unmapped principal sees no oversight evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
     IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
        EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('risk_candidate') IS NOT NULL OR to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
+       to_regnamespace('security_candidate') IS NOT NULL OR to_regnamespace('risk_candidate') IS NOT NULL OR to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;

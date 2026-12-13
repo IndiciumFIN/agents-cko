@@ -51,6 +51,12 @@ MAPPINGS={
     "risk.exceptions":"risk_candidate.exceptions",
     "risk.reviews":"risk_candidate.reviews",
     "controls.evaluations":"risk_candidate.evaluations",
+    "core.systems":"security_candidate.systems",
+    "kernel.security_states":"security_candidate.security_states",
+    "incidents.records":"security_candidate.incident_records",
+    "tools.tool_versions":"security_candidate.tool_versions",
+    "policy.decisions":"security_candidate.policy_decisions",
+    "human_oversight.action_approvals":"security_candidate.action_approvals",
 }
 SUPPLEMENTAL={"documents.lifecycle_events":"source_candidate.lifecycle_evidence"}
 HELPERS={
