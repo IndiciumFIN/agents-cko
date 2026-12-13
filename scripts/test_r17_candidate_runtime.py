@@ -1,7 +1,10 @@
 import sqlite3
+import tempfile
+import json
+from pathlib import Path
 import unittest
-from candidate_knowledge_runtime import initialize,put,retrieve,connect,select_model
-from candidate_admin_runtime import dashboard
+from candidate_knowledge_runtime import initialize,put,retrieve,connect,select_model,register_model,registered_model
+from candidate_admin_runtime import dashboard,make_app
 from candidate_agent_journal import initialize as journal_init,process
 from test_candidate_agent_journal import fixture
 
@@ -30,6 +33,19 @@ class KnowledgeTests(unittest.TestCase):
     def test_connector_denials(self):
         for tool,args in [("shell",{}),("local-knowledge-read",{"id":"doc","version":"1","tenant":"b"})]:
             with self.assertRaises(ValueError):connect(self.conn,self.ctx,tool,args)
+    def test_persistent_reopen(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"knowledge.sqlite"
+            ctx=dict(self.ctx,model_register=True)
+            conn=sqlite3.connect(path);initialize(conn)
+            put(conn,ctx,"persist","1","persisted");register_model(conn,ctx,"fixture","1");conn.close()
+            conn=sqlite3.connect(path)
+            try:
+                self.assertEqual(retrieve(conn,ctx,"persist","1")["content"],"persisted")
+                self.assertEqual(registered_model(conn,ctx,"fixture","1")["version"],"1")
+                with self.assertRaises(sqlite3.IntegrityError):register_model(conn,ctx,"fixture","1")
+                with self.assertRaises(ValueError):registered_model(conn,dict(ctx,tenant="b"),"fixture","1")
+            finally:conn.close()
 class AdminTests(unittest.TestCase):
     def setUp(self):
         self.conn=sqlite3.connect(":memory:");journal_init(self.conn)
@@ -49,4 +65,19 @@ class AdminTests(unittest.TestCase):
         self.assertEqual(dashboard(self.conn,self.ctx,"a",after=d["next_after"])["telemetry"]["rows"],1)
     def test_bounds(self):
         with self.assertRaises(ValueError):dashboard(self.conn,self.ctx,"a",limit=True)
+    def test_http_adapter(self):
+        def factory():
+            conn=sqlite3.connect(":memory:");journal_init(conn)
+            for tenant,ident in [("a","q1"),("b","private")]:process(conn,*fixture(tenant,ident))
+            return conn
+        def call(path,query="",method="GET",ctx=None):
+            app=make_app(factory,lambda:self.ctx if ctx is None else ctx);headers=[]
+            data=b"".join(app({"PATH_INFO":path,"QUERY_STRING":query,"REQUEST_METHOD":method,"HTTP_X_TENANT":"b"},lambda status,h:headers.append((status,dict(h)))))
+            self.assertEqual(headers[0][1]["Cache-Control"],"no-store")
+            return headers[0][0],data
+        status,body=call("/admin/journal");self.assertEqual(status,"200 OK");self.assertIn(b"q1",body);self.assertNotIn(b"private",body)
+        status,body=call("/admin/telemetry");self.assertEqual(status,"200 OK");self.assertEqual(json.loads(body)["receipts"],1)
+        self.assertEqual(call("/admin/journal","tenant=b")[0],"400 Bad Request")
+        self.assertEqual(call("/admin/journal",method="POST")[0],"405 Method Not Allowed")
+        self.assertEqual(call("/admin/journal",ctx={"tenant":"a"})[0],"403 Forbidden")
 if __name__=="__main__":unittest.main()

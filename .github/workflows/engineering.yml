@@ -744,6 +744,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/compare_evidence_gates.py --sources master-inputs --verify master-execution-evidence.json --output two-gates-evidence.json
+      - name: Generate unsigned license batches from attested packets
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/license_batch_drafts.py --packet master-inputs/license-review-packet.json --output license-batch-drafts.json
+          python3 scripts/license_batch_drafts.py --packet master-inputs/seed-license-review-packet.json --output seed-license-batch-drafts.json
       - name: Retain verified observations without granting approval
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -752,6 +759,8 @@ jobs:
           path: |
             master-execution-evidence.json
             two-gates-evidence.json
+            license-batch-drafts.json
+            seed-license-batch-drafts.json
           retention-days: 30
           if-no-files-found: error
 

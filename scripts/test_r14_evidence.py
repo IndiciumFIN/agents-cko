@@ -72,6 +72,9 @@ class R14Tests(unittest.TestCase):
     def secondary_fixture(self):
         ident=("a"*40,"123","1")
         rows=[{"scope":s,"facts":{"n":1},"source_sha256":{"closure":"f"*64},"status":"OBSERVED_PARTIAL","completion":"HOLD"} for s in SCOPES]
+        rows[0]["status"]="PASS_SCOPE";rows[0]["facts"]={"positive_verified":True,"tampering_rejected":True,"wrong_principal_rejected":True}
+        for row in (rows[11],rows[12]):
+            row["status"]="HOLD_NO_SOURCE";row["facts"]={"local_candidate_executed":True,"external_operation_verified":False,"production_iam_verified":False}
         rows[1]["facts"]={"binaries":{"postgres":{"observed":45,"total":46}},
             "apk_virtual_reconciliation":{"binary_hash_observations":45,"installed_identities":46,
                 "reconciled_components":46,"original_build_inputs_verified":False,"reproducibility_verified":False,
@@ -81,7 +84,7 @@ class R14Tests(unittest.TestCase):
                 "version_zero_preserved":True,"baseline_commit":ZERO,"baseline_tree":ZERO_TREE,
                 "verification_status":"PASS_SCOPE","program_status":"HOLD","formal_approval":False,
                 "production_authorized":False,"promotion_authorized":False,"rows":rows,
-                "observed_partial":len(rows),"hold_no_source":0},ident
+                "observed_partial":len(rows)-3,"hold_no_source":2},ident
     def test_secondary_rejects_scope_identity_and_schema_mutations(self):
         report,ident=self.secondary_fixture()
         self.assertTrue(additional(report,ident))

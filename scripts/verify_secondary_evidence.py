@@ -13,7 +13,10 @@ def additional(report,ident):
     require(report["verification_status"]=="PASS_SCOPE" and report["program_status"]=="HOLD","boundary")
     require(all(report[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"authority")
     rows=report["rows"]
-    require(tuple(row["scope"] for row in rows)==SCOPES,"exact scopes")
+    require(tuple(row["scope"] for row in rows)==SCOPES and len(rows)==17,"exact scopes")
+    require(rows[0]["status"]=="PASS_SCOPE" and all(rows[0]["facts"][k] is True for k in ("positive_verified","tampering_rejected","wrong_principal_rejected")),"F01 proof facts")
+    for row in (rows[11],rows[12]):
+        require(row["status"]=="HOLD_NO_SOURCE" and row["facts"]["local_candidate_executed"] is True and row["facts"]["external_operation_verified"] is False and row["facts"]["production_iam_verified"] is False,"external operational boundary")
     for row in rows:
         require(type(row["facts"]) is dict and type(row["source_sha256"]) is dict,"fact type")
         require(all(re.fullmatch(r"[0-9a-f]{64}",v) for v in row["source_sha256"].values()),"source hashes")

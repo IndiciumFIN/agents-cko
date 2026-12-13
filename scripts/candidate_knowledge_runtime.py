@@ -18,7 +18,16 @@ def select_model(ctx,registry,model,version):
     return {"model":model,"version":version,"tenant":tenant,"selection":"CANDIDATE_ONLY","inference_authorized":False,"dispatch":False}
 def initialize(conn):
     conn.execute("CREATE TABLE IF NOT EXISTS knowledge (tenant TEXT NOT NULL, id TEXT NOT NULL, version TEXT NOT NULL, content TEXT NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(tenant,id,version))")
+    conn.execute("CREATE TABLE IF NOT EXISTS model_registry (tenant TEXT NOT NULL, model TEXT NOT NULL, version TEXT NOT NULL, enabled INTEGER NOT NULL CHECK(enabled IN (0,1)), PRIMARY KEY(tenant,model,version))")
     conn.commit()
+def register_model(conn,ctx,model,version):
+    tenant=scope(ctx,"model_register")
+    require(label(model) and label(version),"exact model identity")
+    with conn:conn.execute("INSERT INTO model_registry VALUES(?,?,?,1)",(tenant,model,version))
+def registered_model(conn,ctx,model,version):
+    tenant=scope(ctx,"model_select")
+    rows=[{"tenant":t,"model":m,"version":v,"enabled":enabled==1} for t,m,v,enabled in conn.execute("SELECT tenant,model,version,enabled FROM model_registry WHERE tenant=? AND model=? AND version=?",(tenant,model,version))]
+    return select_model(ctx,rows,model,version)
 def put(conn,ctx,ident,version,content):
     tenant=scope(ctx,"knowledge_write")
     require(label(ident) and label(version) and isinstance(content,str) and 0<len(content.encode())<=8192,"invalid knowledge record")

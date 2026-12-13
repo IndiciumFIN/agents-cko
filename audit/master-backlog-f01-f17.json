@@ -1288,6 +1288,23 @@
     "license_batch_drafts": "UNSIGNED_HOLD",
     "formal_approval": false,
     "production_authorized": false,
-    "promotion_authorized": false
+    "promotion_authorized": false,
+    "initial_observation": {
+      "run_id": "49133847123",
+      "commit": "29a9d812bf3b1b23a58c3eac384b7fcc58632f04",
+      "F12": {
+        "tests": 8,
+        "passed": 8,
+        "artifact_id": 16684326950,
+        "sha256": "2942e15cca4f3710560f36257665a91a3db8ba6c78a3ec5570e06a273563ca55"
+      },
+      "F13": {
+        "tests": 5,
+        "passed": 5,
+        "artifact_id": 16684506662,
+        "sha256": "c3703f33eae8187df809bec81c270152f923ff87009c2514086f49484a0830b7"
+      }
+    },
+    "followup": "PERSISTENT_MODEL_AND_KNOWLEDGE_WSGI_AND_CI_BATCH_DRAFTS_PENDING"
   }
 }
