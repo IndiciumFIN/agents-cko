@@ -155,7 +155,7 @@ def evaluate(packet,packet_hash,registry,events,now,verify=verify_signature):
                 require(auth and e["authorization_event_sha256"]==auth[0] and principal!=auth[1] and issued<auth[2] and not auth[3],"separate ESM scope authorization required")
             else:
                 require(e["authorization_event_sha256"] is None,"unexpected authorization")
-            decisions[fid]=(h,principal,expires,signer["revoked"],recommendation)
+            decisions[fid]=(h,principal,expires,signer["revoked"],recommendation,e["authorization_event_sha256"])
         elif kind=="REVOKE":
             require(recommendation=="HOLD" and e["authorization_event_sha256"] is None and (prior or auth),"invalid revocation")
             require(signer["role"]=="administrator" or (prior and principal==prior[1]),"revocation authority")
@@ -164,7 +164,12 @@ def evaluate(packet,packet_hash,registry,events,now,verify=verify_signature):
         heads[fid]=h
         history.append({"event_id":e["event_id"],"finding_id":fid,"event_sha256":h,"kind":kind,"principal":principal,
                         "active_at_evaluation":not signer["revoked"] and now<expires})
-    active={fid:d[4] for fid,d in decisions.items() if not d[3] and now<d[2]}
+    active={}
+    for fid,d in decisions.items():
+        auth=authorizations.get(fid)
+        if d[3] or now>=d[2]: continue
+        if d[5] is not None and (not auth or auth[0]!=d[5] or auth[3] or now>=auth[2]): continue
+        active[fid]=d[4]
     # Authorization and proposal remain non-operative even if signed and active.
     return {"scope":"SIGNED_RECOMMENDATION_VALIDATION_NOT_APPROVAL","packet_sha256":packet_hash,
             "registry_sha256":digest(registry),"evaluated_at":iso(now),"trusted_identities":len(people),
@@ -185,7 +190,9 @@ def main():
     try:
         packet=make_packet(a.packages,a.rebuilds,a.queues,a.closure,a.kev,ident)
         write(a.packet,packet)
-        result=evaluate(packet,sha(a.packet.read_bytes()),load(a.registry),load(a.events)["events"],datetime.now(timezone.utc))
+        ledger=load(a.events)
+        require(ledger["schema_version"]==1 and ledger["scope"]=="SIGNED_TRIAGE_RECOMMENDATIONS_NOT_APPROVAL","ledger scope")
+        result=evaluate(packet,sha(a.packet.read_bytes()),load(a.registry),ledger["events"],datetime.now(timezone.utc))
         result.update(commit=ident[0],run_id=ident[1],run_attempt=ident[2],registry_file_sha256=sha(a.registry.read_bytes()),events_file_sha256=sha(a.events.read_bytes()))
     except (OSError,ValueError,TypeError,KeyError,AttributeError,StopIteration,subprocess.SubprocessError) as err:
         result={"scope":"SIGNED_RECOMMENDATION_VALIDATION_NOT_APPROVAL","commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],
