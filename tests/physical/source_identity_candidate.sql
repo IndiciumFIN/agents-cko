@@ -3072,14 +3072,16 @@ DO $test$
 DECLARE
  a constant uuid:='00000000-0000-0000-0000-000000000001';
  b constant uuid:='00000000-0000-0000-0000-000000000002';
- av uuid:=gen_random_uuid(); req uuid:=gen_random_uuid(); req2 uuid:=gen_random_uuid();
+ av uuid:=gen_random_uuid(); req uuid:=gen_random_uuid(); req2 uuid:=gen_random_uuid(); req3 uuid:=gen_random_uuid();
 BEGIN
  BEGIN
  CREATE TABLE agent_candidate.agcko_receipt_request (
   tenant_id uuid NOT NULL, request_id uuid NOT NULL, request_sha256 text NOT NULL,
+  agent_version_id uuid NOT NULL, resource_ref text NOT NULL, action_digest text NOT NULL, operation text NOT NULL,
   PRIMARY KEY(tenant_id,request_id),
   UNIQUE(tenant_id,request_id,request_sha256),
-  FOREIGN KEY(tenant_id,request_id) REFERENCES agent_candidate.action_requests(tenant_id,request_id),
+  FOREIGN KEY(tenant_id,request_id,agent_version_id,resource_ref,action_digest,operation)
+   REFERENCES agent_candidate.action_requests(tenant_id,request_id,agent_version_id,resource_ref,action_digest,operation),
   CHECK(request_sha256 ~ '^[0-9a-f]{64}$')
  );
  CREATE TABLE agent_candidate.agcko_receipt_context (
@@ -3094,9 +3096,13 @@ BEGIN
  CREATE TRIGGER receipt_context_no_truncate BEFORE TRUNCATE ON agent_candidate.agcko_receipt_context
   FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
  INSERT INTO agent_candidate.agent_versions VALUES(a,av,'receipt-fixture','1',repeat('a',64));
- INSERT INTO agent_candidate.action_requests VALUES(a,req,av,repeat('b',64),'receipt-fixture',statement_timestamp());
- INSERT INTO agent_candidate.action_requests VALUES(a,req2,av,repeat('b',64),'receipt-fixture',statement_timestamp());
- INSERT INTO agent_candidate.agcko_receipt_request VALUES(a,req,repeat('c',64)),(a,req2,repeat('c',64));
+ INSERT INTO agent_candidate.action_requests(tenant_id,request_id,agent_version_id,action_digest,resource_ref,requested_at,operation)
+ VALUES(a,req,av,repeat('b',64),'receipt-fixture',statement_timestamp(),'read'),
+       (a,req2,av,repeat('b',64),'receipt-fixture',statement_timestamp(),'read'),
+       (a,req3,av,repeat('b',64),'receipt-fixture',statement_timestamp(),'draft');
+ INSERT INTO agent_candidate.agcko_receipt_request
+ VALUES(a,req,repeat('c',64),av,'receipt-fixture',repeat('b',64),'read'),
+       (a,req2,repeat('c',64),av,'receipt-fixture',repeat('b',64),'read');
  INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req,repeat('c',64),repeat('d',64));
  IF (SELECT count(*) FROM agent_candidate.agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt missing'; END IF;
  RAISE NOTICE 'PASS T288 exact tenant/request/digest receipt binding';
@@ -3105,7 +3111,7 @@ BEGIN
  RAISE EXCEPTION 'cross-tenant receipt accepted';
  EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T289 cross-tenant receipt rejected'; END;
  BEGIN
- INSERT INTO agent_candidate.agcko_receipt_request VALUES(b,req,repeat('c',64));
+ INSERT INTO agent_candidate.agcko_receipt_request VALUES(b,req,repeat('c',64),av,'receipt-fixture',repeat('b',64),'read');
  RAISE EXCEPTION 'cross-tenant request binding accepted';
  EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T290 cross-tenant request binding rejected'; END;
  BEGIN
@@ -3120,12 +3126,28 @@ BEGIN
  INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req2,repeat('c',64),'bad');
  RAISE EXCEPTION 'invalid context hash accepted';
  EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T293 invalid context digest rejected'; END;
+ BEGIN
+ UPDATE agent_candidate.agcko_receipt_context SET context_sha256=repeat('f',64) WHERE tenant_id=a AND request_id=req;
+ RAISE EXCEPTION 'receipt mutated';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T295 receipt update rejected'; END;
+ BEGIN
+ DELETE FROM agent_candidate.agcko_receipt_context WHERE tenant_id=a AND request_id=req;
+ RAISE EXCEPTION 'receipt deleted';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T296 receipt deletion rejected'; END;
+ BEGIN
+ TRUNCATE agent_candidate.agcko_receipt_context;
+ RAISE EXCEPTION 'receipt truncated';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T297 receipt truncation rejected'; END;
+ BEGIN
+ INSERT INTO agent_candidate.agcko_receipt_request VALUES(a,req3,repeat('c',64),av,'receipt-fixture',repeat('b',64),'read');
+ RAISE EXCEPTION 'read binding accepted for draft';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T298 operation mismatch rejected'; END;
  IF (SELECT count(*) FROM agent_candidate.agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt population changed'; END IF;
  RAISE EXCEPTION USING ERRCODE='P9999', MESSAGE='rollback receipt experiment';
  EXCEPTION WHEN SQLSTATE 'P9999' THEN NULL;
  END;
  IF to_regclass('agent_candidate.agcko_receipt_request') IS NOT NULL OR to_regclass('agent_candidate.agcko_receipt_context') IS NOT NULL
- OR EXISTS(SELECT FROM agent_candidate.action_requests WHERE tenant_id=a AND request_id IN (req,req2))
+ OR EXISTS(SELECT FROM agent_candidate.action_requests WHERE tenant_id=a AND request_id IN (req,req2,req3))
  THEN RAISE EXCEPTION 'receipt experiment rollback incomplete'; END IF;
  RAISE NOTICE 'PASS T294 receipt experiment rollback removed all transient experiment data';
 END

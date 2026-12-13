@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.136 — 2026-12-13 (candidate)
+
+- rc.134 CI 16/16 technical PASS, closure FAIL. rc.135 CI 12/16 technical PASS, ddl-smoke failed on required operation; evidence failed and provenance/candidate-package skipped. Alternative evidence PASS_SCOPE; closure FAIL.
+- Correct explicit operation and column bindings in the rollback-scoped PostgreSQL fixture. Bind receipt request to exact tenant, request, agent version, resource, action digest and operation using the existing composite key; add native update/delete/truncate rejection and read-vs-draft mismatch cases T295–T298. Expected 298 distinct physical tests; prior T288–T294 still require native confirmation. Canonical DDL untouched, no operational authorization.
+
 ## v0.38.0-rc.135 — 2026-12-13 (candidate)
 
 - B04/B06: native PostgreSQL disposable receipt/request binding experiment, seven added cases T288–T294. Exact tenant/request/hash identity, foreign-key isolation, duplicate/orphan rejection, digest constraint and subtransaction rollback. Existing 83-table native catalog census and 85-table restore scope unchanged; no canonical DDL or production authorization. CI expects 294 distinct physical cases. Follow-up correction: use transactional regular fixture tables, not PostgreSQL temporary tables referencing permanent fixture tables; both tables are rolled back before catalog collection. rc.134 CI running at implementation.
