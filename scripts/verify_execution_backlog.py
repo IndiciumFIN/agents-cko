@@ -1,8 +1,11 @@
 """Verify cross-register progress and exact 14-lot backlog; never homologate."""
 import json
 from pathlib import Path
+from verify_legacy_rights import historical_json
 ROOT=Path(__file__).resolve().parents[1]
 def load(path):
+    if path.startswith("history/"):
+        return historical_json(path)
     return json.loads((ROOT/path).read_text(encoding="utf-8"))
 def main():
     m=load("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")

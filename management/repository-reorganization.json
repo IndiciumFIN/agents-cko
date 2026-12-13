@@ -11456,5 +11456,50 @@
     "reference_census": "PARTIAL_KNOWN_CONSUMERS_REVIEWED_FULL_REFERENCE_AND_FUNCTIONAL_VALIDATION_PENDING",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "script_semantic_cleanup": {
+    "scope": "ORG02.05_FIRST_PASS_RETIRE_MIGRATION_TOOLING_NOT_HOMOLOGATION",
+    "source_commit": "3b66e7ae7dfaeadc03b04744efb1f0bdab80edb4",
+    "source_tree": "04b40dae942b1658965077b11c17b4ad46fb43fd",
+    "records": [
+      {
+        "path": "scripts/preflight_legacy.py",
+        "git_blob": "01a7cc72f495f385f925e38796bc131a453f8e87",
+        "bytes": 8210,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "3b66e7ae7dfaeadc03b04744efb1f0bdab80edb4"
+      },
+      {
+        "path": "scripts/orchestrate_legacy.py",
+        "git_blob": "2dd707f5b4bd719452c8b8a410aa5eef4794edf8",
+        "bytes": 10520,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "3b66e7ae7dfaeadc03b04744efb1f0bdab80edb4"
+      },
+      {
+        "path": "tests/test_preflight_legacy.py",
+        "git_blob": "47c8c7835d211e4a127a7c8ac79ce5b3748259a8",
+        "bytes": 5400,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "3b66e7ae7dfaeadc03b04744efb1f0bdab80edb4"
+      },
+      {
+        "path": "tests/test_orchestrate_legacy.py",
+        "git_blob": "767c052daf7a5b70b29690cd6169b7b1c469baba",
+        "bytes": 9265,
+        "state": "RETIRED_FROM_ACTIVE_TREE_HISTORICAL_GIT_ONLY",
+        "reference_commit": "3b66e7ae7dfaeadc03b04744efb1f0bdab80edb4"
+      }
+    ],
+    "frozen_historical_input_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a",
+    "version_zero_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
+    "live_rights_gate_retained": true,
+    "legacy_census_and_review_active_files_retained_pending_full_validation": 58,
+    "remaining_blockers": [
+      "verify_cutover.py and other historical consumers require review",
+      "full reference census and functional CI pending"
+    ],
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

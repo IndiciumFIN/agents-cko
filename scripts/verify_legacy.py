@@ -1,9 +1,10 @@
 """Verify the migrated legacy subset, never imply normative approval."""
 from pathlib import Path
 import hashlib,json,subprocess,re
+from verify_legacy_rights import historical_bytes, historical_json
 root=Path(__file__).resolve().parents[1]
-m=json.loads((root/"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json").read_text())
-i=json.loads((root/"history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json").read_text())
+m=historical_json("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
+i=historical_json("history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
 rows=m["records"]
 assert m["source_total"]==i["total_files"]==778
 assert len(rows)==m["migrated"]==len({x["path"] for x in rows})
@@ -11,11 +12,10 @@ assert m["empty_migrated"]==sum(x["source_size"]==0 for x in rows)==164
 assert m["nonempty_migrated"]==len(rows)-m["empty_migrated"]
 external={x["path"] for x in i["external_source_files"]}
 # The original migration register stays immutable. Retirement is a separate decision.
-retirement_path=root/"history/legacy/AGCKO-HIS-005_DESATIVACAO_ARQUIVOS_VAZIOS.json"
 retired=set()
-if retirement_path.exists():
-    reg=json.loads(retirement_path.read_text(encoding="utf-8"))
-    manifest_bytes=(root/"history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json").read_bytes()
+reg=historical_json("history/legacy/AGCKO-HIS-005_DESATIVACAO_ARQUIVOS_VAZIOS.json")
+if reg:
+    manifest_bytes=historical_bytes("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
     manifest_blob=hashlib.sha1(f"blob {len(manifest_bytes)}\0".encode()+manifest_bytes).hexdigest()
     assert reg["artifact_id"]=="AGCKO-HIS-005" and reg["schema_version"]==1
     assert reg["scope"]=="OWNER_AUTHORIZED_ZERO_BYTE_PLACEHOLDER_RETIREMENT_ONLY"
@@ -106,7 +106,7 @@ for x in rows:
     assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==x["git_blob"],p
     if x["source_size"] > 0:
         assert x["publication_scope"] == "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
-        review = json.loads((root/x["review_ref"]).read_text())
+        review = historical_json(x["review_ref"])
         assert any(r["path"] == x["path"] and r["sha256"] == x["sha256"] and r["git_blob"] == x["git_blob"] and r["classification"] == x["publication_scope"] for r in review["records"]), p
     if x["path"] not in reconciled:
         expected.add(x["path"])

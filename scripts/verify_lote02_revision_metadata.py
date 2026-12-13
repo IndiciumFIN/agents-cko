@@ -2,11 +2,14 @@
 import json
 from collections import Counter
 from pathlib import Path
+from verify_legacy_rights import historical_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def read(path):
+    if path.startswith("history/"):
+        return historical_json(path)
     return json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
 
 

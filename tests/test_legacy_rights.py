@@ -3,14 +3,14 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from verify_legacy_rights import validate
+from verify_legacy_rights import validate, historical_json, REGISTER, census_records
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class RightsTests(unittest.TestCase):
     def setUp(self):
-        self.reg = json.loads((ROOT/"history/legacy/AGCKO-HIS-004_OBSERVACAO_DIREITOS_LEGADO.json").read_text())
+        self.reg = historical_json(REGISTER)
         self.census = [{"path":r["path"],"source_size":r["bytes"],"publication_status":r["census_status"]}
                        for r in self.reg["records"]]
         self.migration = {"records":[]}
@@ -18,6 +18,11 @@ class RightsTests(unittest.TestCase):
 
     def check(self):
         return validate(self.reg,self.census,self.migration,self.tree)
+
+    def test_frozen_census_population(self):
+        rows = [r for _, doc in census_records() for r in doc["records"]]
+        self.assertEqual(len(rows), 778)
+        self.assertEqual(len({r["path"] for r in rows}), 778)
 
     def test_clean(self):
         self.assertEqual(self.check(),5)

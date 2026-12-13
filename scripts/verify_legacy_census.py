@@ -2,6 +2,7 @@
 import json
 from collections import Counter
 from pathlib import Path, PurePosixPath
+from verify_legacy_rights import historical_json, census_records
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,14 +14,13 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def main():
-    inventory = load(ROOT / "history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
-    migration = load(ROOT / "history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
+    inventory = historical_json("history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
+    migration = historical_json("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
     expected = {r["name"]: r for r in inventory["group_rows"]}
     external = {r["path"]: r["bytes"] for r in inventory["external_source_files"]}
     migrated = {r["path"].removeprefix("legacy/"): r["source_size"] for r in migration["records"]}
     observed = {}
-    for batch in sorted((ROOT / "audit/legacy-census").glob("batch-*.json")):
-        doc = load(batch)
+    for _, doc in census_records():
         require(doc["schema_version"] == 1, "schema version")
         require(doc["state"] == "METADATA_OBSERVED_NOT_CONTENT_VERIFIED", "unverified metadata only")
         for row in doc["records"]:

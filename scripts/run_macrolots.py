@@ -80,8 +80,8 @@ CHECKS = {
         ("migration", [PY, "scripts/verify_migration.py"]),
         ("legacy_bytes", [PY, "scripts/verify_legacy.py"]),
         ("census", [PY, "scripts/verify_legacy_census.py"]),
-        ("preflight_tests", [PY, "tests/test_preflight_legacy.py"]),
-        ("bulk_migration_tests", [PY, "tests/test_orchestrate_legacy.py"]),
+        # Write/preflight migration tooling retired after frozen version zero.
+        # Retained L01 checks verify historical source integrity; L02 checks live rights boundary.
     ],
     "L02": [("source_rights_register", [PY, "scripts/verify_macro_baseline.py", "sources"]),
             ("legacy_rights_boundary", [PY, "scripts/verify_legacy_rights.py"]),

@@ -6,10 +6,35 @@ copies, encrypted archives, external storage, or every possible semantic derivat
 import json
 import subprocess
 from pathlib import Path
-from preflight_legacy import RESTRICTED_PATHS, RESTRICTED_SHA256, require
+RESTRICTED_PATHS = frozenset(["STD-ABNT-NBR5891/sources/abnt-catalog-search-nbr5891-20260911.html","SPEC-UCUM22/sources/ucum-spec-2.2-page.html","SPEC-UCUM22/sources/ucum-license-v1.1.html","SPEC-UCUM22/sources/ucum-spec-2.2-extracted.txt","SPEC-UCUM22/04_extraction.jsonl"])
+RESTRICTED_SHA256 = frozenset(["6d0432916fcfec243437c341d210f145acb47e1aa9788dcc0b9fcb553cf53ad3","408c47837afe73c7ba21470de6fddd4cfa6d012169277e96e28d6ce4cd3f151c","1598a9dffcd2d184b6badad1bbd2f26973f9fe0d9fde0ca558b915118f705583","bb3216def563992741abeddf1d96427ab485fec6ca2a741d643365bf9afba5dd","c58dd97418a3f05fb7bdc53029eeb8ce21912af8a03224c67eb1c0f799fc2676"])
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER = "history/legacy/AGCKO-HIS-004_OBSERVACAO_DIREITOS_LEGADO.json"
+FROZEN = "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+
+
+def historical_bytes(path):
+    """Read the exact pre-removal Git object; fail if history is unavailable."""
+    require(isinstance(path, str) and (path.startswith("history/") or path.startswith("audit/legacy-census/") or path.startswith("audit/legacy-review/")), "unexpected historical path")
+    require(all(part not in ("", ".", "..") for part in path.split("/")) and ":" not in path and "\\" not in path, "unsafe historical path")
+    return subprocess.check_output(["git", "cat-file", "blob", FROZEN + ":" + path], cwd=ROOT)
+
+
+def historical_json(path):
+    return json.loads(historical_bytes(path))
+
+
+def census_records():
+    paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", FROZEN, "--", "audit/legacy-census/"], cwd=ROOT, text=True).splitlines()
+    require(paths == [f"audit/legacy-census/batch-{i:02}.json" for i in range(1, 16)], "historical census population drift")
+    return [(p, historical_json(p)) for p in paths]
+
 
 
 def validate(register, census, migration, tree):
@@ -43,9 +68,7 @@ def validate(register, census, migration, tree):
 
 
 def main():
-    load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
-    census = [r for p in sorted((ROOT / "audit/legacy-census").glob("batch-*.json"))
-              for r in load(p)["records"]]
+    census = [r for _, doc in census_records() for r in doc["records"]]
     raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD"], cwd=ROOT)
     tree = []
     for entry in raw.split(b"\0"):
@@ -53,7 +76,7 @@ def main():
             header, path = entry.split(b"\t", 1)
             mode, typ, sha = header.decode("ascii").split()
             tree.append((path.decode("utf-8"), sha))
-    n = validate(load(REGISTER), census, load("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json"), tree)
+    n = validate(historical_json(REGISTER), census, historical_json("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json"), tree)
     print(f"PASS: {n} held sources absent by original path and exact blob from HEAD; rights remain HOLD")
 
 
