@@ -12117,5 +12117,58 @@
     "reference_census": "KNOWN_CONSUMERS_CORRECTED_FULL_FUNCTIONAL_VALIDATION_PENDING",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "canonical_final_cleanup": {
+    "scope": "ORG02.07_CANONICAL_DIRECTORY_ELIMINATION_NOT_HOMOLOGATION",
+    "source_commit": "2bcb285121c1524a18bd704d864737b2b5cb2cb5",
+    "source_tree": "30c4a96d8a4fda7c7a8f1ddd051c7f9a60d451aa",
+    "moves": [
+      {
+        "source": "canonical/AGCKO-AUD-001_AUDITORIA_PADRAO_DOCUMENTAL.md",
+        "destination": "reports/AGCKO-AUD-001_AUDITORIA_PADRAO_DOCUMENTAL.md",
+        "git_blob": "d5ff1a0ff5e867a92be75fde90d618b44582188e",
+        "mode": "100644",
+        "bytes": 24216,
+        "state": "RECLASSIFIED_REPORT_BYTE_IDENTICAL"
+      },
+      {
+        "source": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+        "destination": "reports/AGCKO-AUD-004_VALIDACAO_DDL.md",
+        "git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+        "mode": "100644",
+        "bytes": 30227,
+        "state": "RECLASSIFIED_REPORT_BYTE_IDENTICAL"
+      },
+      {
+        "source": "canonical/AGCKO-AUD-006_AUDITORIA_CONFORMIDADE_NORMATIVA.md",
+        "destination": "reports/AGCKO-AUD-006_AUDITORIA_CONFORMIDADE_NORMATIVA.md",
+        "git_blob": "0e33fb8bed8ec6a45038b9dade8f550d4182d18c",
+        "mode": "100644",
+        "bytes": 6497,
+        "state": "RECLASSIFIED_REPORT_BYTE_IDENTICAL"
+      },
+      {
+        "source": "canonical/AGCKO-DAT-020_PARECER_HOMOLOGACAO.json",
+        "destination": "reports/AGCKO-DAT-020_PARECER_HOMOLOGACAO.json",
+        "git_blob": "9ed1a3f9ad99c4b82f399541db0b2c7207d9f372",
+        "mode": "100644",
+        "bytes": 8667,
+        "state": "RECLASSIFIED_REPORT_BYTE_IDENTICAL"
+      },
+      {
+        "source": "canonical/AGCKO-EVD-001_AUDITORIA_AQUISICAO_FONTES.md",
+        "destination": "reports/AGCKO-EVD-001_AUDITORIA_AQUISICAO_FONTES.md",
+        "git_blob": "d13d2b68f83a46bb1b5c7cdb1f358a7db948fb42",
+        "mode": "100644",
+        "bytes": 11320,
+        "state": "RECLASSIFIED_REPORT_BYTE_IDENTICAL"
+      }
+    ],
+    "reason": "The four Markdown documents explicitly declare AUD report profiles; DAT-020 is a candidate opinion JSON, not executable code. Reports are not policies; use existing reports directory without recreating audit.",
+    "before": 5,
+    "after": 0,
+    "formal_approval": false,
+    "production_authorized": false,
+    "reference_census": "PARTIAL_PENDING_SCRIPT_AND_FUNCTIONAL_RECONCILIATION"
   }
 }

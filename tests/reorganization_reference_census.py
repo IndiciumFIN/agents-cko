@@ -58,6 +58,13 @@ def main():
             expected.add(new)
     if final_audit and audit:
         raise ValueError("audit directory unexpectedly retained")
+    final_canonical = inventory.get("canonical_final_cleanup", {})
+    for r in final_canonical.get("moves", []):
+        old, new = r["source"], r["destination"]
+        if old in files or new not in files or git("rev-parse", "HEAD:"+new).decode().strip() != r["git_blob"]:
+            raise ValueError("report move drift: "+old)
+    if final_canonical and any(p.startswith("canonical/") for p in files):
+        raise ValueError("canonical directory unexpectedly retained")
     if observed != expected:
         raise ValueError("template population drift")
     for r in registry["records"]:
