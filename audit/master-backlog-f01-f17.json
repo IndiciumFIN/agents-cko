@@ -1204,6 +1204,57 @@
     "remediation_verified": 0,
     "formal_approval": false,
     "production_authorized": false,
-    "promotion_authorized": false
+    "promotion_authorized": false,
+    "observed_run": {
+      "run_id": "49131920851",
+      "commit": "c2ea35c5c87dfe8c2f33a9eb5744ad99d01741e1",
+      "integrity": "PASS",
+      "candidate_rebuild_smoke": {
+        "postgres": "PASS",
+        "development": "PASS"
+      },
+      "f04": {
+        "medium": 255,
+        "path_matches": 227,
+        "gaps": 28,
+        "same_name_same_version": 8,
+        "same_name_other_version": 20,
+        "not_observed_in_base": 0
+      },
+      "isolated_seed": {
+        "candidate_medium": 252,
+        "alternative_medium": 206,
+        "common": 206,
+        "not_redetected": 46,
+        "new_matches": 0,
+        "not_redetected_by_package": {
+          "python3.12-venv": 27,
+          "python3-pip-whl": 17,
+          "python3-setuptools-whl": 2
+        },
+        "rescan_identical": true,
+        "apt_targets": 176,
+        "apt_newer_candidates": 0,
+        "adoption": "HOLD"
+      },
+      "evidence_artifacts": {
+        "postgres": {
+          "id": 16684021643,
+          "sha256": "b446c49dc777c9ecd09a1472726b9b8f01026358620ab35227ca9a0b097a5d9e"
+        },
+        "development": {
+          "id": 16683229561,
+          "sha256": "9611a90921dccc47ee118f42794052008dff1b5b2db2ab67d716894f46740860"
+        },
+        "candidate_development": {
+          "id": 16684281597,
+          "sha256": "340e31bdb3bc2b9351ad3cf7736a6c230569d4958c93cc48a6c0ebae7d24f5ea"
+        },
+        "seed": {
+          "id": 16683941700,
+          "sha256": "2734a6ecc93160e3e7102c0140936cfd812eda7af11b1e449ae526d3a9ce6417"
+        }
+      }
+    }
   }
 }

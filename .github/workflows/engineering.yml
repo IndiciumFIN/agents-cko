@@ -630,6 +630,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/license_governance.py --packages candidate-package-evidence --rebuilds rebuilt-results --packet license-review-packet.json --output license-governance.json
+      - name: Compare attested Development candidate and isolated pip alternative
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/f04_alternative_comparison.py --packages candidate-package-evidence --alternative alternative-evidence --output f04-alternative-comparison.json
       - name: Attest canonical closure observations for separate master verification
         if: ${{ always() }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
@@ -642,6 +647,7 @@ jobs:
             triage-governance.json
             license-review-packet.json
             license-governance.json
+            f04-alternative-comparison.json
       - name: Retain closure report even when findings block acceptance
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -659,6 +665,7 @@ jobs:
             triage-governance.json
             license-review-packet.json
             license-governance.json
+            f04-alternative-comparison.json
             f01-evidence/f01-crypto-evidence.json
           retention-days: 30
           if-no-files-found: error
@@ -774,6 +781,8 @@ jobs:
     timeout-minutes: 35
     permissions:
       contents: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -948,6 +957,14 @@ jobs:
           path: seed-optional-dependency-scan.json
           retention-days: 30
           if-no-files-found: error
+      - name: Attest alternative scan and rescan evidence
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            seed-manifest.json
+            seed-residual.json
+            seed-archive-rescan.json
       - name: Retain alternative inventory evidence only
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -1160,6 +1177,8 @@ jobs:
             repeat-build-evidence.json
             installed-package-rights.json
             f04-medium-evidence.json
+            candidate-image-manifest.json
+            residual-vulnerability-review.json
       - name: Verify normative diagnostic attestations
         if: ${{ steps.package.outputs.eligible == 'true' }}
         env:
