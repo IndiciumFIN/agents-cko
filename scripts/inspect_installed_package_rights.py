@@ -152,6 +152,69 @@ def copyright_summary(raw):
     return result
 
 
+def installed_inventory(sbom, installed, kind):
+    """Bidirectional distro inventory; versions are observations, not a binary lock."""
+    require(kind in ("apk","deb") and isinstance(installed,dict),"invalid inventory kind")
+    packages=json.loads(sbom)["packages"]
+    observed={}
+    for pkg in packages:
+        loc=locator(pkg)
+        if loc is None:
+            continue
+        distro,name,version,arch,_=loc
+        require(distro==kind,"unexpected distribution")
+        key=(name,version,arch)
+        require(key not in observed,"duplicate SBOM distro package identity")
+        observed[key]=pkg["SPDXID"]
+    def identity(key):
+        require(isinstance(key,tuple) and len(key)==3 and
+                all(isinstance(v,str) and re.fullmatch(r"[A-Za-z0-9.+:~_-]{1,240}",v) for v in key),
+                "invalid package identity")
+        return dict(zip(("name","version","architecture"),key))
+    rows=[identity(key) for key in sorted(installed)]
+    matched=sorted(set(installed)&set(observed))
+    missing=sorted(set(installed)-set(observed))
+    unmatched=sorted(set(observed)-set(installed))
+    require(len(rows)==len(matched)+len(missing),"installed coverage mismatch")
+    return {"schema_version":1,"scope":"OBSERVED_INSTALLED_VERSIONS_NOT_BINARY_LOCK",
+            "distribution":kind,"installed_packages":rows,
+            "installed_count":len(rows),"sbom_distro_count":len(observed),
+            "matched_count":len(matched),
+            "installed_missing_from_sbom":[identity(k) for k in missing],
+            "sbom_missing_from_installed":[identity(k)|{"spdx_id":observed[k]} for k in unmatched],
+            "status":"PASS_SCOPE" if rows and not missing and not unmatched else "HOLD",
+            "package_binary_hashes_verified":False,"repository_snapshot_verified":False,
+            "reproducibility_verified":False,"promotion_authorized":False}
+
+
+def verify_installed_inventory(sbom, manifest, report):
+    """Validate retained bidirectional inventory structure and exact evidence identity."""
+    require(sha(sbom)==manifest["sbom"]["sha256"]==report["sbom_sha256"],"inventory SBOM binding")
+    for k in ("image_key","commit","run_id","run_attempt","archive_sha256","local_image_id"):
+        require(report[k]==manifest[k],"inventory evidence identity")
+    require(report["promotion_authorized"] is False and manifest["promotion_authorized"] is False,
+            "inventory promotion boundary")
+    require(isinstance(report.get("installed_database_sha256"),str) and
+            HEX.fullmatch(report["installed_database_sha256"]),"database hash missing")
+    inventory=report["installed_inventory"]
+    rows=inventory["installed_packages"]
+    require(isinstance(rows,list),"invalid installed population")
+    identities={}
+    for row in rows:
+        require(isinstance(row,dict) and set(row)=={"name","version","architecture"},"inventory row shape")
+        key=tuple(row[k] for k in ("name","version","architecture"))
+        require(key not in identities,"duplicate retained installed package")
+        identities[key]={}
+    kind={"postgres":"apk","development":"deb"}[manifest["image_key"]]
+    expected=installed_inventory(sbom,identities,kind)
+    require(inventory==expected,"inventory reconciliation drift")
+    return {"status":expected["status"],"installed_count":expected["installed_count"],
+            "sbom_distro_count":expected["sbom_distro_count"],"matched_count":expected["matched_count"],
+            "installed_missing_from_sbom":len(expected["installed_missing_from_sbom"]),
+            "sbom_missing_from_installed":len(expected["sbom_missing_from_installed"]),
+            "database_bytes_reverified":False,"reproducibility_verified":False}
+
+
 def reconcile(sbom,manifest,register,installed,kind,read_copyright):
     calculated=review(sbom,manifest)
     require(calculated==register,"license register mismatch")
@@ -182,6 +245,7 @@ def reconcile(sbom,manifest,register,installed,kind,read_copyright):
             "image_key":manifest["image_key"],"archive_sha256":manifest["archive_sha256"],
             "sbom_sha256":manifest["sbom"]["sha256"],"local_image_id":manifest["local_image_id"],
             "records":rows,"package_records":len(rows),
+            "installed_inventory":installed_inventory(sbom,installed,kind),
             "installed_identity_matches":sum(r["state"]=="PASS_INSTALLED_IDENTITY_ONLY" for r in rows),
             "copyright_files_hashed":sum(r["copyright_sha256"] is not None for r in rows),
             "installed_license_declarations":sum(bool(r.get("installed_license_declaration")) for r in rows),
@@ -218,6 +282,10 @@ def main():
     print(f"Installed identities: {report['installed_identity_matches']}/{report['package_records']}; "
           f"copyright hashes: {report['copyright_files_hashed']}; "
           f"installed declarations: {report['installed_license_declarations']}; upstream/approval HOLD")
+    inventory=report["installed_inventory"]
+    print("Bidirectional inventory:", inventory["status"], "installed:", inventory["installed_count"],
+          "matched:", inventory["matched_count"], "missing from SBOM:",len(inventory["installed_missing_from_sbom"]),
+          "missing from database:",len(inventory["sbom_missing_from_installed"]), "; binary lock HOLD")
     summaries=[r.get("copyright_declarations",{}) for r in report["records"]]
     print("DEP5 file stanzas:",sum(r.get("file_stanzas",0) for r in summaries),
           "; unresolved:",sum(r.get("unparsed_file_stanzas",0) for r in summaries),

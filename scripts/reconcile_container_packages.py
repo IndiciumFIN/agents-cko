@@ -6,6 +6,7 @@ import re
 from review_container_licenses import review
 from source_package_publications import verify_retained
 from vulnerability_triage import validate_triage
+from inspect_installed_package_rights import verify_installed_inventory
 
 
 def require(ok, reason):
@@ -66,6 +67,14 @@ def reconcile_packages(directory, rebuild_directory, commit, run, attempt):
             # SPDX identities are document-local. Keep repeated components across images.
             batch = [dict(item, image_key=key, sbom_sha256=verified["sbom_sha256"],
                           archive_sha256=verified["archive_sha256"]) for item in register["records"]]
+            # A retained inventory is not a fresh observation of the original database bytes.
+            try:
+                verified["installed_inventory"]=verify_installed_inventory(
+                    (p/"candidate-sbom.spdx.json").read_bytes(),
+                    json.loads((p/"candidate-image-manifest.json").read_text()),
+                    json.loads((p/"installed-package-rights.json").read_text()))
+            except (OSError,ValueError,KeyError,TypeError,AttributeError):
+                verified["installed_inventory"]={"status":"HOLD_MISSING_OR_INVALID","reproducibility_verified":False}
             # Publication identity is not license clearance or upstream source-byte verification.
             try:
                 publication_ids=verify_retained((p/"candidate-sbom.spdx.json").read_bytes(),

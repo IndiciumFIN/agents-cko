@@ -1,7 +1,7 @@
 import hashlib
 import json
 import unittest
-from inspect_installed_package_rights import locator,parse_db,reconcile,copyright_summary
+from inspect_installed_package_rights import locator,parse_db,reconcile,copyright_summary,installed_inventory,verify_installed_inventory
 from review_container_licenses import review
 
 class InstalledRightsTests(unittest.TestCase):
@@ -97,6 +97,41 @@ class InstalledRightsTests(unittest.TestCase):
         diagnostic=copyright_summary(raw)["unparsed_details"][0]
         self.assertEqual(diagnostic["license_field_sha256"],[hashlib.sha256(x).hexdigest() for x in (b"MIT",b"custom; text")])
         self.assertNotIn("custom; text",json.dumps(diagnostic))
+
+    def test_inventory_bidirectional(self):
+        def pkg(name):
+            return {"name":name,"versionInfo":"2","SPDXID":"SPDXRef-"+name,
+                    "externalRefs":[{"referenceType":"purl","referenceLocator":"pkg:deb/ubuntu/"+name+"@2?arch=all"}]}
+        sbom=json.dumps({"packages":[pkg("x"),pkg("y")]}).encode()
+        db={("x","2","all"):{},("z","2","all"):{}}
+        report=installed_inventory(sbom,db,"deb")
+        self.assertEqual(report["status"],"HOLD")
+        self.assertEqual(report["matched_count"],1)
+        self.assertEqual(report["installed_missing_from_sbom"][0]["name"],"z")
+        self.assertEqual(report["sbom_missing_from_installed"][0]["name"],"y")
+        full=installed_inventory(sbom,{("x","2","all"):{},("y","2","all"):{}}, "deb")
+        self.assertEqual(full["status"],"PASS_SCOPE")
+        self.assertFalse(full["reproducibility_verified"])
+        with self.assertRaises(ValueError):
+            installed_inventory(json.dumps({"packages":[pkg("x"),pkg("x")]}).encode(),db,"deb")
+
+    def test_inventory_retained_identity_and_tamper(self):
+        sbom=json.dumps({"packages":[]}).encode()
+        manifest={"image_key":"postgres","commit":"a"*40,"run_id":"1","run_attempt":"1",
+                  "archive_sha256":"b"*64,"local_image_id":"sha256:"+"c"*64,
+                  "promotion_authorized":False,"sbom":{"sha256":hashlib.sha256(sbom).hexdigest()}}
+        report={k:v for k,v in manifest.items() if k!="sbom"}
+        report["sbom_sha256"]=manifest["sbom"]["sha256"]
+        report["installed_database_sha256"]="d"*64
+        report["installed_inventory"]=installed_inventory(sbom,{("x","1-r0","noarch"):{}}, "apk")
+        self.assertEqual(verify_installed_inventory(sbom,manifest,report)["installed_missing_from_sbom"],1)
+        self.assertFalse(verify_installed_inventory(sbom,manifest,report)["database_bytes_reverified"])
+        report["installed_inventory"]["matched_count"]=1
+        with self.assertRaises(ValueError):
+            verify_installed_inventory(sbom,manifest,report)
+        report["run_attempt"]="2"
+        with self.assertRaises(ValueError):
+            verify_installed_inventory(sbom,manifest,report)
 
     def test_reconcile(self):
         pkg={"name":"x","SPDXID":"SPDXRef-x","versionInfo":"2","licenseDeclared":"NOASSERTION",
