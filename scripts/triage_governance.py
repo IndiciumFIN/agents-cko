@@ -183,8 +183,8 @@ def write(p,d):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("packages","rebuilds","queues","closure","kev","packet","output"):p.add_argument("--"+n,type=Path,required=True)
-    p.add_argument("--registry",type=Path,default=ROOT/"audit/triage-reviewer-registry.json")
-    p.add_argument("--events",type=Path,default=ROOT/"audit/triage-decision-events.json")
+    p.add_argument("--registry",type=Path,default=ROOT/".github/administration/AGCKO-GH-012_REGISTRO_REVISORES_TRIAGEM.json")
+    p.add_argument("--events",type=Path,default=ROOT/".github/administration/AGCKO-GH-011_REGISTRO_DECISOES_TRIAGEM.json")
     a=p.parse_args()
     ident=tuple(os.environ[k] for k in ("GITHUB_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT"))
     try:
