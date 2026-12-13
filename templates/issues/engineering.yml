@@ -1,0 +1,24 @@
+name: Trabalho de engenharia
+description: Registrar lote, evidências e critérios de aceite
+title: '[LOTE] '
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Escopo e entregáveis
+      description: Não incluir dados pessoais, credenciais ou fontes licenciadas.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite e evidências
+      description: Informar controles, SHA, CI, revisão independente e rollback.
+    validations:
+      required: true
+  - type: textarea
+    id: exceptions
+    attributes:
+      label: Exceções e bloqueantes
+    validations:
+      required: true
