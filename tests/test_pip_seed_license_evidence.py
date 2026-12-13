@@ -1,7 +1,7 @@
 import io
 import unittest
 import zipfile
-from pip_seed_license_evidence import inventory,reconcile,digest,PREFIX,SEED,SITE,VERSION,launcher_evidence,LAUNCHERS,DISTLIB_NOTICE
+from observe_pip_wheel_license_evidence import inventory,reconcile,digest,PREFIX,SEED,SITE,VERSION,launcher_evidence,LAUNCHERS,DISTLIB_NOTICE
 
 
 class WheelEvidenceTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import unittest
 import test_seed_closure_evidence as fixtures
-from seed_closure_evidence import assess
-from seed_independent_review_packet import packet, attach_filename_diagnostics, attach_integration, INTEGRATION_IMAGES
+from verify_alternative_closure_evidence import assess
+from generate_independent_review_packet import packet, attach_filename_diagnostics, attach_integration, INTEGRATION_IMAGES
 from integration_evidence_contract import FILES, EXPECTED, reconcile
 
 

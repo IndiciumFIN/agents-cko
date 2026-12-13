@@ -13194,6 +13194,37 @@
     "reference_census": "known consumers reviewed; full reference scan pending",
     "functional_validation": "PENDING",
     "formal_approval": false,
-    "production_authorized": false
+    "production_authorized": false,
+    "renamed_review_modules": [
+      {
+        "source": "scripts/seed_closure_evidence.py",
+        "destination": "scripts/verify_alternative_closure_evidence.py",
+        "git_blob": "a6e7f9103349d590b72609d587a095de73a7af60",
+        "mode": "100644",
+        "reference_commit": "40a23795d90d478e2c14a98b9dbd644a5c5efe2f"
+      },
+      {
+        "source": "scripts/seed_independent_review_packet.py",
+        "destination": "scripts/generate_independent_review_packet.py",
+        "git_blob": "fa646e807b2aa530b28d5c9f1b28200607309c4a",
+        "mode": "100644",
+        "reference_commit": "40a23795d90d478e2c14a98b9dbd644a5c5efe2f"
+      },
+      {
+        "source": "scripts/seed_license_review_matrix.py",
+        "destination": "scripts/generate_package_license_review_matrix.py",
+        "git_blob": "c4c39048214b3117730b54f73f40608fd0c4845a",
+        "mode": "100644",
+        "reference_commit": "40a23795d90d478e2c14a98b9dbd644a5c5efe2f"
+      },
+      {
+        "source": "scripts/pip_seed_license_evidence.py",
+        "destination": "scripts/observe_pip_wheel_license_evidence.py",
+        "git_blob": "d86e017e6876fcc813c1a6e99b27658b5afbe231",
+        "mode": "100644",
+        "reference_commit": "40a23795d90d478e2c14a98b9dbd644a5c5efe2f"
+      }
+    ],
+    "corrected_common_license_test": "tests/test_seed_common_license_evidence.py"
   }
 }

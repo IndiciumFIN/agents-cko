@@ -580,12 +580,12 @@ jobs:
           ALTERNATIVE_STATUS: ${{ needs.development-pip-seed-experiment.result }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_closure_evidence.py
-          python3 scripts/seed_closure_evidence.py --directory alternative-evidence --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$ALTERNATIVE_STATUS" --output alternative-closure-evidence.json
+          python3 scripts/verify_alternative_closure_evidence.py --directory alternative-evidence --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --job-status "$ALTERNATIVE_STATUS" --output alternative-closure-evidence.json
       - name: Generate independent review packet
         if: ${{ always() }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_independent_review_packet.py
-          python3 scripts/seed_independent_review_packet.py --directory alternative-evidence --companion alternative-closure-evidence.json --closure engineering-closure.json --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --integration native-integration-review/native-integration-evidence.json --output independent-review-packet.json
+          python3 scripts/generate_independent_review_packet.py --directory alternative-evidence --companion alternative-closure-evidence.json --closure engineering-closure.json --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --integration native-integration-review/native-integration-evidence.json --output independent-review-packet.json
       - name: Reconcile global execution evidence
         if: ${{ always() }}
         run: |
@@ -954,12 +954,12 @@ jobs:
           python3 scripts/source_package_publications.py --sbom seed-sbom.spdx.json --manifest seed-manifest.json --installed seed-installed-rights.json --output seed-publications.json
       - name: Reconcile wheel and installed license evidence
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
-        run: python3 scripts/pip_seed_license_evidence.py --wheel seed-wheel/pip-26.3.1-py3-none-any.whl --manifest seed-manifest.json --sbom seed-sbom.spdx.json --output seed-wheel-rights.json
+        run: python3 scripts/observe_pip_wheel_license_evidence.py --wheel seed-wheel/pip-26.3.1-py3-none-any.whl --manifest seed-manifest.json --sbom seed-sbom.spdx.json --output seed-wheel-rights.json
       - name: Derive distribution review matrix
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_license_review_matrix.py
-          python3 scripts/seed_license_review_matrix.py --sbom seed-sbom.spdx.json --manifest seed-manifest.json --register seed-license-review.json --installed seed-installed-rights.json --publications seed-publications.json --wheel seed-wheel-rights.json --output seed-distribution-review.json
+          python3 scripts/generate_package_license_review_matrix.py --sbom seed-sbom.spdx.json --manifest seed-manifest.json --register seed-license-review.json --installed seed-installed-rights.json --publications seed-publications.json --wheel seed-wheel-rights.json --output seed-distribution-review.json
       - name: Resolve explicit local common license references
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         run: |

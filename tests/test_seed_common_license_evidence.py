@@ -1,6 +1,6 @@
 import unittest
 from inspect_installed_package_rights import copyright_summary
-from seed_common_license_evidence import observe, references, sha
+from observe_common_license_evidence import observe, references, sha
 
 
 class CommonEvidenceTests(unittest.TestCase):

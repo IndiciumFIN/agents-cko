@@ -1,5 +1,5 @@
 import unittest
-from seed_closure_evidence import assess
+from verify_alternative_closure_evidence import assess
 
 
 class SeedClosureTests(unittest.TestCase):

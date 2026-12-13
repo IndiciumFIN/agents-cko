@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
-from seed_closure_evidence import INPUTS, assess, require, sha
+from verify_alternative_closure_evidence import INPUTS, assess, require, sha
 from integration_evidence_contract import FILES, verify_report
 
 # Pin the same images as the producer; no runtime imports or dependencies.

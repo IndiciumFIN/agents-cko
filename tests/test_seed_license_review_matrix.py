@@ -4,7 +4,7 @@ import json
 import unittest
 from review_container_licenses import review
 from source_package_publications import source_groups
-from seed_license_review_matrix import matrix, declaration_evidence
+from generate_package_license_review_matrix import matrix, declaration_evidence
 
 
 class MatrixTests(unittest.TestCase):
