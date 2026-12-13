@@ -1714,6 +1714,181 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.80 M02: documentary license evidence, never an effective rights grant.
+CREATE TABLE rights_candidate.rights_holders (
+ tenant_id uuid NOT NULL, holder_id uuid NOT NULL,
+ identity_namespace text NOT NULL CHECK(btrim(identity_namespace)<>''),
+ identity_ref text NOT NULL CHECK(btrim(identity_ref)<>''),
+ PRIMARY KEY(tenant_id,holder_id), UNIQUE(tenant_id,identity_namespace,identity_ref)
+);
+CREATE TABLE rights_candidate.licenses (
+ tenant_id uuid NOT NULL, license_id uuid NOT NULL, holder_id uuid NOT NULL,
+ license_ref text NOT NULL CHECK(btrim(license_ref)<>''),
+ PRIMARY KEY(tenant_id,license_id), UNIQUE(tenant_id,holder_id,license_ref),
+ FOREIGN KEY(tenant_id,holder_id) REFERENCES rights_candidate.rights_holders(tenant_id,holder_id)
+);
+CREATE TABLE rights_candidate.license_versions (
+ tenant_id uuid NOT NULL, license_version_id uuid NOT NULL, license_id uuid NOT NULL,
+ version_ref text NOT NULL CHECK(btrim(version_ref)<>''),
+ terms_sha256 text NOT NULL CHECK(terms_sha256 ~ '^[0-9a-f]{64}$'),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,license_version_id), UNIQUE(tenant_id,license_id,version_ref),
+ FOREIGN KEY(tenant_id,license_id) REFERENCES rights_candidate.licenses(tenant_id,license_id)
+);
+ALTER TABLE rights_candidate.usage_decisions ADD UNIQUE(tenant_id,decision_id,edition_id);
+CREATE TABLE rights_candidate.obligations (
+ tenant_id uuid NOT NULL, obligation_id uuid NOT NULL, license_version_id uuid NOT NULL,
+ decision_id uuid NOT NULL, edition_id uuid NOT NULL,
+ obligation_ref text NOT NULL CHECK(btrim(obligation_ref)<>''),
+ PRIMARY KEY(tenant_id,obligation_id),
+ UNIQUE(tenant_id,obligation_id,decision_id,edition_id),
+ FOREIGN KEY(tenant_id,license_version_id) REFERENCES rights_candidate.license_versions(tenant_id,license_version_id),
+ FOREIGN KEY(tenant_id,decision_id,edition_id) REFERENCES rights_candidate.usage_decisions(tenant_id,decision_id,edition_id)
+);
+CREATE TABLE rights_candidate.obligation_fulfillments (
+ tenant_id uuid NOT NULL, fulfillment_id uuid NOT NULL, obligation_id uuid NOT NULL,
+ decision_id uuid NOT NULL, edition_id uuid NOT NULL,
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ review_state text NOT NULL CHECK(review_state IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,fulfillment_id),
+ FOREIGN KEY(tenant_id,obligation_id,decision_id,edition_id)
+ REFERENCES rights_candidate.obligations(tenant_id,obligation_id,decision_id,edition_id)
+);
+CREATE TABLE rights_candidate.attributions (
+ tenant_id uuid NOT NULL, attribution_id uuid NOT NULL, obligation_id uuid NOT NULL,
+ decision_id uuid NOT NULL, edition_id uuid NOT NULL,
+ artifact_ref text NOT NULL CHECK(btrim(artifact_ref)<>''),
+ attribution_sha256 text NOT NULL CHECK(attribution_sha256 ~ '^[0-9a-f]{64}$'),
+ review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,attribution_id),
+ FOREIGN KEY(tenant_id,obligation_id,decision_id,edition_id)
+ REFERENCES rights_candidate.obligations(tenant_id,obligation_id,decision_id,edition_id)
+);
+DO $setup$
+DECLARE tbl text;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY['rights_holders','licenses','license_versions','obligations','obligation_fulfillments','attributions'] LOOP
+ EXECUTE format('ALTER TABLE rights_candidate.%I ENABLE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('ALTER TABLE rights_candidate.%I FORCE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('CREATE POLICY tenant_read ON rights_candidate.%I FOR SELECT USING(tenant_id=source_candidate.current_tenant())',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_row BEFORE UPDATE OR DELETE ON rights_candidate.%I FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_truncate BEFORE TRUNCATE ON rights_candidate.%I FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ EXECUTE format('REVOKE ALL ON rights_candidate.%I FROM PUBLIC',tbl);
+ EXECUTE format('GRANT SELECT ON rights_candidate.%I TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped',tbl);
+ END LOOP;
+END
+$setup$;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ h uuid:=gen_random_uuid();
+ lic uuid:=gen_random_uuid();
+ lv uuid:=gen_random_uuid();
+ ob uuid:=gen_random_uuid();
+ dec uuid;
+ ed uuid;
+ atid uuid:=gen_random_uuid();
+ t timestamptz:=statement_timestamp();
+BEGIN
+ SELECT decision_id,edition_id INTO STRICT dec,ed FROM rights_candidate.usage_decisions WHERE tenant_id=a ORDER BY decision_id LIMIT 1;
+ INSERT INTO rights_candidate.rights_holders VALUES(a,h,'fixture-namespace','fixture-holder');
+ INSERT INTO rights_candidate.licenses VALUES(a,lic,h,'fixture-license');
+ INSERT INTO rights_candidate.license_versions VALUES(a,lv,lic,'1',repeat('a',64),t,'HOLD');
+ INSERT INTO rights_candidate.obligations VALUES(a,ob,lv,dec,ed,'fixture-notice');
+ INSERT INTO rights_candidate.obligation_fulfillments VALUES(a,gen_random_uuid(),ob,dec,ed,repeat('b',64),t,'HOLD');
+ INSERT INTO rights_candidate.attributions VALUES(a,atid,ob,dec,ed,'fixture-artifact',repeat('c',64),'HOLD');
+ RAISE NOTICE 'PASS T167 complete documentary rights evidence chain recorded';
+ BEGIN
+ INSERT INTO rights_candidate.rights_holders VALUES(a,gen_random_uuid(),'fixture-namespace','fixture-holder');
+ RAISE EXCEPTION 'duplicate holder identity';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T168 holder identity namespace unique'; END;
+ BEGIN
+ INSERT INTO rights_candidate.licenses VALUES(b,gen_random_uuid(),h,'fixture-license');
+ RAISE EXCEPTION 'foreign holder linked';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T169 foreign holder rejected'; END;
+ BEGIN
+ INSERT INTO rights_candidate.license_versions VALUES(a,gen_random_uuid(),lic,'1',repeat('b',64),t,'HOLD');
+ RAISE EXCEPTION 'version overwritten';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T170 duplicate license version rejected'; END;
+ BEGIN
+ INSERT INTO rights_candidate.license_versions VALUES(a,gen_random_uuid(),lic,'2','invalid',t,'HOLD');
+ RAISE EXCEPTION 'invalid digest';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T171 license terms digest required'; END;
+ BEGIN
+ INSERT INTO rights_candidate.license_versions VALUES(a,gen_random_uuid(),lic,'2',repeat('a',64),t,'APPROVED');
+ RAISE EXCEPTION 'approval granted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T172 candidate license cannot grant approval'; END;
+ BEGIN
+ INSERT INTO rights_candidate.obligations VALUES(a,gen_random_uuid(),lv,dec,gen_random_uuid(),'fixture');
+ RAISE EXCEPTION 'edition mismatch accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T173 obligation bound to decision edition'; END;
+ BEGIN
+ INSERT INTO rights_candidate.obligation_fulfillments VALUES(a,gen_random_uuid(),ob,gen_random_uuid(),ed,repeat('b',64),t,'HOLD');
+ RAISE EXCEPTION 'wrong decision';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T174 fulfillment bound to obligation decision'; END;
+ BEGIN
+ INSERT INTO rights_candidate.obligation_fulfillments VALUES(a,gen_random_uuid(),ob,dec,ed,repeat('b',64),t,'PASS');
+ RAISE EXCEPTION 'fulfillment approved';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T175 fulfillment cannot confer clearance'; END;
+ BEGIN
+ INSERT INTO rights_candidate.attributions VALUES(a,gen_random_uuid(),ob,dec,gen_random_uuid(),'fixture',repeat('c',64),'HOLD');
+ RAISE EXCEPTION 'attribution edition mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T176 attribution bound to obligation edition'; END;
+ BEGIN
+ INSERT INTO rights_candidate.attributions VALUES(a,gen_random_uuid(),ob,dec,ed,' ',repeat('c',64),'HOLD');
+ RAISE EXCEPTION 'blank artifact';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T177 attribution requires artifact reference'; END;
+ BEGIN
+ UPDATE rights_candidate.license_versions SET terms_sha256=repeat('d',64) WHERE license_version_id=lv;
+ RAISE EXCEPTION 'license terms overwritten';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T178 license terms evidence immutable'; END;
+ BEGIN
+ DELETE FROM rights_candidate.attributions WHERE attribution_id=atid;
+ RAISE EXCEPTION 'attribution deleted';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T179 attribution evidence immutable'; END;
+ BEGIN
+ TRUNCATE rights_candidate.obligation_fulfillments;
+ RAISE EXCEPTION 'fulfillments truncated';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T180 bulk evidence removal blocked'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM rights_candidate.license_versions)<>1 OR (SELECT count(*) FROM rights_candidate.attributions)<>1
+ THEN RAISE EXCEPTION 'owner scope incorrect'; END IF;
+ RAISE NOTICE 'PASS T181 owning tenant sees documentary license evidence';
+ BEGIN
+ UPDATE rights_candidate.obligations SET obligation_ref='modified';
+ RAISE EXCEPTION 'reader wrote obligation';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T182 reader cannot alter obligations'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM rights_candidate.rights_holders) OR EXISTS(SELECT FROM rights_candidate.licenses)
+ OR EXISTS(SELECT FROM rights_candidate.license_versions) OR EXISTS(SELECT FROM rights_candidate.obligations)
+ OR EXISTS(SELECT FROM rights_candidate.obligation_fulfillments) OR EXISTS(SELECT FROM rights_candidate.attributions)
+ THEN RAISE EXCEPTION 'foreign rights evidence visible'; END IF;
+ RAISE NOTICE 'PASS T183 license evidence isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM rights_candidate.licenses) OR EXISTS(SELECT FROM rights_candidate.attributions)
+ THEN RAISE EXCEPTION 'unmapped license evidence visible'; END IF;
+ RAISE NOTICE 'PASS T184 unmapped principal sees no license evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN

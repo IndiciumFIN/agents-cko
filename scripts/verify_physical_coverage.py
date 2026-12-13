@@ -33,6 +33,12 @@ MAPPINGS={
     "identity.delegations":"identity_candidate.delegations",
     "identity.external_permissions":"identity_candidate.external_permissions",
     "identity.privileged_access_reviews":"identity_candidate.privileged_access_reviews",
+    "rights.rights_holders":"rights_candidate.rights_holders",
+    "rights.licenses":"rights_candidate.licenses",
+    "rights.license_versions":"rights_candidate.license_versions",
+    "rights.obligations":"rights_candidate.obligations",
+    "rights.obligation_fulfillments":"rights_candidate.obligation_fulfillments",
+    "rights.attributions":"rights_candidate.attributions",
 }
 SUPPLEMENTAL={"documents.lifecycle_events":"source_candidate.lifecycle_evidence"}
 HELPERS={

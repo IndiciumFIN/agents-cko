@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.80 — 2026-12-13 (candidate)
+
+- M02/B04: six rollback-only documentary rights structures: holders, licenses, versions, obligations, fulfillment observations and attributions; 18 native cases T167–T184.
+- Catalog expected coverage: 19 canonical declarations, 28 partial fixture correspondences, 30 without identified fixture.
+- No effective authorization, external license verification, package approval or canonical DDL change.
+
 ## v0.38.0-rc.79 — 2026-12-13 (candidate)
 
 - M01/B04/B06: five rollback-only identity structures for grants, agent entitlements, delegations, external permission observations and privileged access reviews; 18 PostgreSQL cases T149–T166.

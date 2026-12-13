@@ -44,7 +44,7 @@
       "title": "Remediação containers",
       "status": "FAIL",
       "evidence": "rc.75 closure: 179 verified package records with locators, 99 local license texts, zero external verifications or independent approvals; official image gate FAIL.",
-      "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan."
+      "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {
       "id": "A06",
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.78 candidate coverage 19 canonical, 17 partial, 41 without fixture; rc.79 M01 adds five identity fixture correspondences and 18 tests, expected 22 partial and 36 remaining. Canonical 19/77 unchanged.",
+      "evidence": "rc.79 confirmed 166/166 native cases and 22 partial correspondences; rc.80 M02 adds six documentary rights fixtures and 18 native cases, expected 28 partial and 30 remaining; canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
