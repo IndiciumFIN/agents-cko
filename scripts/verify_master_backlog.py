@@ -7,7 +7,7 @@ def read(n): return json.loads((ROOT/"audit"/n).read_bytes())
 def require(ok,why):
     if not ok:raise ValueError(why)
 def main():
-    m=read("master-backlog-f01-f17.json")
+    m=json.loads((ROOT/"management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json").read_bytes())
     require(m["scope"]=="MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL" and all(m[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"authority")
     lots={r["id"]:r for r in m["lots"]}
     require(len(lots)==len(m["lots"])==17 and set(lots)=={f"F{i:02d}" for i in range(1,18)},"lots")

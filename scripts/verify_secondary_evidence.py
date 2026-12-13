@@ -43,7 +43,7 @@ def main():
     ident=identity(os.environ)
     z=zero_boundary(ident)
     d,h=collect(a.sources,ident)
-    expected=project(d,h,ident,z,parse((ROOT/"audit/master-backlog-f01-f17.json").read_bytes()))
+    expected=project(d,h,ident,z,parse((ROOT/"management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json").read_bytes()))
     actual=parse(a.verify.read_bytes())
     additional(actual,ident)
     require(actual["source_sha256"]==h,"source digest mismatch")
