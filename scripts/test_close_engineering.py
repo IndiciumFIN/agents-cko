@@ -181,6 +181,54 @@ class ClosureTests(unittest.TestCase):
             self.assertEqual(scan["images"][0]["vulnerability_triage"]["ignored_high_critical_matches"],1)
             self.assertFalse(result["formal_approval"])
 
+    def test_candidate_coverage_rejects_empty_partial_duplicate_or_failed(self):
+        from close_engineering import candidate_remediation
+        baseline=[{"image_key":key,"result":"FAIL" if key!="opa" else "PASS"} for key in images()]
+        def clean(key, disposition="REVIEW_LOCAL_BUILD"):
+            r=summarize_scan({"matches":[],"descriptor":{"version":"0.110.0"}},key,"test","a"*40)
+            return dict(r,smoke_status="success",disposition=disposition,promotion_authorized=False)
+        good=[clean("postgres"),clean("development")]
+        for invalid in ([],good[:1],[good[0],good[0]], [good[0],{"image_key":"development","disposition":"HOLD"}]):
+            with self.subTest(invalid=invalid):
+                result=candidate_remediation(baseline,"success",None,{"job_status":"success","rows":invalid})
+                self.assertEqual(result["status"],"HOLD")
+        self.assertEqual(candidate_remediation(baseline,"success",None,{"job_status":"failure","rows":good})["status"],"HOLD")
+        self.assertEqual(candidate_remediation(baseline,"failure",None,{"job_status":"success","rows":good})["status"],"HOLD")
+        for changes in ({"scanner":"other"},{"scanner_version":"vv0.110.0"},{"promotion_authorized":True},
+                        {"vulnerability_triage":triage({"matches":[],"ignoredMatches":[{"vulnerability":{"severity":"High"}}]})}):
+            with self.subTest(changes=changes):
+                result=candidate_remediation(baseline,"success",None,{"job_status":"success","rows":[good[0],dict(good[1],**changes)]})
+                self.assertEqual(result["status"],"HOLD")
+        result=candidate_remediation(baseline,"success",None,{"job_status":"success","rows":good})
+        self.assertEqual(result["status"],"PASS_SCOPE")
+        self.assertEqual(result["covered_images"],2)
+        self.assertFalse(result["promotion_authorized"])
+        next(row for row in baseline if row["image_key"]=="opa")["result"]="FAIL"  # OPA is not covered by local rebuilds.
+        self.assertEqual(candidate_remediation(baseline,"success",None,{"job_status":"success","rows":good})["status"],"HOLD")
+        direct=[clean(key,"REVIEW_CANDIDATE") for key in images()]
+        self.assertEqual(candidate_remediation(baseline,"success",{"job_status":"success","rows":direct},None)["status"],"PASS_SCOPE")
+
+    def test_candidate_success_never_overwrites_baseline_or_failed_job(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ",{"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1"}):
+            root=Path(d)
+            for key,ref in images().items():
+                raw={"matches":[{"vulnerability":{"severity":"High"}}] if key!="opa" else [],
+                     "descriptor":{"version":"0.110.0"}}
+                (root/(key+".json")).write_text(json.dumps(summarize_scan(raw,key,ref,"a"*40)))
+            good=[]
+            for key in ("postgres","development"):
+                row=summarize_scan({"matches":[],"descriptor":{"version":"0.110.0"}},key,"test","a"*40)
+                good.append(dict(row,smoke_status="success",disposition="REVIEW_LOCAL_BUILD",promotion_authorized=False))
+            with patch("close_engineering.rebuilt_results",return_value={"job_status":"success","rows":good}):
+                for scan_status in ("success","failure"):
+                    report=audit(root,"a"*40,"success",scan_status,lambda *a:None,rebuild_dir=root,rebuild_status="success")
+                    row=report["rows"][1]
+                    self.assertEqual(row["status"],"FAIL")
+                    self.assertEqual(row["candidate_remediation"]["status"],"PASS_SCOPE" if scan_status=="success" else "HOLD")
+                    self.assertEqual(row["adoption_status"],"HOLD")
+                    self.assertEqual(report["status"],"FAIL")
+                    self.assertFalse(report["production_authorized"])
+
     def test_scan_high_blocks(self):
         row=summarize_scan({"matches":[{"vulnerability":{"severity":"High"}}],"descriptor":{"version":"1.0"}},"opa","test","a"*40)
         self.assertEqual(row["result"],"FAIL")

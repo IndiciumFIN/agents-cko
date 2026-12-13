@@ -19,6 +19,5 @@ with tarfile.open(sys.argv[1],"r:gz") as archive:
         shutil.copyfileobj(src,dst)
 Path(sys.argv[2]).chmod(0o700)
 PY
-"$tmp/scorecard" --version
 "$tmp/scorecard" --repo=github.com/IndiciumFIN/agents-cko --format=json > "$tmp/raw.json"
 python3 scripts/verify_scorecard_observation.py --input "$tmp/raw.json" --output scorecard-observation.json --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"

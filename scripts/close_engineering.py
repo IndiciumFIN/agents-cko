@@ -81,6 +81,9 @@ def closure_observations(row):
                   "concluded_unresolved", "license_approval", "restore_scope", "archive_bytes_retained", "promotion_authorized", "source_publication_review", "source_publication_records", "installed_inventory")
         queue = evidence.get("license_queue", {})
         return {"status": evidence.get("status", "HOLD"),
+                 "baseline_status": row.get("baseline_status", "HOLD"),
+                 "candidate_remediation": row.get("candidate_remediation", {"status": "HOLD"}),
+                 "adoption_status": row.get("adoption_status", "HOLD"),
                 "license_queue": {k: queue.get(k) for k in ("complete","verified_records","flags","reviewed_approved","investigation")},
                 "images": [{k: item.get(k) for k in fields} for item in evidence.get("rows", [])]}
     return {}
@@ -108,7 +111,8 @@ def candidate_results(directory, commit, status):
             expected="FAIL" if c["Critical"]+c["High"] else "PASS"
             if (row["image_key"]!=key or row["image"]!=ref or row["commit"]!=commit
                 or row["run_id"]!=run or row["run_attempt"]!=attempt
-                or row["scanner_version"].lstrip("v")!="0.110.0"
+                or row.get("scanner")!="Grype"
+                or row["scanner_version"] not in ("0.110.0","v0.110.0")
                 or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
                 or row["result"]!=expected or row["promotion_authorized"] is not False
                 or row["disposition"]!=("REVIEW_CANDIDATE" if expected=="PASS" and row["smoke_status"]=="success" else "HOLD")):
@@ -131,7 +135,8 @@ def rebuilt_results(directory,commit,status):
             if (row["image_key"]!=key or row["commit"]!=commit or row["run_id"]!=run
                 or row["run_attempt"]!=attempt or row["promotion_authorized"] is not False
                 or row["scope"]!="LOCAL_BUILD_ONLY_NOT_REGISTRY_DIGEST"
-                or row["scanner_version"].lstrip("v")!="0.110.0"
+                or row.get("scanner")!="Grype"
+                or row["scanner_version"] not in ("0.110.0","v0.110.0")
                 or not re.fullmatch(r"sha256:[a-f0-9]{64}",row["local_image_id"])
                 or row["image"]!=row["local_image_id"]
                 or row["scan_identity_method"] not in ("EXPORTED_CONFIG_SHA256","EXPORTED_CONFIG_CANONICAL_JSON")
@@ -149,6 +154,66 @@ def rebuilt_results(directory,commit,status):
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             rows.append({"image_key":key,"disposition":"HOLD","reason":"missing or invalid rebuild evidence"})
     return {"job_status":status,"rows":rows,"automatic_promotion":False}
+
+def candidate_remediation(scan, scan_status, remediation, rebuilt):
+    """Measure coverage of failing baseline images; never replace the baseline gate."""
+    def indexed(batch, expected):
+        if not isinstance(batch, dict) or batch.get("job_status") != "success":
+            return {}
+        rows = batch.get("rows")
+        if not isinstance(rows, list) or len(rows) != len(expected):
+            return {}
+        if any(not isinstance(row, dict) for row in rows):
+            return {}
+        keys = [row.get("image_key") for row in rows]
+        if any(not isinstance(key, str) for key in keys) or set(keys) != set(expected):
+            return {}
+        return dict(zip(keys, rows))
+
+    def clean(row, disposition):
+        try:
+            counts = row["counts"]
+            if (row.get("scanner") != "Grype"
+                or row.get("scanner_version") not in ("0.110.0", "v0.110.0")
+                or row.get("promotion_authorized") is not False
+                or row.get("result") != "PASS" or row.get("smoke_status") != "success"
+                or row.get("disposition") != disposition
+                or set(counts) != set(SEVERITIES)
+                or any(type(value) is not int or value < 0 for value in counts.values())
+                or counts["Critical"] or counts["High"]):
+                return False
+            triage_result = validate_triage(row)
+            return (triage_result["ignored_matches"] == 0
+                    and triage_result["incomplete_identity_matches"] == 0)
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return False
+
+    direct = indexed(remediation, KEYS)
+    local = indexed(rebuilt, ("postgres", "development"))
+    base = indexed({"job_status": scan_status, "rows": scan}, KEYS)
+    rows = []
+    for key in KEYS:
+        status = base.get(key, {}).get("result", "HOLD")
+        methods = []
+        if clean(direct.get(key, {}), "REVIEW_CANDIDATE"):
+            methods.append("PINNED_CANDIDATE")
+        if clean(local.get(key, {}), "REVIEW_LOCAL_BUILD"):
+            methods.append("LOCAL_REBUILD")
+        rows.append({"image_key": key, "baseline_result": status,
+                     "validated_candidate_methods": methods,
+                     "status": ("NOT_REQUIRED" if status == "PASS" else
+                                "PASS_SCOPE" if status == "FAIL" and methods else "HOLD")})
+    required = [row for row in rows if row["baseline_result"] == "FAIL"]
+    complete = (bool(required) and all(row["baseline_result"] in ("PASS", "FAIL") for row in rows)
+                and all(row["status"] == "PASS_SCOPE" for row in required))
+    return {"scope": "CANDIDATE_SCAN_COVERAGE_NOT_ADOPTION",
+            "status": "PASS_SCOPE" if complete else
+                      "NOT_REQUIRED" if all(row["baseline_result"] == "PASS" for row in rows) else "HOLD",
+            "required_images": len(required),
+            "covered_images": sum(row["status"] == "PASS_SCOPE" for row in required),
+            "rows": rows, "baseline_replaced": False,
+            "promotion_authorized": False}
+
 
 def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown", package_dir=None, lifecycle_dir=None, lifecycle_status="unknown"):
     prefix="repos/"+REPO
@@ -193,16 +258,23 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
     scan_result=("FAIL" if scan_status=="failure" or any(x["result"]=="FAIL" for x in scan)
                  else "PASS_SCOPE" if scan_status=="success" and all(x["result"]=="PASS" for x in scan)
                  else "HOLD")
+    rem_results=candidate_results(remediation_dir,commit,remediation_status) if remediation_dir is not None else None
+    reb_results=rebuilt_results(rebuild_dir,commit,rebuild_status) if rebuild_dir is not None else None
+    candidate_coverage=candidate_remediation(scan,scan_status,rem_results,reb_results)
     rows=[
       {"id":"P0-01","area":"CodeQL","status":"FAIL" if core_status=="failure" else "HOLD",
        "scan_and_package_status":core_status,"open_alerts":alerts,
        "observation_status":"PASS_SCOPE" if core_status=="success" and alerts==0 else "HOLD",
        "remaining":"independent alert triage"},
       {"id":"P0-02","area":"Container vulnerabilities","status":scan_result,"images":scan,
-       "remediation":candidate_results(remediation_dir,commit,remediation_status) if remediation_dir is not None else None,
-       "second_wave":rebuilt_results(rebuild_dir,commit,rebuild_status) if rebuild_dir is not None else None,
+       "remediation":rem_results,
+       "second_wave":reb_results,
+       "baseline_status":scan_result,
+       "candidate_remediation":candidate_coverage,
+       "candidate_local_clean":candidate_coverage["status"]=="PASS_SCOPE",
+       "adoption_status":"HOLD", "promotion_authorized":False,
        "retained_package_evidence":reconcile_packages(package_dir,rebuild_dir,commit,os.environ.get("GITHUB_RUN_ID"),os.environ.get("GITHUB_RUN_ATTEMPT")) if package_dir is not None and rebuild_dir is not None else None,
-       "remaining":"review findings, freshness and residual vulnerabilities; candidate evidence does not replace accepted images"},
+       "remaining":"review findings, freshness and residual vulnerabilities; candidate evidence does not replace accepted images; independent review and admin authorization required"},
       {"id":"P0-03","area":"Secret scanning","status":"HOLD","secret_scanning":setting("secret_scanning"),
        "push_protection":setting("secret_scanning_push_protection"),"open_alerts":secret_alerts,
        "observation_status":"PASS_SCOPE" if setting("secret_scanning")=="enabled" and setting("secret_scanning_push_protection")=="enabled" and secret_alerts==0 else "HOLD",
