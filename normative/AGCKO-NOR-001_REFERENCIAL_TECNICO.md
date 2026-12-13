@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-NOR-001 |
-| Versão | 0.4.0 |
+| Versão | 0.5.0 |
 | Perfil documental | RPT |
 | Tipo documental | Referencial técnico |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1CJ2TzhnySdG0-uvNWVYyWO6PNyuwogf0 |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização do controle documental; preservação de conteúdo; sem ativação |
+| Motivo da revisão | Consolidação dos referenciais de engenharia e limites de implementação |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Regularização no mesmo ID; reconciliação da pesquisa e das decisões da conversa |
@@ -197,3 +197,40 @@ NOR-002 (risco ISO 23894), NOR-003 (NIST AI RMF), NOR-004 (comparação com ISO 
 
 ### Revisão 0.4.0 — 2026-12-05
 Controle editorial normalizado no mesmo ID; versão anterior 0.3.0 preservada pelo histórico do provedor. Conteúdo anterior preservado, sem aprovação ou vigência atribuída.
+
+## 11. Referenciais de engenharia e perfis de segurança — consolidação ORG02.02
+
+A seleção abaixo reconcilia os documentos técnicos existentes no Git; não constitui nova pesquisa de edição vigente, avaliação integral de conformidade, autorização de reprodução ou homologação. As versões são as adotadas ou observadas no repositório, não necessariamente as mais recentes. Aplicam-se E2/E3/E4 conforme evidência efetivamente disponível, e E5 aos controles próprios. O perfil estruturado [NOR-010](AGCKO-NOR-010_PERFIS_NORMATIVOS_SEGURANCA.json) mantém seus nove registros e contrato original; N01–N15 são identificadores de atividades, não quinze normas.
+
+| Referencial | Aplicação de engenharia e limite |
+|---|---|
+| [SPDX 2.3](https://spdx.github.io/spdx-spec/v2.3/) | SBOM e identidade por componente, PURL e versão exatos; CVE estrito. Não infere equivalência por CPE. |
+| [CycloneDX 1.6](https://cyclonedx.org/docs/1.6/json/) | Correlação SPDX por componente e VEX investigativo; schema fixado em NOR-010; não autoriza supressão. |
+| [OpenVEX 0.2.0](https://github.com/openvex/spec) | Declaração under_investigation por CVE, com identidade do arquivo candidato por SHA-256; população não-CVE permanece em evidência complementar. |
+| [Ubuntu OVAL](https://documentation.ubuntu.com/security/security-updates/oval/) | Índice de definições/CVE e evolução de subconjunto dpkg vinculado à identidade da imagem; critérios não suportados UNKNOWN, avaliação integral HOLD. |
+| [Ubuntu OSV/USN](https://documentation.ubuntu.com/security/security-updates/osv/) | Consulta UBUNTU-CVE, distinção Ubuntu/Pro e avisos por referências observadas; cobertura e aplicabilidade integrais não demonstradas. |
+| [Alpine SecDB v3.24](https://secdb.alpinelinux.org/v3.24/) | Associação por origem/seção comprovada; não presume aplicabilidade nem cobertura integral. |
+| [CSAF 2.0](https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html) | Validação offline com schema fixado; sem resolução arbitrária pela rede; HOLD para documento autenticado e schemas CVSS auxiliares ausentes. |
+| [CVSS](https://www.first.org/cvss/) | Vetores base 2.0, 3.0, 3.1 e 4.0; 4.0 usa calculador FIRST fixado e verifica identidade dos arquivos locais. Métricas não-base não são descartadas silenciosamente; uso diagnóstico. |
+| CPE 2.3 | Subconjunto conservador do binding formatado; identidade ambígua ou versão/fornecedor não comprovados não estabelecem correspondência. Referência bibliográfica oficial a reconciliar no cadastro. |
+| [SCAP 1.4](https://csrc.nist.gov/pubs/sp/800/126/r4/final) / XCCDF | HOLD sem benchmark aprovado e avaliador isolado; não alegar execução integral. |
+| [SLSA v1.2 / in-toto](https://slsa.dev/spec/v1.2/build-provenance) e [GitHub attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) | Verificar proveniência e predicado SPDX 2.3, vinculando repo, workflow, ref, commit, SBOM exato e digest. Não demonstra nível SLSA ou assinatura independente upstream. |
+| [OpenSSF Scorecard](https://github.com/ossf/scorecard) | CLI v5.7.0 observada, digest do binário, token de leitura, checks inacessíveis -1 e rejeição de commit divergente; nota não é certificação. |
+| [OCI Image Config](https://github.com/opencontainers/image-spec/blob/main/config.md) e [Image Layout](https://github.com/opencontainers/image-spec/blob/main/image-layout.md) | Verificar DiffID e content address; gzip e tar sem compressão no escopo descrito; zstd bloqueado. |
+| [NIST SSDF 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) | Referencial para controles de desenvolvimento seguro; associação de engenharia, não avaliação integral. |
+| [Docker reproducible builds](https://docs.docker.com/build/building/reproducible-builds/) e [Dev Container lockfile](https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainer-lockfile.md) | Verificar bytes, versões, digests e dependências transitivas sem ciclos; falta de lock ou snapshots impede alegação de reprodutibilidade. |
+| [GitHub Actions security](https://docs.github.com/en/actions/reference/security/secure-use) | Pins, menor privilégio e verificações de workflow; configuração administrativa efetiva requer evidência própria. |
+
+### Interoperabilidade VEX — requisitos internos E5
+
+O contrato único é [vex-interoperability-contract.json](../templates/vex-interoperability-contract.json). OpenVEX 0.2.0 usa commit de schema 93139bd2c65390b504e47f82f11c50451289f93a; CycloneDX 1.6 usa 55343ba19dee1785acf1ce9191540d5fd7b590db. Única conversão automática: under_investigation para in_triage. Estados conclusivos e justificativas apenas para revisão; false_positive não é estado OpenVEX. Validar vocabulários, schemas, bytes, hashes, identidade de componente/arquivo e população exata de CVEs Medium; verificar atestações de OpenVEX, CycloneDX, SBOM e relatório e reconstituir no closure. Sem dispensa, alteração de Grype ou redução do Medium+.
+
+### Aquisição, testes e limites
+
+Feeds observados por HTTPS sem redirects, com limites de payload e hashes. Não presumir autenticidade independente do editor; ausência de registro permanece HOLD; não redistribuir feeds completos. A evolução F03 descreve testes com GPG efêmero e subconjunto OVAL ligado à imagem, não assinatura real de fornecedor ou reexecução integral de feed. Os contratos de saída estão em [normative-observations](../templates/normative-observations.schema.json), [source-observation](../templates/source-observation.schema.json), [cvss-score](../templates/cvss-score.schema.json) e [divergence-class](../templates/divergence-class.schema.json). Implementações e testes mantidos nos diretórios próprios. Regras de risco e licenciamento remetem a AGCKO-RSK-002 e AGCKO-LIC-001, sem duplicar políticas.
+
+Fontes internas da consolidação: documentos ENGINEERING_NORMATIVE_PROFILES, ENGINEERING_NORMATIVE_REMEDIATION, ENGINEERING_VEX_INTEROPERABILITY, ENGINEERING_ATTESTATION_AND_VEX, ENGINEERING_OPENVEX_SCORECARD e F03_NORMATIVE_INTEGRATION no [commit de origem](https://github.com/IndiciumFIN/agents-cko/tree/849e8b265c3cf8b1a4b7cf299ea06465e941bdb1/docs). Resultados antigos de CI não são nova evidência. N03, N04, N06, N07, N09, N13 e demais lacunas F03 mantêm seus limites, sem conclusão automática de atividade. Revalidação operacional e reconciliação de fontes/direitos/manifestos pendentes. Não alterar pins, versão zero, autorização de promoção ou produção.
+
+### Revisão 0.5.0 — 2026-12-13
+
+Consolidação documental de engenharia no mesmo ID, sem alteração comprovada da representação histórica no Drive. DRAFT; aprovação, vigência e conformidade integral pendentes.
