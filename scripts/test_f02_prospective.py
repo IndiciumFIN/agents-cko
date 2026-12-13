@@ -2,7 +2,9 @@ import io
 import tarfile
 import unittest
 from f02_layer_diagnostics import inventory,compare,validate
-from f02_prospective_lock import needed,lock_rows,offline_recipe
+from f02_prospective_lock import needed,lock_rows,offline_recipe,apk_identity
+import tempfile
+from pathlib import Path
 
 def layer(data,mtime=0):
     buf=io.BytesIO()
@@ -26,7 +28,16 @@ class Tests(unittest.TestCase):
         self.assertFalse(lock_rows([x],[x],{},"apk")[0]["matches_prior_observation"])
     def test_recipe(self):
         base="ubuntu:24.04@sha256:"+"a"*64
-        self.assertIn("--no-download",offline_recipe("development",base))
+        self.assertIn("Dir::State::lists=/tmp/agcko-empty-lists",offline_recipe("development",base))
+        self.assertIn("AllowUnauthenticated=false",offline_recipe("development",base))
         self.assertNotIn("apt-get update",offline_recipe("development",base))
         self.assertIn("--no-network",offline_recipe("postgres","postgres:17@sha256:"+"b"*64))
+    def test_apk_metadata_identity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)/"test.apk"
+            data=b"pkgname = busybox-binsh\npkgver = 1.37.0-r32\narch = noarch\n"
+            with tarfile.open(p,"w:gz") as t:
+                m=tarfile.TarInfo(".PKGINFO");m.size=len(data);t.addfile(m,io.BytesIO(data))
+            self.assertEqual(apk_identity(p),["busybox-binsh","1.37.0-r32","noarch"])
+            self.assertNotEqual(apk_identity(p),["busybox-binsh","1.37.0-r32","x86_64"])
 if __name__=="__main__":unittest.main()

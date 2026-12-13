@@ -64,6 +64,7 @@ CHECKS = {
         ("r17_license_batch_draft_tests", [PY, "scripts/test_license_batch_drafts.py"]),
         ("f02_prospective_tests", [PY, "scripts/test_f02_prospective.py"]),
         ("f02_completion_tests", [PY, "scripts/test_f02_completion.py"]),
+        ("gaps_runtime_tests", [PY, "scripts/test_gaps_runtime.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),

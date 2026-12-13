@@ -1568,5 +1568,45 @@
     "formal_approval": false,
     "production_authorized": false,
     "promotion_authorized": false
+  },
+  "gaps_finalizacao": {
+    "scope": "LOCAL_OPERATIONS_NOT_EXTERNAL_HOMOLOGATION",
+    "status": "IMPLEMENTED_CI_PENDING",
+    "source_archive": "gaps-finalizacao.zip",
+    "files_reviewed": 3,
+    "external_operation_verified": false,
+    "F12": "PERSISTENT_LOCAL_RETRIEVAL_RANKER_AND_READ_CONNECTOR",
+    "F13": "LOOPBACK_HTTP_SYNTHETIC_AUTH_SQL_TELEMETRY",
+    "F02": {
+      "source_run": "49135659758",
+      "postgres": {
+        "artifact_id": 16685631194,
+        "sha256": "6497d6266f72f82b1bf7cb46c682e8ef5de92c11d35ba9a9fc1efe5b8d83208e",
+        "delta": 13,
+        "offline_builds": 2,
+        "population_match": false,
+        "missing": [
+          "busybox-binsh",
+          "1.37.0-r32",
+          "x86_64"
+        ],
+        "extra": [
+          "busybox-binsh",
+          "1.37.0-r32",
+          "noarch"
+        ],
+        "digest_equal": false
+      },
+      "development": {
+        "artifact_id": 16686011214,
+        "sha256": "afa2477346950bf367301cc50ccade98c14c928f2cc881153d748d9f49faf4c5",
+        "delta": 54,
+        "offline_builds": 0,
+        "apt_error": "Pathname to install is not absolute"
+      }
+    },
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }

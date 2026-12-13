@@ -2,6 +2,8 @@
 Raw packages and indexes stay in an ephemeral runner. Never an original input lock.
 """
 import argparse
+import gzip
+import tarfile
 from collections import Counter
 import hashlib
 import json
@@ -37,6 +39,22 @@ def lock_rows(observed,captured,files,kind):
         verified=bool(h and x["sha256"]==h and files.get(name)==h)
         rows.append({"identity":list(key),"sha256":h,"matches_prior_observation":verified,"file":name if verified else None})
     return rows
+def apk_identity(path):
+    """Read signed archive metadata; signature verification remains the APK observer's job."""
+    with gzip.open(path,"rb") as raw,tarfile.open(fileobj=raw,mode="r|",ignore_zeros=True) as archive:
+        for member in archive:
+            if member.name.removeprefix("./")==".PKGINFO":
+                require(member.isfile() and 0<member.size<=65536,"APK metadata bounds")
+                with archive.extractfile(member) as src:content=src.read().decode("utf-8")
+                values={}
+                for line in content.splitlines():
+                    if " = " in line:
+                        k,v=line.split(" = ",1)
+                        if k in ("pkgname","pkgver","arch"):
+                            require(k not in values,"duplicate APK identity");values[k]=v
+                require(set(values)=={"pkgname","pkgver","arch"},"APK identity")
+                return [values["pkgname"],values["pkgver"],values["arch"]]
+    raise ValueError("APK metadata unavailable")
 def offline_recipe(key,base):
     source=recipe(key,base)
     if key=="postgres":
@@ -44,7 +62,7 @@ def offline_recipe(key,base):
         new="RUN --mount=type=bind,source=packages,target=/snapshot,ro set -eux; apk add --no-network --no-cache /snapshot/*.apk; "
     else:
         old="RUN set -eux; apt-get update; DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3.12 python3.12-venv git ca-certificates; "
-        new="RUN --mount=type=bind,source=packages,target=/snapshot,ro set -eux; DEBIAN_FRONTEND=noninteractive apt-get --no-download install -y --no-install-recommends /snapshot/*.deb; "
+        new="RUN --mount=type=bind,source=packages,target=/snapshot,ro set -eux; mkdir -p /tmp/agcko-empty-lists/partial; DEBIAN_FRONTEND=noninteractive apt-get -o Dir::State::lists=/tmp/agcko-empty-lists -o Acquire::Retries=0 -o APT::Get::AllowUnauthenticated=false install -y --no-install-recommends /snapshot/*.deb; rm -rf /tmp/agcko-empty-lists; "
     require(source.count(old)==1,"recipe substitution")
     return source.replace(old,new)
 def snapshot(directory,manifest,binary,rr,ident):
@@ -67,6 +85,11 @@ def snapshot(directory,manifest,binary,rr,ident):
             captured=reconcile(binary["records"],proc.stdout,kind)
             files={p.name:file_hash(p) for p in sorted((capture/"packages").iterdir()) if p.is_file() and not p.is_symlink()}
             result["packages"]=lock_rows(binary["records"],captured,files,kind)
+            if kind=="apk":
+                for row in result["packages"]:
+                    if row["matches_prior_observation"]:
+                        row["archive_identity"]=apk_identity(capture/"packages"/row["file"])
+                        row["archive_identity_matches"]=row["archive_identity"]==row["identity"]
             result["indexes"]=[{"name":p.name,"sha256":file_hash(p),"bytes":p.stat().st_size} for p in sorted((capture/"indexes").iterdir()) if p.is_file() and not p.is_symlink() and p.stat().st_size>0]
             result["stage"]="BASE_RESOLUTION"
             from evaluate_container_candidates import resolve
@@ -84,6 +107,8 @@ def snapshot(directory,manifest,binary,rr,ident):
             require(proc.returncode==0 and selected and all(x["matches_prior_observation"] for x in selected) and result["indexes"],"incomplete prospective capture")
             result["snapshot_verified_in_runner"]=True
             result["lock_sha256"]=sha(canonical({k:result[k] for k in ("base","base_database","target_database","packages","indexes","required_delta")}))
+            result["stage"]="ARCHIVE_IDENTITY"
+            require(kind!="apk" or all(x.get("archive_identity_matches") is True for x in selected),"APK architecture or identity mismatch")
             result["stage"]="OFFLINE_BUILD"
             context=root/"build";context.mkdir();(context/"packages").mkdir()
             for row in selected:
@@ -121,6 +146,7 @@ def validate(d,m,binary,rr,ident):
         require(len(rows)==len(d["packages"]) and set(rows)==set(by),"lock population")
         for k,x in rows.items():
             require(type(x["matches_prior_observation"]) is bool,"lock row")
+            if "archive_identity" in x:require(type(x["archive_identity_matches"]) is bool and x["archive_identity_matches"]==(x["archive_identity"]==x["identity"]),"APK archive identity result")
             if x["matches_prior_observation"]:require(x["sha256"]==by[k] and re.fullmatch(r"[a-f0-9]{64}",x["sha256"]) and x["file"]==x["sha256"]+(".apk" if m["image_key"]=="postgres" else ".deb"),"package hash")
     require(len(d["offline_builds"])<=2,"repeat population")
     if d["snapshot_verified_in_runner"]:
@@ -138,6 +164,8 @@ def validate(d,m,binary,rr,ident):
         require(d["snapshot_verified_in_runner"] and d["package_population_matches_candidate"]==same and d["offline_reproducibility_verified"]==equal and d["status"]==("PASS_SCOPE" if equal else "HOLD_NON_IDENTICAL_OR_POPULATION"),"offline comparison")
     else:require(not d["offline_reproducibility_verified"] and not d["package_population_matches_candidate"] and d["status"]=="HOLD","incomplete repeat")
     require(not d["offline_builds"] or d["snapshot_verified_in_runner"],"offline proof without captured input")
+    if m["image_key"]=="postgres" and d["offline_builds"]:
+        require(all(rows[tuple(k)].get("archive_identity_matches") is True for k in d["required_delta"]),"offline APK exact identity")
     return {k:d[k] for k in ("image_key","status","stage","snapshot_verified_in_runner","offline_reproducibility_verified","package_population_matches_candidate","original_build_inputs_verified","durable_snapshot_verified")} | {"locked_packages":sum(x["matches_prior_observation"] for x in d["packages"]),"index_files":len(d["indexes"]),"delta_packages":len(d["required_delta"]),"offline_builds":len(d["offline_builds"])}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--directory",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args()
