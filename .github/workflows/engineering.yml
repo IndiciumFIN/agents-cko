@@ -88,6 +88,17 @@ jobs:
           print("Verified 287 distinct physical test results")
           PYTEST
           python3 scripts/reconcile_native_model.py "$log" "$RUNNER_TEMP/native-model-review.json"
+      - name: Rehearse complete synthetic logical dump and restore
+        env:
+          TEST_DB_CONTAINER: ${{ job.services.postgres.id }}
+        run: python3 scripts/logical_restore_rehearsal.py "$TEST_DB_CONTAINER" "$RUNNER_TEMP/logical-restore-review.json"
+      - name: Retain logical restore evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: logical-restore-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/logical-restore-review.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Retain native model review evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

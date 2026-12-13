@@ -66,6 +66,7 @@ CHECKS = {
         ("residual_migration_tests", [PY, "scripts/test_residual_migration_review.py"]),
         ("representation_candidate", [PY, "scripts/representation_candidate.py"]),
         ("representation_candidate_tests", [PY, "scripts/test_representation_candidate.py"]),
+        ("logical_restore_rehearsal_tests", [PY, "scripts/test_logical_restore_rehearsal.py"]),
         ("migration_dependency_tests", [PY, "scripts/test_dependency_migration.py"]),
         ("database_reference_cases", [PY, C + "AGCKO-DAT-016_PLANO_TESTES_BANCO.py", C + "AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
         ("data_quality", [PY, C + "AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "canonical"]),

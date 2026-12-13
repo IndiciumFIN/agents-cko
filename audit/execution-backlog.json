@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "4f805885e29232507d0afa24b2af1d524bb06fe1",
-  "observed_run": 49071551624,
+  "observed_commit": "2c78e327f628c58f8c953f99a454ed26462564e8",
+  "observed_run": 49073044563,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.96 native log: 58/58 nonempty fixture tables, 89 rows copied/restored exactly, rollback passed; post-test evidence failed due to unbounded sweep parser. rc.97 delimits old and new sweeps, adds four regression tests. No operational restore or canonical migration.",
+      "evidence": "rc.97 validated 287 physical tests and 58-table local rehearsal; rc.98 adds complete synthetic pg_dump/pg_restore in two disposable CI databases, catalog/data/role visibility comparisons and verified cleanup. Global role backup, operational restore, independent approval and canonical migration HOLD; CI pending.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

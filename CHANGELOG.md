@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.98 — 2026-12-13 (candidate)
+
+- R04: exercise full synthetic logical PostgreSQL dump/restore in two isolated CI databases; compare row digests, table/catalog constraints, indexes, user triggers, RLS policies, functions, schema ACLs and 174 role/table visibility comparisons. Verify source preservation and database/role cleanup. Five static regression tests.
+- Archive in memory only; existing synthetic cluster roles reused, not restored from archive. No operational restore, canonical migration or independent approval claimed. CI evidence retained for 30 days.
+- rc.97 confirmed 15/16 jobs, 287 physical cases and 240 representation shape checks; engineering closure HOLD/FAIL unchanged.
+
 ## v0.38.0-rc.97 — 2026-12-13 (candidate)
 
 - Correct migration review sweep boundary regression observed after 287 native cases passed in rc.96; verify both historical sweeps and restore sweep independently, four regression tests.
