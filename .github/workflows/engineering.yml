@@ -1,5 +1,7 @@
 name: Agents-CKO engineering
-on: [push, pull_request, workflow_dispatch]
+# Temporary reorganization hold: automatic CI paused until ORG closure.
+# Restore push and pull_request triggers before final validation.
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
