@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 from run_macrolots import CHECKS, ORDER
 from pending_front_routes import ROUTES
+from document_requirement_ci_links import link as link_document_requirements
 
 ROOT=Path(__file__).resolve().parents[1]
 JOBS={"integrity","ddl-smoke","opa-native","codeql-python"}
@@ -69,6 +70,7 @@ def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
             "input_sha256":hashes,"technical_evidence_status":"PASS_SCOPE","macrolots":8,
             "static_checks":sum(len(r["checks"]) for r in static["lots"]),
             "core_jobs":core["jobs"],"native_integration_cases":15,"backlog_items":items,
+            "document_requirement_support":link_document_requirements(static,core),
             "closure_status":closure["status"],"closure_gates":gates,
             "formal_approval":False,"production_authorized":False,"release_authorized":False}
 

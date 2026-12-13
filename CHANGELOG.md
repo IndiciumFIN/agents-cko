@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.147 — 2026-12-13 (candidate)
+
+- Link all 24 documentary requirement IDs to same-run observed supporting CI checks or explicit absence of direct evidence; 22 have proposed technical routes, two have no direct evidence. Four regression methods cover exact population, failed and missing checks, and attempt mismatch. Full acceptance criteria and independent approval remain HOLD; CI pending.
+
 ## v0.38.0-rc.146 — 2026-12-13 (candidate)
 
 - Produce a hash-bound review worklist for 24 documentary requirements, 74 artifact links, 68 thematic source links and 27 distinct artifacts. Preserve control/test IDs, acceptance criteria and unresolved section/field/reviewer decisions. Seven regression methods integrated in L03; CI pending. No linked test execution, normative approval or production authorization claimed.

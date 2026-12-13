@@ -162,3 +162,7 @@ A rodada reforça a população histórica L01/L02, as 730 avaliações fonte/a�
 ## rc.146 — matriz de revisão documental
 
 L03 deriva a matriz de 24 requisitos, 74 incidências documentais e 68 referências temáticas. Para gerar a fila em JSON: `python scripts/prepare_document_requirement_review.py --output document-requirement-review.json`. Os 27 artefatos referenciados têm bytes confrontados com a migração; vínculos de seção/campo, testes executados e decisões humanas continuam pendentes. O executor global mantém os oito lotes.
+
+## rc.147 — evidência executada por requisito
+
+O relatório `global-execution-evidence.json` passa a conter `document_requirement_support`, vinculando os 24 requisitos aos resultados observados na mesma execução e tentativa. O mapa é candidato, 22 requisitos têm verificações técnicas de apoio, DOC-10 e DOC-14 não têm evidência direta de aceitação. `PASS_SUPPORTING_SCOPE` nunca equivale à execução completa de T-DOC, conformidade ou aprovação independente. Não altera documentos congelados.
