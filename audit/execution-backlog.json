@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "2c78e327f628c58f8c953f99a454ed26462564e8",
-  "observed_run": 49073044563,
+  "observed_commit": "6c1e9bc4e945e7a468ae7cfc0d8d96252947fc50",
+  "observed_run": 49073676252,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.97 validated 287 physical tests and 58-table local rehearsal; rc.98 adds complete synthetic pg_dump/pg_restore in two disposable CI databases, catalog/data/role visibility comparisons and verified cleanup. Global role backup, operational restore, independent approval and canonical migration HOLD; CI pending.",
+      "evidence": "rc.98 native tests 287 PASS, full synthetic restore reached strict catalog comparison and failed; rc.99 canonicalizes effective ACL grantor/grantee/privilege/grant-option tuples and reports bounded exact metadata differences. Root cause not yet confirmed; CI pending. No operational restore or migration approval.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

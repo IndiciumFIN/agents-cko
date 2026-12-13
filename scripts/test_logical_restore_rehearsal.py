@@ -1,5 +1,5 @@
 import unittest
-from logical_restore_rehearsal import fixture_for_restore, qualified, compare
+from logical_restore_rehearsal import fixture_for_restore, qualified, compare, differences, CATALOG, FUNCTIONS, NAMESPACES
 
 
 class RestoreRehearsalTests(unittest.TestCase):
@@ -29,6 +29,26 @@ class RestoreRehearsalTests(unittest.TestCase):
             compare({"data":{"a":1}}, {"data":{"a":2}})
         with self.assertRaises(ValueError):
             compare({"data":{}}, {"other":{}})
+
+
+    def test_catalog_order_not_semantic(self):
+        compare({"catalog":[{"table":"a","rls":True},{"table":"b","rls":False}]},
+                {"catalog":[{"table":"b","rls":False},{"table":"a","rls":True}]})
+
+    def test_catalog_drift_not_hidden(self):
+        with self.assertRaises(ValueError):
+            compare({"catalog":[{"table":"a","rls":True,"acl":[["owner","reader","SELECT",False]]}]},
+                    {"catalog":[{"table":"a","rls":True,"acl":[["owner","reader","SELECT",True]]}]})
+
+    def test_diagnostic_exact_path(self):
+        self.assertEqual(differences({"a":{"rls":True}},{"a":{"rls":False}},"catalog")[0]["path"],"catalog.a.rls")
+
+    def test_effective_acl_signatures(self):
+        for query in (CATALOG,FUNCTIONS,NAMESPACES):
+            self.assertIn("aclexplode",query)
+            self.assertIn("is_grantable",query)
+            self.assertIn("grantor",query)
+            self.assertIn("acldefault",query)
 
 
 if __name__ == "__main__":

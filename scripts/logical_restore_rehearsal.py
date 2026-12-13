@@ -19,15 +19,22 @@ SCHEMA_LIST = ",".join("'" + s + "'" for s in SCHEMAS)
 CATALOG = """
 WITH rel AS (
  SELECT c.oid,n.nspname AS ns,c.relname AS name,c.relrowsecurity,c.relforcerowsecurity,
-        c.relacl::text AS acl,pg_get_userbyid(c.relowner) AS owner
+        c.relacl AS raw_acl,c.relowner AS owner_id,pg_get_userbyid(c.relowner) AS owner
  FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
  WHERE c.relkind='r' AND n.nspname IN (%s)
 )
 SELECT jsonb_build_object(
  'table',r.ns||'.'||r.name,'rls',r.relrowsecurity,'force_rls',r.relforcerowsecurity,
- 'acl',r.acl,'owner',r.owner,
+ 'acl',COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
+ CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
+ ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
+ FROM aclexplode(COALESCE(r.raw_acl,acldefault('r',r.owner_id))) x),'[]'::jsonb),'owner',r.owner,
  'columns',COALESCE((SELECT jsonb_agg(jsonb_build_array(a.attname,format_type(a.atttypid,a.atttypmod),
- a.attnotnull,a.attgenerated::text,a.attidentity::text,pg_get_expr(d.adbin,d.adrelid),a.attacl::text) ORDER BY a.attnum)
+ a.attnotnull,a.attgenerated::text,a.attidentity::text,pg_get_expr(d.adbin,d.adrelid),
+ COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
+ CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
+ ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
+ FROM aclexplode(COALESCE(a.attacl,'{}'::aclitem[])) x),'[]'::jsonb)) ORDER BY a.attnum)
  FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum
  WHERE a.attrelid=r.oid AND a.attnum>0 AND NOT a.attisdropped),'[]'::jsonb),
  'constraints',COALESCE((SELECT jsonb_agg(jsonb_build_array(c.conname,c.contype::text,
@@ -44,12 +51,18 @@ SELECT jsonb_build_object(
 """ % SCHEMA_LIST
 FUNCTIONS = """
 SELECT jsonb_build_array(n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),
- pg_get_functiondef(p.oid),p.proacl::text,pg_get_userbyid(p.proowner))
+ pg_get_functiondef(p.oid),COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
+ CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
+ ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
+ FROM aclexplode(COALESCE(p.proacl,acldefault('f',p.proowner))) x),'[]'::jsonb),pg_get_userbyid(p.proowner))
  FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
  WHERE n.nspname IN (%s) AND p.prokind IN ('f','p') ORDER BY 1;
 """ % SCHEMA_LIST
 NAMESPACES = """
-SELECT jsonb_build_array(nspname,nspacl::text,pg_get_userbyid(nspowner))
+SELECT jsonb_build_array(nspname,COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
+ CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
+ ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
+ FROM aclexplode(COALESCE(nspacl,acldefault('n',nspowner))) x),'[]'::jsonb),pg_get_userbyid(nspowner))
  FROM pg_namespace WHERE nspname IN (%s) ORDER BY nspname;
 """ % SCHEMA_LIST
 
@@ -61,7 +74,8 @@ def require(ok, message):
 
 def fixture_for_restore(sql):
     """Only replace the unique final transaction boundary in this disposable copy."""
-    marker = "\nROLLBACK;\nDO $test$\nBEGIN\n    IF EXISTS(SELECT FROM documents.artifacts"
+    marker = "\nROLLBACK;\nDO $test$\nBEGIN
+    IF EXISTS(SELECT FROM documents.artifacts"
     require(sql.count(marker) == 1 and sql.count("\nROLLBACK;") == 1, "fixture boundary drift")
     require(sql.count("\nBEGIN;\n") == 1, "fixture transaction drift")
     return sql.split(marker)[0] + "\nCOMMIT;\n"
@@ -78,10 +92,48 @@ def qualified(name):
     return ".".join(identifier(p) for p in parts)
 
 
+def differences(before, after, path="snapshot", limit=24):
+    """Bounded, precise diagnostics; no source row content is stored in snapshots."""
+    if before == after:
+        return []
+    if type(before) is not type(after):
+        return [{"path":path, "before":repr(before)[:300], "after":repr(after)[:300]}]
+    if isinstance(before, dict):
+        out = []
+        for key in sorted(before.keys() | after.keys()):
+            if key not in before or key not in after:
+                out.append({"path":path+"."+key,"before_present":key in before,"after_present":key in after})
+            else:
+                out.extend(differences(before[key], after[key], path+"."+key, limit-len(out)))
+            if len(out) >= limit:
+                break
+        return out[:limit]
+    if isinstance(before, list):
+        out = []
+        if len(before) != len(after):
+            out.append({"path":path+".length","before":len(before),"after":len(after)})
+        for index, (left, right) in enumerate(zip(before, after)):
+            out.extend(differences(left, right, path+"["+str(index)+"]", limit-len(out)))
+            if len(out) >= limit:
+                break
+        return out[:limit]
+    return [{"path":path,"before":repr(before)[:300],"after":repr(after)[:300]}][:limit]
+
+
 def compare(before, after):
     require(before.keys() == after.keys(), "snapshot population drift")
+    # Catalog order is irrelevant, but object identity and every captured definition matter.
     for section in before:
-        require(before[section] == after[section], "restoration mismatch: " + section)
+        left, right = before[section], after[section]
+        if section == "catalog":
+            require(len({r["table"] for r in left}) == len(left)
+                    and len({r["table"] for r in right}) == len(right), "duplicate catalog relation")
+            left = {r["table"]:r for r in left}
+            right = {r["table"]:r for r in right}
+        if left != right:
+            delta = differences(left, right, section)
+            print("RESTORE_DIFFERENCE "+json.dumps(delta,ensure_ascii=True), flush=True)
+            raise ValueError("restoration mismatch: " + section)
 
 
 def rehearse(container, output):

@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.99 — 2026-12-13 (candidate)
+
+- Lote 01 only: normalize effective ACL signatures for table, column, schema and function metadata; preserve grantor, grantee, privilege and grant option; compare catalog by relation identity and expose precise bounded mismatch diagnostics.
+- Four regression tests. rc.98 reported catalog mismatch after native tests passed; exact cause remains unconfirmed until rc.99 run. No acceptance gate weakened and no subsequent macrolot started.
+
 ## v0.38.0-rc.98 — 2026-12-13 (candidate)
 
 - R04: exercise full synthetic logical PostgreSQL dump/restore in two isolated CI databases; compare row digests, table/catalog constraints, indexes, user triggers, RLS policies, functions, schema ACLs and 174 role/table visibility comparisons. Verify source preservation and database/role cleanup. Five static regression tests.
