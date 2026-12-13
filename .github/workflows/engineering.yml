@@ -79,10 +79,18 @@ jobs:
           from pathlib import Path
           import re, sys
           cases = re.findall(r"^(?:NOTICE:\s+)?PASS T([0-9]+) ", Path(sys.argv[1]).read_text(), re.M)
-          if sorted(map(int, cases)) != list(range(1, 276)):
+          if sorted(map(int, cases)) != list(range(1, 277)):
               raise SystemExit("Missing, duplicated or unexpected physical test result")
-          print("Verified 275 distinct physical test results")
+          print("Verified 276 distinct physical test results")
           PYTEST
+          python3 scripts/reconcile_native_model.py "$log" "$RUNNER_TEMP/native-model-review.json"
+      - name: Retain native model review evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: native-model-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-model-review.json
+          retention-days: 30
+          if-no-files-found: error
 
   opa-native:
     runs-on: ubuntu-latest

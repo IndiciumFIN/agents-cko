@@ -2893,6 +2893,37 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.86 N01/N02: collect actual PostgreSQL catalog metadata before rollback.
+DO $test$
+DECLARE rec record; relation regclass; shape jsonb; n integer:=0;
+BEGIN
+ FOR rec IN SELECT ns.nspname AS schema_name,c.relname AS table_name,c.oid AS relation_oid
+ FROM pg_class c JOIN pg_namespace ns ON ns.oid=c.relnamespace
+ WHERE c.relkind='r' AND ns.nspname IN
+ ('metadata','documents','policy','requirements','testing','source_candidate','rights_candidate','agent_candidate',
+  'identity_candidate','governance_candidate','risk_candidate','security_candidate','release_candidate')
+ ORDER BY ns.nspname,c.relname
+ LOOP
+ relation:=rec.relation_oid;
+ SELECT jsonb_build_object(
+ 'table',rec.schema_name||'.'||rec.table_name,
+ 'columns',(SELECT jsonb_agg(jsonb_build_object('name',a.attname,'type',format_type(a.atttypid,a.atttypmod),
+ 'not_null',a.attnotnull,'generated',a.attgenerated::text) ORDER BY a.attnum)
+ FROM pg_attribute a WHERE a.attrelid=relation AND a.attnum>0 AND NOT a.attisdropped),
+ 'constraints',COALESCE((SELECT jsonb_agg(jsonb_build_object('kind',con.contype::text,'definition',pg_get_constraintdef(con.oid),
+ 'validated',con.convalidated) ORDER BY con.conname) FROM pg_constraint con WHERE con.conrelid=relation),'[]'::jsonb))
+ INTO shape;
+ IF jsonb_array_length(shape->'columns')=0 OR EXISTS(SELECT FROM pg_constraint WHERE conrelid=relation AND NOT convalidated)
+ THEN RAISE EXCEPTION 'invalid native metadata %',relation; END IF;
+ RAISE NOTICE 'NATIVE_SHAPE %',shape::text;
+ n:=n+1;
+ END LOOP;
+ -- 19 canonical declarations plus 64 non-private fixtures, including bridges.
+ IF n<>83 THEN RAISE EXCEPTION 'native metadata population %',n; END IF;
+ RAISE NOTICE 'PASS T276 native column and constraint metadata captured for 83 tables';
+END
+$test$;
 ROLLBACK;
 DO $test$
 BEGIN

@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.86 — 2026-12-13 (candidate)
+
+- N01/N02: explicit review hypotheses for eight key divergences; no forced alias or equivalence.
+- Native PostgreSQL metadata capture T276, with columns, types, nullability and validated constraints; reconcile 77 entities, 290 logical fields and 503 incidences against actual metadata, retaining a scoped CI artifact.
+- Four parser regression tests. Semantic, cardinality, IAM and migration approval remain HOLD; frozen canonical DDL unchanged.
+
 ## v0.38.0-rc.85 — 2026-12-13 (candidate)
 
 - M08: derive 58 hash-bound key/grain migration review items, distinguish same key names from identity/grain divergences; five regression tests.

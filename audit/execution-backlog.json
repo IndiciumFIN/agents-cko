@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "290 campos/503 incidências reconciliados na CI rc.62; 12 decomposições / 31 papéis / 13 entidades com cardinalidade, referências e chaves tenant candidatas rc.63. Métrica 73/172 histórica não reconciliada.",
+      "evidence": "rc.85 confirms eight key-name divergences; rc.86 adds explicit review hypotheses and native type/constraint metadata reconciliation against 290 logical fields and 503 incidences. Semantic approval HOLD.",
       "remaining": "Definições de negócio, autoridade, chaves naturais, tipos, escopo e aprovação independente; 2 escopos Drive HOLD; sem validação física dos contratos."
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.84 confirms 272/272 native cases and 58 partial correspondences; rc.85 adds full-population tenant key/RLS/privilege sweep and 58 hash-bound key/grain review items. Canonical 19/77 unchanged.",
+      "evidence": "rc.85 confirms 275/275 native cases, 58 tenant-leading keys and forced RLS; rc.86 captures native metadata for all 77 mapped entities and helper tables. Canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
