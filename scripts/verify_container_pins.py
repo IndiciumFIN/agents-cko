@@ -39,7 +39,23 @@ def verify_development(inventory, workflow, config):
         raise ValueError("development pull/run reference drift")
     if config.get("image") != ref or config.get("postCreateCommand") != "python scripts/bootstrap_dev.py":
         raise ValueError("development configuration drift")
+    verify_development_boundary(config)
     return 1
+
+
+def verify_development_boundary(config):
+    # Scope only the reviewed configuration. A new lifecycle command, privilege
+    # grant, mount or feature must be reviewed before this allowlist changes.
+    allowed = {"name", "image", "features", "postCreateCommand", "customizations"}
+    if set(config) - allowed:
+        raise ValueError("unreviewed development configuration keys")
+    if config.get("features", {}) != {"ghcr.io/devcontainers/features/github-cli:1": {}}:
+        raise ValueError("unreviewed development feature configuration")
+    custom = config.get("customizations", {})
+    if custom != {"vscode": {"extensions": ["ms-python.python", "redhat.vscode-yaml"]}}:
+        raise ValueError("unreviewed development customizations")
+    # Feature major tag remains mutable; static boundary is not lifecycle or supply-chain approval.
+    return True
 
 def main():
     inv = json.loads((ROOT/"audit/action-dependencies.json").read_text())

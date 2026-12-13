@@ -84,7 +84,9 @@ def closure_observations(row):
 
 
 def array_count(value):
-    if not isinstance(value,list) or any(not isinstance(x,list) for x in value):
+    if (not isinstance(value,list) or not value
+            or any(not isinstance(page,list) or any(not isinstance(item,dict) for item in page)
+                   for page in value)):
         return None
     return sum(len(x) for x in value)
 

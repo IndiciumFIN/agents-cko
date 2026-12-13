@@ -201,6 +201,10 @@ class ClosureTests(unittest.TestCase):
     def test_paginated_count(self):
         self.assertEqual(array_count([[{}],[{},{}]]),3)
         self.assertIsNone(array_count(None))
+        self.assertEqual(array_count([[]]),0)
+        for invalid in ([], [None], [[None]], [[1]], [["alert"]], {"message":"forbidden"}):
+            with self.subTest(invalid=invalid):
+                self.assertIsNone(array_count(invalid))
     def test_unknown_is_not_pass(self):
         with tempfile.TemporaryDirectory() as d:
             r=audit(Path(d),"a"*40,"success","success",lambda *a:None)

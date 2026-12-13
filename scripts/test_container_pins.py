@@ -33,7 +33,9 @@ class DevelopmentImageTests(unittest.TestCase):
         self.inv = {"development_image": self.row}
         self.ref = self.row["name"]+":"+self.row["tag"]+"@"+self.row["digest"]
         self.workflow = "docker pull "+self.ref+"\ndocker run "+self.ref
-        self.config = {"image":self.ref,"postCreateCommand":"python scripts/bootstrap_dev.py"}
+        self.config = {"image":self.ref,"postCreateCommand":"python scripts/bootstrap_dev.py",
+                       "features":{"ghcr.io/devcontainers/features/github-cli:1":{}},
+                       "customizations":{"vscode":{"extensions":["ms-python.python","redhat.vscode-yaml"]}}}
     def test_exact(self):
         self.assertEqual(verify_development(self.inv,self.workflow,self.config),1)
     def test_mutable_pull(self):
@@ -43,6 +45,18 @@ class DevelopmentImageTests(unittest.TestCase):
         self.config["image"] = self.ref.split("@")[0]
         with self.assertRaises(ValueError):
             verify_development(self.inv,self.workflow,self.config)
+    def test_unreviewed_lifecycle_or_privilege(self):
+        for key,value in (("initializeCommand","unexpected"),("postStartCommand","unexpected"),
+                          ("privileged",True),("mounts",["unexpected"]),("runArgs",["--privileged"])):
+            with self.subTest(key=key):
+                with self.assertRaises(ValueError):
+                    verify_development(self.inv,self.workflow,dict(self.config,**{key:value}))
+    def test_unreviewed_feature_or_customization(self):
+        for changes in ({"features":{"ghcr.io/devcontainers/features/github-cli:latest":{}}},
+                        {"features":{}}, {"customizations":{"vscode":{"extensions":["unexpected"]}}}):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ValueError):
+                    verify_development(self.inv,self.workflow,dict(self.config,**changes))
     def test_bootstrap_drift(self):
         self.config["postCreateCommand"] = "unexpected"
         with self.assertRaises(ValueError):
