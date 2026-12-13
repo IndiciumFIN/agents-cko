@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scope": "VEX_INTEROPERABILITY_INVESTIGATION_ONLY",
+  "openvex": {
+    "version": "0.2.0",
+    "states": [
+      "not_affected",
+      "affected",
+      "fixed",
+      "under_investigation"
+    ],
+    "justifications": [
+      "component_not_present",
+      "vulnerable_code_not_present",
+      "vulnerable_code_not_in_execute_path",
+      "vulnerable_code_cannot_be_controlled_by_adversary",
+      "inline_mitigations_already_exist"
+    ],
+    "schema_commit": "93139bd2c65390b504e47f82f11c50451289f93a",
+    "schema_blob": "2a6aecb81ad26393c2f173bf70e5280e3dc4f1e8"
+  },
+  "cyclonedx": {
+    "version": "1.6",
+    "states": [
+      "resolved",
+      "resolved_with_pedigree",
+      "exploitable",
+      "in_triage",
+      "false_positive",
+      "not_affected"
+    ],
+    "justifications": [
+      "code_not_present",
+      "code_not_reachable",
+      "requires_configuration",
+      "requires_dependency",
+      "requires_environment",
+      "protected_by_compiler",
+      "protected_at_runtime",
+      "protected_at_perimeter",
+      "protected_by_mitigating_control"
+    ],
+    "schema_commit": "55343ba19dee1785acf1ce9191540d5fd7b590db",
+    "schema_blob": "d52d4631b42c3c6370bc545e369611327ff6e1c8"
+  },
+  "automatic_mapping": {
+    "under_investigation": "in_triage"
+  },
+  "review_only_mapping": {
+    "affected": [
+      "exploitable"
+    ],
+    "fixed": [
+      "resolved",
+      "resolved_with_pedigree"
+    ],
+    "not_affected": [
+      "not_affected"
+    ]
+  },
+  "review_only_justification_hints": {
+    "component_not_present": [
+      "code_not_present"
+    ],
+    "vulnerable_code_not_present": [
+      "code_not_present"
+    ],
+    "vulnerable_code_not_in_execute_path": [
+      "code_not_reachable"
+    ],
+    "vulnerable_code_cannot_be_controlled_by_adversary": [],
+    "inline_mitigations_already_exist": [
+      "protected_by_mitigating_control"
+    ]
+  },
+  "scope_selection": "MEDIUM_CVE_SUBSET_OF_FULL_OPENVEX",
+  "requires_independent_review": true,
+  "scanner_suppression_authorized": false,
+  "promotion_authorized": false,
+  "production_authorized": false
+}

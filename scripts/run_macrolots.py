@@ -48,6 +48,7 @@ CHECKS = {
         ("medium_plus_policy_tests", [PY, "scripts/test_medium_plus_policy.py"]),
         ("medium_residual_plan_tests", [PY, "scripts/test_medium_residual_plan.py"]),
         ("normative_security_tests", [PY, "scripts/test_normative_security_evidence.py"]),
+        ("vex_interoperability_tests", [PY, "scripts/test_vex_interoperability.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
         ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),

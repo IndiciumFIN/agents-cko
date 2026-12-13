@@ -77,7 +77,21 @@ def reconcile(root,rebuilds,scorecard,closure,global_report,ident):
         vex.append({"image_key":key,"statements":len(d["statements"]),"status":"PASS_SCOPE"})
         plan=derive_medium_plan(p,rebuilds/f"rebuilt-{key}-{ident[1]}-{ident[2]}"/"rebuild-result.json")
         require(plan==read(p/"medium-remediation-plan.json"),"Medium plan reconstitution drift")
-        normative.append(verify_normative(p,plan,m))
+        observation=verify_normative(p,plan,m)
+        bridge=read(p/"vex-interoperability-evidence.json")
+        identity(bridge,ident)
+        require(bridge["image_key"]==key and bridge["archive_sha256"]==m["archive_sha256"] and bridge["local_image_id"]==m["local_image_id"]
+                and bridge["status"]=="PASS_SCOPE" and bridge["schema_validation"]=="PASS_SCOPE"
+                and bridge["scope"]=="VEX_INTEROPERABILITY_EVIDENCE_NOT_APPROVAL"
+                and bridge["risk_accepted"]==0 and bridge["independent_review"]=="HOLD"
+                and all(bridge[k] is False for k in ("scanner_suppression_authorized","formal_approval","production_authorized","promotion_authorized")),"VEX interoperability authority")
+        require(bridge["contract_sha256"]==sha((ROOT/"audit/vex-interoperability-contract.json").read_bytes()),"VEX contract digest")
+        from vex_interoperability import FILES, crosswalk, load, CONTRACT
+        require(bridge["input_sha256"]=={name:sha((p/name).read_bytes()) for name in FILES},"VEX input hashes")
+        require(bridge["rebuild_sha256"]==sha((rebuilds/f"rebuilt-{key}-{ident[1]}-{ident[2]}"/"rebuild-result.json").read_bytes()),"VEX rebuild digest")
+        require(bridge["coverage"]==crosswalk(plan,m,load(p/"candidate-openvex.json"),load(p/"candidate-cyclonedx-vex.json"),load(CONTRACT)),"VEX crosswalk drift")
+        observation["vex_interoperability"]={"status":"PASS_SCOPE","target_cves":bridge["coverage"]["target_cves"],"medium_cve_matches":bridge["coverage"]["medium_cve_matches"],"independent_review":"HOLD"}
+        normative.append(observation)
         medium_plans.append({k:plan[k] for k in ("image_key","medium_matches","scanner_fix_reported_matches","exact_spdx_matches","source_identity_observed_matches","dependency_path_matches","vendor_bound_matches","actions","recipe_decision","license_approved","medium_plus_status","evidence_status")})
     if any(p["medium_matches"] for p in medium_plans):
         p0=next(row for row in closure["rows"] if row["id"]=="P0-02")
