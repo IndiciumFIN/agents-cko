@@ -289,6 +289,19 @@ def run(lots, static_only=False, sbom_args=None):
             "mode": "STATIC_ONLY" if static_only else "LOCAL_WITH_DISPOSABLE_RUNTIME",
             "check_status": status, "completion_status": "HOLD", "lots": results}
 
+def output_path(path, root=ROOT):
+    """Allow new JSON receipts outside the tree or in its root (CI artifacts only)."""
+    path=Path(path)
+    if path.is_symlink() or path.exists():
+        raise ValueError("output must not overwrite a file or follow a symlink")
+    target=path.resolve()
+    root=Path(root).resolve()
+    if target.suffix != ".json" or not target.parent.is_dir():
+        raise ValueError("output must be a JSON file in an existing directory")
+    if target.is_relative_to(root) and target.parent != root:
+        raise ValueError("output must not be inside repository source directories")
+    return target
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -302,11 +315,17 @@ def main():
     args = parser.parse_args()
     if bool(args.pip_report) != bool(args.sbom):
         parser.error("--pip-report and --sbom must be supplied together")
-    target = args.report.resolve()
-    if target.exists() or target.is_relative_to(ROOT/"canonical") or target.is_relative_to(ROOT/"legacy"):
-        parser.error("report must be a new file outside frozen source trees")
-    sbom_args = (["--pip-report", str(args.pip_report.resolve()), "--output", str(args.sbom.resolve())]
-                 if args.pip_report else None)
+    try:
+        target=output_path(args.report)
+        sbom_args=None
+        if args.pip_report:
+            sbom=output_path(args.sbom)
+            security=output_path(sbom.with_name("python-security-report.json"))
+            if len({target,sbom,security})!=3:
+                raise ValueError("report outputs must have distinct paths")
+            sbom_args=["--pip-report",str(args.pip_report.resolve()),"--output",str(sbom)]
+    except ValueError as exc:
+        parser.error(str(exc))
     report = run(select(args.all, args.lots or []), args.static_only, sbom_args)
     if args.ci_identity:
         commit=os.environ["GITHUB_SHA"]

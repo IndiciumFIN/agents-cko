@@ -1,7 +1,9 @@
 """Regression tests for the macrolot selection and fail-closed reporting."""
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
-from run_macrolots import ORDER, select, summarize, run
+from run_macrolots import ORDER, select, summarize, run, output_path
 
 class MacrolotTests(unittest.TestCase):
     def test_race_key_matches_frozen_document_check(self):
@@ -15,6 +17,26 @@ class MacrolotTests(unittest.TestCase):
         self.assertRegex(artifact_key("af09"*8), pattern)
         self.assertNotRegex("AGCKO-TST-1234", pattern)
         self.assertNotEqual(artifact_key("a"*32), artifact_key("b"*32))
+
+    def test_output_boundary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            outer=Path(tmp)
+            root=outer/"repo"
+            root.mkdir()
+            (root/"audit").mkdir()
+            (root/"templates").mkdir()
+            self.assertEqual(output_path(root/"ci-report.json",root),root/"ci-report.json")
+            self.assertEqual(output_path(outer/"local-report.json",root),outer/"local-report.json")
+            existing=root/"existing.json"
+            existing.write_text("{}")
+            for path in (existing,root/"audit"/"report.json",root/"templates"/"report.json",
+                         root/"history"/"report.json",root/"not-json.txt"):
+                with self.subTest(path=path),self.assertRaises(ValueError):
+                    output_path(path,root)
+            alias=outer/"alias.json"
+            alias.symlink_to(outer/"missing.json")
+            with self.assertRaises(ValueError):
+                output_path(alias,root)
 
     def test_all_order(self):
         self.assertEqual(select(True, []), list(ORDER))
