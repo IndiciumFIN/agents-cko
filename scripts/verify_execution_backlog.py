@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def load(path):
     return json.loads((ROOT/path).read_text(encoding="utf-8"))
 def main():
-    m=load("audit/migration.json")
+    m=load("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")
     l=load("history/legacy/AGCKO-HIS-002_MANIFESTO_MIGRACAO_LEGADO.json")
     i=load("history/legacy/AGCKO-HIS-001_INVENTARIO_LEGADO.json")
     c=load("audit/cutover.json")

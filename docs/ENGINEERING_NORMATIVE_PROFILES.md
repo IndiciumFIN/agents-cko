@@ -1,6 +1,6 @@
 # N01–N15 — perfis normativos complementares
 
-Base 7732cf4bdf7ea1abb43216525691b759f456a122. Mantém versões existentes; nenhum pin oficial ou versão zero alterado. Registro: audit/normative-security-profiles.json.
+Base 7732cf4bdf7ea1abb43216525691b759f456a122. Mantém versões existentes; nenhum pin oficial ou versão zero alterado. Registro: normative/AGCKO-NOR-010_PERFIS_NORMATIVOS_SEGURANCA.json.
 
 N01 registro de perfis; N02 observações por ocorrência e hash; N03 índice OVAL USN noble, apenas referências CVE/definições (não executa critérios); N04 consulta OSV por UBUNTU-CVE, distingue Ubuntu e Pro, observa referências USN (não baixa avisos completos); N05 SecDB Alpine 3.24 por origem/seção comprovada; N06 validador CSAF 2.0 offline com schema fixado e resolução de rede desabilitada, ainda HOLD por falta de documento do fornecedor autenticado e schemas CVSS auxiliares; N07 PURL e versão exatos do SPDX, CVE estrito, CPE não usado como equivalência; N08 correlação SPDX→CycloneDX 1.6 por componente; N09 observações não são decisão de aplicabilidade; N10 CycloneDX VEX in_triage, schema oficial fixado e referências locais; N11 cobertura dos CVEs Medium comparada ao OpenVEX integral, sem equivalência automática; N12 atestações de ambos os artefatos e verificação pelo workflow, não assinatura independente do fornecedor; N13 SCAP/XCCDF HOLD sem benchmark aprovado e avaliador isolado; N14 testes adversariais e reconciliação; N15 agrega ao macrolote existente sem alterar Medium+.
 

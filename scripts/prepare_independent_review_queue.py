@@ -13,7 +13,7 @@ def load(name):
     return json.loads((ROOT/name).read_text(encoding="utf-8"))
 
 def derive():
-    migration=load("audit/migration.json")
+    migration=load("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")
     manifest=load("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json")
     cut=load("audit/cutover.json")
     source={"canonical/"+item["name"]:item for item in manifest["artifacts"]}

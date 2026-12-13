@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, hashlib
 root = Path(__file__).resolve().parents[1]
-m = json.loads((root / "audit/migration.json").read_text())
+m = json.loads((root / "history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json").read_text())
 assert m["migrated"] + m["pending"] == m["source_total"]
 assert len(m["records"]) == m["migrated"]
 assert len({x["path"] for x in m["records"]}) == m["migrated"]

@@ -4164,9 +4164,29 @@
         "current_path": "management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json",
         "decision": "MOVED_CI_PENDING",
         "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/migration.json",
+        "blob": "4f3a87ec6da6eeb939c189c463c187978a8c62cd",
+        "artifact_id": "AGCKO-HIS-006",
+        "classification": "HISTORICAL_MIGRATION_MANIFEST",
+        "basis": "Manifesto original de migração canônica de 119 arquivos, preservado byte a byte.",
+        "current_path": "history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
+      },
+      {
+        "path": "audit/normative-security-profiles.json",
+        "blob": "0ce8f586b84301b48f4e57cf0b575877aa21da27",
+        "artifact_id": "AGCKO-NOR-010",
+        "classification": "NORMATIVE_REFERENCE_REGISTER",
+        "basis": "Registro preenchido de referenciais externos e perfis de segurança, sem certificação nem promoção.",
+        "current_path": "normative/AGCKO-NOR-010_PERFIS_NORMATIVOS_SEGURANCA.json",
+        "decision": "MOVED_CI_PENDING",
+        "byte_identity_preserved": true
       }
     ],
-    "next_path": "audit/migration.json",
+    "next_path": "audit/prospective-acceptance-scope.json",
     "reference_census": {
       "status": "PASS_STATIC_SCOPE",
       "commit": "e8ef06c2eb211ab8ec04388496cdd11f3c4ac539",
@@ -4175,8 +4195,8 @@
       "archive_sha256": "102d2a90716f27019454cdbae6c059e5c9a9f056db1418e4fd1bea0de1057db2",
       "dynamic_references_require_review": true
     },
-    "last_reviewed_commit": "540fae8dbf160a63bfc00f1d751847d85410911d",
-    "physical_moves": 12,
+    "last_reviewed_commit": "5c77077c84ef6cbc6e8efd38532657a66631481e",
+    "physical_moves": 14,
     "github_administrative_naming": {
       "namespace": "AGCKO-GH",
       "scope": "GitHub infrastructure administrative documents, distinct from GH-01…GH-14 control IDs",

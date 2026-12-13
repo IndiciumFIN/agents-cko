@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 REQ="canonical/AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv"
 SRC="canonical/AGCKO-SRC-002_INVENTARIO_FONTES.csv"
 MANIFEST="canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"
-MIGRATION="audit/migration.json"
+MIGRATION="history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json"
 
 
 def require(ok,message):

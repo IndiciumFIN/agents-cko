@@ -132,7 +132,7 @@ class BulkTransactionTests(unittest.TestCase):
         save(a/"cutover.json",{"current":{"migrated":119},"legacy_library":{"migrated_files":164},
              "expanded_physical_scope":{"migrated_legacy_files":164,"migrated_total_files":283},
              "decommission":{"drive_removed":0,"reasons":["614 legacy files remain unmigrated"]}})
-        save(a/"migration.json",{"migrated":119,"source_total":119})
+        save(self.root/"history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json",{"migrated":119,"source_total":119})
         ids=[f"A{x:02}" for x in range(1,7)]+[f"B{x:02}" for x in range(1,7)]+["C01","C02"]
         save(a/"execution-backlog.json",{"formal_approval":False,"production_authorized":False,
              "rows":[{"id":x,"status":"HOLD"} for x in ids]})

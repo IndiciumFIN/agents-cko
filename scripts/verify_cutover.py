@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/"tests"))
 from history_text_reconciliation import load_retirements, reconstruct_prefix
 src=json.loads((root/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8"))
-migration=json.loads((root/"audit/migration.json").read_text(encoding="utf-8"))
+migration=json.loads((root/"history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json").read_text(encoding="utf-8"))
 cut=json.loads((root/"audit/cutover.json").read_text(encoding="utf-8"))
 assert src["version"]=="0.37.0"
 assert len(src["artifacts"])==len(migration["records"])==119

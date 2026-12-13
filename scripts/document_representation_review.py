@@ -43,7 +43,7 @@ def inspect(raw):
 
 def derive(root=ROOT):
     manifest=json.loads((root/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
-    migration=json.loads((root/"audit/migration.json").read_text(encoding="utf-8"))
+    migration=json.loads((root/"history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json").read_text(encoding="utf-8"))
     sha={r["path"]:r["sha256"] for r in migration["records"]}
     docs=[a for a in manifest["artifacts"] if a["name"].endswith(".md")]
     if len(docs)!=35 or len({a["artifact_id"] for a in docs})!=35:
