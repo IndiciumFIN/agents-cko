@@ -13,6 +13,7 @@ import subprocess
 from vulnerability_triage import triage, validate_triage
 from reconcile_container_packages import reconcile_packages
 from main_rules import coverage
+from lifecycle_closure_evidence import verify as verify_lifecycle
 
 ROOT=Path(__file__).resolve().parents[1]
 REPO="IndiciumFIN/agents-cko"
@@ -69,6 +70,8 @@ def query(endpoint, pages=False):
 def closure_observations(row):
     if row["id"] in ("P0-01","P0-03"):
         return {key:row.get(key) for key in ("observation_status","open_alerts","scan_and_package_status","secret_scanning","push_protection") if key in row}
+    if row["id"] == "P1-03":
+        return row.get("lifecycle_evidence",{})
     if row["id"] == "P0-04":
         return {"protected": row.get("protected"), "ruleset_count": row.get("ruleset_count"),
                 "active_rules": row.get("active_rules", {"status": "UNKNOWN"})}
@@ -147,7 +150,7 @@ def rebuilt_results(directory,commit,status):
             rows.append({"image_key":key,"disposition":"HOLD","reason":"missing or invalid rebuild evidence"})
     return {"job_status":status,"rows":rows,"automatic_promotion":False}
 
-def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown", package_dir=None):
+def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir=None, remediation_status="unknown", rebuild_dir=None, rebuild_status="unknown", package_dir=None, lifecycle_dir=None, lifecycle_status="unknown"):
     prefix="repos/"+REPO
     repo=get(prefix)
     branch=get(prefix+"/branches/main")
@@ -211,7 +214,11 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
        "owner_container_package_count":packages,"remaining":"authorized owner-level project/registry inventory, cost and scope"},
       {"id":"P1-02","area":"CD and environments","status":"HOLD","environment_count":env.get("total_count") if isinstance(env,dict) else None,
        "remaining":"authorized environment protections and promotion rehearsal"},
-      {"id":"P1-03","area":"Dev Container lifecycle","status":"HOLD","remaining":"base image validated; full feature and lifecycle runtime not tested"},
+      {"id":"P1-03","area":"Dev Container lifecycle","status":"HOLD",
+       "lifecycle_evidence":verify_lifecycle(lifecycle_dir,commit,os.environ.get("GITHUB_RUN_ID"),
+            os.environ.get("GITHUB_RUN_ATTEMPT"),lifecycle_status,
+            json.loads((ROOT/".devcontainer/devcontainer.json").read_text())),
+       "remaining":"candidate runtime evidence does not approve official lock adoption or independent upstream review"},
       {"id":"P1-04","area":"Codespaces","status":"HOLD",
        "visible_codespace_count":codespaces.get("total_count") if isinstance(codespaces,dict) else None,"remaining":"quota approval and actual hosted lifecycle"},
       {"id":"P2-01","area":"Tags and releases","status":"HOLD","tag_count":tags,"release_count":releases,
@@ -234,6 +241,8 @@ def main():
     p.add_argument("--remediation-status",default="unknown")
     p.add_argument("--rebuild-dir",type=Path)
     p.add_argument("--package-dir",type=Path)
+    p.add_argument("--lifecycle-dir",type=Path)
+    p.add_argument("--lifecycle-status",default="unknown")
     p.add_argument("--rebuild-status",default="unknown")
     p.add_argument("--report",type=Path)
     p.add_argument("--commit",default=os.environ.get("GITHUB_SHA",""))
@@ -257,7 +266,8 @@ def main():
     else:
         result=audit(a.scan_dir,a.commit,a.core_status,a.scan_status,
                      remediation_dir=a.remediation_dir,remediation_status=a.remediation_status,
-                     rebuild_dir=a.rebuild_dir,rebuild_status=a.rebuild_status,package_dir=a.package_dir)
+                     rebuild_dir=a.rebuild_dir,rebuild_status=a.rebuild_status,package_dir=a.package_dir,
+                     lifecycle_dir=a.lifecycle_dir,lifecycle_status=a.lifecycle_status)
     with target.open("x",encoding="utf-8") as f:
         json.dump(result,f,indent=2)
         f.write("\n")

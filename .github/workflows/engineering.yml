@@ -389,7 +389,7 @@ jobs:
 
   engineering-closure:
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
-    needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds, development-pip-seed-experiment]
+    needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds, development-pip-seed-experiment, devcontainer-lifecycle-candidate]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -464,6 +464,12 @@ jobs:
         with:
           name: logical-restore-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: global-restore-evidence
+      - name: Retrieve same-run lifecycle evidence
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: devcontainer-lifecycle-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lifecycle-evidence
       - name: Run all nine closure assessments
         env:
           GH_TOKEN: ${{ github.token }}
@@ -471,7 +477,8 @@ jobs:
           SCAN_STATUS: ${{ needs.container-vulnerabilities.result }}
           REMEDIATION_STATUS: ${{ needs.remediation-candidates.result }}
           REBUILD_STATUS: ${{ needs.remediation-rebuilds.result }}
-        run: python3 scripts/close_engineering.py --package-dir candidate-package-evidence --rebuild-dir rebuilt-results --rebuild-status "$REBUILD_STATUS" --scan-dir closure-scans --remediation-dir remediation-results --remediation-status "$REMEDIATION_STATUS" --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
+          LIFECYCLE_STATUS: ${{ needs.devcontainer-lifecycle-candidate.result }}
+        run: python3 scripts/close_engineering.py --lifecycle-dir lifecycle-evidence --lifecycle-status "$LIFECYCLE_STATUS" --package-dir candidate-package-evidence --rebuild-dir rebuilt-results --rebuild-status "$REBUILD_STATUS" --scan-dir closure-scans --remediation-dir remediation-results --remediation-status "$REMEDIATION_STATUS" --report engineering-closure.json --core-status "$CORE_STATUS" --scan-status "$SCAN_STATUS"
       - name: Verify alternative evidence without replacing baseline
         if: ${{ always() }}
         env:
@@ -856,6 +863,9 @@ jobs:
       - name: Inspect installed distribution package evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/inspect_installed_package_rights.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --register candidate-license-review.json --output installed-package-rights.json
+      - name: Observe currently retrievable package binary hashes
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: python3 scripts/observe_package_binaries.py --manifest candidate-image-manifest.json --sbom candidate-sbom.spdx.json --installed installed-package-rights.json --output package-binary-observations.json
       - name: Reconcile source package publications
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/source_package_publications.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --installed installed-package-rights.json --output source-publication-review.json
@@ -916,6 +926,7 @@ jobs:
             candidate-sbom.spdx.json
             candidate-license-review.json
             installed-package-rights.json
+            package-binary-observations.json
             source-publication-review.json
           retention-days: 30
           if-no-files-found: error
