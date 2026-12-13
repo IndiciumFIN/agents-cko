@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.141 — 2026-12-13 (candidate)
+
+- rc.140 CI 16/16 technical PASS, 15 integration cases and six reconciliation regressions PASS; closure FAIL.
+- Independently revalidate the same-run native integration artifact in the closure review packet using a dependency-free shared contract, exact source hashes from the checkout, pinned images, run/attempt, complete case outcomes and snapshot agreement. Six new packet regressions; missing/invalid integration evidence is explicitly HOLD and fails the packet step after retaining the other review work. No baseline replacement or approval.
+
 ## v0.38.0-rc.140 — 2026-12-13 (candidate)
 
 - Consolidate 15 actual native integration cases into one run-bound executable report: exact case population, expected/observed outcomes, policy-input and relational digests, cross-suite snapshot equality, rollback and replay checks, source SHA-256, pinned image references, commit/run/attempt identity. Six new reconciliation regressions. Replace two independent executions with one orchestrator in integrity; separate 30-day public-safe artifact, not a signed attestation or durable custody. rc.139 CI still running at implementation.

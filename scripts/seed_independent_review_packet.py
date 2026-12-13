@@ -4,6 +4,13 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from seed_closure_evidence import INPUTS, assess, require, sha
+from integration_evidence_contract import FILES, verify_report
+
+# Pin the same images as the producer; no runtime imports or dependencies.
+INTEGRATION_IMAGES = {
+    "opa":"openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+    "postgres":"postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"}
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def packet(docs, companion, closure, commit, run, attempt):
@@ -118,12 +125,20 @@ def attach_filename_diagnostics(result, diagnostic):
     return result
 
 
+def attach_integration(result, report, input_hashes):
+    checked=verify_report(report,result["commit"],result["run_id"],result["run_attempt"],
+                          input_hashes,INTEGRATION_IMAGES)
+    result["native_integration_review"]=checked
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("directory", "companion", "closure", "output"):
         p.add_argument("--" + key, type=Path, required=True)
     for key in ("commit", "run", "attempt"):
         p.add_argument("--" + key, required=True)
+    p.add_argument("--integration", type=Path, required=True)
     a = p.parse_args()
     raw = {k: (a.directory / v).read_bytes() for k, v in INPUTS.items()}
     comp = a.companion.read_bytes()
@@ -141,6 +156,15 @@ def main():
     result = attach_filename_diagnostics(result, diagnostic)
     result["input_sha256"] = {**companion["input_sha256"], "companion": sha(comp), "closure": sha(base),
                               "missing_license_diagnostic": sha(diagnostic_raw)}
+    try:
+        integration_raw=a.integration.read_bytes()
+        result=attach_integration(result,json.loads(integration_raw),
+                                  {name:sha((ROOT/name).read_bytes()) for name in FILES})
+        result["input_sha256"]["native_integration"]=sha(integration_raw)
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        result["native_integration_review"]={"status":"HOLD_MISSING_OR_INVALID_EVIDENCE",
+                                             "error_type":type(error).__name__,
+                                             "formal_approval":False,"production_authorized":False}
     with a.output.open("x", encoding="utf-8") as out:
         json.dump(result, out, indent=2)
         out.write("\n")
@@ -148,6 +172,9 @@ def main():
           result["security_matches"], "security matches;", result["missing_reference_files"],
           "missing reference files;", result["missing_reference_stanzas"], "affected stanzas; approval HOLD")
     print("Independent filename review:", result["filename_diagnostic_counts"], "; no substitutions")
+    print("Independent native integration review:", result["native_integration_review"]["status"], "; approval HOLD")
+    if result["native_integration_review"]["status"] != "PASS_SCOPE":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

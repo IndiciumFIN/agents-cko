@@ -412,6 +412,12 @@ jobs:
         with:
           name: development-pip-seed-inventory-${{ github.run_id }}-${{ github.run_attempt }}
           path: alternative-evidence
+      - name: Retrieve same-run native integration evidence
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: native-integration-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: native-integration-review
       - name: Run all nine closure assessments
         env:
           GH_TOKEN: ${{ github.token }}
@@ -431,7 +437,7 @@ jobs:
         if: ${{ always() }}
         run: |
           python3 -m unittest discover -s scripts -p test_seed_independent_review_packet.py
-          python3 scripts/seed_independent_review_packet.py --directory alternative-evidence --companion alternative-closure-evidence.json --closure engineering-closure.json --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output independent-review-packet.json
+          python3 scripts/seed_independent_review_packet.py --directory alternative-evidence --companion alternative-closure-evidence.json --closure engineering-closure.json --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --integration native-integration-review/native-integration-evidence.json --output independent-review-packet.json
       - name: Cross-reference sanitized findings with CISA KEV
         if: ${{ always() }}
         run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json

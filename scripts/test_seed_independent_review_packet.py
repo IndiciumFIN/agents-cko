@@ -1,7 +1,8 @@
 import unittest
 import test_seed_closure_evidence as fixtures
 from seed_closure_evidence import assess
-from seed_independent_review_packet import packet, attach_filename_diagnostics
+from seed_independent_review_packet import packet, attach_filename_diagnostics, attach_integration, INTEGRATION_IMAGES
+from integration_evidence_contract import FILES, EXPECTED, reconcile
 
 
 class PacketTests(unittest.TestCase):
@@ -58,6 +59,59 @@ class PacketTests(unittest.TestCase):
         d["rows"][0]["occurrences"] = []
         with self.assertRaises(ValueError):
             attach_filename_diagnostics(r, d)
+
+    def integration_fixture(self):
+        r=packet(*self.fixture(),"c","1","2")
+        suites=[]
+        for name,expected in EXPECTED.items():
+            rows=[{"id":k,"expected":v,"observed":v,"input_sha256":"a"*64} for k,v in expected.items()]
+            for row in rows:
+                if name=="postgres_sqlite_opa" and row["expected"]=="HOLD":
+                    row["relational_sha256"]="b"*64
+            suites.append({"cases":rows,"snapshot_sha256":"c"*64,"snapshot_verified":True,
+                           "observations":2,"receipts":2,"replay_verified":True,
+                           "rollback_verified":True,"relational_match":True})
+        hashes={name:"d"*64 for name in FILES}
+        report=reconcile(*suites)
+        report.update(commit="c",run_id="1",run_attempt="2",input_sha256=dict(hashes),images=dict(INTEGRATION_IMAGES))
+        return r,report,hashes
+
+    def test_integration_join(self):
+        r,report,hashes=self.integration_fixture()
+        result=attach_integration(r,report,hashes)
+        self.assertEqual(result["native_integration_review"]["cases"],15)
+        self.assertEqual(result["status"],"HOLD")
+        self.assertFalse(result["promotion_authorized"])
+
+    def test_integration_attempt_mismatch(self):
+        r,report,hashes=self.integration_fixture()
+        report["run_attempt"]="3"
+        with self.assertRaises(ValueError):
+            attach_integration(r,report,hashes)
+
+    def test_integration_source_mismatch(self):
+        r,report,hashes=self.integration_fixture()
+        report["input_sha256"][FILES[0]]="e"*64
+        with self.assertRaises(ValueError):
+            attach_integration(r,report,hashes)
+
+    def test_integration_approval_injection(self):
+        r,report,hashes=self.integration_fixture()
+        report["production_authorized"]=True
+        with self.assertRaises(ValueError):
+            attach_integration(r,report,hashes)
+
+    def test_integration_image_mismatch(self):
+        r,report,hashes=self.integration_fixture()
+        report["images"]["opa"]="unbound"
+        with self.assertRaises(ValueError):
+            attach_integration(r,report,hashes)
+
+    def test_integration_case_drift(self):
+        r,report,hashes=self.integration_fixture()
+        report["suites"]["sqlite_opa"]["cases"][0]["observed"]="ALLOW"
+        with self.assertRaises(ValueError):
+            attach_integration(r,report,hashes)
 
     def test_companion_mismatch(self):
         d, c, b = self.fixture()
