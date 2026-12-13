@@ -44,6 +44,13 @@ MAPPINGS={
     "data_governance.dispositions":"governance_candidate.dispositions",
     "privacy.processing_activities":"governance_candidate.processing_activities",
     "privacy.anonymization_assessments":"governance_candidate.anonymization_assessments",
+    "risk.assessments":"risk_candidate.assessments",
+    "risk.control_links":"risk_candidate.control_links",
+    "risk.impact_assessments":"risk_candidate.impact_assessments",
+    "risk.treatments":"risk_candidate.treatments",
+    "risk.exceptions":"risk_candidate.exceptions",
+    "risk.reviews":"risk_candidate.reviews",
+    "controls.evaluations":"risk_candidate.evaluations",
 }
 SUPPLEMENTAL={"documents.lifecycle_events":"source_candidate.lifecycle_evidence"}
 HELPERS={

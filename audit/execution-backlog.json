@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.80 confirmed 184/184 native cases and 28 partial correspondences; rc.81 M03 adds five governance/privacy fixtures and 19 native cases, expected 33 partial and 25 remaining. Canonical 19/77 unchanged; no disposal or processing authorization.",
+      "evidence": "rc.81 confirmed 203/203 native cases and 33 partial correspondences; rc.82 M04 adds seven risk/control fixtures and 21 native cases, expected 40 partial and 18 remaining. Canonical 19/77 unchanged; no acceptance of residual risk or certification of control effectiveness.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

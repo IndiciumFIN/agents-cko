@@ -2058,12 +2058,216 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.82 M04: risk and control evidence, not acceptance of residual risk.
+CREATE SCHEMA risk_candidate;
+REVOKE ALL ON SCHEMA risk_candidate FROM PUBLIC;
+CREATE TABLE risk_candidate.assessments (
+ tenant_id uuid NOT NULL, risk_assessment_id uuid NOT NULL,
+ scenario_ref text NOT NULL CHECK(btrim(scenario_ref)<>''),
+ version_ref text NOT NULL CHECK(btrim(version_ref)<>''),
+ method_ref text NOT NULL CHECK(btrim(method_ref)<>''),
+ context_ref text NOT NULL CHECK(btrim(context_ref)<>''),
+ owner_ref text NOT NULL CHECK(btrim(owner_ref)<>''),
+ assessed_at timestamptz NOT NULL CHECK(isfinite(assessed_at)),
+ review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,risk_assessment_id),
+ UNIQUE(tenant_id,scenario_ref,version_ref,context_ref)
+);
+CREATE TABLE risk_candidate.control_links (
+ tenant_id uuid NOT NULL, risk_control_link_id uuid NOT NULL, risk_assessment_id uuid NOT NULL,
+ control_ref text NOT NULL CHECK(btrim(control_ref)<>''),
+ control_version text NOT NULL CHECK(btrim(control_version)<>''),
+ PRIMARY KEY(tenant_id,risk_control_link_id),
+ UNIQUE(tenant_id,risk_control_link_id,risk_assessment_id),
+ UNIQUE(tenant_id,risk_assessment_id,control_ref,control_version),
+ FOREIGN KEY(tenant_id,risk_assessment_id) REFERENCES risk_candidate.assessments(tenant_id,risk_assessment_id)
+);
+CREATE TABLE risk_candidate.evaluations (
+ tenant_id uuid NOT NULL, evaluation_id uuid NOT NULL, risk_control_link_id uuid NOT NULL,
+ risk_assessment_id uuid NOT NULL, evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ evaluated_at timestamptz NOT NULL CHECK(isfinite(evaluated_at)),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','FAIL')),
+ PRIMARY KEY(tenant_id,evaluation_id),
+ FOREIGN KEY(tenant_id,risk_control_link_id,risk_assessment_id)
+ REFERENCES risk_candidate.control_links(tenant_id,risk_control_link_id,risk_assessment_id)
+);
+CREATE TABLE risk_candidate.impact_assessments (
+ tenant_id uuid NOT NULL, impact_assessment_id uuid NOT NULL, risk_assessment_id uuid NOT NULL,
+ impact_ref text NOT NULL CHECK(btrim(impact_ref)<>''),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,impact_assessment_id),
+ FOREIGN KEY(tenant_id,risk_assessment_id) REFERENCES risk_candidate.assessments(tenant_id,risk_assessment_id)
+);
+CREATE TABLE risk_candidate.treatments (
+ tenant_id uuid NOT NULL, treatment_id uuid NOT NULL, risk_assessment_id uuid NOT NULL,
+ owner_ref text NOT NULL CHECK(btrim(owner_ref)<>''),
+ treatment_ref text NOT NULL CHECK(btrim(treatment_ref)<>''),
+ due_at timestamptz NOT NULL CHECK(isfinite(due_at)),
+ review_state text NOT NULL CHECK(review_state='HOLD'),
+ PRIMARY KEY(tenant_id,treatment_id),
+ FOREIGN KEY(tenant_id,risk_assessment_id) REFERENCES risk_candidate.assessments(tenant_id,risk_assessment_id)
+);
+CREATE TABLE risk_candidate.exceptions (
+ tenant_id uuid NOT NULL, exception_id uuid NOT NULL, risk_assessment_id uuid NOT NULL,
+ scope_ref text NOT NULL CHECK(btrim(scope_ref)<>''),
+ reason_ref text NOT NULL CHECK(btrim(reason_ref)<>''),
+ valid_from timestamptz NOT NULL CHECK(isfinite(valid_from)),
+ valid_to timestamptz NOT NULL CHECK(isfinite(valid_to) AND valid_to>valid_from),
+ review_state text NOT NULL CHECK(review_state IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,exception_id),
+ FOREIGN KEY(tenant_id,risk_assessment_id) REFERENCES risk_candidate.assessments(tenant_id,risk_assessment_id)
+);
+CREATE TABLE risk_candidate.reviews (
+ tenant_id uuid NOT NULL, risk_review_id uuid NOT NULL, risk_assessment_id uuid NOT NULL,
+ reviewer_ref text NOT NULL CHECK(btrim(reviewer_ref)<>''),
+ reviewed_at timestamptz NOT NULL CHECK(isfinite(reviewed_at)),
+ evidence_sha256 text NOT NULL CHECK(evidence_sha256 ~ '^[0-9a-f]{64}$'),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,risk_review_id),
+ FOREIGN KEY(tenant_id,risk_assessment_id) REFERENCES risk_candidate.assessments(tenant_id,risk_assessment_id)
+);
+DO $setup$
+DECLARE tbl text;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY['assessments','control_links','evaluations','impact_assessments','treatments','exceptions','reviews'] LOOP
+ EXECUTE format('ALTER TABLE risk_candidate.%I ENABLE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('ALTER TABLE risk_candidate.%I FORCE ROW LEVEL SECURITY',tbl);
+ EXECUTE format('CREATE POLICY tenant_read ON risk_candidate.%I FOR SELECT USING(tenant_id=source_candidate.current_tenant())',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_row BEFORE UPDATE OR DELETE ON risk_candidate.%I FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ EXECUTE format('CREATE TRIGGER immutable_truncate BEFORE TRUNCATE ON risk_candidate.%I FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation()',tbl);
+ END LOOP;
+END
+$setup$;
+REVOKE ALL ON ALL TABLES IN SCHEMA risk_candidate FROM PUBLIC;
+GRANT USAGE ON SCHEMA risk_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+GRANT SELECT ON ALL TABLES IN SCHEMA risk_candidate TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ r uuid:=gen_random_uuid();
+ r2 uuid:=gen_random_uuid();
+ c uuid:=gen_random_uuid();
+ tr uuid:=gen_random_uuid();
+ e uuid:=gen_random_uuid();
+ t timestamptz:=statement_timestamp();
+BEGIN
+ INSERT INTO risk_candidate.assessments VALUES(a,r,'fixture-scenario','1','fixture-method','fixture-context','fixture-owner',t,'HOLD');
+ INSERT INTO risk_candidate.assessments VALUES(a,r2,'other-scenario','1','fixture-method','fixture-context','fixture-owner',t,'HOLD');
+ INSERT INTO risk_candidate.control_links VALUES(a,c,r,'fixture-control','1');
+ INSERT INTO risk_candidate.evaluations VALUES(a,e,c,r,repeat('a',64),t,'HOLD');
+ INSERT INTO risk_candidate.impact_assessments VALUES(a,gen_random_uuid(),r,'fixture-impact',repeat('b',64),'HOLD');
+ INSERT INTO risk_candidate.treatments VALUES(a,tr,r,'fixture-owner','fixture-treatment',t+interval '1 day','HOLD');
+ INSERT INTO risk_candidate.exceptions VALUES(a,gen_random_uuid(),r,'fixture-scope','fixture-reason',t,t+interval '1 day','HOLD');
+ INSERT INTO risk_candidate.reviews VALUES(a,gen_random_uuid(),r,'fixture-reviewer',t,repeat('c',64),'HOLD');
+ RAISE NOTICE 'PASS T204 complete risk documentary chain recorded';
+ BEGIN
+ INSERT INTO risk_candidate.assessments VALUES(a,gen_random_uuid(),'fixture-scenario','1','fixture-method','fixture-context','other-owner',t,'HOLD');
+ RAISE EXCEPTION 'duplicate scenario version';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T205 risk assessment identity unique'; END;
+ BEGIN
+ INSERT INTO risk_candidate.assessments VALUES(a,gen_random_uuid(),'scenario','1','method','context','owner',t,'ACCEPTED');
+ RAISE EXCEPTION 'risk accepted';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T206 risk fixture cannot accept residual risk'; END;
+ BEGIN
+ INSERT INTO risk_candidate.control_links VALUES(b,gen_random_uuid(),r,'fixture-control','1');
+ RAISE EXCEPTION 'foreign risk linked';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T207 control link tenant bound'; END;
+ BEGIN
+ INSERT INTO risk_candidate.control_links VALUES(a,gen_random_uuid(),r,'fixture-control','1');
+ RAISE EXCEPTION 'duplicate control link';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T208 control version link unique'; END;
+ BEGIN
+ INSERT INTO risk_candidate.evaluations VALUES(a,gen_random_uuid(),c,r2,repeat('a',64),t,'HOLD');
+ RAISE EXCEPTION 'evaluation risk mismatch';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T209 evaluation bound to exact risk control link'; END;
+ BEGIN
+ INSERT INTO risk_candidate.evaluations VALUES(a,gen_random_uuid(),c,r,repeat('a',64),t,'PASS');
+ RAISE EXCEPTION 'control certified';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T210 evaluation cannot certify effectiveness'; END;
+ BEGIN
+ INSERT INTO risk_candidate.evaluations VALUES(a,gen_random_uuid(),c,r,'invalid',t,'FAIL');
+ RAISE EXCEPTION 'invalid evidence digest';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T211 evaluation evidence digest required'; END;
+ BEGIN
+ INSERT INTO risk_candidate.impact_assessments VALUES(a,gen_random_uuid(),gen_random_uuid(),'impact',repeat('a',64),'HOLD');
+ RAISE EXCEPTION 'orphan impact';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T212 impact requires assessment'; END;
+ BEGIN
+ INSERT INTO risk_candidate.treatments VALUES(a,gen_random_uuid(),r,' ','treatment',t,'HOLD');
+ RAISE EXCEPTION 'missing treatment owner';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T213 treatment requires owner'; END;
+ BEGIN
+ INSERT INTO risk_candidate.treatments VALUES(a,gen_random_uuid(),r,'owner','treatment','infinity','HOLD');
+ RAISE EXCEPTION 'infinite deadline';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T214 treatment deadline finite'; END;
+ BEGIN
+ INSERT INTO risk_candidate.exceptions VALUES(a,gen_random_uuid(),r,'scope','reason',t,t,'HOLD');
+ RAISE EXCEPTION 'empty exception interval';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T215 exception interval positive'; END;
+ BEGIN
+ INSERT INTO risk_candidate.exceptions VALUES(a,gen_random_uuid(),r,'scope','reason',t,t+interval '1 day','APPROVED');
+ RAISE EXCEPTION 'exception approved';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T216 exception cannot confer approval'; END;
+ BEGIN
+ INSERT INTO risk_candidate.reviews VALUES(a,gen_random_uuid(),r,' ',t,repeat('c',64),'HOLD');
+ RAISE EXCEPTION 'blank reviewer';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T217 review requires reviewer reference'; END;
+ BEGIN
+ UPDATE risk_candidate.treatments SET owner_ref='other' WHERE treatment_id=tr;
+ RAISE EXCEPTION 'treatment rewritten';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T218 treatment evidence immutable'; END;
+ BEGIN
+ DELETE FROM risk_candidate.evaluations WHERE evaluation_id=e;
+ RAISE EXCEPTION 'evaluation removed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T219 control evidence immutable'; END;
+ BEGIN
+ TRUNCATE risk_candidate.reviews;
+ RAISE EXCEPTION 'reviews removed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T220 bulk review removal blocked'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM risk_candidate.assessments)<>2 OR (SELECT count(*) FROM risk_candidate.evaluations)<>1
+ THEN RAISE EXCEPTION 'owner scope incorrect'; END IF;
+ RAISE NOTICE 'PASS T221 owning tenant sees risk evidence';
+ BEGIN
+ UPDATE risk_candidate.assessments SET owner_ref='changed';
+ RAISE EXCEPTION 'reader modified risk';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T222 reader cannot modify risk evidence'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM risk_candidate.assessments) OR EXISTS(SELECT FROM risk_candidate.control_links)
+ OR EXISTS(SELECT FROM risk_candidate.evaluations) OR EXISTS(SELECT FROM risk_candidate.impact_assessments)
+ OR EXISTS(SELECT FROM risk_candidate.treatments) OR EXISTS(SELECT FROM risk_candidate.exceptions)
+ OR EXISTS(SELECT FROM risk_candidate.reviews) THEN RAISE EXCEPTION 'foreign evidence visible'; END IF;
+ RAISE NOTICE 'PASS T223 risk evidence isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM risk_candidate.assessments) OR EXISTS(SELECT FROM risk_candidate.reviews)
+ THEN RAISE EXCEPTION 'unmapped risk evidence visible'; END IF;
+ RAISE NOTICE 'PASS T224 unmapped principal sees no risk evidence';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN
     IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
        EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
+       to_regnamespace('risk_candidate') IS NOT NULL OR to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
        to_regnamespace('source_candidate_private') IS NOT NULL OR
        EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
     THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;
