@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.78 — 2026-12-13 (candidate)
+
+- L04: reconcile the full 77-entity catalog with 19 frozen DDL declarations, 17 partial fixture correspondences, 41 without identified fixture, one supplemental canonical bridge and seven helper tables. Six regression checks. No equivalence or deployment asserted.
+- L08: extend the independent review queue to cover all 58 conceptual entities; physical and document approvals remain HOLD.
+- Reconcile prior CI observations; frozen sources unchanged.
+
 ## v0.38.0-rc.77 — 2026-12-13 (candidate)
 
 - L06: compose existing boundary, evidence and delegation checks in a local synthetic flow with immutable replay observation; 17 integrated scenarios, no dispatch or authority.

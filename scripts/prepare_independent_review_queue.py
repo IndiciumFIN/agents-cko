@@ -35,7 +35,12 @@ def derive():
     historical=cut["revisions"]["historical_count"]
     recovered=len(cut["revisions"]["text_recoveries"])
     require(0<=recovered<=historical and cut["decommission"]["drive_removed"]==0,"history scope drift")
+    from verify_physical_coverage import derive as physical_coverage
+    coverage=physical_coverage()
+    physical_worklist=[r for r in coverage["records"] if r["state"]!="CANONICAL_DDL_NOT_DEPLOYED"]
+    require(len(physical_worklist)==58,"physical review scope drift")
     return {"scope":"INDEPENDENT_REVIEW_WORKLIST_NOT_APPROVAL","records":rows,
+            "physical_worklist":physical_worklist, "physical_homologation":"HOLD",
             "documents":len(rows),"approved":0,"historical_total":historical,
             "historical_text_recovered":recovered,"historical_text_remaining":historical-recovered,
             "original_revision_hashes_verified":cut["revisions"]["exact_historical_hash_verified"],

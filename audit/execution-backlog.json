@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.76 physical CI 148/148 confirmed; canonical 19/77 unchanged.",
+      "evidence": "rc.77 physical CI 148/148 confirmed; rc.78 reconciles all 77 catalog entities, 19 frozen DDL, 17 partial fixture correspondences and 41 without identified fixture. No canonical promotion.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -99,7 +99,7 @@
       "priority": "P1",
       "title": "Agentes",
       "status": "PARTIAL",
-      "evidence": "rc.76 confirms 23 boundary and 44 orchestration scenarios; rc.77 composes 17 synthetic flow scenarios; no operational dispatch.",
+      "evidence": "rc.77 confirms 17 composed scenarios and 84 cumulative boundary/orchestration/composed scenarios; no operational dispatch.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {
@@ -107,7 +107,7 @@
       "priority": "P2",
       "title": "Homologação",
       "status": "HOLD",
-      "evidence": "rc.77 derives 119 hash-bound independent review work items from frozen manifest; 0/119 approved.",
+      "evidence": "rc.77 confirms 119 hash-bound review work items; rc.78 adds 58 conceptual entity review items; 0/119 approved.",
       "remaining": "A01–B06 e revisão humana"
     },
     {
