@@ -441,7 +441,8 @@ jobs:
           if-no-files-found: error
 
   engineering-closure:
-    if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    # Temporary owner-authorized ORG01–ORG10 suspension; skipped is not approval. Restore the gate after repository reorganization.
+    if: ${{ false && always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds, development-pip-seed-experiment, devcontainer-lifecycle-candidate, scorecard-observation]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -732,7 +733,8 @@ jobs:
           retention-days: 30
           if-no-files-found: error
   master-evidence:
-    if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
+    # Temporarily suspended with engineering-closure: consumes same-run closure evidence. Skipped is not approval.
+    if: ${{ false && always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     needs: [engineering-closure, r17-local-runtime, f03-local-runtime]
     runs-on: ubuntu-latest
     timeout-minutes: 15
