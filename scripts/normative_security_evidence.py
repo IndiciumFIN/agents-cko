@@ -1,0 +1,235 @@
+"""Read-only vendor evidence and investigation-only CycloneDX 1.6.
+
+No feed result or missing record authorizes a waiver. Source bytes are hashed;
+redistribution and signature trust are separate gates.
+"""
+import argparse
+import bz2
+from collections import defaultdict, Counter
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import URLError
+from datetime import datetime, timezone
+from medium_residual_plan import derive
+from openvex_investigation import SCHEMA_COMMIT, SCHEMA_BLOB
+
+CVE=re.compile(r"CVE-[0-9]{4}-[0-9]{4,}")
+HEX=re.compile(r"[a-f0-9]{64}")
+OSV="https://api.osv.dev/v1/vulns/UBUNTU-"
+OVAL="https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2"
+ALPINE="https://secdb.alpinelinux.org/v3.24/"
+CDX_COMMIT="55343ba19dee1785acf1ce9191540d5fd7b590db"
+CDX_BLOBS={"bom-1.6.schema.json":"d52d4631b42c3c6370bc545e369611327ff6e1c8","spdx.schema.json":"d081ef979232166476cb25eb4e33edb1f6ba83da","jsf-0.82.schema.json":"f46bfb1e52731ad1280123ff3e2bd29bd18d4bc2"}
+CSAF_COMMIT="e8fdccc765bca69456a91daa6a847288803164c1"
+CSAF_BLOB="93ff152a2c454f825d99eeae56f657c5c9518f3b"
+SCAP="https://csrc.nist.gov/pubs/sp/800/126/r4/final"
+
+def require(ok,reason):
+    if not ok: raise ValueError(reason)
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+def read(path): return json.loads(path.read_bytes())
+def git_blob(raw): return hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes([0])+raw).hexdigest()
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
+
+def fetch(url,limit):
+    # Only fixed endpoints and validated CVE identifiers are passed here.
+    with build_opener(NoRedirect).open(Request(url,headers={"User-Agent":"Agents-CKO-normative-evidence/1"}),timeout=35) as response:
+        raw=response.read(limit+1)
+    require(len(raw)<=limit,"source exceeds size limit")
+    return raw
+
+def osv_record(raw,cve,source):
+    doc=json.loads(raw)
+    require(doc["id"]=="UBUNTU-"+cve and cve in doc.get("upstream",[]),"OSV identity mismatch")
+    require(isinstance(doc["affected"],list),"OSV affected population")
+    rows=[]
+    for a in doc["affected"]:
+        p=a["package"]
+        if p["name"]!=source or p["ecosystem"] not in ("Ubuntu:24.04:LTS","Ubuntu:Pro:24.04:LTS"): continue
+        for r in a.get("ranges",[]):
+            if r["type"]!="ECOSYSTEM": continue
+            events=r["events"]
+            require(isinstance(events,list) and len(events)<=1000,"invalid OSV events")
+            require(all(isinstance(x,dict) and len(x)==1 and set(x)<={"introduced","fixed","last_affected","limit"} and all(isinstance(v,str) and len(v)<=240 for v in x.values()) for x in events),"invalid range")
+            rows.append({"ecosystem":p["ecosystem"],"events":events})
+    usns=sorted({v["url"] for v in doc.get("references",[]) if isinstance(v.get("url"),str) and re.fullmatch(r"https://ubuntu\.com/security/notices/USN-[0-9]+-[0-9]+/?",v["url"])})
+    return {"status":"OBSERVED_RANGES_ONLY" if rows else "HOLD_NO_MATCHING_SOURCE_RANGE","ranges":rows,"usn_references":usns,"withdrawn":bool(doc.get("withdrawn"))}
+
+def oval_index(compressed,cves):
+    dec=bz2.BZ2Decompressor()
+    raw=dec.decompress(compressed,max_length=256*1024*1024+1)
+    require(dec.eof and not dec.unused_data and len(raw)<=256*1024*1024,"OVAL size/stream")
+    # UTF-8 only, no DTD/entities, no remote resolution, no test execution.
+    xml=raw.decode("utf-8")
+    require(not re.search(r"<!\s*(?:DOCTYPE|ENTITY)",xml,re.I),"XML DTD/entity prohibited")
+    results=defaultdict(set)
+    root=None
+    for event,el in ET.iterparse(io.StringIO(xml),events=("start","end")):
+        if root is None:
+            root=el; require(root.tag=="{http://oval.mitre.org/XMLSchema/oval-definitions-5}oval_definitions","not OVAL definitions")
+        if event!="end" or el.tag!="{http://oval.mitre.org/XMLSchema/oval-definitions-5}definition": continue
+        ident=el.attrib.get("id","")
+        require(re.fullmatch(r"oval:[A-Za-z0-9_.-]+:def:[0-9]+",ident),"invalid OVAL definition")
+        for node in el.iter():
+            if node.tag.endswith("}reference") and node.attrib.get("source")=="CVE" and node.attrib.get("ref_id") in cves:
+                results[node.attrib["ref_id"]].add(ident)
+        el.clear()
+    return {k:sorted(v) for k,v in results.items()}
+
+def alpine_index(raw,cve,source,section):
+    d=json.loads(raw)
+    require(d["distroversion"]=="v3.24" and d["reponame"]==section and isinstance(d["packages"],list),"Alpine release/section mismatch")
+    versions=set()
+    for entry in d["packages"]:
+        pkg=entry["pkg"]
+        if pkg["name"]!=source: continue
+        for version,ids in pkg.get("secfixes",{}).items():
+            if cve in ids: versions.add(version)
+    return {"status":"OBSERVED_SECDB_VERSION_ONLY" if versions else "HOLD_NO_SECDB_ENTRY","fixed_versions":sorted(versions)}
+
+def checked_schema(raw,blob):
+    require(git_blob(raw)==blob,"schema digest mismatch")
+    return json.loads(raw)
+
+def validate_cdx(doc,directory):
+    from jsonschema import Draft7Validator, FormatChecker
+    from referencing import Registry, Resource
+    schemas={name:checked_schema((directory/name).read_bytes(),blob) for name,blob in CDX_BLOBS.items()}
+    base="http://cyclonedx.org/schema/"
+    registry=Registry()
+    for name,schema in schemas.items():
+        registry=registry.with_resource(base+name,Resource.from_contents(schema))
+    Draft7Validator.check_schema(schemas["bom-1.6.schema.json"])
+    Draft7Validator(schemas["bom-1.6.schema.json"],registry=registry,format_checker=FormatChecker()).validate(doc)
+
+def validate_csaf(raw,schema_raw):
+    # No arbitrary URL retrieval. Missing external CVSS schemas fail closed.
+    from jsonschema import Draft202012Validator
+    from referencing import Registry
+    schema=checked_schema(schema_raw,CSAF_BLOB)
+    doc=json.loads(raw)
+    Draft202012Validator(schema,registry=Registry()).validate(doc)
+    require(doc["document"]["csaf_version"]=="2.0","unsupported CSAF")
+    return {"scope":"SCHEMA_ONLY_NOT_PUBLISHER_AUTHENTICATION","sha256":sha(raw),
+            "publisher":doc["document"]["publisher"]["namespace"],"tracking_id":doc["document"]["tracking"]["id"],
+            "promotion_authorized":False}
+
+def cdx(plan,sbom,manifest,openvex):
+    nodes={p["SPDXID"]:p for p in sbom["packages"]}
+    require(len(nodes)==len(sbom["packages"]),"SPDX duplicate")
+    root="urn:sha256:"+manifest["archive_sha256"]
+    ids=defaultdict(set); components={}
+    for row in plan["rows"]:
+        cve=row["vulnerability_id"]
+        if not isinstance(cve,str) or not CVE.fullmatch(cve): continue
+        sid=row["spdx_id"]
+        if sid is None:
+            ids[cve].add(root); continue
+        require(sid in nodes,"SPDX missing")
+        p=nodes[sid]
+        require(p["name"]==row["package"] and p["versionInfo"]==row["installed_version"],"component mismatch")
+        refs=[x["referenceLocator"] for x in p.get("externalRefs",[]) if x["referenceType"]=="purl"]
+        require(len(refs)==1 and refs[0].startswith("pkg:"),"PURL ambiguity")
+        ref="urn:agcko:spdx:"+manifest["archive_sha256"]+":"+sid
+        components[ref]={"type":"library","bom-ref":ref,"name":p["name"],"version":p["versionInfo"],"purl":refs[0]}
+        ids[cve].add(ref)
+    ovs={s["vulnerability"]["name"] for s in openvex["statements"] if s["status"]=="under_investigation"}
+    require(set(ids)<=ovs and all(s["status"]=="under_investigation" for s in openvex["statements"]),"OpenVEX interoperability")
+    doc={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
+         "metadata":{"component":{"type":"container","bom-ref":root,"name":"Agents-CKO "+manifest["image_key"]+" diagnostic archive","hashes":[{"alg":"SHA-256","content":manifest["archive_sha256"]}]}},
+         "components":[components[k] for k in sorted(components)],
+         "vulnerabilities":[{"id":v,"analysis":{"state":"in_triage"},"affects":[{"ref":x} for x in sorted(ids[v])]} for v in sorted(ids)]}
+    return doc
+
+def observe(directory,rebuild,schema_dir,get=fetch):
+    plan=derive(directory,rebuild)
+    plan_raw=(directory/"medium-remediation-plan.json").read_bytes()
+    require(plan==json.loads(plan_raw),"Medium plan drift")
+    m=read(directory/"candidate-image-manifest.json"); pub=read(directory/"source-publication-review.json")
+    sources={}; ambiguous=set()
+    for group in pub["groups"]:
+        if group["publication_evidence"]["verified"] is not True: continue
+        for member in group["members"]:
+            sid=member["spdx_id"]
+            if sid in sources: ambiguous.add(sid)
+            sources[sid]=(group["source_package"],group["publication_evidence"].get("section"))
+    for sid in ambiguous: sources.pop(sid,None)
+    cves={r["vulnerability_id"] for r in plan["rows"] if isinstance(r["vulnerability_id"],str) and CVE.fullmatch(r["vulnerability_id"])}
+    def load(url,limit):
+        try: return get(url,limit)
+        except (OSError,ValueError,URLError): return None
+    docs={}; oval={}; oval_digest=None; alp={}
+    if m["image_key"]=="development":
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            ids=sorted(cves)
+            docs=dict(zip(ids,pool.map(lambda c:load(OSV+c,2*1024*1024),ids)))
+        data=load(OVAL,64*1024*1024)
+        if data is not None:
+            try: oval=oval_index(data,cves); oval_digest=sha(data)
+            except (ValueError,ET.ParseError,UnicodeError,OSError): pass
+    else:
+        for section in ("main","community"):
+            alp[section]=load(ALPINE+section+".json",8*1024*1024)
+    rows=[]
+    for r in plan["rows"]:
+        cve=r["vulnerability_id"]; source,section=sources.get(r["spdx_id"],(None,None))
+        item={"observation_sha256":r["observation_sha256"],"match_count":r["match_count"],
+              "source_package":source,"vendor_observation":{"status":"HOLD_MISSING_OR_UNMATCHED"},
+              "oval_definition_ids":oval.get(cve,[]),"applicability":"HOLD_INDEPENDENT_REVIEW","risk_accepted":False}
+        try:
+            if source and cve in cves and m["image_key"]=="development" and docs.get(cve):
+                item["vendor_observation"]=dict(osv_record(docs[cve],cve,source),source_sha256=sha(docs[cve]),url=OSV+cve)
+            elif source and cve in cves and section in alp and alp[section]:
+                item["vendor_observation"]=dict(alpine_index(alp[section],cve,source,section),source_sha256=sha(alp[section]),url=ALPINE+section+".json")
+        except (KeyError,ValueError,TypeError,AttributeError): pass
+        rows.append(item)
+    doc=cdx(plan,read(directory/"candidate-sbom.spdx.json"),m,read(directory/"candidate-openvex.json"))
+    validate_cdx(doc,schema_dir)
+    report={"scope":"NORMATIVE_OBSERVATIONS_NOT_APPLICABILITY_OR_APPROVAL",
+            **{k:plan[k] for k in ("commit","run_id","run_attempt","image_key","archive_sha256","local_image_id","medium_matches")},
+            "plan_sha256":sha(plan_raw),"rows":rows,"oval_feed_sha256":oval_digest,
+            "oval_status":"REFERENCE_INDEX_ONLY" if oval_digest else "HOLD_NOT_OBSERVED",
+            "osv_documents_observed":sum(x is not None for x in docs.values()),
+            "scap_status":"HOLD_APPROVED_BENCHMARK_AND_EVALUATOR_REQUIRED",
+            "csaf_status":"HOLD_AUTHENTICATED_PROVIDER_DOCUMENT_REQUIRED",
+            "cdx_schema_commit":CDX_COMMIT,"cdx_status":"PASS_SCOPE","risk_accepted":0,
+            "formal_approval":False,"production_authorized":False,"promotion_authorized":False}
+    return report,doc
+
+def verify_retained(directory,plan,manifest):
+    raw=(directory/"normative-observations.json").read_bytes()
+    r=json.loads(raw); d=read(directory/"candidate-cyclonedx-vex.json")
+    require(r["scope"]=="NORMATIVE_OBSERVATIONS_NOT_APPLICABILITY_OR_APPROVAL","normative scope")
+    for k in ("commit","run_id","run_attempt","image_key","archive_sha256","local_image_id","medium_matches"):
+        require(r[k]==plan[k],"normative identity")
+    require(r["plan_sha256"]==sha((directory/"medium-remediation-plan.json").read_bytes()),"plan hash")
+    require(r["risk_accepted"]==0 and all(r[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"authority")
+    require(r["cdx_schema_commit"]==CDX_COMMIT and r["cdx_status"]=="PASS_SCOPE","schema identity")
+    require(d==cdx(plan,read(directory/"candidate-sbom.spdx.json"),manifest,read(directory/"candidate-openvex.json")),"CycloneDX drift")
+    require(r["cdx_sha256"]==sha((directory/"candidate-cyclonedx-vex.json").read_bytes()),"CycloneDX digest")
+    require([(x["observation_sha256"],x["match_count"]) for x in r["rows"]]==[(x["observation_sha256"],x["match_count"]) for x in plan["rows"]],"normative population")
+    require(all(x["risk_accepted"] is False and x["applicability"]=="HOLD_INDEPENDENT_REVIEW" for x in r["rows"]),"waiver")
+    return {"image_key":r["image_key"],"medium_matches":r["medium_matches"],
+            "osv_documents_observed":r["osv_documents_observed"],"oval_status":r["oval_status"],
+            "vendor_observed_matches":sum(x["match_count"] for x in r["rows"] if x["vendor_observation"].get("source_sha256")),
+            "csaf_status":r["csaf_status"],"scap_status":r["scap_status"],"cdx_status":r["cdx_status"],
+            "evidence_status":"PASS_SCOPE","promotion_authorized":False}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("directory","rebuild","schemas"): p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args()
+    report,doc=observe(a.directory,a.rebuild,a.schemas)
+    payload=(json.dumps(doc,indent=2,sort_keys=True)+"\n").encode()
+    report["cdx_sha256"]=sha(payload)
+    with (a.directory/"candidate-cyclonedx-vex.json").open("xb") as out: out.write(payload)
+    with (a.directory/"normative-observations.json").open("x") as out: json.dump(report,out,indent=2,sort_keys=True); out.write("\n")
+    print("Normative evidence:",report["image_key"],report["medium_matches"],"OSV docs:",report["osv_documents_observed"],"OVAL:",report["oval_status"],"CycloneDX:",report["cdx_status"],"SCAP/CSAF HOLD; no waivers")
+if __name__=="__main__": main()

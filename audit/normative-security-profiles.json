@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scope": "SUPPORTED_NORMATIVE_PROFILES_NOT_CERTIFICATION",
+  "profiles": [
+    {
+      "id": "N01",
+      "standard": "CycloneDX",
+      "version": "1.6",
+      "schema_commit": "55343ba19dee1785acf1ce9191540d5fd7b590db",
+      "url": "https://cyclonedx.org/docs/1.6/json/"
+    },
+    {
+      "id": "N02",
+      "standard": "SPDX",
+      "version": "2.3",
+      "url": "https://spdx.github.io/spdx-spec/v2.3/"
+    },
+    {
+      "id": "N03",
+      "standard": "Ubuntu OVAL",
+      "release": "noble",
+      "url": "https://documentation.ubuntu.com/security/security-updates/oval/"
+    },
+    {
+      "id": "N04",
+      "standard": "Ubuntu OSV/USN",
+      "release": "24.04:LTS",
+      "url": "https://documentation.ubuntu.com/security/security-updates/osv/"
+    },
+    {
+      "id": "N05",
+      "standard": "Alpine SecDB",
+      "release": "v3.24",
+      "url": "https://secdb.alpinelinux.org/v3.24/"
+    },
+    {
+      "id": "N06",
+      "standard": "CSAF",
+      "version": "2.0",
+      "schema_commit": "e8fdccc765bca69456a91daa6a847288803164c1",
+      "status": "HOLD_PROVIDER_AND_EXTERNAL_SCHEMA_INPUTS",
+      "url": "https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html"
+    },
+    {
+      "id": "N11",
+      "standard": "OpenVEX",
+      "version": "0.2.0",
+      "url": "https://github.com/openvex/spec"
+    },
+    {
+      "id": "N12",
+      "standard": "SLSA/in-toto",
+      "url": "https://slsa.dev/spec/v1.2/build-provenance"
+    },
+    {
+      "id": "N13",
+      "standard": "SCAP",
+      "version": "1.4",
+      "status": "HOLD_BENCHMARK_EVALUATOR",
+      "url": "https://csrc.nist.gov/pubs/sp/800/126/r4/final"
+    }
+  ],
+  "formal_approval": false,
+  "promotion_authorized": false
+}

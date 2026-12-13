@@ -923,6 +923,29 @@ jobs:
       - name: Reconcile Medium findings, dependencies and vendor evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/medium_residual_plan.py --directory . --rebuild rebuild-result.json --output medium-remediation-plan.json
+      - name: Collect normative source observations and validate CycloneDX VEX
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/agcko-cdx"
+          for schema in bom-1.6.schema.json spdx.schema.json jsf-0.82.schema.json; do
+            curl --fail --silent --show-error --proto '=https' --max-time 60 "https://raw.githubusercontent.com/CycloneDX/specification/55343ba19dee1785acf1ce9191540d5fd7b590db/schema/$schema" -o "$RUNNER_TEMP/agcko-cdx/$schema"
+          done
+          "$RUNNER_TEMP/agcko-vex/bin/python" scripts/normative_security_evidence.py --directory . --rebuild rebuild-result.json --schemas "$RUNNER_TEMP/agcko-cdx"
+      - name: Attest normative diagnostic evidence
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            normative-observations.json
+            candidate-cyclonedx-vex.json
+      - name: Verify normative diagnostic attestations
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in normative-observations.json candidate-cyclonedx-vex.json; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
+          done
       - name: Retain Ubuntu vendor review evidence
         if: ${{ steps.package.outputs.eligible == 'true' && matrix.image-key == 'development' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -985,6 +1008,8 @@ jobs:
             residual-vulnerability-review.json
             ubuntu-vendor-review.json
             medium-remediation-plan.json
+            normative-observations.json
+            candidate-cyclonedx-vex.json
           retention-days: 30
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
