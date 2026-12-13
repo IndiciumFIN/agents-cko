@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.126 — 2026-12-13 (candidate)
+
+- L03: rc.125 CI 16/16 technical PASS, closure FAIL; 2,312 recognized DEP5 file stanzas, 14 outside conservative syntax, 218 inline, 1,154 exact standalone references, 940 without exact text reference. 107 unresolved conclusions have local labels; eight do not.
+- Re-read exact installed copyright bytes and resolve only explicit /usr/share/common-licenses references in hash-bound stanzas. Record common file hashes, sizes and missing-file HOLD, including ambiguous stanzas, with five regression tests. Do not export license text, infer license equivalence, approve distribution, accept risk or promote images. Custody still unverified.
+
 ## v0.38.0-rc.125 — 2026-12-13 (candidate)
 
 - L03: rc.124 CI 16/16 technical PASS, global closure FAIL; no autoremove candidates, 217 residual matches, no newer APT candidates. Stop repeating identical update/removal investigations absent new evidence.

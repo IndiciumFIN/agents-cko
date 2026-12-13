@@ -539,6 +539,11 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_seed_license_review_matrix.py
           python3 scripts/seed_license_review_matrix.py --sbom seed-sbom.spdx.json --manifest seed-manifest.json --register seed-license-review.json --installed seed-installed-rights.json --publications seed-publications.json --wheel seed-wheel-rights.json --output seed-distribution-review.json
+      - name: Resolve explicit local common license references
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_common_license_evidence.py
+          python3 scripts/seed_common_license_evidence.py --manifest seed-manifest.json --installed seed-installed-rights.json --matrix seed-distribution-review.json --output seed-common-license-evidence.json
       - name: Reconcile alternative residual findings
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         env:
@@ -652,6 +657,7 @@ jobs:
             seed-vendor-review.json
             seed-wheel-rights.json
             seed-distribution-review.json
+            seed-common-license-evidence.json
             seed-homologation-queue.json
             seed-archive-rescan.json
             seed-apt-update-review.json
