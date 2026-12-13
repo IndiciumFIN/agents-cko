@@ -1,0 +1,25 @@
+{
+  "revision": "R17",
+  "version": "0.0.0-r17",
+  "status": "HOLD",
+  "source_repository": "agents-cko-normative (local, private destination required)",
+  "source_commit": "2a8dcc2ba87b047e3d6193f0141382b6267279d8",
+  "source_tag": "v0.0.0-r17",
+  "source_tracked_files": 206,
+  "artifacts": [
+    {
+      "filename": "agents-cko-normative-R17.bundle",
+      "sha256": "f1ccefa589edf878beb16691ed873f0dc502c60afe97ffb29d46cb59e6c53584"
+    },
+    {
+      "filename": "agents-cko-normative-R17.zip",
+      "sha256": "4757e1554e8871d6d1d8b2cdad408cd2a75ba9d4005438714773c3f80542f464"
+    }
+  ],
+  "publication_scope": "PUBLIC_SAFE_HANDOFF_ONLY",
+  "restricted_corpus_uploaded": false,
+  "external_acquisition_authorized": false,
+  "production_authorized": false,
+  "formal_conformance": "UNDETERMINED",
+  "main_base": "94b0a1245abebcda74c756fe24da43d168ab1821"
+}
