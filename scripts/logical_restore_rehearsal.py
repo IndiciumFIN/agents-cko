@@ -74,8 +74,7 @@ def require(ok, message):
 
 def fixture_for_restore(sql):
     """Only replace the unique final transaction boundary in this disposable copy."""
-    marker = "\nROLLBACK;\nDO $test$\nBEGIN
-    IF EXISTS(SELECT FROM documents.artifacts"
+    marker = "\nROLLBACK;\nDO $test$\nBEGIN\n    IF EXISTS(SELECT FROM documents.artifacts"
     require(sql.count(marker) == 1 and sql.count("\nROLLBACK;") == 1, "fixture boundary drift")
     require(sql.count("\nBEGIN;\n") == 1, "fixture transaction drift")
     return sql.split(marker)[0] + "\nCOMMIT;\n"

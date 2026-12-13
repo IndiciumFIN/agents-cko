@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "6c1e9bc4e945e7a468ae7cfc0d8d96252947fc50",
-  "observed_run": 49073676252,
+  "observed_commit": "6abef2bb711544c1674f298eb635e468b1b74047",
+  "observed_run": 49074040083,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.98 native tests 287 PASS, full synthetic restore reached strict catalog comparison and failed; rc.99 canonicalizes effective ACL grantor/grantee/privilege/grant-option tuples and reports bounded exact metadata differences. Root cause not yet confirmed; CI pending. No operational restore or migration approval.",
+      "evidence": "rc.99: 287 native cases passed; integrity/restore failed before execution due to Python string literal syntax regression. rc.100 restores previously validated fixture boundary function, retains effective ACL and exact catalog diagnostics, adds real fixture boundary regression; CI pending. Lote 01 only.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

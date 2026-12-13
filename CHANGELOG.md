@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.100 — 2026-12-13 (candidate)
+
+- Lote 01 only: repair rc.99 Python string-literal regression using the previously executed fixture boundary implementation; retain exact catalog diagnostics and effective ACL comparison.
+- Add a regression against the actual SQL fixture transaction boundary. rc.99 confirmed 287 native cases but restore script did not execute due to syntax error. Restore root cause remains unconfirmed.
+
 ## v0.38.0-rc.99 — 2026-12-13 (candidate)
 
 - Lote 01 only: normalize effective ACL signatures for table, column, schema and function metadata; preserve grantor, grantee, privilege and grant option; compare catalog by relation identity and expose precise bounded mismatch diagnostics.

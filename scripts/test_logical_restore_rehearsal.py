@@ -51,5 +51,13 @@ class RestoreRehearsalTests(unittest.TestCase):
             self.assertIn("acldefault",query)
 
 
+    def test_real_fixture_boundary(self):
+        from logical_restore_rehearsal import ROOT
+        original = (ROOT / "tests/physical/source_identity_candidate.sql").read_text(encoding="utf-8-sig")
+        candidate = fixture_for_restore(original)
+        self.assertTrue(candidate.endswith("\nCOMMIT;\n"))
+        self.assertNotIn("\nROLLBACK;", candidate)
+        self.assertTrue(candidate.startswith(original.split("\nROLLBACK;",1)[0]))
+
 if __name__ == "__main__":
     unittest.main()
