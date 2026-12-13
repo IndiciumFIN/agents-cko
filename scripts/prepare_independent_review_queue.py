@@ -7,12 +7,20 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tests"))
 from reorganization_layout import resolve
+from verify_legacy_rights import historical_json
+from verify_migration import zero_bytes
 
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
 
 def load(name):
+    if name == "audit/cutover.json":
+        return historical_json("history/AGCKO-HIS-007_REGISTRO_TRANSICAO_CANONICA.json")
+    if name.startswith("history/"):
+        return historical_json(name)
+    if name == "canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json":
+        return json.loads(zero_bytes(name))
     return json.loads(resolve(ROOT,name).read_text(encoding="utf-8"))
 
 def derive():
@@ -27,10 +35,12 @@ def derive():
     for path,item in sorted(source.items()):
         p=resolve(ROOT,path)
         require(path.startswith("canonical/") and p.resolve().is_relative_to(ROOT) and p.is_file() and not p.is_symlink(),"invalid path")
+        baseline_digest=hashlib.sha256(zero_bytes(path)).hexdigest()
+        require(baseline_digest==migrated[path]["sha256"],"frozen digest mismatch")
+        require(item.get("sha256") in (None,baseline_digest),"source digest mismatch")
         digest=hashlib.sha256(p.read_bytes()).hexdigest()
-        require(digest==migrated[path]["sha256"],"digest mismatch")
-        require(item.get("sha256") in (None,digest),"source digest mismatch")
-        rows.append({"artifact_id":item["artifact_id"],"path":path,"sha256":digest,
+        rows.append({"artifact_id":item["artifact_id"],"path":path,"current_path":p.relative_to(ROOT).as_posix(),"sha256":digest,
+                     "baseline_sha256":baseline_digest,"current_differs_from_baseline":digest!=baseline_digest,
                      "review_state":"HOLD_INDEPENDENT_REVIEW","reviewer":None,
                      "required":["business_semantics","source_authority_and_rights","applicable_controls",
                                  "physical_or_runtime_evidence","independent_decision"]})

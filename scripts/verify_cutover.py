@@ -1,59 +1,57 @@
-"""Verify current Git snapshot against frozen Drive source manifest; not homologation."""
-import json, hashlib, sys
+"""Verify frozen migration and current mapped paths separately; never homologate."""
+import hashlib
+import json
+import sys
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(root/"tests"))
-from history_text_reconciliation import load_retirements, reconstruct_prefix
-from reorganization_layout import resolve, canonical_paths
-src=json.loads(resolve(root,"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8"))
-migration=json.loads((root/"history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json").read_text(encoding="utf-8"))
-cut=json.loads(resolve(root,"audit/cutover.json").read_text(encoding="utf-8"))
-assert src["version"]=="0.37.0"
-assert len(src["artifacts"])==len(migration["records"])==119
-source={("canonical/"+x["name"]):x for x in src["artifacts"]}
-dest={x["path"]:x for x in migration["records"]}
-assert len(source)==len(dest)==119 and set(source)==set(dest)
-assert len({x["artifact_id"] for x in source.values()})==119
-mapped=canonical_paths(root)
-assert set(mapped)==set(source)
-assert len(set(mapped.values()))==119
-for old,new in mapped.items():
-    assert (root/new).is_file() and not (root/new).is_symlink(), new
-    if old!=new:
-        assert not (root/old).exists() and not (root/old).is_symlink(), old
-for path,x in source.items():
-    data=resolve(root,path).read_bytes()
-    assert hashlib.sha256(data).hexdigest()==dest[path]["sha256"],path
-    assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==dest[path]["git_blob"],path
-    if x.get("sha256") is not None:
-        assert dest[path]["sha256"]==x["sha256"] and len(data)==x["bytes"],path
-    else:
-        assert x["artifact_id"]=="AGCKO-REL-001"
-assert cut["revisions"]["revision_total"]==sum(x["live_revision_count"] for x in cut["revisions"]["rows"])
-assert cut["revisions"]["historical_count"]==cut["revisions"]["revision_total"]-119
-recoveries=cut["revisions"]["text_recoveries"]
-assert len(recoveries)<=cut["revisions"]["historical_count"]
-assert len({(r["artifact_id"],r["revision_id"]) for r in recoveries})==len(recoveries)
-assert len({r["path"] for r in recoveries})==len(recoveries)
-source_by_id={r["artifact_id"]:r for r in src["artifacts"]}
-history_paths={p.relative_to(root).as_posix() for p in (root/"history/drive-text").rglob("*") if p.is_file()}
-retired=load_retirements(root,recoveries)
-assert history_paths=={r["path"] for r in recoveries}-set(retired)
-for row in recoveries:
-    assert row["artifact_id"] in source_by_id
-    assert row["revision_id"]!=source_by_id[row["artifact_id"]]["drive_revision_id"]
-    assert row["path"].startswith("history/drive-text/"+row["artifact_id"]+"/")
-    assert ".." not in Path(row["path"]).parts
-    assert row["utf8_size"]==row["reported_source_size"]
-    if row["path"] in retired:
-        recipe=retired[row["path"]]
-        assert recipe["canonical_path"]=="canonical/"+source_by_id[row["artifact_id"]]["name"]
-        assert not (root/row["path"]).exists() and not (root/row["path"]).is_symlink()
-        data=reconstruct_prefix(resolve(root,recipe["canonical_path"]).read_bytes(),recipe)
-    else:
-        data=(root/row["path"]).read_bytes()
-    assert len(data)==row["reported_source_size"]
-    assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==row["git_blob"]
-    assert row["state"]=="TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
-assert cut["decommission"]["drive_removed"]==0 and cut["decommission"]["state"]=="HOLD"
-print(f"PASS: 119 current files; {len(recoveries)} recovered revisions ({len(history_paths)} physical, {len(retired)} exact reconstructions); original Drive decommission HOLD")
+from verify_legacy_rights import historical_json, require
+from verify_migration import zero_bytes, main as verify_migration
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+from reorganization_layout import canonical_paths
+
+def main():
+    verify_migration()
+    src = json.loads(zero_bytes("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"))
+    migration = historical_json("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")
+    cut = historical_json("history/AGCKO-HIS-007_REGISTRO_TRANSICAO_CANONICA.json")
+    source = {"canonical/" + x["name"]: x for x in src["artifacts"]}
+    dest = {x["path"]: x for x in migration["records"]}
+    require(src["version"] == "0.37.0" and len(source) == len(dest) == len(src["artifacts"]) == len(migration["records"]) == 119 and set(source) == set(dest), "frozen document population")
+    require(len({x["artifact_id"] for x in source.values()}) == 119, "artifact identity")
+    mapped = canonical_paths(ROOT)
+    require(set(mapped) == set(source) and len(set(mapped.values())) == 119, "current path map population")
+    changed = []
+    for original, target in sorted(mapped.items()):
+        p = ROOT / target
+        require(p.resolve().is_relative_to(ROOT) and p.is_file() and not p.is_symlink(), "missing or unsafe current path: " + target)
+        if original != target:
+            require(not (ROOT / original).exists() and not (ROOT / original).is_symlink(), "competing original path: " + original)
+        data = zero_bytes(original)
+        x = source[original]
+        if x.get("sha256") is not None:
+            require(hashlib.sha256(data).hexdigest() == dest[original]["sha256"] == x["sha256"] and len(data) == x["bytes"], "frozen manifest mismatch: " + original)
+        else:
+            require(x["artifact_id"] == "AGCKO-REL-001", "unexpected absent source digest")
+        if hashlib.sha256(p.read_bytes()).hexdigest() != dest[original]["sha256"]:
+            changed.append(target)
+    rev = cut["revisions"]
+    require(rev["revision_total"] == sum(x["live_revision_count"] for x in rev["rows"]) and rev["historical_count"] == rev["revision_total"] - 119 == 252, "historical denominator")
+    recoveries = rev["text_recoveries"]
+    require(len(recoveries) == len({(r["artifact_id"], r["revision_id"]) for r in recoveries}) == len({r["path"] for r in recoveries}) == 167, "historical recovery population")
+    source_by_id = {x["artifact_id"]: x for x in src["artifacts"]}
+    for row in recoveries:
+        aid = row["artifact_id"]
+        require(aid in source_by_id and row["revision_id"] != source_by_id[aid]["drive_revision_id"], "historical revision identity")
+        require(row["path"].startswith("history/drive-text/" + aid + "/"), "historical path identity")
+        data = zero_bytes(row["path"])
+        require(len(data) == row["reported_source_size"] == row["utf8_size"], "historical size")
+        require(hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() == row["git_blob"], "historical blob mismatch")
+        require(row["state"] == "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED", "unsupported recovery state")
+    require(cut["decommission"]["drive_removed"] == 0 and cut["decommission"]["state"] == "HOLD", "decommission authority")
+    require(not (ROOT / "history").exists() and not (ROOT / "history").is_symlink(), "history directory must not be recreated")
+    print(f"PASS_SCOPE: 119 frozen files; 119 mapped current paths; 167 frozen recovered text objects; {len(changed)} current byte changes require review; Drive decommission HOLD")
+    print(json.dumps({"scope":"FROZEN_INTEGRITY_AND_CURRENT_PATH_PRESENCE_NOT_HOMOLOGATION","current_changed_paths":changed,"formal_approval":False,"production_authorized":False},ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

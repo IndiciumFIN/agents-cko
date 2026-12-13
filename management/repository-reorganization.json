@@ -11501,5 +11501,452 @@
     ],
     "formal_approval": false,
     "production_authorized": false
+  },
+  "legacy_audit_retirement": {
+    "scope": "ORG02.04_05_HISTORICAL_CENSUS_AND_REVIEW_RETIREMENT_NOT_HOMOLOGATION",
+    "source_commit": "35f4af0a56352e7f7d0095c4d47dbfc97bfc8a1f",
+    "source_tree": "9695a055910c3feb14a1b20ce10e1b0f32672a9c",
+    "historical_input_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a",
+    "version_zero_commit": "0e1740017bb2634ca1842a8eec35d220211dd056",
+    "records": [
+      {
+        "path": "audit/legacy-census/batch-01.json",
+        "git_blob": "9b18ab68455a89bf2b538acc89b3b4e38536842e",
+        "bytes": 10123,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-02.json",
+        "git_blob": "9dd98bd08091ee516a2729d769087f9a065fe86a",
+        "bytes": 9689,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-03.json",
+        "git_blob": "628cf25e17e601fc040f41dc6284fbe2a13323c1",
+        "bytes": 9945,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-04.json",
+        "git_blob": "826d806f2409a2a6d59635e908a6d142bb7418aa",
+        "bytes": 9982,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-05.json",
+        "git_blob": "bb2f0f3c089bddcd0386e34d994488a2226cb461",
+        "bytes": 9871,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-06.json",
+        "git_blob": "7255841e42f59c593d9cdf9574ec8fa9605cd1c1",
+        "bytes": 9854,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-07.json",
+        "git_blob": "c8963a30176d40b162e6554d0f08dda90620f7af",
+        "bytes": 9853,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-08.json",
+        "git_blob": "f6f5fc902a9bdcfe014a72f6b10654c5ff660776",
+        "bytes": 9853,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-09.json",
+        "git_blob": "e476a117b483441e766f06b734d973a33ac2a1a4",
+        "bytes": 9854,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-10.json",
+        "git_blob": "3b040764b80f8f0140372249a000eb69d065fdd4",
+        "bytes": 9946,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-11.json",
+        "git_blob": "f1607f03f3d8d2df4ee05aed3bd67f4878ea3e9a",
+        "bytes": 9800,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-12.json",
+        "git_blob": "6b9cce8c81392a5a1dcfd4d99c9a7c7300b5fe5f",
+        "bytes": 9799,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-13.json",
+        "git_blob": "3270ba5334c2bfa9dcdc876f7f328d1025f4b975",
+        "bytes": 10544,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-14.json",
+        "git_blob": "45d9ab6e392b9c8158e98832b9f46708661b4a1f",
+        "bytes": 9778,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-census/batch-15.json",
+        "git_blob": "f349e210c9eeae822daae3b56e61128696ab4c55",
+        "bytes": 3334,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-01.json",
+        "git_blob": "2c075e2fcad8f97720c0d0c681afd32de1fad599",
+        "bytes": 5540,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-02.json",
+        "git_blob": "300b2d322c8b781df2618e31c1472527c8a6e003",
+        "bytes": 5691,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-03.json",
+        "git_blob": "d3ec1e0f3c20285a3dcb005d3b0ed443f5e7eac5",
+        "bytes": 5414,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-04.json",
+        "git_blob": "e995b0800dc93098f9deff22ccf2d7d98245765b",
+        "bytes": 5267,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-05.json",
+        "git_blob": "530efdcd00a8096a9e8bb95b8f35fb7dacd25143",
+        "bytes": 5162,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-06.json",
+        "git_blob": "f5d8a992258716a59e3a64badd1a1f24cea317e1",
+        "bytes": 5367,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-07.json",
+        "git_blob": "4da2b486d87a354571be561ee2eb091daaaf442b",
+        "bytes": 5413,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-08.json",
+        "git_blob": "705f3337d2f63afee7250a042099666d07a5c4c5",
+        "bytes": 5412,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-09.json",
+        "git_blob": "10b3e5c260235390e8449d8bf94220ad92fc405f",
+        "bytes": 5428,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-10.json",
+        "git_blob": "5ec48b4a0f59bab74bfec08f8cd8bb2b12a96f51",
+        "bytes": 5384,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-11.json",
+        "git_blob": "b5651e9651e9ef650950f1d26a88e2767cb0cde5",
+        "bytes": 5384,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-12.json",
+        "git_blob": "b68f37d3376ee9593bf7a38fd8378d67e35cf6fd",
+        "bytes": 5384,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-13.json",
+        "git_blob": "614d0c645aaa437a3d8390e28b598a2cc79da8e0",
+        "bytes": 5383,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-14.json",
+        "git_blob": "4a4aec65c40716d8633f046b496387b83b3f3aff",
+        "bytes": 5338,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-15.json",
+        "git_blob": "0bdfce60e605803ad01387ffde4e999978313006",
+        "bytes": 5338,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-16.json",
+        "git_blob": "3366104144a62b6ce320109f8a0a94b2d1545866",
+        "bytes": 5369,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-17.json",
+        "git_blob": "58bbec33f98823f64e218ab7c686e53d86b46375",
+        "bytes": 5338,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-18.json",
+        "git_blob": "7daf2910b041c034abfe72b39b38fe652cd5804c",
+        "bytes": 5338,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-19.json",
+        "git_blob": "14a98dd34c071001cf97ae43513d6d49d0cb2395",
+        "bytes": 5306,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-20.json",
+        "git_blob": "d04c9fe291a8a096e917edd93bb74fd913331e46",
+        "bytes": 5306,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-21.json",
+        "git_blob": "7c37ff9573a65f18bb3e8bf95ad2be7cb5631d93",
+        "bytes": 5336,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-22.json",
+        "git_blob": "469b827aa24482ca20985b158247e07aaa7a388a",
+        "bytes": 5321,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-23.json",
+        "git_blob": "0eecb2390d8da7f2968e247be752672d742a1558",
+        "bytes": 5193,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-24.json",
+        "git_blob": "10666bd401e420439897f29be18e123a23ff8dca",
+        "bytes": 5303,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-25.json",
+        "git_blob": "dccbc54535b4fb2c7df7856935d43550038fd239",
+        "bytes": 5243,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-26.json",
+        "git_blob": "a22c5448723e7d161507a9c9f6abe46ecaf1273d",
+        "bytes": 5242,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-27.json",
+        "git_blob": "a0f2a22bac6fce645dcf501cde015b6be647088c",
+        "bytes": 5324,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-28.json",
+        "git_blob": "5927fbd11f1a369f834c7024e8eb21a79b5a9a8d",
+        "bytes": 5318,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-29.json",
+        "git_blob": "8d286acbce14d7898b72f8084a3dde3aac234166",
+        "bytes": 5318,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-30.json",
+        "git_blob": "ae830e43a7f7914b1db8495b29c4370a7fbb32ac",
+        "bytes": 5342,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-31.json",
+        "git_blob": "3f1426479afac61528c46b004557adc28f39f138",
+        "bytes": 5342,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-32.json",
+        "git_blob": "5c4433c2e439e2d309787a0c885cd82c9f2ae507",
+        "bytes": 5341,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-33.json",
+        "git_blob": "091f3efc1bfb7091ac7941e2721585065237b1ec",
+        "bytes": 5373,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-34.json",
+        "git_blob": "f8e833fde7225fb47785965c53be49f2f59fc36d",
+        "bytes": 5373,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-35.json",
+        "git_blob": "ddb5662af6d3b94b390c46af1a3f074f0fc91bdd",
+        "bytes": 5373,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-36.json",
+        "git_blob": "bcc45518ba44e2c4ff66ab26c2dc051a8f353f8f",
+        "bytes": 5388,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-37.json",
+        "git_blob": "d9446d52020bd3062b745e6ac8f712fff91d8e7a",
+        "bytes": 5266,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-38.json",
+        "git_blob": "1e8f2f66a1e42cdd58dad5af09dfc4cf45bd2186",
+        "bytes": 5252,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-39.json",
+        "git_blob": "fb212ff321fb70686ea8db3a4ed76c1d9b9aedef",
+        "bytes": 5254,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-40.json",
+        "git_blob": "bc7b93d1173874bcd3d5f6e83f001436aa30e78d",
+        "bytes": 5283,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-41.json",
+        "git_blob": "b61be5daddd29e10e29181be16dae9132c89ae75",
+        "bytes": 5267,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-42.json",
+        "git_blob": "812bfea55e846676e508f2bd9e6d5e2ab52f8794",
+        "bytes": 6957,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      },
+      {
+        "path": "audit/legacy-review/batch-43.json",
+        "git_blob": "08fd523c4279e8c9c01f917b136b062aeadee2ce",
+        "bytes": 6630,
+        "state": "RETIRED_FROM_ACTIVE_TREE_EXACT_HISTORICAL_GIT_BLOB",
+        "reference_commit": "1896ae0e6e62d15d881c4d8bc8d530c61f439d6a"
+      }
+    ],
+    "validation": {
+      "census_batches": 15,
+      "census_records": 778,
+      "census_unique": 778,
+      "groups": 43,
+      "empty": 164,
+      "review_batches": 43,
+      "review_records_matched": 609,
+      "held_sources": 5,
+      "held_sources_in_current_tree": 0,
+      "retired_blob_mismatches": 0,
+      "version_zero_canonical_blob_matches": 119,
+      "version_zero_recovered_text_blob_matches": 167,
+      "current_mapped_paths_present": 119
+    },
+    "remaining_audit_files": 20,
+    "known_consumers_migrated": [
+      "verify_legacy_rights.py",
+      "verify_legacy_census.py",
+      "verify_legacy.py",
+      "verify_cutover.py",
+      "verify_migration.py",
+      "prepare_independent_review_queue.py",
+      "private_revision_recovery.py"
+    ],
+    "limitations": [
+      "Metadata and Git blob checks, not Python end-to-end CI",
+      "Full reference census and remaining historical helper review pending",
+      "No Drive mutation or provider hash validation"
+    ],
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

@@ -4,8 +4,11 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import quote
+from verify_legacy_rights import historical_json
+from verify_migration import zero_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://www.googleapis.com/drive/v3/"
@@ -19,7 +22,11 @@ def require(ok, reason):
 
 
 def load(path):
-    return json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
+    if path == "audit/cutover.json":
+        return historical_json("history/AGCKO-HIS-007_REGISTRO_TRANSICAO_CANONICA.json")
+    if path == "canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json":
+        return json.loads(zero_bytes(path))
+    raise ValueError("unexpected recovery register")
 
 
 def ident(value):
@@ -130,14 +137,13 @@ def recover(get, records, destination, download=False):
                 proof = verify_bytes(data, row)
                 prior = row["prior_text_path"]
                 if prior:
-                    path = (ROOT / prior).resolve()
-                    require(ROOT / "history" in path.parents and path.is_file(), "prior path boundary")
-                    proof["prior_text_sha256_match"] = hashlib.sha256(path.read_bytes()).hexdigest() == proof["sha256"]
+                    require(prior.startswith("history/drive-text/" + row["artifact_id"] + "/"), "prior path boundary")
+                    proof["prior_text_sha256_match"] = hashlib.sha256(zero_bytes(prior)).hexdigest() == proof["sha256"]
                 name = row["artifact_id"] + "_" + row["revision_id"] + ".blob"
                 with (destination / name).open("xb") as f:
                     f.write(data)
                 row.update(proof, status="PRIVATE_BYTES_CAPTURED", private_filename=name)
-            except (OSError, ValueError, RuntimeError) as error:
+            except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
                 # Never print provider response bodies, credentials or source text.
                 row["status"] = "HOLD_DOWNLOAD_OR_INTEGRITY"
                 row["error_class"] = type(error).__name__
