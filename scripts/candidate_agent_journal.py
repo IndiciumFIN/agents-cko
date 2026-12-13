@@ -37,6 +37,12 @@ def initialize(conn):
         FOREIGN KEY(tenant,request_id) REFERENCES journal(tenant,request_id),
         CHECK(length(request_sha256)=64 AND length(context_sha256)=64)
       );
+      CREATE TRIGGER IF NOT EXISTS receipt_no_replace BEFORE INSERT ON journal_receipt
+      WHEN EXISTS(SELECT 1 FROM journal_receipt WHERE tenant=NEW.tenant AND request_id=NEW.request_id)
+      BEGIN SELECT RAISE(ABORT,'immutable receipt identity'); END;
+      CREATE TRIGGER IF NOT EXISTS journal_no_replace BEFORE INSERT ON journal
+      WHEN EXISTS(SELECT 1 FROM journal WHERE tenant=NEW.tenant AND request_id=NEW.request_id)
+      BEGIN SELECT RAISE(ABORT,'immutable observation identity'); END;
       CREATE TRIGGER IF NOT EXISTS receipt_no_update BEFORE UPDATE ON journal_receipt
       BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
       CREATE TRIGGER IF NOT EXISTS receipt_no_delete BEFORE DELETE ON journal_receipt
@@ -147,3 +153,53 @@ def process(conn, request, trusted, instance, catalog, child):
     except Exception:
         conn.rollback()
         raise
+
+
+def snapshot(conn, expected_sha256=None):
+    """Audit a disposable journal against an independently retained logical digest.
+
+    This is not a signed audit log, durable custody, or proof against a privileged
+    database administrator. The caller must retain the expected digest separately.
+    """
+    if conn.in_transaction:
+        raise ValueError("snapshot requires a fresh read transaction")
+    if expected_sha256 is not None and not valid_digest(expected_sha256):
+        raise ValueError("invalid expected digest")
+    conn.execute("BEGIN")
+    try:
+        if conn.execute("PRAGMA integrity_check").fetchall()!=[("ok",)]:
+            raise ValueError("SQLite integrity check failed")
+        if conn.execute("PRAGMA foreign_key_check").fetchall():
+            raise ValueError("foreign key integrity check failed")
+        triggers={r[0] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name IN ('journal','journal_receipt')")}
+        required={"journal_no_update","journal_no_delete","journal_no_replace",
+                  "receipt_no_update","receipt_no_delete","receipt_no_replace","receipt_bound_insert"}
+        if not required <= triggers:
+            raise ValueError("missing immutability trigger")
+        rows=conn.execute("SELECT tenant,request_id,request_sha256,outcome FROM journal ORDER BY tenant,request_id").fetchall()
+        receipts=conn.execute("SELECT tenant,request_id,request_sha256,context_sha256 FROM journal_receipt ORDER BY tenant,request_id").fetchall()
+        expected={}
+        allowed={"RECORDED_HOLD","HOLD_MISSING","HOLD_UNVERIFIED","HOLD_SCOPE","HOLD_EVIDENCE","HOLD_LIMIT","HOLD_CYCLE"}
+        for tenant,ident,request_hash,outcome in rows:
+            if not valid_text(tenant) or not valid_text(ident) or not valid_digest(request_hash) or outcome not in allowed:
+                raise ValueError("invalid journal observation")
+            if outcome=="RECORDED_HOLD":
+                expected[(tenant,ident)]=request_hash
+        observed={}
+        for tenant,ident,request_hash,context_hash in receipts:
+            key=(tenant,ident)
+            if key in observed or expected.get(key)!=request_hash or not valid_digest(context_hash):
+                raise ValueError("invalid receipt binding")
+            observed[key]=request_hash
+        if observed!=expected:
+            raise ValueError("receipt coverage mismatch")
+        logical_hash=digest({"schema_version":1,"journal":rows,"receipts":receipts})
+        if expected_sha256 is not None and logical_hash!=expected_sha256:
+            raise ValueError("logical snapshot digest mismatch")
+        return {"scope":"SYNTHETIC_JOURNAL_SNAPSHOT_NOT_DURABLE_CUSTODY",
+                "observations":len(rows),"receipts":len(receipts),"logical_sha256":logical_hash,
+                "status":"PASS_SCOPE" if expected_sha256 is not None else "OBSERVED_ONLY",
+                "durability_verified":False,"authorization":False,"dispatch":False}
+    finally:
+        conn.rollback()

@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from candidate_agent_journal import digest,initialize,process
+from candidate_agent_journal import digest,initialize,process,snapshot
 
 def fixture(tenant="a",ident="q"):
     req={"id":ident,"tenant":tenant,"agent":"agent","version":"1","resource":"r",
@@ -86,6 +86,73 @@ class JournalTests(unittest.TestCase):
         self.conn.execute("INSERT INTO journal VALUES(?,?,?,?)",(req["tenant"],req["id"],digest(req),"RECORDED_HOLD"))
         self.conn.commit()
         self.run_case("HOLD_RECEIPT_MISSING_OR_INVALID")
+
+    def test_replace_observation_rejected(self):
+        self.run_case("RECORDED_HOLD")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.conn.execute("INSERT OR REPLACE INTO journal VALUES(?,?,?,?)",
+                              ("a","q","b"*64,"HOLD_SCOPE"))
+        self.conn.rollback()
+        self.assertEqual(self.conn.execute("SELECT outcome FROM journal").fetchone()[0],"RECORDED_HOLD")
+
+    def test_replace_receipt_rejected(self):
+        first=self.run_case("RECORDED_HOLD")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.conn.execute("INSERT OR REPLACE INTO journal_receipt VALUES(?,?,?,?)",
+                              ("a","q",first["request_sha256"],"b"*64))
+        self.conn.rollback()
+        self.assertEqual(self.conn.execute("SELECT context_sha256 FROM journal_receipt").fetchone()[0],
+                         first["context_sha256"])
+
+    def test_snapshot_restore(self):
+        self.run_case("RECORDED_HOLD")
+        args=fixture("b")
+        args[2].clear()
+        self.run_case("HOLD_MISSING",args)
+        before=snapshot(self.conn)
+        self.assertEqual((before["observations"],before["receipts"],before["status"]),(2,1,"OBSERVED_ONLY"))
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"restore.sqlite"
+            target=sqlite3.connect(path)
+            try:
+                self.conn.backup(target)
+            finally:
+                target.close()
+            restored=sqlite3.connect(path)
+            try:
+                after=snapshot(restored,before["logical_sha256"])
+                self.assertEqual(after["status"],"PASS_SCOPE")
+                self.assertFalse(after["durability_verified"])
+                self.assertFalse(after["authorization"])
+            finally:
+                restored.close()
+
+    def test_snapshot_rejects_changed_population(self):
+        self.run_case("RECORDED_HOLD")
+        before=snapshot(self.conn)
+        self.run_case("RECORDED_HOLD",fixture("b"))
+        with self.assertRaisesRegex(ValueError,"digest mismatch"):
+            snapshot(self.conn,before["logical_sha256"])
+
+    def test_snapshot_missing_receipt(self):
+        req=fixture()[0]
+        self.conn.execute("INSERT INTO journal VALUES(?,?,?,?)",
+                          (req["tenant"],req["id"],digest(req),"RECORDED_HOLD"))
+        self.conn.commit()
+        with self.assertRaisesRegex(ValueError,"receipt coverage"):
+            snapshot(self.conn)
+
+    def test_snapshot_missing_trigger(self):
+        self.conn.execute("DROP TRIGGER journal_no_replace")
+        with self.assertRaisesRegex(ValueError,"immutability trigger"):
+            snapshot(self.conn)
+
+    def test_snapshot_active_transaction_rejected(self):
+        self.conn.execute("BEGIN")
+        with self.assertRaisesRegex(ValueError,"fresh read transaction"):
+            snapshot(self.conn)
+        self.assertTrue(self.conn.in_transaction)
+        self.conn.rollback()
 
     def test_replay(self):
         self.run_case("RECORDED_HOLD")

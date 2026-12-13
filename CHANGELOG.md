@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.134 — 2026-12-13 (candidate)
+
+- rc.133 integrity PASS confirms 26 journal tests; full closure pending at implementation.
+- B06: prevent SQLite INSERT OR REPLACE from replacing journal or receipt identities even when recursive triggers are disabled. Add consistent read snapshot with integrity/FK checks, expected trigger presence, exact receipt coverage, deterministic logical SHA-256 and comparison against a separately retained digest. Seven new tests (33 total), including native SQLite backup/reopen in temporary storage. Snapshot is not cryptographic signing, privileged-admin tamper resistance, permanent custody or authority.
+
 ## v0.38.0-rc.133 — 2026-12-13 (candidate)
 
 - rc.130/131 16/16 technical PASS each, closure FAIL; rc.132 16/16 technical PASS including 12 contracts, 29 fields and 48 synthetic checks; closure pending at implementation.
