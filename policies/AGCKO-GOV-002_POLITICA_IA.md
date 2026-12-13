@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-GOV-002 |
-| Versão | 0.5.0 |
+| Versão | 0.6.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | Anual ou por mudança material / gate |
 | Identidade Drive | 1R4VtSW6G0u3m1saIfg-Ftztp-9DoBMKg |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |
+| Motivo da revisão | Consolidação de regras candidatas de templates POL e competência documental |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação humana; não vigente |
 | Contexto — motivo anterior | Proposta inicial de artefato, não homologada para conclusão da fase |
@@ -150,3 +150,19 @@ Operações classificam os pontos de controle, **não concedem autorização**. 
 
 ### Revisão 0.5.0 — 2026-12-05
 Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes. DRAFT; sem aprovação ou vigência.
+
+## Operação e ciclo de vida de sistemas de IA — consolidação de regras candidatas
+
+Os critérios abaixo reconciliam regras de templates POL com a competência desta política; não constituem ativação institucional, nova autorização ou prova de implementação. IDs são referências de origem, não novos IDs de política nem resultados de teste.
+
+| Origem | Regras de origem | Critério consolidado |
+|---|---|---|
+| AGCKO-INC-001 | INC-01–04 | Classificar e registrar incidentes com responsável; conter ação insegura e escalar à autoridade; comunicar conforme regra aplicável preservando evidência minimizada; restaurar somente após validação e liberação autorizada. |
+| AGCKO-MDL-002 | MDL-002-R01–R04 | Registrar fornecedor, versão, finalidade, limitações e direitos do modelo; avaliar desempenho e segurança na finalidade e população previstas; reavaliar mudança de versão, configuração ou fornecedor; manter fallback aprovado e bloquear modelo suspenso. |
+| AGCKO-OBS-004 | OBS-004-R01–R04 | Correlacionar decisão com ator, agente, versão e solicitação; minimizar telemetria e restringir acesso; definir limiares, denominadores e escalonamento; investigar anomalias e preservar evidência conforme DAT-015. |
+| AGCKO-PMT-002 | PMT-002-R01–R04 | Versionar instruções e hashes por finalidade e modelo alvo; separar instruções autorizadas de conteúdo não confiável; validar variáveis, saída e limites antes do uso; submeter mudanças a regressão e aprovação independente. |
+
+Aplicam-se os critérios transversais de negação por padrão, exceção específica com escopo, prazo, justificativa, risco, controle compensatório e autoridade independente, sem afastar vedações; comunicação, treinamento e ciência antes de vigência; revisão por mudança material, incidente e cadência aprovada; preservação de evidências de violações. Integração DAT-017/REQ-001/OPA, testes de origem e mapeamento físico permanecem HOLD/NOT_DEMONSTRATED, sem alteração dos gates existentes. As regras de origem e seus IDs de teste permanecem recuperáveis nos templates da revisão [3f6f942b](https://github.com/IndiciumFIN/agents-cko/tree/3f6f942b874a80284c9a738e0821d979d4023d63/templates).
+
+### Revisão 0.6.0 — 2026-12-13
+Consolidação de competência documental. DRAFT / PENDING / NOT_EFFECTIVE; reconciliação dos contratos derivados, incidência e testes pendentes. Sem alteração da versão zero ou autorização de produção.

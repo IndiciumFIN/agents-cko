@@ -23,3 +23,24 @@ Os critérios de auditoria e homologação são definidos em GOV-001, TPL-STD-00
 ## Classificação de documentos derivados
 
 A fonte institucional de autoridade permanece nesta pasta, em Markdown controlado. Os JSON com perfil POL e contrato de instância, schema e exemplo sintético em templates/ são propostas reutilizáveis, não políticas institucionais instanciadas. Especificações SPC, inclusive OPA-002 e EVD-002, permanecem derivadas. Ver GOV-001. Regras de custódia, risco e licenciamento foram consolidadas em DAT-015, RSK-002 e LIC-001; manuais técnicos não substituem essas fontes.
+
+## Mapa de autoridade dos 14 templates POL
+
+A tabela registra a política de destino para as 56 regras candidatas (quatro por template). Não atribui aprovação, vigência nem implementação ao template. Os contratos JSON mantêm seus IDs, schemas, exemplos e referências de teste; a atualização de authority_ref, snapshots e projeção de incidência requer reconciliação específica.
+
+| Template de origem | Política de autoridade candidata |
+|---|---|
+| AGCKO-AUD-003 | [AGCKO-GOV-001](AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md) |
+| AGCKO-CHG-002 | [AGCKO-GOV-001](AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md) |
+| AGCKO-EVL-002 | [AGCKO-GOV-001](AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md) |
+| AGCKO-HUM-002 | [AGCKO-AGT-003](AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md) |
+| AGCKO-IAM-003 | [AGCKO-AGT-003](AGCKO-AGT-003_POLITICA_AUTONOMIA_AGENTES.md) |
+| AGCKO-INC-001 | [AGCKO-GOV-002](AGCKO-GOV-002_POLITICA_IA.md) |
+| AGCKO-MDL-002 | [AGCKO-GOV-002](AGCKO-GOV-002_POLITICA_IA.md) |
+| AGCKO-OBS-004 | [AGCKO-GOV-002](AGCKO-GOV-002_POLITICA_IA.md) |
+| AGCKO-PMT-002 | [AGCKO-GOV-002](AGCKO-GOV-002_POLITICA_IA.md) |
+| AGCKO-MEM-001 | [AGCKO-DAT-021](AGCKO-DAT-021_POLITICA_GOVERNANCA_DADOS.md) |
+| AGCKO-PRI-004 | [AGCKO-DAT-021](AGCKO-DAT-021_POLITICA_GOVERNANCA_DADOS.md) |
+| AGCKO-RET-004 | [AGCKO-DAT-015](AGCKO-DAT-015_POLITICA_RETENCAO.md) |
+| AGCKO-SEC-003 | [AGCKO-RSK-002](AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md) |
+| AGCKO-SUP-001 | [AGCKO-RSK-002](AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md) |

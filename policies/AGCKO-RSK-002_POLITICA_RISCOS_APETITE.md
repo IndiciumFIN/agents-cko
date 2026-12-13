@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-RSK-002 |
-| Versão | 0.6.0 |
+| Versão | 0.7.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | Anual ou por mudança material / gate |
 | Identidade Drive | 1LkY3XSpIAz1KdlM8zv6rQF3jISixaPlM |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Consolidação dos controles técnicos Medium+ e governança de triagem |
+| Motivo da revisão | Consolidação de regras candidatas de templates POL e competência documental |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação humana; não vigente |
 | Contexto — motivo anterior | Proposta inicial de artefato, não homologada para conclusão da fase |
@@ -161,3 +161,17 @@ Observações de versão, grafo SPDX, VEX, hash de metadados, inventário instal
 
 ### Revisão 0.6.0 — 2026-12-13
 Consolidação documental prospectiva de critérios existentes; DRAFT / PENDING / NOT_EFFECTIVE. Incidência, contratos derivados e validação funcional a reconciliar. Sem alteração da versão zero, aprovação ou autorização de produção.
+
+## Segurança e risco de fornecedores — consolidação de regras candidatas
+
+Os critérios abaixo reconciliam regras de templates POL com a competência desta política; não constituem ativação institucional, nova autorização ou prova de implementação. IDs são referências de origem, não novos IDs de política nem resultados de teste.
+
+| Origem | Regras de origem | Critério consolidado |
+|---|---|---|
+| AGCKO-SEC-003 | SEC-003-R01–R04 | Modelar ameaças e fronteiras antes de liberar componente; verificar origem, integridade e dependências; manter segredos fora de código, prompts e logs e limitar acesso. A formulação candidata R04 sobre vulnerabilidades críticas não reduz o gate técnico vigente Medium+: Critical, High e Medium bloqueiam, sem dispensa por aceite ou diagnóstico; prevalece a seção Medium+ e triagem. |
+| AGCKO-SUP-001 | SUP-01–04 | Contratar ou renovar somente com due diligence e avaliação de risco válidas; identificar subcontratados e direitos antes de uso (LIC-001); reabrir avaliação antes de adotar mudança material; exigir plano de saída, revogação e evidência no encerramento. Não autoriza contratação, compra ou uso de fornecedores. |
+
+Aplicam-se os critérios transversais de negação por padrão, exceção específica com escopo, prazo, justificativa, risco, controle compensatório e autoridade independente, sem afastar vedações; comunicação, treinamento e ciência antes de vigência; revisão por mudança material, incidente e cadência aprovada; preservação de evidências de violações. Integração DAT-017/REQ-001/OPA, testes de origem e mapeamento físico permanecem HOLD/NOT_DEMONSTRATED, sem alteração dos gates existentes. As regras de origem e seus IDs de teste permanecem recuperáveis nos templates da revisão [3f6f942b](https://github.com/IndiciumFIN/agents-cko/tree/3f6f942b874a80284c9a738e0821d979d4023d63/templates).
+
+### Revisão 0.7.0 — 2026-12-13
+Consolidação de competência documental. DRAFT / PENDING / NOT_EFFECTIVE; reconciliação dos contratos derivados, incidência e testes pendentes. Sem alteração da versão zero ou autorização de produção.

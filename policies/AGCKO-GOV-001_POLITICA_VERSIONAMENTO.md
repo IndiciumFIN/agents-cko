@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-GOV-001 |
-| Versão | 0.10.0 |
+| Versão | 0.11.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1Q0HP1ydjMxTGw06OQB_gG4mmp-XVDVl5 |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Nomenclatura e ciclo de vida dos scripts |
+| Motivo da revisão | Consolidação de regras candidatas de templates POL e competência documental |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Ampliação controlada da fundação; escopo interno E5; sem homologação |
@@ -207,3 +207,18 @@ Separar o conteúdo normativo de documentos mistos e consolidá-lo na política 
 
 ### Revisão 0.10.0 — 2026-12-13
 Consolidação documental prospectiva de critérios existentes; DRAFT / PENDING / NOT_EFFECTIVE. Incidência, contratos derivados e validação funcional a reconciliar. Sem alteração da versão zero, aprovação ou autorização de produção.
+
+## Auditoria, mudanças e avaliações — consolidação de regras candidatas
+
+Os critérios abaixo reconciliam regras de templates POL com a competência desta política; não constituem ativação institucional, nova autorização ou prova de implementação. IDs são referências de origem, não novos IDs de política nem resultados de teste.
+
+| Origem | Regras de origem | Critério consolidado |
+|---|---|---|
+| AGCKO-AUD-003 | AUD-003-R01–R04 | A seção Auditoria, assurance e pareceres já determina universo, critérios, independência, evidência íntegra e custódia, responsável, prazo e reteste, bem como separação entre conclusão limitada e homologação integral; aplicar esses critérios sem criar uma segunda política. |
+| AGCKO-CHG-002 | CHG-002-R01–R04 | Registrar origem/destino, impacto e reversão da mudança; revalidar controles afetados; segregar autor, revisor e autoridade de promoção; negar promoção se qualquer gate obrigatório estiver HOLD, FAIL ou ausente. |
+| AGCKO-EVL-002 | EVL-002-R01–R04 | Definir critérios de aceite antes da execução; separar avaliação independente de desenvolvimento; realizar testes negativos apenas em ambiente autorizado e isolado; registrar falhas, correções e retestes sem mascarar resultados. |
+
+Aplicam-se os critérios transversais de negação por padrão, exceção específica com escopo, prazo, justificativa, risco, controle compensatório e autoridade independente, sem afastar vedações; comunicação, treinamento e ciência antes de vigência; revisão por mudança material, incidente e cadência aprovada; preservação de evidências de violações. Integração DAT-017/REQ-001/OPA, testes de origem e mapeamento físico permanecem HOLD/NOT_DEMONSTRATED, sem alteração dos gates existentes. As regras de origem e seus IDs de teste permanecem recuperáveis nos templates da revisão [3f6f942b](https://github.com/IndiciumFIN/agents-cko/tree/3f6f942b874a80284c9a738e0821d979d4023d63/templates).
+
+### Revisão 0.11.0 — 2026-12-13
+Consolidação de competência documental. DRAFT / PENDING / NOT_EFFECTIVE; reconciliação dos contratos derivados, incidência e testes pendentes. Sem alteração da versão zero ou autorização de produção.

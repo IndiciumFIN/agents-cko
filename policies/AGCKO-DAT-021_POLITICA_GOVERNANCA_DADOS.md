@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-DAT-021 |
-| Versão | 0.4.0 |
+| Versão | 0.5.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | Mudança material, incidente ou referência; cadência a aprovar |
 | Identidade Drive | 1WzmyKOmWh6E3t5glpHM3OqqJS82O8YdC |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |
+| Motivo da revisão | Consolidação de regras candidatas de templates POL e competência documental |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — Elaboração / revisão / aprovação | Assistência de IA; responsáveis humanos segregados a designar |
 | Contexto — situação da revisão anterior | Estado documental: DRAFT_INTERNAL; Aprovação / vigência: PENDING / NOT_EFFECTIVE; datas nulas; Implementação / conformidade: NOT_DEMONSTRATED / NOT_ASSESSED |
@@ -89,3 +89,17 @@ Operações classificam os pontos de controle, **não concedem autorização**. 
 
 ### Revisão 0.4.0 — 2026-12-05
 Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes. DRAFT; sem aprovação ou vigência.
+
+## Memória e proteção de dados — consolidação de regras candidatas
+
+Os critérios abaixo reconciliam regras de templates POL com a competência desta política; não constituem ativação institucional, nova autorização ou prova de implementação. IDs são referências de origem, não novos IDs de política nem resultados de teste.
+
+| Origem | Regras de origem | Critério consolidado |
+|---|---|---|
+| AGCKO-MEM-001 | MEM-01–04 | Registrar memória apenas com finalidade e direitos validados; isolar memória e contexto por escopo autorizado; aplicar expiração aprovada sem apagar objetos sob legal hold; propagar revogação e descarte a todas as camadas pertinentes e registrar evidência, conforme DAT-015. |
+| AGCKO-PRI-004 | PRI-004-R01–R04 | Registrar finalidade, jurisdição e fundamento aplicável antes do tratamento; minimizar coleta e limitar acesso à finalidade; encaminhar risco de privacidade à avaliação contextual e revisão independente; atender direitos, retenção e descarte verificando impedimentos legais conforme DAT-015. |
+
+Aplicam-se os critérios transversais de negação por padrão, exceção específica com escopo, prazo, justificativa, risco, controle compensatório e autoridade independente, sem afastar vedações; comunicação, treinamento e ciência antes de vigência; revisão por mudança material, incidente e cadência aprovada; preservação de evidências de violações. Integração DAT-017/REQ-001/OPA, testes de origem e mapeamento físico permanecem HOLD/NOT_DEMONSTRATED, sem alteração dos gates existentes. As regras de origem e seus IDs de teste permanecem recuperáveis nos templates da revisão [3f6f942b](https://github.com/IndiciumFIN/agents-cko/tree/3f6f942b874a80284c9a738e0821d979d4023d63/templates).
+
+### Revisão 0.5.0 — 2026-12-13
+Consolidação de competência documental. DRAFT / PENDING / NOT_EFFECTIVE; reconciliação dos contratos derivados, incidência e testes pendentes. Sem alteração da versão zero ou autorização de produção.
