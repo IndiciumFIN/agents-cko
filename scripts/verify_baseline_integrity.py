@@ -47,7 +47,7 @@ def main():
     for target in mapped.values():
         p=ROOT/target
         require(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(ROOT), "missing or unsafe current artifact: "+target)
-    for name in ("history","audit","canonical","reports"):
+    for name in ("history","audit","canonical","reports","vendor"):
         p=ROOT/name
         require(not p.exists() and not p.is_symlink(), "retired directory recreated: "+name)
     print("PASS_SCOPE: protected baseline and 119 mapped current artifact paths; historical recovery not executed; no approval")

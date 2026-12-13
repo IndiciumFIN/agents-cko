@@ -12,3 +12,7 @@ O acervo original é preservado no histórico Git e no [manifesto de migração]
 - [Políticas internas](../policies/README.md) e [templates](../templates/): regras próprias e contratos derivados, sem duplicar o referencial.
 
 A pasta history/ foi excluída da árvore ativa; referências históricas usam commit fixo, sem recriar arquivos. Nenhuma alteração na branch normativa separada ou na versão zero.
+
+## Implementação externa de referência — CVSS 4.0
+
+[cvss4/](cvss4/) contém cinco módulos JavaScript originais da FIRST, [LICENSE](cvss4/LICENSE) e [PROVENANCE.json](cvss4/PROVENANCE.json), preservados sem modificação. O adaptador próprio fica em [scripts/normative_cvss.py](../scripts/normative_cvss.py); testes em [tests/test_normative_integration.py](../tests/test_normative_integration.py). A classificação por finalidade substitui a antiga pasta vendor/. O cálculo é diagnóstico, não certificação, aprovação de licença ou autorização operacional; as decisões existentes e o Medium+ permanecem intactos.

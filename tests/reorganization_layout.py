@@ -11,7 +11,9 @@ def records(root):
     overlay = {r["source"]: r for stage in ("audit_final_cleanup", "canonical_final_cleanup", "report_template_conversion") for r in data.get(stage, {}).get("moves", [])}
     first = [dict(r, destination=overlay[r["source"]]["destination"]) if r["source"] in overlay else r for r in original]
     current_moves = {r["source"]: r["destination"] for r in data.get("global_naming_review", {}).get("moves", [])}
-    return [dict(r, destination=current_moves.get(r["destination"], r["destination"])) for r in first]
+    current = [dict(r, destination=current_moves.get(r["destination"], r["destination"])) for r in first]
+    reference_moves = {r["source"]: r["destination"] for r in data.get("external_reference_reorganization", {}).get("moves", [])}
+    return [dict(r, destination=reference_moves.get(r["destination"], r["destination"])) for r in current]
 
 def resolve(root, original):
     name = str(original)
