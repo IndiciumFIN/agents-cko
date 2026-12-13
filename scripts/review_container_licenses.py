@@ -10,6 +10,28 @@ def missing(expression):
     return not isinstance(expression,str) or not expression.strip() or expression.strip().upper() in ("NOASSERTION","NONE")
 
 
+def investigation(package, extracted):
+    """SPDX-local evidence only; no external lookup, license interpretation or approval."""
+    expressions = [package.get(k) for k in ("licenseDeclared", "licenseConcluded")]
+    refs = sorted(set(ref for expr in expressions if isinstance(expr, str)
+                      for ref in re.findall(r"(?<![A-Za-z0-9.-])LicenseRef-[A-Za-z0-9.-]+", expr)))
+    resolved = []
+    for ref in refs:
+        text = extracted.get(ref)
+        resolved.append({"license_ref":ref,
+                         "text_sha256":hashlib.sha256(text.encode("utf-8")).hexdigest()
+                         if isinstance(text,str) and text.strip() else None})
+    purls = sorted(set(r["referenceLocator"] for r in package.get("externalRefs",[])
+                       if isinstance(r,dict) and r.get("referenceType")=="purl"
+                       and isinstance(r.get("referenceLocator"),str)
+                       and re.fullmatch(r"pkg:[A-Za-z0-9._~/%+@:=?&#-]{1,1000}",r["referenceLocator"])))
+    # Only retain locator hashes in the derived register; full values stay in the SBOM.
+    return {"purl_sha256":[hashlib.sha256(p.encode("utf-8")).hexdigest() for p in purls],
+            "local_license_refs":resolved,
+            "upstream_verified":False,
+            "state":"HOLD_UPSTREAM_AND_INDEPENDENT_REVIEW"}
+
+
 def review(sbom_bytes, manifest):
     if hashlib.sha256(sbom_bytes).hexdigest()!=manifest["sbom"]["sha256"]:
         raise ValueError("SBOM digest mismatch")
@@ -19,6 +41,12 @@ def review(sbom_bytes, manifest):
     packages=doc["packages"]
     if doc["spdxVersion"]!="SPDX-2.3" or len(packages)!=manifest["sbom"]["packages"] or not packages:
         raise ValueError("package population mismatch")
+    extracted={}
+    for item in doc.get("hasExtractedLicensingInfos",[]):
+        ident=item["licenseId"]
+        if ident in extracted:
+            raise ValueError("duplicate extracted license identity")
+        extracted[ident]=item.get("extractedText")
     rows=[]
     seen=set()
     for p in packages:
@@ -44,6 +72,7 @@ def review(sbom_bytes, manifest):
             flags.append("FILE_LEVEL_SCOPE_UNVERIFIED")
         rows.append({"spdx_id":ident,"package":p["name"],"version":p.get("versionInfo"),
                      "declared":declared,"concluded":concluded,"flags":flags,
+                     "investigation":investigation(p,extracted),
                      "review_state":"HOLD_INDEPENDENT_LICENSE_REVIEW",
                      "required_evidence":["upstream_license_and_copyright","applicable_distribution_obligations",
                                           "source_and_notice_delivery_if_required","reviewer_decision"]})

@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.71 — 2026-12-13 (candidate)
+
+- B04: add disposable incident/derivative and structured legal-hold fixtures; atomic hold activation, tenant boundaries, no release path. Eleven added physical scenarios T85–T95, CI pending. Canonical DDL unchanged.
+- A05: enrich SPDX register with package locator hashes, local extracted-license text hashes and explicit unresolved local references; aggregate investigation coverage. Two additional regression tests. No external license verification, distribution or promotion.
+
 ## v0.38.0-rc.70 — 2026-12-13 (candidate)
 
 - B04: add rollback-only withdrawal targets and containment planning with composite tenant/output keys, restricted fixture state and RLS. Nine added physical scenarios T76–T84; CI must verify the complete T01–T84 population. No canonical table count increase or production permission.

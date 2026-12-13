@@ -12,6 +12,28 @@ from datetime import datetime, timezone
 import json
 
 class ClosureTests(unittest.TestCase):
+    def test_license_investigation_scopes_local_evidence(self):
+        from review_container_licenses import investigation
+        p={"licenseDeclared":"LicenseRef-A AND LicenseRef-B",
+           "externalRefs":[{"referenceType":"purl","referenceLocator":"pkg:generic/fixture@1"}]}
+        result=investigation(p,{"LicenseRef-A":"synthetic license text"})
+        self.assertEqual(len(result["purl_sha256"]),1)
+        self.assertEqual(result["local_license_refs"][0]["text_sha256"],
+                         hashlib.sha256(b"synthetic license text").hexdigest())
+        self.assertIsNone(result["local_license_refs"][1]["text_sha256"])
+        self.assertFalse(result["upstream_verified"])
+        self.assertNotIn("pkg:generic/fixture@1",json.dumps(result))
+
+    def test_license_duplicate_extracted_identity_rejected(self):
+        m,s,l,b=self.package_fixture()
+        doc=json.loads(s)
+        doc["hasExtractedLicensingInfos"]=[{"licenseId":"LicenseRef-A","extractedText":"a"},
+                                          {"licenseId":"LicenseRef-A","extractedText":"b"}]
+        s=json.dumps(doc).encode()
+        m["sbom"]["sha256"]=hashlib.sha256(s).hexdigest()
+        with self.assertRaises(ValueError):
+            review(s,m)
+
     def test_security_observation_never_approves(self):
         def getter(endpoint, pages=False):
             if "/alerts?" in endpoint:

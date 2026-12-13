@@ -930,6 +930,144 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.71: incident and retention links, restricted to rollback-only fixtures.
+CREATE TABLE rights_candidate.violations (
+ tenant_id uuid NOT NULL, incident_id uuid NOT NULL, edition_id uuid NOT NULL,
+ detected_at timestamptz NOT NULL CHECK(isfinite(detected_at)),
+ owner_ref text CHECK(owner_ref IS NULL OR btrim(owner_ref)<>''),
+ description text NOT NULL CHECK(btrim(description)<>''),
+ state text NOT NULL DEFAULT 'HOLD' CHECK(state IN ('HOLD','OPEN')),
+ PRIMARY KEY(tenant_id,incident_id),
+ UNIQUE(tenant_id,incident_id,edition_id),
+ FOREIGN KEY(tenant_id,edition_id) REFERENCES source_candidate.editions(tenant_id,edition_id)
+);
+CREATE TABLE rights_candidate.violation_targets (
+ tenant_id uuid NOT NULL, incident_id uuid NOT NULL, edition_id uuid NOT NULL,
+ output_id uuid NOT NULL,
+ PRIMARY KEY(tenant_id,incident_id,output_id),
+ FOREIGN KEY(tenant_id,incident_id,edition_id)
+ REFERENCES rights_candidate.violations(tenant_id,incident_id,edition_id),
+ FOREIGN KEY(tenant_id,output_id,edition_id)
+ REFERENCES source_candidate.derivations(tenant_id,output_id,edition_id)
+);
+CREATE TABLE source_candidate.legal_holds (
+ tenant_id uuid NOT NULL, hold_id uuid NOT NULL, output_id uuid NOT NULL,
+ verification_id uuid NOT NULL, imposed_at timestamptz NOT NULL CHECK(isfinite(imposed_at)),
+ reason text NOT NULL CHECK(btrim(reason)<>''),
+ owner_ref text CHECK(owner_ref IS NULL OR btrim(owner_ref)<>''),
+ PRIMARY KEY(tenant_id,hold_id),
+ FOREIGN KEY(tenant_id,output_id,verification_id)
+ REFERENCES source_candidate.evidence(tenant_id,output_id,verification_id)
+);
+CREATE FUNCTION source_candidate_private.apply_hold() RETURNS trigger
+ LANGUAGE plpgsql SET search_path=pg_catalog AS $hold$
+ BEGIN
+ UPDATE source_candidate.evidence SET legal_hold=true
+ WHERE tenant_id=NEW.tenant_id AND output_id=NEW.output_id AND verification_id=NEW.verification_id;
+ IF NOT FOUND THEN RAISE EXCEPTION 'hold target absent' USING ERRCODE='23503'; END IF;
+ RETURN NEW;
+ END
+ $hold$;
+REVOKE ALL ON FUNCTION source_candidate_private.apply_hold() FROM PUBLIC;
+CREATE TRIGGER apply_hold AFTER INSERT ON source_candidate.legal_holds
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.apply_hold();
+ALTER TABLE rights_candidate.violations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.violations FORCE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.violation_targets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rights_candidate.violation_targets FORCE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.legal_holds ENABLE ROW LEVEL SECURITY;
+ALTER TABLE source_candidate.legal_holds FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON rights_candidate.violations FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+CREATE POLICY tenant_read ON rights_candidate.violation_targets FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+CREATE POLICY tenant_read ON source_candidate.legal_holds FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+REVOKE ALL ON rights_candidate.violations,rights_candidate.violation_targets,source_candidate.legal_holds FROM PUBLIC;
+GRANT SELECT ON rights_candidate.violations,rights_candidate.violation_targets,source_candidate.legal_holds
+ TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ ed constant uuid:='20000000-0000-0000-0000-000000000001';
+ v constant uuid:='40000000-0000-0000-0000-000000000001';
+ incident uuid:=gen_random_uuid();
+ leaf uuid;
+ target uuid:=gen_random_uuid();
+ h uuid:=gen_random_uuid();
+ stamp timestamptz:=statement_timestamp();
+BEGIN
+ SELECT output_id INTO STRICT leaf FROM source_candidate.version_bindings WHERE tenant_id=a;
+ INSERT INTO rights_candidate.violations(tenant_id,incident_id,edition_id,detected_at,description)
+ VALUES(a,incident,ed,stamp,'synthetic incident');
+ INSERT INTO rights_candidate.violation_targets VALUES(a,incident,ed,leaf);
+ IF NOT EXISTS(SELECT FROM rights_candidate.violations WHERE tenant_id=a AND incident_id=incident AND state='HOLD')
+ THEN RAISE EXCEPTION 'incident default not HOLD'; END IF;
+ RAISE NOTICE 'PASS T85 incident registered with explicit derivative and HOLD';
+ BEGIN
+ INSERT INTO rights_candidate.violation_targets VALUES(b,incident,ed,leaf);
+ RAISE EXCEPTION 'foreign incident accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T86 foreign incident reference blocked'; END;
+ BEGIN
+ INSERT INTO rights_candidate.violation_targets VALUES(a,incident,ed,gen_random_uuid());
+ RAISE EXCEPTION 'unknown derivative accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T87 unknown affected derivative rejected'; END;
+ INSERT INTO source_candidate.derivations VALUES(a,target,ed,'hold-test',0,NULL);
+ INSERT INTO source_candidate.evidence VALUES(a,target,ed,v,repeat('a',64),stamp-interval '3 days',stamp-interval '1 day',false);
+ INSERT INTO source_candidate.legal_holds VALUES(a,h,target,v,stamp,'synthetic litigation fixture',NULL);
+ IF NOT EXISTS(SELECT FROM source_candidate.evidence WHERE tenant_id=a AND output_id=target AND legal_hold)
+ THEN RAISE EXCEPTION 'hold not applied'; END IF;
+ RAISE NOTICE 'PASS T88 structured hold activates evidence protection atomically';
+ BEGIN
+ INSERT INTO source_candidate.legal_holds VALUES(b,gen_random_uuid(),target,v,stamp,'fixture',NULL);
+ RAISE EXCEPTION 'foreign evidence accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T89 cross tenant hold rejected'; END;
+ BEGIN
+ DELETE FROM source_candidate.evidence WHERE tenant_id=a AND output_id=target;
+ RAISE EXCEPTION 'held evidence deleted';
+ EXCEPTION WHEN SQLSTATE 'P6903' THEN RAISE NOTICE 'PASS T90 expired evidence protected by structured hold'; END;
+ BEGIN
+ UPDATE source_candidate.evidence SET legal_hold=false WHERE tenant_id=a AND output_id=target;
+ RAISE EXCEPTION 'hold cleared';
+ EXCEPTION WHEN SQLSTATE 'P6902' THEN RAISE NOTICE 'PASS T91 structured hold cannot be bypassed by flag update'; END;
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM rights_candidate.violations)<>1 OR
+ (SELECT count(*) FROM rights_candidate.violation_targets)<>1 OR
+ (SELECT count(*) FROM source_candidate.legal_holds)<>1
+ THEN RAISE EXCEPTION 'scoped incident or hold visibility mismatch'; END IF;
+ RAISE NOTICE 'PASS T92 correct tenant sees scoped incident and hold';
+ BEGIN
+ DELETE FROM source_candidate.legal_holds;
+ RAISE EXCEPTION 'reader removed hold';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T93 reader cannot remove legal hold'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM rights_candidate.violations) OR
+ EXISTS(SELECT FROM rights_candidate.violation_targets) OR
+ EXISTS(SELECT FROM source_candidate.legal_holds)
+ THEN RAISE EXCEPTION 'foreign incident or hold visible'; END IF;
+ RAISE NOTICE 'PASS T94 tenant isolation for incidents and legal holds';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM rights_candidate.violations) OR
+ EXISTS(SELECT FROM rights_candidate.violation_targets) OR
+ EXISTS(SELECT FROM source_candidate.legal_holds)
+ THEN RAISE EXCEPTION 'unmapped incident or hold visible'; END IF;
+ RAISE NOTICE 'PASS T95 unmapped principal sees no incident or hold';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN

@@ -66,11 +66,16 @@ def reconcile_packages(directory, rebuild_directory, commit, run, attempt):
                          "promotion_authorized":False})
     complete = all(r["evidence_status"]=="PASS_SCOPE" for r in rows)
     flags = Counter(flag for item in queue for flag in item["flags"])
+    investigation = {"records":len(queue),
+                     "with_package_locator":sum(bool(item["investigation"]["purl_sha256"]) for item in queue),
+                     "with_local_license_text":sum(any(ref["text_sha256"] for ref in item["investigation"]["local_license_refs"]) for item in queue),
+                     "with_unresolved_local_ref":sum(any(not ref["text_sha256"] for ref in item["investigation"]["local_license_refs"]) for item in queue),
+                     "upstream_verified":0}
     queue.sort(key=lambda item: ("DECLARATION_UNRESOLVED" not in item["flags"],
                                  "CONCLUSION_UNRESOLVED" not in item["flags"],
                                  item["image_key"], item["spdx_id"]))
     register = {"complete":complete, "commit":commit, "run_id":run, "run_attempt":attempt,
                 "verified_records":len(queue), "reviewed_approved":0, "state":"HOLD",
-                "flags":dict(sorted(flags.items())), "records":queue}
+                "flags":dict(sorted(flags.items())), "investigation":investigation, "records":queue}
     return {"rows":rows,"status":"PASS_SCOPE" if complete else "HOLD","license_queue":register,
             "promotion_authorized":False,"scope":"RETAINED_EVIDENCE_ONLY_NOT_ARCHIVE_REVERIFICATION"}
