@@ -50,13 +50,43 @@ def build(residual,manifest,timestamp):
               "risk_accepted":0,"promotion_authorized":False}
     return doc,evidence
 
+SCHEMA_COMMIT="93139bd2c65390b504e47f82f11c50451289f93a"
+SCHEMA_BLOB="2a6aecb81ad26393c2f173bf70e5280e3dc4f1e8"
+
+def validate_document(doc,evidence,manifest,schema_bytes):
+    from jsonschema import Draft202012Validator, FormatChecker
+    blob=hashlib.sha1(b"blob "+str(len(schema_bytes)).encode()+bytes([0])+schema_bytes).hexdigest()
+    require(blob==SCHEMA_BLOB,"upstream schema identity mismatch")
+    schema=json.loads(schema_bytes)
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema,format_checker=FormatChecker()).validate(doc)
+    require(doc["@context"]==CONTEXT,"context mismatch")
+    require(evidence["promotion_authorized"] is False and evidence["risk_accepted"]==0,"authority boundary")
+    for key in ("commit","run_id","run_attempt","image_key","archive_sha256"):
+        require(evidence[key]==manifest[key],"VEX identity mismatch")
+    ids=[]
+    digest=manifest["archive_sha256"]
+    for row in doc["statements"]:
+        require(row["status"]=="under_investigation" and set(row)=={"vulnerability","products","status"},"waiver prohibited")
+        require(row["products"]==[{"@id":"urn:sha256:"+digest,"hashes":{"sha-256":digest}}],"product mismatch")
+        ident=row["vulnerability"]["name"]
+        require(re.fullmatch(r"CVE-[0-9]{4}-[0-9]{4,}",ident),"invalid CVE")
+        ids.append(ident)
+    require(len(ids)==len(set(ids))==evidence["unique_cve_statements"],"statement population")
+    return {"scope":"OFFICIAL_SCHEMA_AND_INVESTIGATION_ONLY","schema_commit":SCHEMA_COMMIT,
+            "schema_blob":SCHEMA_BLOB,"schema_sha256":hashlib.sha256(schema_bytes).hexdigest(),
+            "status":"PASS_SCOPE","statements":len(ids),"promotion_authorized":False}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("residual","manifest","output","evidence"): p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--schema",type=Path)
     a=p.parse_args()
     raw=a.residual.read_bytes()
     manifest=a.manifest.read_bytes()
     doc,evidence=build(json.loads(raw),json.loads(manifest),datetime.now(timezone.utc).isoformat())
+    if a.schema:
+        evidence["schema_validation"]=validate_document(doc,evidence,json.loads(manifest),a.schema.read_bytes())
     payload=(json.dumps(doc,indent=2)+"\n").encode()
     evidence.update(vex_sha256=hashlib.sha256(payload).hexdigest(),
                     residual_sha256=hashlib.sha256(raw).hexdigest(),manifest_sha256=hashlib.sha256(manifest).hexdigest())

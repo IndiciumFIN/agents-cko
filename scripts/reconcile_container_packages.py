@@ -51,6 +51,24 @@ def validate_package(manifest, sbom, license_register, rebuild_bytes, key, commi
             "license_approval":"HOLD","archive_bytes_retained":False,"promotion_authorized":False}
 
 
+def prioritize_license_records(records):
+    weights={"DECLARATION_UNRESOLVED":10,"CONCLUSION_UNRESOLVED":8,
+             "COPYLEFT_OBLIGATION_REVIEW":5,"CUSTOM_LICENSE_REFERENCE_REVIEW":4,
+             "EXPRESSION_INTERPRETATION_REVIEW":3,"FILE_LEVEL_SCOPE_UNVERIFIED":2}
+    seen=set()
+    result=[]
+    for row in records:
+        key=(row["image_key"],row["sbom_sha256"],row["spdx_id"])
+        require(key not in seen,"duplicate review identity")
+        seen.add(key)
+        require(row["review_state"]=="HOLD_INDEPENDENT_LICENSE_REVIEW","unexpected decision")
+        require(row["investigation"]["upstream_verified"] is False,"unexpected upstream approval")
+        flags=row["flags"]
+        require(isinstance(flags,list) and len(flags)==len(set(flags)) and set(flags)<=set(weights),"unknown flags")
+        score=sum(weights[flag] for flag in flags)+(20 if row["source_publication_identity_observed"] is not True else 0)
+        result.append(dict(row,priority_score=score,priority="P0" if score>=20 else "P1" if score else "P2"))
+    return sorted(result,key=lambda row:(-row["priority_score"],row["image_key"],row["spdx_id"]))
+
 def reconcile_packages(directory, rebuild_directory, commit, run, attempt):
     rows=[]
     queue=[]
@@ -102,11 +120,9 @@ def reconcile_packages(directory, rebuild_directory, commit, run, attempt):
                      "source_publication_identity_observed":sum(item["source_publication_identity_observed"] for item in queue),
                      "source_publication_identity_pending":sum(not item["source_publication_identity_observed"] for item in queue),
                      "upstream_verified":0}
-    queue.sort(key=lambda item: ("DECLARATION_UNRESOLVED" not in item["flags"],
-                                 "CONCLUSION_UNRESOLVED" not in item["flags"],
-                                 item["image_key"], item["spdx_id"]))
+    queue=prioritize_license_records(queue)
     register = {"complete":complete, "commit":commit, "run_id":run, "run_attempt":attempt,
                 "verified_records":len(queue), "reviewed_approved":0, "state":"HOLD",
-                "flags":dict(sorted(flags.items())), "investigation":investigation, "records":queue}
+                "flags":dict(sorted(flags.items())), "investigation":investigation, "records":queue,"priorities":dict(Counter(row["priority"] for row in queue))}
     return {"rows":rows,"status":"PASS_SCOPE" if complete else "HOLD","license_queue":register,
             "promotion_authorized":False,"scope":"RETAINED_EVIDENCE_ONLY_NOT_ARCHIVE_REVERIFICATION"}

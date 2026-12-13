@@ -409,7 +409,7 @@ jobs:
 
   engineering-closure:
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
-    needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds, development-pip-seed-experiment, devcontainer-lifecycle-candidate]
+    needs: [candidate-package, container-vulnerabilities, remediation-candidates, remediation-rebuilds, development-pip-seed-experiment, devcontainer-lifecycle-candidate, scorecard-observation]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -516,6 +516,15 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_global_execution_evidence.py
           python3 scripts/global_execution_evidence.py --static global-static-evidence/macrolot-report.json --core global-core-evidence/engineering-evidence.json --closure engineering-closure.json --packet independent-review-packet.json --model global-model-evidence/native-model-review.json --restore global-restore-evidence/logical-restore-review.json --output global-execution-evidence.json
+      - name: Retrieve same-run Scorecard observation
+        if: ${{ always() }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: scorecard-observation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: scorecard-evidence
+      - name: Reconcile seven corrective lots
+        if: ${{ always() }}
+        run: python3 scripts/corrective_macrolot_evidence.py --packages candidate-package-evidence --rebuilds rebuilt-results --scorecard scorecard-evidence/scorecard-observation.json --closure engineering-closure.json --global-report global-execution-evidence.json --output corrective-macrolot-evidence.json
       - name: Cross-reference sanitized findings with CISA KEV
         if: ${{ always() }}
         run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json
@@ -530,6 +539,7 @@ jobs:
             alternative-closure-evidence.json
             independent-review-packet.json
             global-execution-evidence.json
+            corrective-macrolot-evidence.json
           retention-days: 30
           if-no-files-found: error
 
@@ -883,9 +893,18 @@ jobs:
       - name: Inspect installed distribution package evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/inspect_installed_package_rights.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --register candidate-license-review.json --output installed-package-rights.json
-      - name: Generate investigation-only OpenVEX
+      - name: Validate OpenVEX with pinned official schema and existing Python lock
         if: ${{ steps.package.outputs.eligible == 'true' }}
-        run: python3 scripts/openvex_investigation.py --residual residual-vulnerability-review.json --manifest candidate-image-manifest.json --output candidate-openvex.json --evidence candidate-openvex-evidence.json
+        run: |
+          python3 -m venv "$RUNNER_TEMP/agcko-vex"
+          "$RUNNER_TEMP/agcko-vex/bin/python" -m pip install --require-hashes --only-binary=:all: -r requirements/ci-python312-linux-x86_64.txt
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 https://raw.githubusercontent.com/openvex/spec/93139bd2c65390b504e47f82f11c50451289f93a/openvex_json_schema.json -o "$RUNNER_TEMP/openvex-schema.json"
+          "$RUNNER_TEMP/agcko-vex/bin/python" scripts/openvex_investigation.py --schema "$RUNNER_TEMP/openvex-schema.json" --residual residual-vulnerability-review.json --manifest candidate-image-manifest.json --output candidate-openvex.json --evidence candidate-openvex-evidence.json
+      - name: Independently repeat the exact recipe without cache
+        if: ${{ steps.package.outputs.eligible == 'true' }}
+        env:
+          IMAGE_KEY: ${{ matrix.image-key }}
+        run: python3 scripts/rebuild_candidate_images.py repeat --key "$IMAGE_KEY" --meta rebuild-meta.json --output repeat-build-evidence.json
       - name: Observe currently retrievable package binary hashes
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/observe_package_binaries.py --manifest candidate-image-manifest.json --sbom candidate-sbom.spdx.json --installed installed-package-rights.json --output package-binary-observations.json
@@ -950,6 +969,7 @@ jobs:
             candidate-license-review.json
             installed-package-rights.json
             package-binary-observations.json
+            repeat-build-evidence.json
             candidate-openvex.json
             candidate-openvex-evidence.json
             source-publication-review.json

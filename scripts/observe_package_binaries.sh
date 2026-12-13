@@ -8,6 +8,7 @@ cd "$work"
 kind="$1"
 case "$kind" in
   deb)
+    chmod 0755 "$work"
     if ! apt-get -o APT::Update::Error-Mode=any -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false update >&2; then exit 3; fi ;;
   apk)
     if ! apk update >&2; then exit 3; fi ;;
@@ -20,7 +21,10 @@ while IFS="$(printf '\t')" read -r name version arch; do
   state=HOLD_UNAVAILABLE
   digest=-
   if [ "$kind" = deb ]; then
+    chown _apt "$work/pkg"
+    chmod 0755 "$work/pkg"
     spec="$name:$arch=$version"
+    [ "$arch" != all ] || spec="$name=$version"
     if apt-get -o APT::Get::AllowUnauthenticated=false -o Acquire::AllowInsecureRepositories=false download "$spec" >&2; then
       set -- ./*.deb
       if [ "$#" -eq 1 ] && [ -f "$1" ] &&

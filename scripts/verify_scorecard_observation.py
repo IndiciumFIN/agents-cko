@@ -26,10 +26,15 @@ def verify(raw,commit,run,attempt):
         if type(value) is not int or not -1<=value<=10: raise ValueError("invalid check score")
         seen.add(name)
         rows.append({"name":name,"score":value})
+    actions=[{"name":r["name"],"score":r["score"],
+              "action":"OBTAIN_AUTHORIZED_EVIDENCE" if r["score"]==-1 else "REMEDIATE_REVIEWED_CHECK",
+              "priority":"P0" if r["name"] in ("Branch-Protection","Code-Review","Dangerous-Workflow","Token-Permissions","Vulnerabilities","License") else "P1"}
+             for r in rows if r["score"]!=10]
     return {"scope":"OFFICIAL_SCORECARD_CLI_OBSERVATION_NOT_CERTIFICATION",
             "repository":REPO,"commit":commit,"run_id":run,"run_attempt":attempt,
             "requested_cli_version":VERSION,"score":score,"checks":sorted(rows,key=lambda r:r["name"]),
             "unavailable_checks":sum(r["score"]==-1 for r in rows),
+            "corrective_queue":sorted(actions,key=lambda r:(r["priority"],r["score"],r["name"])),
             "raw_result_sha256":hashlib.sha256(raw).hexdigest(),"promotion_authorized":False}
 
 def main():
@@ -40,4 +45,5 @@ def main():
     report=verify(a.input.read_bytes(),a.commit,a.run,a.attempt)
     with a.output.open("x") as out: json.dump(report,out,indent=2); out.write("\n")
     print("Official Scorecard:",report["score"],"; checks:",len(report["checks"]),"; unavailable:",report["unavailable_checks"])
+    print("Scorecard checks:",json.dumps(report["checks"],sort_keys=True))
 if __name__=="__main__": main()

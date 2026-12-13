@@ -231,9 +231,40 @@ def report(key,path,scan_path,smoke_status,output):
         f.write("\n")
     print(json.dumps({k:v for k,v in row.items() if k!='vulnerability_triage'}))
 
+def compare_rebuild(first, second):
+    keys=("image_key","base","recipe_sha256","commit","run_id","run_attempt")
+    if any(first[k]!=second[k] for k in keys):
+        raise ValueError("rebuild identity mismatch")
+    fields=("local_image_id","config_sha256","config_json_sha256","diff_ids")
+    equal={k:first[k]==second[k] for k in fields}
+    return {"scope":"NO_CACHE_REPEAT_NOT_IMMUTABLE_INPUT_REPRODUCTION",
+            **{k:first[k] for k in keys},"first":{k:first[k] for k in fields},
+            "second":{k:second[k] for k in fields},"equal":equal,
+            "status":"PASS_SCOPE" if all(equal.values()) else "HOLD_NON_IDENTICAL",
+            "repository_snapshot_verified":False,"reproducibility_verified":False,"promotion_authorized":False}
+
+def repeat(key,meta_path,output):
+    first=checked_meta(key,meta_path)
+    tag=TAG_PREFIX+key+":repeat"
+    with tempfile.TemporaryDirectory(prefix="agcko-repeat-") as d:
+        dockerfile=Path(d)/"Dockerfile"
+        dockerfile.write_text(recipe(key,first["base"]),encoding="utf-8")
+        run("docker","build","--platform","linux/amd64","--no-cache","-t",tag,"-f",str(dockerfile),d)
+    try:
+        second={k:first[k] for k in ("image_key","base","recipe_sha256","commit","run_id","run_attempt")}
+        second["local_image_id"]=image_id(tag)
+        second.update(docker_config(tag,second["local_image_id"]))
+        smoke(key,second["local_image_id"])
+        result=compare_rebuild(first,second)
+        result["second_smoke_status"]="success"
+        with output.open("x") as out: json.dump(result,out,indent=2); out.write("\n")
+        print("No-cache repeat:",key,result["status"],json.dumps(result["equal"],sort_keys=True))
+    finally:
+        run("docker","image","rm",tag)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode",choices=["build","smoke","report"])
+    p.add_argument("mode",choices=["build","smoke","report","repeat"])
     p.add_argument("--key",required=True,choices=KEYS)
     p.add_argument("--meta",type=Path,required=True)
     p.add_argument("--scan",type=Path)
@@ -245,6 +276,9 @@ def main():
     elif a.mode=="smoke":
         meta=checked_meta(a.key,a.meta)
         smoke(a.key,meta["local_image_id"])
+    elif a.mode=="repeat":
+        if not a.output: p.error("repeat requires output")
+        repeat(a.key,a.meta,a.output)
     else:
         report(a.key,a.meta,a.scan,a.smoke_status,a.output)
 if __name__=="__main__":

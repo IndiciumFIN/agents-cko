@@ -54,7 +54,7 @@ def main():
     payload="".join("\t".join(row[k] for k in ("name","version","architecture"))+"\n" for row in rows)
     script=ROOT/"scripts/observe_package_binaries.sh"
     # APT uses the _apt sandbox user; permit only its identity and ownership changes.
-    caps=["--cap-add=SETUID","--cap-add=SETGID","--cap-add=CHOWN"] if kind=="deb" else []
+    caps=["--cap-add=SETUID","--cap-add=SETGID","--cap-add=CHOWN","--cap-add=DAC_OVERRIDE"] if kind=="deb" else []
     try:
         process=subprocess.run(["docker","run","--rm","-i","--user","0","--cap-drop=ALL",*caps,
              "--security-opt=no-new-privileges","--mount",f"type=bind,src={script},dst=/observe.sh,readonly",
@@ -78,5 +78,6 @@ def main():
         records=items,original_build_inputs_verified=False,repository_snapshot_verified=False,
         reproducibility_verified=False,promotion_authorized=False)
     with a.output.open("x") as f: json.dump(result,f,indent=2); f.write("\n")
+    print("Sanitized binary diagnostic:",json.dumps(diagnostic,sort_keys=True))
     print("Current binary observations:",result["binary_hash_observations"],"/",len(items),job,"original build lock HOLD")
 if __name__=="__main__": main()
