@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "8b628939e96bb8c838959fc1096dbd21c7b1089b",
-  "observed_run": 49077498140,
+  "observed_commit": "af6ac8dfcc3546c9b819777db01b56f03b5ead5e",
+  "observed_run": 49077921298,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.107 CI 15/15 technical PASS; Ubuntu exact source publications 89/89 groups, 130/131 records; Alpine 0/36 awaiting exact recipe identity. rc.108 captures installed APK build commit c, checks immutable official Alpine aports mirror APKBUILD literal name/version/release and SHA256 without execution, separates ambiguous and missing recipes; six new fixture tests plus APK parser regression. No approval, risk acceptance or adoption.",
+      "evidence": "rc.108 integrity PASS six Alpine recipe tests; full run pending at observation. rc.107 retained residual evidence downloaded: PostgreSQL 3 matches one CVE unknown fix; Ubuntu 265 matches 114 CVE ids (221 not-fixed, 44 wont-fix); no incomplete identities or ignored matches. Official Ubuntu CVE JSON observed dash CVE-2026-102473 noble deferred. rc.109 joins exact source publication to vendor statuses for all Ubuntu residual matches, five offline regressions; no risk acceptance, adoption or license approval.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {

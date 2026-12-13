@@ -558,6 +558,17 @@ jobs:
       - name: Reconcile source package publications
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/source_package_publications.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --installed installed-package-rights.json --output source-publication-review.json
+      - name: Reconcile Ubuntu residual vendor status
+        if: ${{ steps.package.outputs.eligible == 'true' && matrix.image-key == 'development' }}
+        run: python3 scripts/ubuntu_residual_vendor_review.py --residual residual-vulnerability-review.json --publications source-publication-review.json --output ubuntu-vendor-review.json
+      - name: Retain Ubuntu vendor review evidence
+        if: ${{ steps.package.outputs.eligible == 'true' && matrix.image-key == 'development' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ubuntu-vendor-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ubuntu-vendor-review.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Retain source publication evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

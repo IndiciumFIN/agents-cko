@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.109 — 2026-12-13 (candidate)
+
+- L03 only: reconcile downloaded rc.107 residual evidence: 268 matches across two images, 221 not-fixed, 44 wont-fix, 3 unknown; no ignored matches or incomplete identities. Ubuntu 114 CVE IDs; PostgreSQL one. One exact official vendor example observed.
+- Add bounded Canonical CVE JSON lookup and exact Ubuntu noble source identity join, preserve all status pockets and separate vendor observations from risk acceptance. Five offline regression tests; no promotion or licensing approval.
+
 ## v0.38.0-rc.108 — 2026-12-13 (candidate)
 
 - L03 only: rc.107 CI confirms exact Ubuntu publications 89/89, covering 130/131 records; retain zero approvals.
