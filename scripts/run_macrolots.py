@@ -24,7 +24,7 @@ ORDER = ("L07", "L01", "L02", "L03", "L04", "L05", "L06", "L08")
 CHECKS = {
     "L07": [
         ("action_pins", [PY, "scripts/verify_action_pins.py"]),
-        ("action_pin_tests", [PY, "scripts/test_action_pins.py"]),
+        ("action_pin_tests", [PY, "tests/test_action_pins.py"]),
         ("macrolot_runner_tests", [PY, "scripts/test_macrolots.py"]),
         ("sbom_generator_tests", [PY, "scripts/test_python_sbom.py"]),
         ("container_pins", [PY, "scripts/verify_container_pins.py"]),
@@ -32,7 +32,7 @@ CHECKS = {
         ("supply_chain_audit_tests", [PY, "scripts/test_python_supply_chain.py"]),
         ("candidate_package_tests", [PY, "scripts/test_release_candidate.py"]),
         ("rollback_drill", [PY, "scripts/test_git_rollback.py"]),
-        ("developer_bootstrap_tests", [PY, "scripts/test_bootstrap_dev.py"]),
+        ("developer_bootstrap_tests", [PY, "tests/test_bootstrap_dev.py"]),
         ("devcontainer_feature_lock_observation", [PY, "scripts/devcontainer_feature_lock.py"]),
         ("devcontainer_feature_lock_tests", [PY, "scripts/test_devcontainer_feature_lock.py"]),
         ("collaboration_templates", [PY, "scripts/verify_collaboration_templates.py"]),
@@ -70,7 +70,7 @@ CHECKS = {
         ("gaps_runtime_tests", [PY, "scripts/test_gaps_runtime.py"]),
         ("source_package_publication_tests", [PY, "scripts/test_source_package_publications.py"]),
         ("spdx_attestation_content_tests", [PY, "scripts/test_verify_spdx_attestation.py"]),
-        ("alpine_source_recipe_tests", [PY, "scripts/test_alpine_source_recipe.py"]),
+        ("alpine_source_recipe_tests", [PY, "tests/test_alpine_source_recipe.py"]),
         ("ubuntu_vendor_review_tests", [PY, "scripts/test_ubuntu_residual_vendor_review.py"]),
         ("pip_seed_experiment_tests", [PY, "scripts/test_pip_seed_experiment.py"]),
         ("pip_seed_license_tests", [PY, "scripts/test_pip_seed_license_evidence.py"]),

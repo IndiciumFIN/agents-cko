@@ -2572,8 +2572,9 @@
       "classification": "TEST_CODE",
       "destination_directory": "tests/",
       "review_state": "CONTENT_REVIEWED",
-      "basis": "Regressões unittest do guard de pins; casos de tag mutável e assinatura ausente. Importações e consumidores devem ser reconciliados antes da movimentação.",
-      "migration_state": "NOT_MOVED"
+      "basis": "Regressões unittest do guard de pins; casos de tag mutável e assinatura ausente. Importações e consumidores devem ser reconciliados antes da movimentação. Migração física com preservação dos casos e ajuste de import para scripts/; runner reconciliado.",
+      "migration_state": "MOVED_CI_PENDING",
+      "current_path": "tests/test_action_pins.py"
     },
     {
       "path": "scripts/test_alpine_source_recipe.py",
@@ -2583,8 +2584,9 @@
       "classification": "TEST_CODE",
       "destination_directory": "tests/",
       "review_state": "CONTENT_REVIEWED",
-      "basis": "Unittest de identificação de receita, versão, ambiguidade e rejeição de fetch inseguro. Importações e consumidores devem ser reconciliados antes da movimentação.",
-      "migration_state": "NOT_MOVED"
+      "basis": "Unittest de identificação de receita, versão, ambiguidade e rejeição de fetch inseguro. Importações e consumidores devem ser reconciliados antes da movimentação. Migração física com preservação dos casos e ajuste de import para scripts/; runner reconciliado.",
+      "migration_state": "MOVED_CI_PENDING",
+      "current_path": "tests/test_alpine_source_recipe.py"
     },
     {
       "path": "scripts/test_bootstrap_dev.py",
@@ -2594,8 +2596,9 @@
       "classification": "TEST_CODE",
       "destination_directory": "tests/",
       "review_state": "CONTENT_REVIEWED",
-      "basis": "Unittest de plataforma, instalação com hash e isolamento. Importações e consumidores devem ser reconciliados antes da movimentação.",
-      "migration_state": "NOT_MOVED"
+      "basis": "Unittest de plataforma, instalação com hash e isolamento. Importações e consumidores devem ser reconciliados antes da movimentação. Migração física com preservação dos casos e ajuste de import para scripts/; runner reconciliado.",
+      "migration_state": "MOVED_CI_PENDING",
+      "current_path": "tests/test_bootstrap_dev.py"
     },
     {
       "path": "scripts/test_candidate_agent_journal.py",
@@ -3891,5 +3894,5 @@
     "TEST_CANDIDATE": 61,
     "EXISTING_TEST_TREE": 6
   },
-  "last_reviewed_commit": "132652d4dc7c5cc171e14501417f175abdcf7789"
+  "last_reviewed_commit": "9805d0c3a459efc8fe2431713bec822a43460390"
 }

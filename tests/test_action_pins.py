@@ -1,5 +1,9 @@
 """Synthetic regression tests for the action pin inventory guard."""
 import unittest
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from verify_action_pins import verify
 
 SHA = "a" * 40
