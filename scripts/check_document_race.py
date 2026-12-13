@@ -6,6 +6,12 @@ import time
 import uuid
 
 
+def artifact_key(nonce):
+    # DAT-005 fixes the numeric suffix at three digits. Put the nonce in
+    # the optional alphabetic-leading component to isolate overlapping runs.
+    return "AGCKO-TST-R" + nonce.upper() + "-970"
+
+
 def race(container):
     if not re.fullmatch(r"(?:[a-f0-9]{12,64}|agcko-(?:macrolot|remediation)-[a-f0-9]{32})", container):
         raise ValueError("expected disposable container id or fixture name")
@@ -20,7 +26,7 @@ def race(container):
     # the key until the second has actually encountered the uncommitted write.
     nonce = uuid.uuid4().hex
     label = "fixture_" + nonce
-    key = "AGCKO-TST-" + str(int(nonce, 16))
+    key = artifact_key(nonce)
     insert = ("INSERT INTO documents.artifacts(artifact_id,title,artifact_type,canonical_name) "
               f"VALUES ('{key}','concurrency','TST','{label}');")
     count = f"SELECT count(*) FROM documents.artifacts WHERE artifact_id='{key}';"

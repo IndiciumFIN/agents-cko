@@ -4,6 +4,18 @@ from unittest.mock import patch
 from run_macrolots import ORDER, select, summarize, run
 
 class MacrolotTests(unittest.TestCase):
+    def test_race_key_matches_frozen_document_check(self):
+        from pathlib import Path
+        import re
+        from check_document_race import artifact_key
+        ddl = (Path(__file__).resolve().parents[1] /
+               "canonical/AGCKO-DAT-005_DDL_INICIAL.sql").read_text()
+        pattern = re.search(r"ck_artifacts_id CHECK \(artifact_id ~ '([^']+)'", ddl).group(1)
+        self.assertRegex(artifact_key("0"*32), pattern)
+        self.assertRegex(artifact_key("af09"*8), pattern)
+        self.assertNotRegex("AGCKO-TST-1234", pattern)
+        self.assertNotEqual(artifact_key("a"*32), artifact_key("b"*32))
+
     def test_all_order(self):
         self.assertEqual(select(True, []), list(ORDER))
     def test_engineering_first(self):
