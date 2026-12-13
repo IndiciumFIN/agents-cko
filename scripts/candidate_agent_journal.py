@@ -30,6 +30,21 @@ def initialize(conn):
         PRIMARY KEY(tenant,request_id),
         CHECK(length(request_sha256)=64)
       );
+      CREATE TABLE IF NOT EXISTS journal_receipt(
+        tenant TEXT NOT NULL, request_id TEXT NOT NULL,
+        request_sha256 TEXT NOT NULL, context_sha256 TEXT NOT NULL,
+        PRIMARY KEY(tenant,request_id),
+        FOREIGN KEY(tenant,request_id) REFERENCES journal(tenant,request_id),
+        CHECK(length(request_sha256)=64 AND length(context_sha256)=64)
+      );
+      CREATE TRIGGER IF NOT EXISTS receipt_no_update BEFORE UPDATE ON journal_receipt
+      BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
+      CREATE TRIGGER IF NOT EXISTS receipt_no_delete BEFORE DELETE ON journal_receipt
+      BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
+      CREATE TRIGGER IF NOT EXISTS receipt_bound_insert BEFORE INSERT ON journal_receipt
+      WHEN NOT EXISTS(SELECT 1 FROM journal WHERE tenant=NEW.tenant AND request_id=NEW.request_id
+        AND request_sha256=NEW.request_sha256 AND outcome='RECORDED_HOLD')
+      BEGIN SELECT RAISE(ABORT,'receipt requires matching recorded observation'); END;
       CREATE TRIGGER IF NOT EXISTS journal_no_update BEFORE UPDATE ON journal
       BEGIN SELECT RAISE(ABORT,'immutable observation'); END;
       CREATE TRIGGER IF NOT EXISTS journal_no_delete BEFORE DELETE ON journal
@@ -56,6 +71,22 @@ def assess_bound(request, request_hash, trusted, instance, catalog):
             return "HOLD_UNVERIFIED"
     return "PASS_SCOPE"
 
+def context_digest(request, request_hash, trusted, instance, catalog, child):
+    """Digest the validated fixture evidence and delegation, never grant authority."""
+    fields=trusted["required_fields"]
+    evidence=[{"field":field,"ref":instance[field],
+               "evidence_sha256":catalog[instance[field]]["evidence_sha256"]}
+              for field in sorted(fields)]
+    return digest({"schema_version":1,"scope":"SYNTHETIC_RECEIPT_NOT_AUTHORIZATION",
+                   "request_sha256":request_hash,"tenant":request["tenant"],
+                   "policy_ref":request["policy_ref"],"evidence":evidence,
+                   "remaining_hops":trusted["remaining_hops"],
+                   "visited":list(trusted["visited"]),
+                   "allowed_delegate_versions":sorted(set(trusted["allowed_delegate_versions"])),
+                   "delegate":{k:child[k] for k in ("tenant","resource","policy","operation",
+                       "agent_version","remaining_hops","verified")}})
+
+
 def process(conn, request, trusted, instance, catalog, child):
     """Trusted context/catalog are fixture-owned inputs, not authenticated production stores."""
     if (not isinstance(request,dict) or set(request)!=REQUEST_KEYS
@@ -71,10 +102,15 @@ def process(conn, request, trusted, instance, catalog, child):
     # An untrusted or malformed request cannot reserve another tenant's identity.
     conn.execute("BEGIN IMMEDIATE")
     try:
-        prior=conn.execute("SELECT request_sha256 FROM journal WHERE tenant=? AND request_id=?",
+        prior=conn.execute("SELECT request_sha256,outcome FROM journal WHERE tenant=? AND request_id=?",
                            (request["tenant"],request["id"])).fetchone()
         if prior:
             result="HOLD_REPLAY" if prior[0]==request_hash else "HOLD_REPLAY_CONFLICT"
+            # Old journals or damaged receipt records cannot be treated as verified.
+            receipt=conn.execute("SELECT request_sha256,context_sha256 FROM journal_receipt WHERE tenant=? AND request_id=?",
+                                 (request["tenant"],request["id"])).fetchone()
+            if prior[1]=="RECORDED_HOLD" and (not receipt or receipt[0]!=prior[0] or not valid_digest(receipt[1])):
+                result="HOLD_RECEIPT_MISSING_OR_INVALID"
             conn.rollback()
             return observation(result,request_hash)
         result=assess_bound(request,request_hash,trusted,instance,catalog)
@@ -98,8 +134,16 @@ def process(conn, request, trusted, instance, catalog, child):
                     result="RECORDED_HOLD"
         conn.execute("INSERT INTO journal VALUES(?,?,?,?)",
                      (request["tenant"],request["id"],request_hash,result))
+        receipt_hash=None
+        if result=="RECORDED_HOLD":
+            receipt_hash=context_digest(request,request_hash,trusted,instance,catalog,child)
+            conn.execute("INSERT INTO journal_receipt VALUES(?,?,?,?)",
+                         (request["tenant"],request["id"],request_hash,receipt_hash))
         conn.commit()
-        return observation(result,request_hash)
+        obs=observation(result,request_hash)
+        if receipt_hash is not None:
+            obs["context_sha256"]=receipt_hash
+        return obs
     except Exception:
         conn.rollback()
         raise

@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.133 — 2026-12-13 (candidate)
+
+- rc.130/131 16/16 technical PASS each, closure FAIL; rc.132 16/16 technical PASS including 12 contracts, 29 fields and 48 synthetic checks; closure pending at implementation.
+- Parallel B06: bind successful synthetic journal observations to an immutable tenant-scoped receipt digest of validated evidence, policy, delegation and request. Insert atomically, reject orphan receipts, preserve replays, fail closed for legacy recorded observations without valid receipts. Seven new SQLite regressions (26 total); no dispatch, authorization, real identity authentication or production deployment. Existing static runner reused.
+
 ## v0.38.0-rc.132 — 2026-12-13 (candidate)
 
 - Bind missing-license filename diagnostics and their exact input hashes to the independent review packet; route each filename to a separate review action, preserve all HOLD states and forbid automatic substitutions. Three added regression tests.

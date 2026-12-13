@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "3e49d865edcd793c4112867198c9e53db72e3050",
-  "observed_run": 49086497052,
+  "observed_commit": "8109bdaa160cad79fbe644d2eae57b348add1eea",
+  "observed_run": 49087303850,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.96 native log: 287 distinct physical tests passed including eight collision probes. rc.97 adds 240 synthetic shape checks across 120 residual field contracts, not semantic or physical approval. CI pending. rc.130 adds five cross-field hypotheses across ten exact residual logical fields, 20 synthetic cases and six regression tests in L04 static runner. No semantic/physical approval; CI pending. rc.130 integrity PASS confirmed 5 contracts/10 fields/20 cases; rc.131 extends to 10 contracts/24 fields/40 cases and eight regression tests, covering provenance, source metadata, risk evidence, security policy binding and distribution scope. CI pending; no semantic or operational approval. rc.132 extends cross-field review to 12 contracts, 29 fields, 48 synthetic checks. No semantic or physical approval; CI pending.",
+      "evidence": "rc.96 native log: 287 distinct physical tests passed including eight collision probes. rc.97 adds 240 synthetic shape checks across 120 residual field contracts, not semantic or physical approval. CI pending. rc.130 adds five cross-field hypotheses across ten exact residual logical fields, 20 synthetic cases and six regression tests in L04 static runner. No semantic/physical approval; CI pending. rc.130 integrity PASS confirmed 5 contracts/10 fields/20 cases; rc.131 extends to 10 contracts/24 fields/40 cases and eight regression tests, covering provenance, source metadata, risk evidence, security policy binding and distribution scope. CI pending; no semantic or operational approval. rc.132 extends cross-field review to 12 contracts, 29 fields, 48 synthetic checks. No semantic or physical approval; CI pending. rc.132 integrity PASS confirmed 12 contracts, 29 fields, 48 synthetic cases; no semantic approval.",
       "remaining": "Review all 290 field definitions, including explicit hypotheses, independent identity/grain approval for eight divergences, external scope contracts, physical equivalence and IAM; no authorization."
     },
     {
@@ -99,7 +99,7 @@
       "priority": "P1",
       "title": "Agentes",
       "status": "PARTIAL",
-      "evidence": "rc.88 confirmed 19/19 isolated agent journal regressions including concurrency; authenticated gateway and dispatch remain HOLD.",
+      "evidence": "rc.88 confirmed 19/19 isolated agent journal regressions including concurrency; authenticated gateway and dispatch remain HOLD. rc.133 adds atomic immutable tenant-scoped receipt digests linking validated evidence/policy/delegation to journal observation, seven new SQLite regressions (26 total); CI pending, no dispatch or production authorization.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {

@@ -34,6 +34,59 @@ class JournalTests(unittest.TestCase):
         return result
     def test_valid(self):
         self.run_case("RECORDED_HOLD")
+    def test_receipt_bound_and_immutable(self):
+        from candidate_agent_journal import context_digest
+        args=fixture()
+        result=self.run_case("RECORDED_HOLD",args)
+        request,trusted,instance,catalog,child=args
+        expected=context_digest(request,digest(request),trusted,instance,catalog,child)
+        self.assertEqual(result["context_sha256"],expected)
+        self.assertEqual(self.conn.execute("SELECT request_sha256,context_sha256 FROM journal_receipt").fetchone(),
+                         (digest(request),expected))
+        for statement in ("UPDATE journal_receipt SET context_sha256='changed'",
+                          "DELETE FROM journal_receipt"):
+            with self.assertRaises(sqlite3.IntegrityError):
+                self.conn.execute(statement)
+            self.conn.rollback()
+
+    def test_receipt_replay_does_not_rewrite(self):
+        first=self.run_case("RECORDED_HOLD")
+        args=fixture()
+        args[3]["e1"]["evidence_sha256"]="b"*64
+        self.run_case("HOLD_REPLAY",args)
+        self.assertEqual(self.conn.execute("SELECT context_sha256 FROM journal_receipt").fetchone()[0],
+                         first["context_sha256"])
+
+    def test_receipt_tenant_separation(self):
+        a=self.run_case("RECORDED_HOLD",fixture("a"))
+        b=self.run_case("RECORDED_HOLD",fixture("b"))
+        self.assertNotEqual(a["context_sha256"],b["context_sha256"])
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM journal_receipt").fetchone()[0],2)
+
+    def test_failed_evidence_has_no_receipt(self):
+        args=fixture()
+        args[2].clear()
+        self.run_case("HOLD_MISSING",args)
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM journal_receipt").fetchone()[0],0)
+
+    def test_orphan_receipt_rejected(self):
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.conn.execute("INSERT INTO journal_receipt VALUES(?,?,?,?)",("a","q","a"*64,"b"*64))
+        self.conn.rollback()
+
+    def test_receipt_failure_rolls_back_observation(self):
+        self.conn.execute("CREATE TRIGGER fail_receipt BEFORE INSERT ON journal_receipt BEGIN SELECT RAISE(ABORT,'fixture failure'); END")
+        with self.assertRaises(sqlite3.IntegrityError):
+            process(self.conn,*fixture())
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM journal").fetchone()[0],0)
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM journal_receipt").fetchone()[0],0)
+
+    def test_legacy_observation_missing_receipt_stays_hold(self):
+        req=fixture()[0]
+        self.conn.execute("INSERT INTO journal VALUES(?,?,?,?)",(req["tenant"],req["id"],digest(req),"RECORDED_HOLD"))
+        self.conn.commit()
+        self.run_case("HOLD_RECEIPT_MISSING_OR_INVALID")
+
     def test_replay(self):
         self.run_case("RECORDED_HOLD")
         self.run_case("HOLD_REPLAY")
