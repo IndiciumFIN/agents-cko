@@ -3,9 +3,9 @@
   "source_total": 778,
   "source_external_hold": 4,
   "source_empty_total": 164,
-  "migrated": 612,
+  "migrated": 668,
   "empty_migrated": 164,
-  "nonempty_migrated": 448,
+  "nonempty_migrated": 504,
   "records": [
     {
       "path": "legacy/STD-ISO-45001/04_extraction.jsonl",
@@ -5185,6 +5185,510 @@
       "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
       "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
       "review_ref": "audit/legacy-review/batch-32.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/00_identity.json",
+      "source_size": 438,
+      "sha256": "a3eca81fefb02c42881d26ae3e9977fc3e548c215d4fa2d5cc6f00ea4367a94f",
+      "git_blob": "e8a08b6fba825aec0f2fe8cf71ef7ce34ed02810",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/01_source_registry.json",
+      "source_size": 101,
+      "sha256": "b18f80426cff1686953ab8066cde58d780574c0e4d2bbb274dcd04346f5ccc9e",
+      "git_blob": "70c551d4e80606642887310a23b6beba61f339be",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/02_version_snapshot.json",
+      "source_size": 134,
+      "sha256": "0cc9ce302ae343acbf5bc0f7ac56936e506611da339cb9b02bb7df34ca45704d",
+      "git_blob": "dcd725bd23d5364646f270471beabd36d5b8ed8e",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/03_population.json",
+      "source_size": 111,
+      "sha256": "08c5b800df03beb149f4faf9280a4c386b4731bb1f6ccacd1b0350c2391a1f5b",
+      "git_blob": "3e1a44fa247b35d0479a6d0cbe9e3e8d28d065bd",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/05_applicability.json",
+      "source_size": 106,
+      "sha256": "016b56c76595adba4d5b3b34c8b5cc090896a42d72402d38e06e4b87df65323b",
+      "git_blob": "c7d958f5d135c437c26f9b09a6accb5f0f060460",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/08_caat.json",
+      "source_size": 83,
+      "sha256": "54a79913a145f08de70dc456f2d6f44654b39c087920fefe2640161d1e071978",
+      "git_blob": "296c677593d013b07c7a4cc94158a188abfbc012",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/09_ipe.json",
+      "source_size": 82,
+      "sha256": "4de8630959d3fc5adc67aa176e21c86bba0f71dee1b6ea4b1c0ec5bddfadd915",
+      "git_blob": "65515b9f2332647a698c553a6199bfdfdc0f89a8",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/12_exposure.json",
+      "source_size": 162,
+      "sha256": "c4f1ed10b536fd6d5ef28456fce3b87af2389b7ba2d62160b4a5aab93d51b60a",
+      "git_blob": "36199678faf700180d26ff03f05fa1968c0fb803",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/13_progress.json",
+      "source_size": 335,
+      "sha256": "9c79e7626fa246b2ffd7a47e513fe8fecaa8b4cfa88cb418545a3cb7167ec109",
+      "git_blob": "a9ee8cafae01324fe0d136d2c582e8d20b46cc35",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/README.md",
+      "source_size": 122,
+      "sha256": "cfa5ba37ffa0b24b144ff9a9a59c683e55243a8c638e3698cae5c367da4938be",
+      "git_blob": "749378796840136d948793026f5c4b8a6fed3bbc",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-15489-1/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-33.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/00_identity.json",
+      "source_size": 446,
+      "sha256": "912d756ec8ae75c8c559c92212d79b268033e8fe9658a9c3761a5a7dabe1ed9e",
+      "git_blob": "5fd2c8c08a6e7579b4c882f46129e487cdad7db0",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/01_source_registry.json",
+      "source_size": 101,
+      "sha256": "904be364b03bf44e3beb8d228af2c2c36927b27a8aa20b94aad7eb953c4a9413",
+      "git_blob": "a84f0c47685981a7660ec0470e571c9ab4bbb124",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/02_version_snapshot.json",
+      "source_size": 141,
+      "sha256": "defb64d4e2cbb65a56ac01dbd257774fb956ad159d6203c3d30170b631689bea",
+      "git_blob": "8911ad6dc4ad3e79229d4306f8643a703e387fd9",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/03_population.json",
+      "source_size": 111,
+      "sha256": "904b2f397dc001fbbbf61d25e0a88db3565702dad8a07bff2301dcdc318d1c7a",
+      "git_blob": "23aba86dde920ccecf339afc6a686f7d5af5b176",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/05_applicability.json",
+      "source_size": 106,
+      "sha256": "1bf7fc2e4a9e89fda39dd2ae4ffa5198c6b53880bfdd0034e4ddee61c1be1da6",
+      "git_blob": "ddebf79c56bcc2c625fb041a0c0ffee6d5affc35",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/08_caat.json",
+      "source_size": 83,
+      "sha256": "3fc4a046b56bdfc4a1f83fc2526524780550dce7ffa2aea0a492f6f9004abe34",
+      "git_blob": "4ec09f31d35345f50d1fa330cbaa0394de45d0db",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/09_ipe.json",
+      "source_size": 82,
+      "sha256": "d0b63dd5f62482024f3c80eb88625fdbe977c341db9d9292a8cfe531eb36f382",
+      "git_blob": "e4271040a5470f8088f5ded1086d52d00f848d92",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/12_exposure.json",
+      "source_size": 162,
+      "sha256": "34c4adf3ce2beae5c78633b755e6de5915a12d6f549cef1e0ed66d78e5f93567",
+      "git_blob": "3c9e8db8dad1b3dee8a947570edcd38a0989e3a9",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/13_progress.json",
+      "source_size": 335,
+      "sha256": "24fa5a8a277735f14ddf9df2757b17dac57d9608c39b3ab27aaf77ec23f79d59",
+      "git_blob": "da35f2ef75a5e04ddc51a91225f8480afc1c8447",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/README.md",
+      "source_size": 127,
+      "sha256": "378d099c1471af3613b34226894d3f0b6ecc3f604ca8e414cf776c305ea9888d",
+      "git_blob": "334ecb3b95407b8bc1ca4a078f3ce7eac89b1377",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-1/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-34.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/00_identity.json",
+      "source_size": 453,
+      "sha256": "5516543c94c75b853e326bc01c5c5b29cd4ac18973b1334526deac67a0a74f6b",
+      "git_blob": "985d6584c061311021fb6bb840803697a056b1d5",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/01_source_registry.json",
+      "source_size": 101,
+      "sha256": "ead1f7d0bb58b6b43bc5e4ce6d1daa4a30289b770150b7f5b7474d37fe0843b7",
+      "git_blob": "2981f8fc25a624b3592ea606e059df6a4ad07453",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/02_version_snapshot.json",
+      "source_size": 144,
+      "sha256": "c5f3a6c00adea030274f9fcd01bd9b9d2633163443720c517d3c9711b5d03c7f",
+      "git_blob": "db88bac4a04527ad13db0dd6fa73ac7e997b4724",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/03_population.json",
+      "source_size": 111,
+      "sha256": "4997dc33dc8f5e0924105143b88bfcaf67d64639bca463bb80bb48b6f1d8203f",
+      "git_blob": "cc2f7f6fb90c6d1e9e781fb0b983d58efe45b0eb",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/05_applicability.json",
+      "source_size": 106,
+      "sha256": "b00a75773305826ad09d8cbaf7bfe9329f6b4da8256f4f98e3b4480bcc8ecc94",
+      "git_blob": "ac2350ac72e17aaf6fb5c1eebf1bfb0a0355e6bf",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/08_caat.json",
+      "source_size": 83,
+      "sha256": "7ad5d68385b44ece8442a0a5fb69f30e6aa455ddbac7afe24eeca28229d05393",
+      "git_blob": "d7a7752d97f404d40a724c270af6725272974eed",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/09_ipe.json",
+      "source_size": 82,
+      "sha256": "3f200f27d515abbd1190cd28977a3a0c3634bcb2677b569658a9d44ac832b783",
+      "git_blob": "e88aefe1a74f991b9581230e1f2324fc2850e450",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/12_exposure.json",
+      "source_size": 162,
+      "sha256": "40dc59f5ba8cba5eb063ef84ce6faef75d4aea6ea61488f0c5c9e4521529f403",
+      "git_blob": "abc12006de95d36a14758389ab6b85792bbf0a57",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/13_progress.json",
+      "source_size": 335,
+      "sha256": "afe267086e6dc83686c23edf76db315c22d86aa8d6c1ec101175f27182de8a11",
+      "git_blob": "9f584320dd94565f65af0d4e2b2f361e26b5bbca",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/README.md",
+      "source_size": 134,
+      "sha256": "9e0d444da40f3832f20a32a1314f8a3f0804adc789dd4879301c7e3c20e6fa69",
+      "git_blob": "1075af4ab9797f2fa346be30fa663d630fdedc93",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-3/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-35.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/00_identity.json",
+      "source_size": 460,
+      "sha256": "c67e281baf4f4b837c20a1b895c9009922ebea816dc836af3de811298eb8e9d6",
+      "git_blob": "3dd8560e8fcee4e4c01f5621524034d86c294d2d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/01_source_registry.json",
+      "source_size": 102,
+      "sha256": "32e0047ceb46270c5b9a88e663742c7411ec66a0b934d2a0dc475dbc9b928d2a",
+      "git_blob": "de6496df5c31f4d4178096a3b584f3c8de496554",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/02_version_snapshot.json",
+      "source_size": 135,
+      "sha256": "028c11ae175e27dc08daa70ee9e9eefe3e43809d10efe55e26bc610167abcaea",
+      "git_blob": "6d3042d15c80d51151ef9f78b88ce6bc5eedac0f",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/03_population.json",
+      "source_size": 112,
+      "sha256": "c05f770a525854d6bd223a3ecc3521b3e9578b0154ff929fd32c88a90a4e6ac1",
+      "git_blob": "05f350aded81dd71194a40c6695ce29ff2aeb098",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/05_applicability.json",
+      "source_size": 107,
+      "sha256": "558426cac3f90880457efb4ba16a1bd48b5d110ba933eecda07f8e66c9df5f90",
+      "git_blob": "75964319fb0b2efd241a0375ac9fa769d54e9dc3",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/08_caat.json",
+      "source_size": 84,
+      "sha256": "8d0ad10609d5de870768d45e5bd53d50253c510b10dd5063f9a4d654cdaf5653",
+      "git_blob": "72208b6485c4b640b62155761037b8b2f1304132",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/09_ipe.json",
+      "source_size": 83,
+      "sha256": "9e9343f14050aa2a3354113e600c49db14bc34c3643b50398d49c676cfe293f5",
+      "git_blob": "5adbe42dc6ff50da6381d4ec6fa35297bac559de",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/12_exposure.json",
+      "source_size": 163,
+      "sha256": "a042827989b330b44397847d4a85b852c9d76daf74a9b5655220d7cf2c3733ce",
+      "git_blob": "97406b3991faefadc79deea16798e29d3067f27e",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/13_progress.json",
+      "source_size": 336,
+      "sha256": "2467641bca1abccac883cf826e211ff7eb4e66fe4dffe5f24894c517677aae05",
+      "git_blob": "7f36fa0717f806a40fcb9a864914e91a43aee828",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/README.md",
+      "source_size": 141,
+      "sha256": "0d6aac620558e60930fbc67be54f5d97cd62b7bad2d9230871cca4bb41729c24",
+      "git_blob": "ea36e950f904d7a2e31b6d5be5b98e624c6516ed",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/06_crosswalks.csv",
+      "source_size": 86,
+      "sha256": "0132e7663b22aee7603550bde238ceb4aec87d034c7505730ee3177cf9f4e199",
+      "git_blob": "e6face5c0410d488e2bf275de3d58dbe50b5a1af",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/14_local_manifest.csv",
+      "source_size": 27,
+      "sha256": "b21b2115fabceb984bea58dc598711deac34b62f206af9ad83869902ecf20499",
+      "git_blob": "53691d8b1366342377e0607fdd6aa7aca509315d",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/evidence/README.md",
+      "source_size": 55,
+      "sha256": "34946183cfe52eb3668b979b9cc2515738371ddfbc7484bd1fc61c2cfbf36ca7",
+      "git_blob": "0292beb0e427a002bb3f289e1f90fc556cad6b61",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
+      "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
+    },
+    {
+      "path": "legacy/STD-ISO-11179-31/sources/README.md",
+      "source_size": 92,
+      "sha256": "e753edf293ee6a924cd79c2ff414752eeabe976b0ad2442d79f25c669379c345",
+      "git_blob": "ca43be08cf2347047cec84a2712a38942271f38c",
+      "verification": "SOURCE_DOWNLOAD_SHA256_MATCH_PROJECT_ARTIFACT",
+      "review_ref": "audit/legacy-review/batch-36.json",
       "publication_scope": "PROJECT_OPERATIONAL_ARTIFACT_ONLY"
     }
   ],

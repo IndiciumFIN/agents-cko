@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.56 — 2026-12-12 (candidate)
+
+- B01: preserve 56 original ISO 15489-1 and ISO/IEC 11179-1/-3/-31 operational files in one transaction; exact Git blobs and census reconciled. 787/897 physical, 668/778 legacy, 504/610 nonempty, 106 eligible pending and four external HOLD. M03 physical recovery 56/56. No independent approval or deletion. CI pending.
+
 ## v0.38.0-rc.55 — 2026-12-12 (candidate)
 
 - B01: preserve 42 original ISO 12207, ISO 10007 and ArchiMate operational files in one transaction; exact Git blobs and census reconciled. 731/897 physical, 612/778 legacy, 448/610 nonempty, 162 eligible pending and four external HOLD. M02 physical recovery 70/70. No independent approval or deletion. CI pending.

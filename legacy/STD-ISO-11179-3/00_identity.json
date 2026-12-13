@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-11179-3",
+  "canonical_name": "ISO/IEC 11179-3:2023 — Registry common facilities",
+  "record_class": "STANDARD",
+  "authority": "ISO/IEC",
+  "domain": "Metadata registry",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N004",
+  "checkpoint_anchor": "R103",
+  "checkpoint_anchor_legacy": "R103",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}

@@ -1,0 +1,15 @@
+{
+  "normative_id": "STD-ISO-11179-31",
+  "canonical_name": "ISO/IEC 11179-31:2023 — Data specification registration",
+  "record_class": "STANDARD",
+  "authority": "ISO/IEC",
+  "domain": "Metadata registry",
+  "priority": "P0",
+  "candidate_status": "CURRENT_EXISTING",
+  "front_id": "F1",
+  "front_item_id": "F1-N005",
+  "checkpoint_anchor": "R104",
+  "checkpoint_anchor_legacy": "R104",
+  "origin": "BASE_160",
+  "rebase_lineage": "CURRENT_182_PRESERVED"
+}
