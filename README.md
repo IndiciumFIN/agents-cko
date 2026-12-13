@@ -17,16 +17,15 @@ Interface candidata JSON/WSGI de observações, ligada aos ensaios nativos e à 
 ## Decisão de arquitetura
 
 - Destino canônico único: `IndiciumFIN/agents-cko`, branch `main`, repositório público por decisão do solicitante.
-- Baseline de migração: v0.37.0, 119 artefatos documentais identificados, ainda não homologados. Durante a transição, os originais no Drive permanecem preservados.
-- Migrar conteúdo próprio e autorizado, após revisão de segredos, dados pessoais, confidencialidade e direitos de publicação. Não publicar material restrito em nenhuma branch, commit ou log público.
-- Após reconciliação integral, recuperação comprovada, decisão sobre histórico e resolução das exceções, retirar os originais do Drive conforme o plano de desativação. Nenhuma exclusão antecipada.
+- A versão zero encerra a migração física autorizada. Os originais no Drive permanecem preservados; a recuperação histórica está diferida e não condiciona a baseline. Nenhuma exclusão, sobrescrita ou alteração de retenção está autorizada.
+- Incorporar somente conteúdo próprio ou autorizado, após revisão de segredos, dados pessoais, confidencialidade e direitos de publicação. Não publicar material restrito em nenhuma branch, commit ou log público.
 - Sem dependências operacionais do CE/CKO/NCOS ou WU-TRIB; sem deploy de produção.
 
 A migração física autorizada está concluída. Os testes técnicos e nativos candidatos foram aprovados no commit de referência; a implantação operacional e homologação independente permanecem pendentes. A criação de arquivos e a aprovação de testes estruturais não implicam conformidade normativa.
 
 ## Plano de execução
 
-Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano diretor](docs/EXECUTION_MACROLOTS.md) e [diagnóstico de engenharia](.github/administration/AGCKO-GH-001_BASELINE_ENGENHARIA_GITHUB.json).
+Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano diretor](management/AGCKO-PMO-001_PLANO_DIRETOR.md) e [macrolotes de execução](docs/EXECUTION_MACROLOTS.md) e [diagnóstico de engenharia](.github/administration/AGCKO-GH-001_BASELINE_ENGENHARIA_GITHUB.json).
 
 ## Organização da biblioteca
 
