@@ -12,9 +12,9 @@
   ],
   "counts": {
     "CONTENT_PROFILE_REVIEWED": 107,
-    "CONTENT_REVIEWED": 14,
+    "CONTENT_REVIEWED": 26,
     "PENDING_CONTENT_REVIEW": 136,
-    "PATH_HINT_REVIEW_REQUIRED": 92
+    "PATH_HINT_REVIEW_REQUIRED": 80
   },
   "total": 349,
   "baseline_protection": {
@@ -2569,10 +2569,10 @@
       "git_blob": "75c4b2fbbbed66025c94f0ea00b9d1f0178ffa3b",
       "mode": "100644",
       "bytes": 1825,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Regressões unittest do guard de pins; casos de tag mutável e assinatura ausente. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2580,10 +2580,10 @@
       "git_blob": "cbf325c5af13ed52563a6b9e27064674d32ceab5",
       "mode": "100644",
       "bytes": 2620,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de identificação de receita, versão, ambiguidade e rejeição de fetch inseguro. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2591,10 +2591,10 @@
       "git_blob": "e949bd816b1118ab43dfc13a10e4badd8fc21cf9",
       "mode": "100644",
       "bytes": 1072,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de plataforma, instalação com hash e isolamento. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2602,10 +2602,10 @@
       "git_blob": "ed60c6e5f57e8f2614a8b4784f5df1167759d291",
       "mode": "100644",
       "bytes": 11470,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest com SQLite em memória e fixtures de journal, sem efeitos externos. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2613,10 +2613,10 @@
       "git_blob": "f93137a9cf9085eca814e86f7c5be2c2f30bdd7a",
       "mode": "100644",
       "bytes": 9954,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de autenticação sintética, integração com journal e replay. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2624,10 +2624,10 @@
       "git_blob": "5ea3f3493920c3405e26bc6520bd9ee1e4033a58",
       "mode": "100644",
       "bytes": 944,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de resolução e pinagem de imagens candidatas. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2635,10 +2635,10 @@
       "git_blob": "23a43b92173183fe084bbe1d2e7d4b09c0b54be5",
       "mode": "100644",
       "bytes": 5188,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de limites do transporte, replay e entradas malformadas, sem rede. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2646,10 +2646,10 @@
       "git_blob": "b5e7c844ef409b789271637790b546e6ca99d96b",
       "mode": "100644",
       "bytes": 1330,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de registro candidato, rejeição de aprovação e implementação indevidas. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2657,10 +2657,10 @@
       "git_blob": "392d0df0d2b7128252c27c96c872e1f0b77b9307",
       "mode": "100644",
       "bytes": 27241,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de escopo de evidência, licenças e triagem de segurança. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2668,10 +2668,10 @@
       "git_blob": "6ac42f1a7b6f2bf31242bfd74280b7f8c688809b",
       "mode": "100644",
       "bytes": 3640,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de pins de containers e imagem de desenvolvimento. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2679,10 +2679,10 @@
       "git_blob": "4312f3c66cb236957c64e11fc69c59ade14d2f40",
       "mode": "100644",
       "bytes": 1774,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de rebuild, licença e rejeição de injeção de aprovação. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2690,10 +2690,10 @@
       "git_blob": "99709a628917bbdf6625e7b4f05c53b57dee408e",
       "mode": "100644",
       "bytes": 1238,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Unittest de formas dos papéis, promoção indevida e drift. Importações e consumidores devem ser reconciliados antes da movimentação.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -3885,11 +3885,11 @@
     "RELEASE_RECORD": 1,
     "SOURCE_REGISTER": 1,
     "DERIVED_TEMPLATE_CONTRACT": 1,
-    "TEST_CODE": 4,
+    "TEST_CODE": 16,
     "MIGRATION_README": 1,
     "UNCLASSIFIED": 136,
-    "TEST_CANDIDATE": 86,
+    "TEST_CANDIDATE": 74,
     "EXISTING_TEST_TREE": 6
   },
-  "last_reviewed_commit": "4cac0dd6b7d2be4726e2d53e88f25480849ad9f9"
+  "last_reviewed_commit": "3acb503155d4ce95da8bc35c9a597e20ebad316a"
 }
