@@ -321,7 +321,7 @@ def main():
             raise ValueError("CI checkout identity mismatch")
         report.update(commit=commit,run_id=os.environ["GITHUB_RUN_ID"],
                       run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
-                      backlog_sha256=hashlib.sha256((ROOT/"audit/execution-backlog.json").read_bytes()).hexdigest())
+                      backlog_sha256=hashlib.sha256((ROOT/"management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json").read_bytes()).hexdigest())
     with target.open("x", encoding="utf-8") as out:
         json.dump(report, out, ensure_ascii=False, indent=2)
         out.write("\n")
