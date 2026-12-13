@@ -1,7 +1,9 @@
+import json
 import unittest
 import tempfile
 from pathlib import Path
-from verify_candidate_policy_register import ROOT, derive, derive_policy, verify_authority
+from verify_candidate_policy_register import ROOT, derive, derive_policy, verify_authority, AUTHORITIES, EXPECTED
+from reorganization_layout import resolve
 
 class RegisterTests(unittest.TestCase):
     def setUp(self):
@@ -13,7 +15,41 @@ class RegisterTests(unittest.TestCase):
     def test_actual_population(self):
         result=derive(ROOT)
         self.assertEqual(result["policies"],14)
+        self.assertEqual(result["rules"],56)
         self.assertFalse(result["production_authorized"])
+        self.assertFalse(result["formal_approval"])
+        self.assertEqual(set(AUTHORITIES),EXPECTED)
+        self.assertEqual({row["artifact_id"] for row in result["rows"]},EXPECTED)
+
+    def test_manifest_and_authority_disk_consistency(self):
+        result=derive(ROOT)
+        for row in result["rows"]:
+            with self.subTest(identity=row["artifact_id"]):
+                identity=row["artifact_id"]
+                expected=AUTHORITIES[identity]
+                matches=list((ROOT/"policies").glob(expected+"_*.md"))
+                self.assertEqual(len(matches),1)
+                self.assertTrue(matches[0].is_file())
+                self.assertFalse(matches[0].is_symlink())
+                path=resolve(ROOT,row["path"])
+                self.assertTrue(path.is_relative_to(ROOT/"templates"))
+                self.assertTrue(path.is_file())
+                self.assertFalse(path.is_symlink())
+                doc=json.loads(path.read_text(encoding="utf-8-sig"))
+                self.assertEqual(doc["artifact_id"],identity)
+                self.assertEqual(doc["document_profile"],"POL")
+                self.assertEqual(doc["approval"],"PENDING")
+                self.assertEqual(doc["effective"],"NOT_EFFECTIVE")
+                self.assertEqual(doc["profile_content"]["authority_ref"],expected)
+                self.assertIn(expected,doc["dependencies"])
+
+    def test_no_duplicate_authority_documents(self):
+        policies=list((ROOT/"policies").glob("AGCKO-*_*.md"))
+        ids=[p.name.split("_",1)[0] for p in policies]
+        self.assertTrue(policies)
+        self.assertEqual(len(ids),len(set(ids)))
+        self.assertTrue(set(AUTHORITIES.values()).issubset(ids))
+        self.assertTrue(all(p.is_file() and not p.is_symlink() for p in policies))
 
     def test_authority_requires_exact_domain_and_unique_document(self):
         with tempfile.TemporaryDirectory() as tmp:
