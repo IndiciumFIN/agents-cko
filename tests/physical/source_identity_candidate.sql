@@ -2735,6 +2735,164 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.85 M08: all 58 mapped tables checked in PostgreSQL, no promotion.
+DO $test$
+DECLARE tbl text; relation regclass; keys text[]; principal text;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY[
+ 'source_candidate.registry',
+ 'source_candidate.editions',
+ 'source_candidate.authority_assessments',
+ 'source_candidate.verifications',
+ 'rights_candidate.usage_decisions',
+ 'rights_candidate.authorizations',
+ 'rights_candidate.revocations',
+ 'rights_candidate.takedown_requests',
+ 'rights_candidate.violations',
+ 'source_candidate.legal_holds',
+ 'source_candidate.evidence',
+ 'source_candidate.derivations',
+ 'agent_candidate.agent_versions',
+ 'agent_candidate.action_requests',
+ 'agent_candidate.agent_action_rules',
+ 'agent_candidate.runs',
+ 'agent_candidate.decision_observations',
+ 'identity_candidate.access_grants',
+ 'identity_candidate.agent_entitlements',
+ 'identity_candidate.delegations',
+ 'identity_candidate.external_permissions',
+ 'identity_candidate.privileged_access_reviews',
+ 'rights_candidate.rights_holders',
+ 'rights_candidate.licenses',
+ 'rights_candidate.license_versions',
+ 'rights_candidate.obligations',
+ 'rights_candidate.obligation_fulfillments',
+ 'rights_candidate.attributions',
+ 'governance_candidate.datasets',
+ 'governance_candidate.retention_rules',
+ 'governance_candidate.dispositions',
+ 'governance_candidate.processing_activities',
+ 'governance_candidate.anonymization_assessments',
+ 'risk_candidate.assessments',
+ 'risk_candidate.control_links',
+ 'risk_candidate.impact_assessments',
+ 'risk_candidate.treatments',
+ 'risk_candidate.exceptions',
+ 'risk_candidate.reviews',
+ 'risk_candidate.evaluations',
+ 'security_candidate.systems',
+ 'security_candidate.security_states',
+ 'security_candidate.incident_records',
+ 'security_candidate.tool_versions',
+ 'security_candidate.policy_decisions',
+ 'security_candidate.action_approvals',
+ 'release_candidate.distributions',
+ 'release_candidate.acknowledgements',
+ 'release_candidate.preservation_checks',
+ 'release_candidate.constraint_registry',
+ 'release_candidate.quality_results',
+ 'release_candidate.activities',
+ 'release_candidate.ingestions',
+ 'release_candidate.deployments',
+ 'release_candidate.manifest_entries',
+ 'release_candidate.manifests',
+ 'release_candidate.citations',
+ 'release_candidate.source_metadata'
+ ] LOOP
+ relation:=to_regclass(tbl);
+ IF relation IS NULL THEN RAISE EXCEPTION 'missing candidate %',tbl; END IF;
+ SELECT array_agg(att.attname::text ORDER BY ord.pos) INTO keys
+ FROM pg_constraint con CROSS JOIN LATERAL unnest(con.conkey) WITH ORDINALITY ord(attnum,pos)
+ JOIN pg_attribute att ON att.attrelid=con.conrelid AND att.attnum=ord.attnum
+ WHERE con.conrelid=relation AND con.contype='p';
+ IF keys IS NULL OR keys[1]<>'tenant_id' OR cardinality(keys)<2 THEN
+ RAISE EXCEPTION 'tenant key missing %',tbl; END IF;
+ IF NOT EXISTS(SELECT FROM pg_class WHERE oid=relation AND relrowsecurity AND relforcerowsecurity) THEN
+ RAISE EXCEPTION 'forced RLS missing %',tbl; END IF;
+ IF NOT EXISTS(SELECT FROM pg_policy WHERE polrelid=relation AND polcmd IN ('r','*')) THEN
+ RAISE EXCEPTION 'read policy missing %',tbl; END IF;
+ FOREACH principal IN ARRAY ARRAY['agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'] LOOP
+ IF NOT has_table_privilege(principal,relation,'SELECT') OR has_table_privilege(principal,relation,'DELETE')
+ OR has_table_privilege(principal,relation,'TRUNCATE') THEN
+ RAISE EXCEPTION 'reader privilege boundary % %',tbl,principal; END IF;
+ END LOOP;
+ END LOOP;
+ RAISE NOTICE 'PASS T273 all 58 mapped tables have tenant-leading primary key and forced RLS';
+ RAISE NOTICE 'PASS T274 all mapped reader roles lack delete and truncate privileges';
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+DECLARE tbl text; n bigint;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY[
+ 'source_candidate.registry',
+ 'source_candidate.editions',
+ 'source_candidate.authority_assessments',
+ 'source_candidate.verifications',
+ 'rights_candidate.usage_decisions',
+ 'rights_candidate.authorizations',
+ 'rights_candidate.revocations',
+ 'rights_candidate.takedown_requests',
+ 'rights_candidate.violations',
+ 'source_candidate.legal_holds',
+ 'source_candidate.evidence',
+ 'source_candidate.derivations',
+ 'agent_candidate.agent_versions',
+ 'agent_candidate.action_requests',
+ 'agent_candidate.agent_action_rules',
+ 'agent_candidate.runs',
+ 'agent_candidate.decision_observations',
+ 'identity_candidate.access_grants',
+ 'identity_candidate.agent_entitlements',
+ 'identity_candidate.delegations',
+ 'identity_candidate.external_permissions',
+ 'identity_candidate.privileged_access_reviews',
+ 'rights_candidate.rights_holders',
+ 'rights_candidate.licenses',
+ 'rights_candidate.license_versions',
+ 'rights_candidate.obligations',
+ 'rights_candidate.obligation_fulfillments',
+ 'rights_candidate.attributions',
+ 'governance_candidate.datasets',
+ 'governance_candidate.retention_rules',
+ 'governance_candidate.dispositions',
+ 'governance_candidate.processing_activities',
+ 'governance_candidate.anonymization_assessments',
+ 'risk_candidate.assessments',
+ 'risk_candidate.control_links',
+ 'risk_candidate.impact_assessments',
+ 'risk_candidate.treatments',
+ 'risk_candidate.exceptions',
+ 'risk_candidate.reviews',
+ 'risk_candidate.evaluations',
+ 'security_candidate.systems',
+ 'security_candidate.security_states',
+ 'security_candidate.incident_records',
+ 'security_candidate.tool_versions',
+ 'security_candidate.policy_decisions',
+ 'security_candidate.action_approvals',
+ 'release_candidate.distributions',
+ 'release_candidate.acknowledgements',
+ 'release_candidate.preservation_checks',
+ 'release_candidate.constraint_registry',
+ 'release_candidate.quality_results',
+ 'release_candidate.activities',
+ 'release_candidate.ingestions',
+ 'release_candidate.deployments',
+ 'release_candidate.manifest_entries',
+ 'release_candidate.manifests',
+ 'release_candidate.citations',
+ 'release_candidate.source_metadata'
+ ] LOOP
+ EXECUTE format('SELECT count(*) FROM %I.%I',split_part(tbl,'.',1),split_part(tbl,'.',2)) INTO n;
+ IF n<>0 THEN RAISE EXCEPTION 'unmapped principal sees rows in %',tbl; END IF;
+ END LOOP;
+ RAISE NOTICE 'PASS T275 unmapped principal sees zero rows across 58 mapped tables';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN

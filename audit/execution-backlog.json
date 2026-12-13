@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.83 confirmed 247/247 native cases and 46 partial correspondences; rc.84 M06/M07 adds 12 remaining fixtures and 25 tests, expected 58 partial and zero without fixture. Canonical 19/77 unchanged; semantic and physical homologation HOLD.",
+      "evidence": "rc.84 confirms 272/272 native cases and 58 partial correspondences; rc.85 adds full-population tenant key/RLS/privilege sweep and 58 hash-bound key/grain review items. Canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -107,7 +107,7 @@
       "priority": "P2",
       "title": "Homologação",
       "status": "HOLD",
-      "evidence": "rc.77 confirms 119 hash-bound review work items; rc.78 adds 58 conceptual entity review items; 0/119 approved.",
+      "evidence": "119 documentary review work items and 58 conceptual migration review items; 0 independently approved.",
       "remaining": "A01–B06 e revisão humana"
     },
     {

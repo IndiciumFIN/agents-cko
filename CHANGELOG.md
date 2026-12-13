@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.85 — 2026-12-13 (candidate)
+
+- M08: derive 58 hash-bound key/grain migration review items, distinguish same key names from identity/grain divergences; five regression tests.
+- Add three native population-level checks T273–T275 for all 58 mapped relations, tenant-leading primary keys, forced RLS, reader privilege boundaries and unmapped visibility.
+- No canonical DDL change, no executable migration or approval; full semantic, IAM and independent review remains HOLD.
+
 ## v0.38.0-rc.84 — 2026-12-13 (candidate)
 
 - M06/M07: twelve rollback-only release, document, evidence, provenance, source and metadata fixtures; 25 native cases T248–T272.

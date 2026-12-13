@@ -59,6 +59,8 @@ CHECKS = {
         ("semantic_contract_tests", [PY, "scripts/test_semantic_contracts.py"]),
         ("physical_coverage", [PY, "scripts/verify_physical_coverage.py"]),
         ("physical_coverage_tests", [PY, "scripts/test_physical_coverage.py"]),
+        ("model_migration_review", [PY, "scripts/prepare_model_migration_review.py"]),
+        ("model_migration_review_tests", [PY, "scripts/test_model_migration_review.py"]),
         ("database_reference_cases", [PY, C + "AGCKO-DAT-016_PLANO_TESTES_BANCO.py", C + "AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
         ("data_quality", [PY, C + "AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "canonical"]),
     ],
