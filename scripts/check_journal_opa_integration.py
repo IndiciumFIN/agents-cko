@@ -107,12 +107,18 @@ def run(evaluator=evaluate):
         missing = copy.deepcopy(read)
         del missing["receipt"]
         cases.append(("missing_receipt","DENY",missing))
+        results = []
         for label, expected, value in cases:
-            require(evaluator(value)==expected,"integration case failed: "+label)
+            actual = evaluator(value)
+            require(actual==expected,"integration case failed: "+label)
+            results.append({"id":label,"expected":expected,"observed":actual,"input_sha256":digest(value)})
         require(process(conn,*fixture())["outcome"]=="HOLD_REPLAY","journal replay regression")
         after = snapshot(conn,before["logical_sha256"])
         require(after["observations"]==2 and after["receipts"]==2,"unexpected journal population")
         print("SQLite-to-OPA integration:",len(cases),"native cases PASS; journal replay and snapshot PASS; no dispatch")
+        return {"cases":results,"snapshot_sha256":after["logical_sha256"],
+                "observations":after["observations"],"receipts":after["receipts"],
+                "replay_verified":True,"snapshot_verified":True}
     finally:
         conn.close()
 

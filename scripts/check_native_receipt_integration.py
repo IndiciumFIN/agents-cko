@@ -7,7 +7,7 @@ import sqlite3
 import subprocess
 import time
 import uuid
-from candidate_agent_journal import initialize, snapshot
+from candidate_agent_journal import initialize, snapshot, digest
 from check_journal_opa_integration import ROOT, fixture, policy_input, evaluate, require
 from logical_restore_rehearsal import fixture_for_restore
 
@@ -113,6 +113,7 @@ def run():
         sql += "SELECT count(*) FROM agent_candidate.agcko_receipt_context;\nROLLBACK;\n"
         rows = query(sql).splitlines()
         require(len(rows) == 3 and rows[-1] == "2","receipt population mismatch")
+        results = []
         for v, raw in zip(values, rows[:2]):
             row = json.loads(raw)
             r = v["receipt"]
@@ -120,18 +121,28 @@ def run():
                                  "resource_id","action_digest","operation"}, "unexpected PostgreSQL receipt shape")
             require(all(r[k] == val for k,val in row.items()),"cross-engine receipt mismatch")
             r.update(row)
-            require(evaluate(v)=="HOLD","native policy did not preserve HOLD")
+            actual = evaluate(v)
+            require(actual=="HOLD","native policy did not preserve HOLD")
+            results.append({"id":v["receipt"]["operation"],"expected":"HOLD","observed":actual,
+                            "input_sha256":digest(v),"relational_sha256":digest(row)})
         # The context digest remains independently derived from SQLite fixture input.
         bad = copy.deepcopy(values[0])
         bad["receipt"]["context_sha256"] = values[1]["receipt"]["context_sha256"]
-        require(evaluate(bad)=="DENY","foreign context digest accepted")
+        actual = evaluate(bad)
+        require(actual=="DENY","foreign context digest accepted")
+        results.append({"id":"foreign_context","expected":"DENY","observed":actual,"input_sha256":digest(bad)})
         bad = copy.deepcopy(values[0])
         bad["receipt"]["operation"] = values[1]["receipt"]["operation"]
-        require(evaluate(bad)=="DENY","foreign operation accepted")
+        actual = evaluate(bad)
+        require(actual=="DENY","foreign operation accepted")
+        results.append({"id":"foreign_operation","expected":"DENY","observed":actual,"input_sha256":digest(bad)})
         require(query("SELECT to_regclass('agent_candidate.agcko_receipt_context') IS NULL AND "
                       "to_regclass('agent_candidate.agcko_receipt_request') IS NULL;")=="t","rollback incomplete")
         require(snapshot(conn,before["logical_sha256"])["status"]=="PASS_SCOPE","SQLite snapshot drift")
         print("PostgreSQL-SQLite-OPA integration: 2 HOLD, 2 DENY; exact persisted receipt reconciliation; rollback PASS; no dispatch")
+        return {"cases":results,"snapshot_sha256":before["logical_sha256"],
+                "observations":before["observations"],"receipts":before["receipts"],
+                "rollback_verified":True,"snapshot_verified":True,"relational_match":True}
     finally:
         conn.close()
         if started:

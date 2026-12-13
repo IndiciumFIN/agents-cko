@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.140 — 2026-12-13 (candidate)
+
+- Consolidate 15 actual native integration cases into one run-bound executable report: exact case population, expected/observed outcomes, policy-input and relational digests, cross-suite snapshot equality, rollback and replay checks, source SHA-256, pinned image references, commit/run/attempt identity. Six new reconciliation regressions. Replace two independent executions with one orchestrator in integrity; separate 30-day public-safe artifact, not a signed attestation or durable custody. rc.139 CI still running at implementation.
+
 ## v0.38.0-rc.139 — 2026-12-13 (candidate)
 
 - B04/B05/B06: exercise the same synthetic SQLite receipts in an isolated PostgreSQL instance using the existing verified physical fixture and receipt DDL. Exact relational round-trip comparison followed by native OPA (two HOLD and two DENY cases), rollback and SQLite snapshot checks. Deterministic UUID mapping and action digest reuse are fixture conventions only. No production DDL, external credentials, deployment, authenticated identity or operational authorization. rc.138 CI running at implementation.
