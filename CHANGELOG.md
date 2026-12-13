@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.96 — 2026-12-13 (candidate)
+
+- R03: eight native populated-relation collision probes (T277–T284) and distinct takedown request rollback positive control T285; no business identity equivalence claimed.
+- R04: synthetic local copy/restore across 58 mapped relations, exact multiset comparison and rollback cleanup (T286–T287). Foreign keys, triggers, RLS, operational backup and canonical migration not rehearsed.
+- CI requires exactly 287 distinct native test results; frozen canonical DDL and independent approval gates preserved.
+
 ## v0.38.0-rc.95 — 2026-12-13 (candidate)
 
 - R02: 120 new representation proposals, 10 existing decomposition contracts and two external-scope holds linked to exact residual fields and mapping IDs; no physical mapping or approval claimed.

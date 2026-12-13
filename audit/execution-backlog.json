@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "9b6878b126be116c87ed806031e11d2cbda4e6bc",
-  "observed_run": 49070926389,
+  "observed_commit": "f04765256e6ca512352b3cc09db5be7f5ee93cb3",
+  "observed_run": 49071232609,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -75,7 +75,7 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "rc.95: 120 candidate representation contracts plus 10 existing decomposition contracts and two external HOLD contracts reconciled to the residual population; no new column mappings or approvals.",
+      "evidence": "rc.96 candidate: eight native populated fixture collision probes and one distinct takedown request positive/rollback control; business grain and semantic equivalence remain HOLD; CI pending.",
       "remaining": "Review all 290 field definitions, including explicit hypotheses, independent identity/grain approval for eight divergences, external scope contracts, physical equivalence and IAM; no authorization."
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.95: native migration review generator binds 58 candidate entity contracts to columns, validated constraints, FK edges, forward/reverse waves and residual field references; executable DDL prohibited; CI pending.",
+      "evidence": "rc.96 candidate: isolated per-table backup/restore rehearsal for 58 mapped fixture relations with local constraints, exact row multisets, generated-column handling and subtransaction cleanup. No FK/RLS/trigger restoration, operational backup or canonical migration; CI pending.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

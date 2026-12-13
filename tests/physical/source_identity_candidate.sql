@@ -2894,6 +2894,179 @@ END
 $test$;
 RESET SESSION AUTHORIZATION;
 
+
+-- rc.96 R03: collision probes on actual populated candidate relations.
+-- A rejection demonstrates current physical key granularity, NOT approved business identity.
+DO $test$
+DECLARE rec record; relation regclass; original jsonb; candidate jsonb; changed jsonb;
+ before_count bigint; after_count bigint; intact bigint; rejected text; rejected_schema text; rejected_table text;
+BEGIN
+ FOR rec IN SELECT * FROM (VALUES
+ (277,'agent_candidate.agent_action_rules','policy_ref'),
+ (278,'source_candidate.evidence','captured_at'),
+ (279,'agent_candidate.decision_observations','observed_at'),
+ (280,'governance_candidate.processing_activities','version_ref'),
+ (281,'source_candidate.derivations','transform_ref'),
+ (282,'rights_candidate.takedown_requests','reason'),
+ (283,'rights_candidate.usage_decisions','context_ref'),
+ (284,'rights_candidate.violations','description')
+ ) AS cases(n,tbl,attribute)
+ LOOP
+  relation:=to_regclass(rec.tbl);
+  IF relation IS NULL THEN RAISE EXCEPTION 'missing collision relation %',rec.tbl; END IF;
+  EXECUTE format('SELECT to_jsonb(t) FROM %s t ORDER BY to_jsonb(t)::text LIMIT 1',relation) INTO original;
+  IF original IS NULL OR NOT original ? rec.attribute THEN RAISE EXCEPTION 'missing collision source %',rec.tbl; END IF;
+  IF rec.attribute='captured_at' THEN
+   changed:=to_jsonb((original->>rec.attribute)::timestamptz-interval '1 second');
+  ELSIF rec.attribute='observed_at' THEN
+   changed:=to_jsonb((original->>rec.attribute)::timestamptz+interval '1 second');
+  ELSE
+   changed:=to_jsonb((original->>rec.attribute)||'-rc96-collision');
+  END IF;
+  candidate:=jsonb_set(original,ARRAY[rec.attribute],changed,false);
+  IF candidate=original THEN RAISE EXCEPTION 'collision did not vary business attribute'; END IF;
+  EXECUTE format('SELECT count(*) FROM %s',relation) INTO before_count;
+  BEGIN
+   EXECUTE format('INSERT INTO %s SELECT (jsonb_populate_record(NULL::%s,$1)).*',relation,relation) USING candidate;
+   RAISE EXCEPTION 'same physical key unexpectedly accepted %',rec.tbl;
+  EXCEPTION WHEN unique_violation THEN
+   GET STACKED DIAGNOSTICS rejected=CONSTRAINT_NAME,rejected_schema=SCHEMA_NAME,rejected_table=TABLE_NAME;
+   IF rejected_schema<>split_part(rec.tbl,'.',1) OR rejected_table<>split_part(rec.tbl,'.',2)
+      OR NOT EXISTS(SELECT FROM pg_constraint WHERE conrelid=relation AND conname=rejected AND contype IN ('p','u'))
+   THEN RAISE; END IF;
+  END;
+  EXECUTE format('SELECT count(*) FROM %s',relation) INTO after_count;
+  EXECUTE format('SELECT count(*) FROM %s t WHERE to_jsonb(t)=$1',relation) INTO intact USING original;
+  IF before_count<>after_count OR intact<>1 THEN RAISE EXCEPTION 'collision changed original %',rec.tbl; END IF;
+  RAISE NOTICE 'PASS T% same physical key rejected without overwrite in %; constraint %; business identity HOLD',rec.n,rec.tbl,rejected;
+ END LOOP;
+END
+$test$;
+
+-- Positive control: separate takedown requests for the same edition, then undo the inserted row.
+DO $test$
+DECLARE original jsonb; candidate jsonb; n bigint; baseline bigint; fresh uuid:=gen_random_uuid();
+BEGIN
+ SELECT to_jsonb(t) INTO STRICT original FROM rights_candidate.takedown_requests t ORDER BY request_id LIMIT 1;
+ SELECT count(*) INTO baseline FROM rights_candidate.takedown_requests;
+ candidate:=jsonb_set(original,'{request_id}',to_jsonb(fresh),false);
+ BEGIN
+  INSERT INTO rights_candidate.takedown_requests
+  SELECT (jsonb_populate_record(NULL::rights_candidate.takedown_requests,candidate)).*;
+  SELECT count(*) INTO n FROM rights_candidate.takedown_requests WHERE request_id=fresh
+   AND edition_id=(original->>'edition_id')::uuid AND tenant_id=(original->>'tenant_id')::uuid;
+  IF n<>1 THEN RAISE EXCEPTION 'distinct request was not preserved'; END IF;
+  RAISE EXCEPTION USING ERRCODE='ZX001',MESSAGE='intentional synthetic rollback';
+ EXCEPTION WHEN SQLSTATE 'ZX001' THEN NULL;
+ END;
+ IF EXISTS(SELECT FROM rights_candidate.takedown_requests WHERE request_id=fresh)
+    OR (SELECT count(*) FROM rights_candidate.takedown_requests)<>baseline
+ THEN RAISE EXCEPTION 'request rollback failed'; END IF;
+ RAISE NOTICE 'PASS T285 distinct request same edition preserved and rolled back';
+END
+$test$;
+
+-- R04: isolated local copy/restore rehearsal using current fixture shape, never canonical migration.
+-- LIKE INCLUDING ALL retains local checks/indexes/generated columns; FKs, triggers, RLS,
+-- operational backup custody, real backfill, and dependency-ordered deployment are NOT rehearsed.
+DO $test$
+DECLARE tbl text; relation regclass; columns text; n bigint; restored bigint; mismatch bigint;
+ tables_checked integer:=0; nonempty integer:=0; total_rows bigint:=0;
+BEGIN
+ FOREACH tbl IN ARRAY ARRAY[
+ 'source_candidate.registry',
+ 'source_candidate.editions',
+ 'source_candidate.authority_assessments',
+ 'source_candidate.verifications',
+ 'rights_candidate.usage_decisions',
+ 'rights_candidate.authorizations',
+ 'rights_candidate.revocations',
+ 'rights_candidate.takedown_requests',
+ 'rights_candidate.violations',
+ 'source_candidate.legal_holds',
+ 'source_candidate.evidence',
+ 'source_candidate.derivations',
+ 'agent_candidate.agent_versions',
+ 'agent_candidate.action_requests',
+ 'agent_candidate.agent_action_rules',
+ 'agent_candidate.runs',
+ 'agent_candidate.decision_observations',
+ 'identity_candidate.access_grants',
+ 'identity_candidate.agent_entitlements',
+ 'identity_candidate.delegations',
+ 'identity_candidate.external_permissions',
+ 'identity_candidate.privileged_access_reviews',
+ 'rights_candidate.rights_holders',
+ 'rights_candidate.licenses',
+ 'rights_candidate.license_versions',
+ 'rights_candidate.obligations',
+ 'rights_candidate.obligation_fulfillments',
+ 'rights_candidate.attributions',
+ 'governance_candidate.datasets',
+ 'governance_candidate.retention_rules',
+ 'governance_candidate.dispositions',
+ 'governance_candidate.processing_activities',
+ 'governance_candidate.anonymization_assessments',
+ 'risk_candidate.assessments',
+ 'risk_candidate.control_links',
+ 'risk_candidate.impact_assessments',
+ 'risk_candidate.treatments',
+ 'risk_candidate.exceptions',
+ 'risk_candidate.reviews',
+ 'risk_candidate.evaluations',
+ 'security_candidate.systems',
+ 'security_candidate.security_states',
+ 'security_candidate.incident_records',
+ 'security_candidate.tool_versions',
+ 'security_candidate.policy_decisions',
+ 'security_candidate.action_approvals',
+ 'release_candidate.distributions',
+ 'release_candidate.acknowledgements',
+ 'release_candidate.preservation_checks',
+ 'release_candidate.constraint_registry',
+ 'release_candidate.quality_results',
+ 'release_candidate.activities',
+ 'release_candidate.ingestions',
+ 'release_candidate.deployments',
+ 'release_candidate.manifest_entries',
+ 'release_candidate.manifests',
+ 'release_candidate.citations',
+ 'release_candidate.source_metadata'
+ ] LOOP
+  relation:=to_regclass(tbl);
+  IF relation IS NULL THEN RAISE EXCEPTION 'missing rehearsal relation %',tbl; END IF;
+  SELECT string_agg(quote_ident(attname),',' ORDER BY attnum) INTO columns
+   FROM pg_attribute WHERE attrelid=relation AND attnum>0 AND NOT attisdropped AND attgenerated='';
+  IF columns IS NULL THEN RAISE EXCEPTION 'no writable columns %',tbl; END IF;
+  BEGIN
+   EXECUTE format('CREATE TEMP TABLE agcko_rc96_backup ON COMMIT DROP AS SELECT * FROM %s',relation);
+   EXECUTE format('CREATE TEMP TABLE agcko_rc96_restore (LIKE %s INCLUDING ALL) ON COMMIT DROP',relation);
+   EXECUTE format('INSERT INTO pg_temp.agcko_rc96_restore (%s) SELECT %s FROM pg_temp.agcko_rc96_backup',columns,columns);
+   SELECT count(*) INTO n FROM pg_temp.agcko_rc96_backup;
+   SELECT count(*) INTO restored FROM pg_temp.agcko_rc96_restore;
+   SELECT count(*) INTO mismatch FROM (
+    (SELECT to_jsonb(t) FROM pg_temp.agcko_rc96_backup t EXCEPT ALL SELECT to_jsonb(t) FROM pg_temp.agcko_rc96_restore t)
+    UNION ALL
+    (SELECT to_jsonb(t) FROM pg_temp.agcko_rc96_restore t EXCEPT ALL SELECT to_jsonb(t) FROM pg_temp.agcko_rc96_backup t)
+   ) differences;
+   IF n<>restored OR mismatch<>0 THEN RAISE EXCEPTION 'restore population mismatch %',tbl; END IF;
+   EXECUTE format('SELECT count(*) FROM ((SELECT to_jsonb(t) FROM %s t EXCEPT ALL SELECT to_jsonb(t) FROM pg_temp.agcko_rc96_backup t) UNION ALL (SELECT to_jsonb(t) FROM pg_temp.agcko_rc96_backup t EXCEPT ALL SELECT to_jsonb(t) FROM %s t)) differences',relation,relation) INTO mismatch;
+   IF mismatch<>0 THEN RAISE EXCEPTION 'source changed during rehearsal %',tbl; END IF;
+   RAISE EXCEPTION USING ERRCODE='ZX002',MESSAGE='intentional rehearsal rollback';
+  EXCEPTION WHEN SQLSTATE 'ZX002' THEN NULL;
+  END;
+  IF to_regclass('pg_temp.agcko_rc96_backup') IS NOT NULL OR to_regclass('pg_temp.agcko_rc96_restore') IS NOT NULL
+   THEN RAISE EXCEPTION 'temporary rehearsal objects survived %',tbl; END IF;
+  tables_checked:=tables_checked+1;
+  total_rows:=total_rows+n;
+  IF n>0 THEN nonempty:=nonempty+1; END IF;
+ END LOOP;
+ IF tables_checked<>58 OR nonempty=0 OR total_rows=0 THEN RAISE EXCEPTION 'rehearsal population incomplete'; END IF;
+ RAISE NOTICE 'PASS T286 synthetic copy/restore exact row multiset for % mapped tables, % nonempty, % rows',tables_checked,nonempty,total_rows;
+ RAISE NOTICE 'PASS T287 all 58 temporary backup/restore pairs removed by subtransaction rollback';
+END
+$test$;
+
 -- rc.86 N01/N02: collect actual PostgreSQL catalog metadata before rollback.
 DO $test$
 DECLARE rec record; relation regclass; shape jsonb; n integer:=0;
