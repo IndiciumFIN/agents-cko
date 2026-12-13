@@ -1,5 +1,5 @@
 import unittest
-from seed_apt_update_review import parse_policy, review, targets
+from observe_apt_update_candidates import parse_policy, review, targets
 
 
 class AptReviewTests(unittest.TestCase):

@@ -13225,6 +13225,36 @@
         "reference_commit": "40a23795d90d478e2c14a98b9dbd644a5c5efe2f"
       }
     ],
-    "corrected_common_license_test": "tests/test_seed_common_license_evidence.py"
+    "corrected_common_license_test": "tests/test_seed_common_license_evidence.py",
+    "renamed_scan_modules": [
+      {
+        "source": "scripts/seed_apt_update_review.py",
+        "destination": "scripts/observe_apt_update_candidates.py",
+        "git_blob": "6a2907f0173d247c58a611f51d3c331dcc3fe1dc",
+        "mode": "100644",
+        "reference_commit": "097f730853269bd350bace09adb8b691c1fb948e"
+      },
+      {
+        "source": "scripts/seed_archive_rescan.py",
+        "destination": "scripts/compare_retained_archive_scans.py",
+        "git_blob": "ba1bdb51d98526ee1c8fbf1280f445e345ac7183",
+        "mode": "100644",
+        "reference_commit": "097f730853269bd350bace09adb8b691c1fb948e"
+      },
+      {
+        "source": "scripts/seed_homologation_queue.py",
+        "destination": "scripts/generate_supply_chain_review_queue.py",
+        "git_blob": "00fd26125769c595ce8ae9691eaf2b79a26f2753",
+        "mode": "100644",
+        "reference_commit": "097f730853269bd350bace09adb8b691c1fb948e"
+      },
+      {
+        "source": "scripts/ubuntu_residual_vendor_review.py",
+        "destination": "scripts/review_ubuntu_vendor_vulnerabilities.py",
+        "git_blob": "d574e38f9460f4bb18f394956d36e2b3f4688a38",
+        "mode": "100644",
+        "reference_commit": "097f730853269bd350bace09adb8b691c1fb948e"
+      }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 import json
 import unittest
-from ubuntu_residual_vendor_review import check, classify, compare_debian, fetch
+from review_ubuntu_vendor_vulnerabilities import check, classify, compare_debian, fetch
 from urllib.error import HTTPError, URLError
 
 

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from ubuntu_residual_vendor_review import compare_debian
+from review_ubuntu_vendor_vulnerabilities import compare_debian
 
 NAME = re.compile(r"[a-z0-9][a-z0-9+.-]{0,199}")
 VERSION = re.compile(r"[0-9][A-Za-z0-9.+:~_-]{0,199}")

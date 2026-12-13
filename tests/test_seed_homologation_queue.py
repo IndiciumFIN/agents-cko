@@ -1,5 +1,5 @@
 import unittest
-from seed_homologation_queue import queue
+from generate_supply_chain_review_queue import queue
 
 
 class QueueTests(unittest.TestCase):

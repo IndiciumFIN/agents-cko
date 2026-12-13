@@ -976,12 +976,12 @@ jobs:
           SCAN_JSON: ${{ steps.scan.outputs.json }}
         run: |
           python3 scripts/residual_container_review.py --scan "$SCAN_JSON" --report seed-result.json --output seed-residual.json
-          python3 scripts/ubuntu_residual_vendor_review.py --residual seed-residual.json --publications seed-publications.json --output seed-vendor-review.json
+          python3 scripts/review_ubuntu_vendor_vulnerabilities.py --residual seed-residual.json --publications seed-publications.json --output seed-vendor-review.json
       - name: Consolidate alternative homologation work queue
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_homologation_queue.py
-          python3 scripts/seed_homologation_queue.py --manifest seed-manifest.json --licenses seed-distribution-review.json --residual seed-residual.json --vendor seed-vendor-review.json --output seed-homologation-queue.json
+          python3 scripts/generate_supply_chain_review_queue.py --manifest seed-manifest.json --licenses seed-distribution-review.json --residual seed-residual.json --vendor seed-vendor-review.json --output seed-homologation-queue.json
       - name: Rescan exact alternative archive
         id: seed_archive_rescan
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
@@ -1000,12 +1000,12 @@ jobs:
           RESCAN_JSON: ${{ steps.seed_archive_rescan.outputs.json }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_archive_rescan.py
-          python3 scripts/seed_archive_rescan.py --manifest seed-manifest.json --archive seed-image.tar --initial seed-residual.json --vendor seed-vendor-review.json --scan "$RESCAN_JSON" --output seed-archive-rescan.json
+          python3 scripts/compare_retained_archive_scans.py --manifest seed-manifest.json --archive seed-image.tar --initial seed-residual.json --vendor seed-vendor-review.json --scan "$RESCAN_JSON" --output seed-archive-rescan.json
       - name: Observe available updates without installing packages
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         run: |
           python3 -m unittest discover -s tests -p test_seed_apt_update_review.py
-          python3 scripts/seed_apt_update_review.py --manifest seed-manifest.json --vendor seed-vendor-review.json --output seed-apt-update-review.json
+          python3 scripts/observe_apt_update_candidates.py --manifest seed-manifest.json --vendor seed-vendor-review.json --output seed-apt-update-review.json
       - name: Build only vendor-fixed and APT-verified experimental updates
         id: seed_verified_update
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
@@ -1238,7 +1238,7 @@ jobs:
         run: python3 scripts/source_package_publications.py --sbom candidate-sbom.spdx.json --manifest candidate-image-manifest.json --installed installed-package-rights.json --output source-publication-review.json
       - name: Reconcile Ubuntu residual vendor status
         if: ${{ steps.package.outputs.eligible == 'true' && matrix.image-key == 'development' }}
-        run: python3 scripts/ubuntu_residual_vendor_review.py --residual residual-vulnerability-review.json --publications source-publication-review.json --output ubuntu-vendor-review.json
+        run: python3 scripts/review_ubuntu_vendor_vulnerabilities.py --residual residual-vulnerability-review.json --publications source-publication-review.json --output ubuntu-vendor-review.json
       - name: Reconcile Medium findings, dependencies and vendor evidence
         if: ${{ steps.package.outputs.eligible == 'true' }}
         run: python3 scripts/medium_residual_plan.py --directory . --rebuild rebuild-result.json --output medium-remediation-plan.json
