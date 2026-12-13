@@ -1608,5 +1608,30 @@
     "formal_approval": false,
     "production_authorized": false,
     "promotion_authorized": false
+  },
+  "f03_import": {
+    "source_archive": "Agents-CKO-F03-F17.zip",
+    "source_sha256": "6a7b2e3e43cd8abd772fd3fbe8d1b5909fe09b7253d3fc3f7e7fab018c55e2d5",
+    "source_commits_local_only": [
+      "72df125",
+      "f311b98"
+    ],
+    "status": "IMPLEMENTED_CI_PENDING",
+    "integration": "ADAPTED_SOURCE_MODULES_NOT_VERBATIM_IMPORT",
+    "gaps": {
+      "GAP-01": "CSAF_STANDARD_ID_LIST_VALIDATION",
+      "GAP-02": "XCCDF_CHILD_RESULT_IDREF",
+      "GAP-03": "RECOMPUTED_CLASSIFICATION_COUNTS",
+      "GAP-04": "RECOMPUTED_CVSS",
+      "GAP-05": "DETACHED_VERIFICATION_ADAPTER_HOLD_APPROVED_ANCHOR",
+      "GAP-06": "DPKG_SUBSET_ONLY_HOLD_FULL_OVAL",
+      "GAP-07": "ADDITIVE_MACROLOT_RUNNER",
+      "GAP-08": "FOUR_SCHEMA_TEST",
+      "GAP-09": "BOUNDED_USN_OBSERVATION_HOLD_FULL_OPERATION",
+      "GAP-10": "FIRST_PINNED_REFERENCE_PENDING_CI"
+    },
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }

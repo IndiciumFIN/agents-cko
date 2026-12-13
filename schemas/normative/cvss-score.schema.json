@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "vector",
+    "version",
+    "base_score",
+    "severity",
+    "status",
+    "method"
+  ],
+  "properties": {
+    "vector": {
+      "type": "string"
+    },
+    "version": {
+      "enum": [
+        "2.0",
+        "3.0",
+        "3.1",
+        "4.0"
+      ]
+    },
+    "base_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 10
+    },
+    "severity": {
+      "enum": [
+        null,
+        "NONE",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "status": {
+      "enum": [
+        "OBSERVED",
+        "HOLD"
+      ]
+    },
+    "method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "OBSERVED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "base_score": {
+            "type": "number"
+          },
+          "method": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "base_score": {
+            "type": "null"
+          },
+          "severity": {
+            "type": "null"
+          },
+          "method": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

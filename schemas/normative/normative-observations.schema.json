@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "scope",
+    "commit",
+    "run_id",
+    "run_attempt",
+    "image_key",
+    "archive_sha256",
+    "rows",
+    "source_registry",
+    "identity_reconciliation",
+    "divergence",
+    "cvss_scores",
+    "usn_observations",
+    "risk_accepted",
+    "formal_approval",
+    "production_authorized",
+    "promotion_authorized"
+  ],
+  "properties": {
+    "scope": {
+      "const": "NORMATIVE_OBSERVATIONS_NOT_APPLICABILITY_OR_APPROVAL"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "run_attempt": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "image_key": {
+      "enum": [
+        "postgres",
+        "development"
+      ]
+    },
+    "archive_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rows": {
+      "type": "array"
+    },
+    "source_registry": {
+      "type": "array"
+    },
+    "identity_reconciliation": {
+      "type": "object"
+    },
+    "divergence": {
+      "type": "object"
+    },
+    "cvss_scores": {
+      "type": "array"
+    },
+    "usn_observations": {
+      "type": "object"
+    },
+    "risk_accepted": {
+      "const": 0
+    },
+    "formal_approval": {
+      "const": false
+    },
+    "production_authorized": {
+      "const": false
+    },
+    "promotion_authorized": {
+      "const": false
+    }
+  }
+}

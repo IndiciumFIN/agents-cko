@@ -18,6 +18,7 @@ from urllib.error import URLError
 from datetime import datetime, timezone
 from medium_residual_plan import derive
 from openvex_investigation import SCHEMA_COMMIT, SCHEMA_BLOB
+import normative_sources, normative_usn, normative_identity, normative_reconciliation, normative_cvss, normative_csaf, normative_scap
 
 CVE=re.compile(r"CVE-[0-9]{4}-[0-9]{4,}")
 HEX=re.compile(r"[a-f0-9]{64}")
@@ -162,9 +163,12 @@ def observe(directory,rebuild,schema_dir,get=fetch):
             sources[sid]=(group["source_package"],group["publication_evidence"].get("section"))
     for sid in ambiguous: sources.pop(sid,None)
     cves={r["vulnerability_id"] for r in plan["rows"] if isinstance(r["vulnerability_id"],str) and CVE.fullmatch(r["vulnerability_id"])}
+    registry={}
     def load(url,limit):
-        try: return get(url,limit)
-        except (OSError,ValueError,URLError): return None
+        source="osv_ubuntu" if url.startswith(OSV) else "oval_ubuntu" if url==OVAL else "alpine_secdb"
+        observation=normative_sources.acquire(url,source,limit=limit,getter=get)
+        registry[url]=normative_sources.public_view(observation)
+        return observation["raw"]
     docs={}; oval={}; oval_digest=None; alp={}
     if m["image_key"]=="development":
         with ThreadPoolExecutor(max_workers=8) as pool:
@@ -190,7 +194,31 @@ def observe(directory,rebuild,schema_dir,get=fetch):
                 item["vendor_observation"]=dict(alpine_index(alp[section],cve,source,section),source_sha256=sha(alp[section]),url=ALPINE+section+".json")
         except (KeyError,ValueError,TypeError,AttributeError): pass
         rows.append(item)
-    doc=cdx(plan,read(directory/"candidate-sbom.spdx.json"),m,read(directory/"candidate-openvex.json"))
+    sbom=read(directory/"candidate-sbom.spdx.json")
+    identities=normative_identity.reconcile_sbom(sbom)
+    by_id={r["spdx_id"]:r["status"] for r in identities["rows"]}
+    cvss={}
+    notice_refs={}
+    for cve,raw in docs.items():
+        if raw is None:continue
+        try:
+            source_doc=json.loads(raw)
+            if source_doc.get("id")!="UBUNTU-"+cve or cve not in source_doc.get("upstream",[]) or source_doc.get("withdrawn"):continue
+            notice_refs[cve]=normative_usn.usn_ids_from_osv(raw)
+            for sev in source_doc.get("severity",[]):
+                vector=sev.get("score")
+                if isinstance(vector,str) and vector not in cvss and len(cvss)<1000:
+                    try:cvss[vector]=normative_cvss.score_base(vector)
+                    except ValueError:pass
+        except (ValueError,TypeError,AttributeError):continue
+    # Bounded retrieval; source notices are observations, not applicability claims.
+    all_notices=sorted({n for ids in notice_refs.values() for n in ids})
+    notices=normative_usn.collect(all_notices[:100],["noble","24.04 LTS"],fetch=get)
+    for notice in notices.values():
+        registry[notice["url"]]={k:v for k,v in notice.items() if k not in ("parsed","parse_status")}
+    inputs=classification_inputs(plan,rows,identities)
+    divergence=normative_reconciliation.reconcile(inputs)
+    doc=cdx(plan,sbom,m,read(directory/"candidate-openvex.json"))
     validate_cdx(doc,schema_dir)
     report={"scope":"NORMATIVE_OBSERVATIONS_NOT_APPLICABILITY_OR_APPROVAL",
             **{k:plan[k] for k in ("commit","run_id","run_attempt","image_key","archive_sha256","local_image_id","medium_matches")},
@@ -201,7 +229,37 @@ def observe(directory,rebuild,schema_dir,get=fetch):
             "csaf_status":"HOLD_AUTHENTICATED_PROVIDER_DOCUMENT_REQUIRED",
             "cdx_schema_commit":CDX_COMMIT,"cdx_status":"PASS_SCOPE","risk_accepted":0,
             "formal_approval":False,"production_authorized":False,"promotion_authorized":False}
+    report.update(source_registry=sorted(registry.values(),key=lambda e:e["url"]),identity_reconciliation=identities,divergence=divergence,cvss_scores=[cvss[k] for k in sorted(cvss)],usn_observations=notices,usn_cve_references=notice_refs,usn_requested=len(all_notices),usn_retrieved=len(notices),usn_truncated=len(all_notices)>100)
     return report,doc
+
+def classification_inputs(plan,rows,identities):
+    by_id={r["spdx_id"]:r["status"] for r in identities["rows"]}
+    result=[]
+    for planned,row in zip(plan["rows"],rows):
+        v=row["vendor_observation"];source_status={}
+        if v.get("source_sha256") and not v.get("withdrawn"):source_status["vendor_reference"]="OBSERVED"
+        if row["oval_definition_ids"]:source_status["oval_reference"]="OBSERVED"
+        result.append({"observation_sha256":planned["observation_sha256"],"vulnerability_id":planned["vulnerability_id"],"spdx_id":planned["spdx_id"],"identity_status":by_id.get(planned["spdx_id"],normative_reconciliation.UNRESOLVED),"claims":[],"source_status":source_status})
+    return result
+
+def verify_f03_extension(r,plan,sbom):
+    normative_sources.validate_registry(r["source_registry"])
+    identities=normative_identity.reconcile_sbom(sbom)
+    require(r["identity_reconciliation"]==identities,"identity reconstruction")
+    normative_reconciliation.validate(r["divergence"],classification_inputs(plan,r["rows"],identities))
+    normative_cvss.verify_scores(r["cvss_scores"])
+    require(len({x["vector"] for x in r["cvss_scores"]})==len(r["cvss_scores"]),"CVSS duplicate")
+    sources={x["url"]:x for x in r["source_registry"]}
+    for x in r["rows"]:
+        v=x["vendor_observation"]
+        if "source_sha256" in v:
+            require(v["url"] in sources and sources[v["url"]]["status"]=="OBSERVED" and sources[v["url"]]["sha256"]==v["source_sha256"],"vendor source binding")
+    for notice_id,notice in r["usn_observations"].items():
+        normative_usn.notice_id(notice_id)
+        require(notice["url"]==normative_usn.NOTICE_URL%notice_id and notice["url"] in sources and notice["sha256"]==sources[notice["url"]]["sha256"],"USN source binding")
+    requested={n for ids in r["usn_cve_references"].values() for n in ids}
+    require(type(r["usn_requested"]) is int and r["usn_requested"]==len(requested) and r["usn_retrieved"]==len(r["usn_observations"]) and set(r["usn_observations"])==set(sorted(requested)[:100]) and r["usn_truncated"]==(len(requested)>100),"USN population")
+    return {"identity_components":identities["components"],"divergence_counts":r["divergence"]["counts"],"cvss_vectors":len(r["cvss_scores"]),"usn_observations":len(r["usn_observations"]),"publisher_authentication":"HOLD_NO_APPROVED_ANCHOR","oval_applicability":"HOLD_SUPPORTED_SUBSET_NOT_FULL_EVALUATION","scap_execution":"HOLD_NO_APPROVED_BENCHMARK","risk_accepted":False}
 
 def verify_retained(directory,plan,manifest):
     raw=(directory/"normative-observations.json").read_bytes()
@@ -216,7 +274,8 @@ def verify_retained(directory,plan,manifest):
     require(r["cdx_sha256"]==sha((directory/"candidate-cyclonedx-vex.json").read_bytes()),"CycloneDX digest")
     require([(x["observation_sha256"],x["match_count"]) for x in r["rows"]]==[(x["observation_sha256"],x["match_count"]) for x in plan["rows"]],"normative population")
     require(all(x["risk_accepted"] is False and x["applicability"]=="HOLD_INDEPENDENT_REVIEW" for x in r["rows"]),"waiver")
-    return {"image_key":r["image_key"],"medium_matches":r["medium_matches"],
+    f03=verify_f03_extension(r,plan,read(directory/"candidate-sbom.spdx.json"))
+    return {"f03_extension":f03,"image_key":r["image_key"],"medium_matches":r["medium_matches"],
             "osv_documents_observed":r["osv_documents_observed"],"oval_status":r["oval_status"],
             "vendor_observed_matches":sum(x["match_count"] for x in r["rows"] if x["vendor_observation"].get("source_sha256")),
             "csaf_status":r["csaf_status"],"scap_status":r["scap_status"],"cdx_status":r["cdx_status"],

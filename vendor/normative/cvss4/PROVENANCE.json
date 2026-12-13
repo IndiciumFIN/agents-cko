@@ -1,0 +1,16 @@
+{
+  "repository": "FIRSTdotorg/cvss-v4-calculator",
+  "commit": "c5b0d409ae9f57c44264c6ce5f27d89298e1d32a",
+  "git_blobs": {
+    "cvss_lookup.js": "aecacfc340aac0061308903d07ea60624d81f55a",
+    "max_composed.js": "fc62609dcfa5bac5a74bc3d7fd908cf491d4817b",
+    "max_severity.js": "f96f4076ef911542b0765232f05978e3874d7205",
+    "metrics.js": "2c0f237525d542cad32b8ab405b91a512321ab0b",
+    "cvss_score.js": "80ba4bade603324eec196f1fac1c736e22dd63a5",
+    "LICENSE": "2414303531f03f8f1ecb6e3217e7303ee376f0b0"
+  },
+  "license": "BSD-2-Clause",
+  "scope": "DIAGNOSTIC_REFERENCE_NOT_FORMAL_LICENSE_APPROVAL",
+  "distribution_authorized": false,
+  "production_authorized": false
+}
