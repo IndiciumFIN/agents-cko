@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "6abef2bb711544c1674f298eb635e468b1b74047",
-  "observed_run": 49074040083,
+  "observed_commit": "40f28c2f49bfebd3feff8684284c04c74e9208fd",
+  "observed_run": 49074459947,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.99: 287 native cases passed; integrity/restore failed before execution due to Python string literal syntax regression. rc.100 restores previously validated fixture boundary function, retains effective ACL and exact catalog diagnostics, adds real fixture boundary regression; CI pending. Lote 01 only.",
+      "evidence": "rc.100 confirmed 287 native physical tests and integrity; full restore stopped before source catalog capture with PostgreSQL error ACL arrays must be one-dimensional. rc.101 guards empty ACLs with NULLIF before aclexplode, retains strict effective ACL and exact drift comparison and adds bounded stderr diagnostics. Original catalog mismatch not yet resolved. Lote 01 only.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

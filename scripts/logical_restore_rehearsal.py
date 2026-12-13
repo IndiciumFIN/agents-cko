@@ -28,13 +28,13 @@ SELECT jsonb_build_object(
  'acl',COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
  CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
  ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
- FROM aclexplode(COALESCE(r.raw_acl,acldefault('r',r.owner_id))) x),'[]'::jsonb),'owner',r.owner,
+ FROM aclexplode(NULLIF(COALESCE(r.raw_acl,acldefault('r',r.owner_id)), '{}'::aclitem[])) x),'[]'::jsonb),'owner',r.owner,
  'columns',COALESCE((SELECT jsonb_agg(jsonb_build_array(a.attname,format_type(a.atttypid,a.atttypmod),
  a.attnotnull,a.attgenerated::text,a.attidentity::text,pg_get_expr(d.adbin,d.adrelid),
  COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
  CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
  ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
- FROM aclexplode(COALESCE(a.attacl,'{}'::aclitem[])) x),'[]'::jsonb)) ORDER BY a.attnum)
+ FROM aclexplode(NULLIF(a.attacl, '{}'::aclitem[])) x),'[]'::jsonb)) ORDER BY a.attnum)
  FROM pg_attribute a LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum
  WHERE a.attrelid=r.oid AND a.attnum>0 AND NOT a.attisdropped),'[]'::jsonb),
  'constraints',COALESCE((SELECT jsonb_agg(jsonb_build_array(c.conname,c.contype::text,
@@ -54,7 +54,7 @@ SELECT jsonb_build_array(n.nspname,p.proname,pg_get_function_identity_arguments(
  pg_get_functiondef(p.oid),COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
  CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
  ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
- FROM aclexplode(COALESCE(p.proacl,acldefault('f',p.proowner))) x),'[]'::jsonb),pg_get_userbyid(p.proowner))
+ FROM aclexplode(NULLIF(COALESCE(p.proacl,acldefault('f',p.proowner)), '{}'::aclitem[])) x),'[]'::jsonb),pg_get_userbyid(p.proowner))
  FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
  WHERE n.nspname IN (%s) AND p.prokind IN ('f','p') ORDER BY 1;
 """ % SCHEMA_LIST
@@ -62,7 +62,7 @@ NAMESPACES = """
 SELECT jsonb_build_array(nspname,COALESCE((SELECT jsonb_agg(jsonb_build_array(pg_get_userbyid(x.grantor),
  CASE WHEN x.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(x.grantee) END,x.privilege_type,x.is_grantable)
  ORDER BY x.grantor,x.grantee,x.privilege_type,x.is_grantable)
- FROM aclexplode(COALESCE(nspacl,acldefault('n',nspowner))) x),'[]'::jsonb),pg_get_userbyid(nspowner))
+ FROM aclexplode(NULLIF(COALESCE(nspacl,acldefault('n',nspowner)), '{}'::aclitem[])) x),'[]'::jsonb),pg_get_userbyid(nspowner))
  FROM pg_namespace WHERE nspname IN (%s) ORDER BY nspname;
 """ % SCHEMA_LIST
 
@@ -144,9 +144,16 @@ def rehearse(container, output):
     role_list = ",".join("'" + role + "'" for role in ROLES)
 
     def cmd(args, data=None):
-        return subprocess.run(["docker", "exec", "-i", container, *args], input=data,
-                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                              check=True, timeout=180).stdout
+        try:
+            return subprocess.run(["docker", "exec", "-i", container, *args], input=data,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                  check=True, timeout=180).stdout
+        except subprocess.CalledProcessError as error:
+            # This command is limited to the synthetic disposable CI service.
+            print("RESTORE_COMMAND_FAILURE", args[0], error.returncode,
+                  (error.stderr or b"").decode("utf-8", errors="replace")[-4000:],
+                  file=sys.stderr, flush=True)
+            raise
 
     def query(db, sql):
         return cmd(["psql", "-XqAt", "-U", "postgres", "-d", db,

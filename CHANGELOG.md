@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.101 — 2026-12-13 (candidate)
+
+- Lote 01 only: fix PostgreSQL ACL expansion on zero-dimensional empty arrays (observed rc.100 server error). Convert empty ACL arrays to NULL for expansion while retaining explicit empty effective permissions and owner defaults for NULL object ACLs.
+- Preserve strict metadata/data comparison, add one regression test and bounded stderr diagnostics for failed synthetic CI commands. Original rc.98 catalog mismatch still requires confirmation.
+- rc.100 confirmed integrity, 287 physical cases and 240 representation checks; no subsequent macrolot started.
+
 ## v0.38.0-rc.100 — 2026-12-13 (candidate)
 
 - Lote 01 only: repair rc.99 Python string-literal regression using the previously executed fixture boundary implementation; retain exact catalog diagnostics and effective ACL comparison.

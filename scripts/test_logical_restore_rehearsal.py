@@ -59,5 +59,11 @@ class RestoreRehearsalTests(unittest.TestCase):
         self.assertNotIn("\nROLLBACK;", candidate)
         self.assertTrue(candidate.startswith(original.split("\nROLLBACK;",1)[0]))
 
+    def test_empty_acl_is_not_expanded(self):
+        self.assertEqual(CATALOG.count("aclexplode(NULLIF("), 2)
+        self.assertIn("NULLIF(a.attacl, '{}'::aclitem[])", CATALOG)
+        self.assertEqual(FUNCTIONS.count("aclexplode(NULLIF("), 1)
+        self.assertEqual(NAMESPACES.count("aclexplode(NULLIF("), 1)
+
 if __name__ == "__main__":
     unittest.main()
