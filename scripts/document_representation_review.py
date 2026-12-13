@@ -64,9 +64,15 @@ def derive(root=ROOT):
         baseline=hashlib.sha256(zero_bytes(path)).hexdigest()
         if baseline!=sha[path] or baseline!=doc["sha256"]:
             raise ValueError("frozen Markdown digest mismatch")
-        rows.append({"artifact_id":doc["artifact_id"],"current_path":p.relative_to(root).as_posix(),"sha256":digest,"baseline_sha256":baseline,"current_differs_from_baseline":digest!=baseline,**inspect(raw)})
+        if p.suffix == ".json":
+            template = json.loads(raw)
+            if template["artifact_id"] != doc["artifact_id"] or template["document_profile"] != "TPL" or template["historical_predecessor"]["profile"] != "AUD":
+                raise ValueError("unexpected Markdown profile transition")
+            rows.append({"artifact_id":doc["artifact_id"],"current_path":p.relative_to(root).as_posix(),"sha256":digest,"baseline_sha256":baseline,"current_differs_from_baseline":True,"representation_scope":"FROZEN_MARKDOWN_ONLY_CURRENT_JSON_TEMPLATE",**inspect(zero_bytes(path))})
+        else:
+            rows.append({"artifact_id":doc["artifact_id"],"current_path":p.relative_to(root).as_posix(),"sha256":digest,"baseline_sha256":baseline,"current_differs_from_baseline":digest!=baseline,"representation_scope":"CURRENT_MARKDOWN",**inspect(raw)})
     return {"scope":"MARKDOWN_REPRESENTATION_OBSERVATION_NOT_ACCESSIBILITY_ACCEPTANCE",
-            "documents":len(rows),"utf8_readable":sum(r["utf8_readable"] for r in rows),
+            "documents":len(rows),"current_markdown_documents":sum(r["representation_scope"]=="CURRENT_MARKDOWN" for r in rows),"historical_markdown_converted":sum(r["representation_scope"]!="CURRENT_MARKDOWN" for r in rows),"utf8_readable":sum(r["utf8_readable"] for r in rows),
             "language_declared":sum(r["language_declared"] is not None for r in rows),
             "heading_review_required":sum(r["h1_count"]!=1 or r["heading_level_jumps"]>0 or r["unclosed_fence"] for r in rows),
             "formal_approval":False,"production_authorized":False,"records":rows}

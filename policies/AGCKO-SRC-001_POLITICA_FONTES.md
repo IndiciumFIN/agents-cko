@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-SRC-001 |
-| Versão | 0.6.0 |
+| Versão | 0.7.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1h3YFm9oESmmqW4HagRlNtxuTbBNEfnf_ |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes |
+| Motivo da revisão | Critérios de auditoria de aquisição e recuperação de fontes |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Perfil controlado de política: autoridade, estados, vigência e incidência por regra/campo |
@@ -174,3 +174,10 @@ Operações classificam os pontos de controle, **não concedem autorização**. 
 
 ### Revisão 0.6.0 — 2026-12-05
 Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes. DRAFT; sem aprovação ou vigência.
+
+## Auditoria de aquisição, recuperação e direitos
+
+Consolidar EVD-001: identificar fonte, organismo, edição/emendas, localizador oficial, autoridade, status de acesso, aplicabilidade e licença; diferenciar metadado, localizador e bytes efetivamente adquiridos. Registrar hash apenas de bytes observados, origem e cadeia de custódia, retenção, recuperação e limitações. Avaliar direitos por fonte, ação e finalidade segundo LIC-001/003, sem presumir autorização de redistribuição. Fonte indisponível, edição incerta ou direito não verificado permanece HOLD. Não adquirir normas pagas nem reconstruir textos protegidos. A auditoria normativa distingue referência temática de requisito/cláusula verificados, desenho e eficácia real. Utilizar [EVD-001](../templates/AGCKO-EVD-001_MODELO_AUDITORIA_FONTES.json) e [AUD-006](../templates/AGCKO-AUD-006_MODELO_AUDITORIA_NORMATIVA.json).
+
+### Revisão 0.7.0 — 2026-12-13
+Revisão de trabalho no Git, DRAFT / PENDING / NOT_EFFECTIVE. Não altera a versão zero, a representação histórica no Drive ou a aprovação. Reconciliação de incidência complementar, contratos, manifestos e validação funcional pendentes.

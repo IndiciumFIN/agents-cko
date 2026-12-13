@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-GOV-001 |
-| Versão | 0.7.0 |
+| Versão | 0.8.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1Q0HP1ydjMxTGw06OQB_gG4mmp-XVDVl5 |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Classificação física e fonte única dos artefatos no Git |
+| Motivo da revisão | Consolidação de critérios de auditoria e segregação entre modelos e evidências |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Ampliação controlada da fundação; escopo interno E5; sem homologação |
@@ -168,3 +168,18 @@ Referência de decisão física: [exclusão de history/ pelo proprietário](http
 
 ### Revisão 0.7.0 — 2026-12-13
 Classificação física e fonte única dos artefatos no Git. Revisão de trabalho no Git, sem alteração comprovada da representação histórica no Drive ou do manifesto de release de 2026-12-05. DRAFT; aprovação independente, vigência institucional e reconciliação dos contratos/manifestos pendentes. A versão zero não é alterada.
+
+## Auditoria, assurance e pareceres — regra de organização
+
+A política e os padrões internos definem critérios; os modelos JSON definem a estrutura de preenchimento; os resultados são instâncias vinculadas a uma execução e à evidência correspondente. Não manter relatórios históricos preenchidos na árvore ativa como fonte normativa. A eliminação física não autoriza destruir evidências sujeitas a retenção ou legal hold. O programa AUD-002 e o contrato candidato AUD-003 complementam esta governança; não criam aprovação automática.
+
+- Definir escopo, universo, risco, período, critério, amostragem e independência antes da execução.
+- Vincular achados a evidências íntegras, hashes, identidade da fonte, versão, cadeia de custódia e limitações; registrar remediação, responsável, prazo e reteste.
+- Segregar executor, revisor e aprovador; conclusão limitada, PASS de forma ou materialização não constitui homologação; ausência de evidência implica HOLD. Exceção exige escopo, prazo, justificativa, controle compensatório e decisão independente.
+- Conformidade normativa exige fonte/edição, aplicabilidade, requisito verificável, direitos e evidência de desenho e eficácia; metadados ou comparação temática não comprovam cláusula nem certificação.
+- AUD-001, AUD-004, AUD-006, DAT-020 e EVD-001 tornam-se modelos de preenchimento em templates/, com transição de perfil explícita, sem converter resultados históricos em regras ou evidências correntes. Os respectivos relatórios anteriores permanecem no [commit de origem](https://github.com/IndiciumFIN/agents-cko/tree/51297b6b83b5822f80b310c09fe09e69991ce3a1/reports); os IDs legados em manifestos congelados continuam referindo-se àquela representação histórica.
+
+Nenhum relatório preenchido deve ser publicado automaticamente no repositório. O destino autorizado de uma instância de evidência, sua retenção e controle de acesso devem ser definidos por execução. Não modificar os gates Medium+ ou a autoridade de homologação.
+
+### Revisão 0.8.0 — 2026-12-13
+Revisão de trabalho no Git, DRAFT / PENDING / NOT_EFFECTIVE. Não altera a versão zero, a representação histórica no Drive ou a aprovação. Reconciliação de incidência complementar, contratos, manifestos e validação funcional pendentes.

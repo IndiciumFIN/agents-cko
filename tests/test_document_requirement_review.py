@@ -29,6 +29,24 @@ class DocumentReviewTests(unittest.TestCase):
                 self.assertTrue((ROOT/artifact["current_path"]).is_file())
                 self.assertEqual(artifact["current_differs_from_baseline"], artifact["current_sha256"]!=artifact["sha256"])
 
+    def test_report_templates_not_filled_or_approved(self):
+        from jsonschema import Draft202012Validator
+        reg=json.loads((ROOT/"management/repository-reorganization.json").read_text())
+        rows=reg["report_template_conversion"]["moves"]
+        self.assertEqual(len(rows),5)
+        for row in rows:
+            with self.subTest(artifact=row["artifact_id"]):
+                doc=json.loads((ROOT/row["destination"]).read_text())
+                self.assertFalse((ROOT/row["retired_path"]).exists())
+                self.assertEqual(doc["artifact_id"],row["artifact_id"])
+                self.assertEqual(doc["document_profile"],"TPL")
+                self.assertFalse(doc["formal_approval"] or doc["production_authorized"])
+                Draft202012Validator.check_schema(doc["instance_schema"])
+                blank=doc["blank_instance"]
+                self.assertTrue(all(c["result"]=="NOT_RUN" and not c["evidence_refs"] for c in blank["criteria"]))
+                self.assertFalse(Draft202012Validator(doc["instance_schema"]).is_valid(blank))
+                self.assertEqual(blank["conclusion"],"HOLD")
+
     def test_duplicate_requirement(self):
         r=copy.deepcopy(self.req)
         r[1]=r[0]

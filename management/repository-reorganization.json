@@ -12188,5 +12188,91 @@
     "remaining": "Other script consumers, full path census and regression verification",
     "formal_approval": false,
     "production_authorized": false
+  },
+  "report_template_conversion": {
+    "scope": "OWNER_DIRECTED_REPORT_TO_POLICY_AND_TEMPLATE_NOT_HOMOLOGATION",
+    "source_commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1",
+    "source_tree": "3b06841931542e67b54683bb91008b5fed19ca6d",
+    "moves": [
+      {
+        "source": "canonical/AGCKO-AUD-001_AUDITORIA_PADRAO_DOCUMENTAL.md",
+        "retired_path": "reports/AGCKO-AUD-001_AUDITORIA_PADRAO_DOCUMENTAL.md",
+        "destination": "templates/AGCKO-AUD-001_MODELO_AUDITORIA_DOCUMENTAL.json",
+        "artifact_id": "AGCKO-AUD-001",
+        "prior_profile": "AUD",
+        "new_profile": "TPL",
+        "prior_git_blob": "d5ff1a0ff5e867a92be75fde90d618b44582188e",
+        "version": "0.9.0",
+        "reference_commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1",
+        "state": "PROFILE_TRANSITION_REPORT_TO_EMPTY_TEMPLATE_NOT_BYTE_EQUIVALENT"
+      },
+      {
+        "source": "canonical/AGCKO-AUD-004_VALIDACAO_DDL.md",
+        "retired_path": "reports/AGCKO-AUD-004_VALIDACAO_DDL.md",
+        "destination": "templates/AGCKO-AUD-004_MODELO_VALIDACAO_DDL.json",
+        "artifact_id": "AGCKO-AUD-004",
+        "prior_profile": "AUD",
+        "new_profile": "TPL",
+        "prior_git_blob": "6599f5e99a5c5a3b05b55ea7969abcb5be5953e2",
+        "version": "0.24.0",
+        "reference_commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1",
+        "state": "PROFILE_TRANSITION_REPORT_TO_EMPTY_TEMPLATE_NOT_BYTE_EQUIVALENT"
+      },
+      {
+        "source": "canonical/AGCKO-AUD-006_AUDITORIA_CONFORMIDADE_NORMATIVA.md",
+        "retired_path": "reports/AGCKO-AUD-006_AUDITORIA_CONFORMIDADE_NORMATIVA.md",
+        "destination": "templates/AGCKO-AUD-006_MODELO_AUDITORIA_NORMATIVA.json",
+        "artifact_id": "AGCKO-AUD-006",
+        "prior_profile": "AUD",
+        "new_profile": "TPL",
+        "prior_git_blob": "0e33fb8bed8ec6a45038b9dade8f550d4182d18c",
+        "version": "0.5.0",
+        "reference_commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1",
+        "state": "PROFILE_TRANSITION_REPORT_TO_EMPTY_TEMPLATE_NOT_BYTE_EQUIVALENT"
+      },
+      {
+        "source": "canonical/AGCKO-DAT-020_PARECER_HOMOLOGACAO.json",
+        "retired_path": "reports/AGCKO-DAT-020_PARECER_HOMOLOGACAO.json",
+        "destination": "templates/AGCKO-DAT-020_MODELO_PARECER_HOMOLOGACAO.json",
+        "artifact_id": "AGCKO-DAT-020",
+        "prior_profile": "PARECER",
+        "new_profile": "TPL",
+        "prior_git_blob": "9ed1a3f9ad99c4b82f399541db0b2c7207d9f372",
+        "version": "0.2.0",
+        "reference_commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1",
+        "state": "PROFILE_TRANSITION_REPORT_TO_EMPTY_TEMPLATE_NOT_BYTE_EQUIVALENT"
+      },
+      {
+        "source": "canonical/AGCKO-EVD-001_AUDITORIA_AQUISICAO_FONTES.md",
+        "retired_path": "reports/AGCKO-EVD-001_AUDITORIA_AQUISICAO_FONTES.md",
+        "destination": "templates/AGCKO-EVD-001_MODELO_AUDITORIA_FONTES.json",
+        "artifact_id": "AGCKO-EVD-001",
+        "prior_profile": "AUD",
+        "new_profile": "TPL",
+        "prior_git_blob": "d13d2b68f83a46bb1b5c7cdb1f358a7db948fb42",
+        "version": "0.6.0",
+        "reference_commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1",
+        "state": "PROFILE_TRANSITION_REPORT_TO_EMPTY_TEMPLATE_NOT_BYTE_EQUIVALENT"
+      }
+    ],
+    "retired_index": {
+      "path": "reports/README.md",
+      "git_blob": "3685923cf9bbddbba8d1a5e0c286eb661146910d",
+      "reference_commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1"
+    },
+    "policies": [
+      "policies/AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md",
+      "policies/AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md",
+      "policies/AGCKO-DAT-001_PADRAO_ESTRUTURAL.md",
+      "policies/AGCKO-SRC-001_POLITICA_FONTES.md"
+    ],
+    "existing_audit_templates_preserved": [
+      "AGCKO-AUD-002",
+      "AGCKO-AUD-003"
+    ],
+    "historical_manifest_unchanged": true,
+    "template_identity_reconciliation_pending": true,
+    "formal_approval": false,
+    "production_authorized": false
   }
 }

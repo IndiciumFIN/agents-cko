@@ -8,7 +8,7 @@ def records(root):
         return []
     data = json.loads(registry.read_text(encoding="utf-8"))
     original = data.get("bulk_reorganization", {}).get("records", [])
-    overlay = {r["source"]: r for stage in ("audit_final_cleanup", "canonical_final_cleanup") for r in data.get(stage, {}).get("moves", [])}
+    overlay = {r["source"]: r for stage in ("audit_final_cleanup", "canonical_final_cleanup", "report_template_conversion") for r in data.get(stage, {}).get("moves", [])}
     return [dict(r, destination=overlay[r["source"]]["destination"]) if r["source"] in overlay else r for r in original]
 
 def resolve(root, original):

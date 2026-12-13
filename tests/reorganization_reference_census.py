@@ -59,9 +59,18 @@ def main():
     if final_audit and audit:
         raise ValueError("audit directory unexpectedly retained")
     final_canonical = inventory.get("canonical_final_cleanup", {})
+    conversions = {r["source"]: r for r in inventory.get("report_template_conversion", {}).get("moves", [])}
     for r in final_canonical.get("moves", []):
         old, new = r["source"], r["destination"]
-        if old in files or new not in files or git("rev-parse", "HEAD:"+new).decode().strip() != r["git_blob"]:
+        if old in conversions:
+            c = conversions[old]
+            if new in files or c["destination"] not in files or c["prior_git_blob"] != r["git_blob"] or git("rev-parse", c["reference_commit"]+":"+new).decode().strip() != r["git_blob"]:
+                raise ValueError("report transition drift: "+old)
+            doc = json.loads((ROOT/c["destination"]).read_bytes())
+            if doc["artifact_id"] != c["artifact_id"] or doc["document_profile"] != "TPL" or doc["formal_approval"] or doc["production_authorized"]:
+                raise ValueError("invalid template transition: "+old)
+            expected.add(c["destination"])
+        elif old in files or new not in files or git("rev-parse", "HEAD:"+new).decode().strip() != r["git_blob"]:
             raise ValueError("report move drift: "+old)
     if final_canonical and any(p.startswith("canonical/") for p in files):
         raise ValueError("canonical directory unexpectedly retained")

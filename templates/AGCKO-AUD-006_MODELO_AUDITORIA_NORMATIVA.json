@@ -1,0 +1,613 @@
+{
+  "artifact_id": "AGCKO-AUD-006",
+  "version": "0.5.0",
+  "date": "2026-12-13",
+  "title": "Modelo de auditoria de conformidade normativa",
+  "document_profile": "TPL",
+  "target_profile": "AUD",
+  "status": "DRAFT_INTERNAL",
+  "approval": "PENDING",
+  "effective": "NOT_EFFECTIVE",
+  "classification": "internal_proposed",
+  "scope": "MODELO_REUTILIZAVEL_PROP_E5_SEM_INSTANCIA_REAL",
+  "policy_refs": [
+    "AGCKO-GOV-001",
+    "AGCKO-SRC-001"
+  ],
+  "dependencies": [
+    "AGCKO-GOV-001",
+    "AGCKO-SRC-001",
+    "AGCKO-TPL-CON-001",
+    "AGCKO-AUD-002",
+    "AGCKO-AUD-003",
+    "AGCKO-EVD-002"
+  ],
+  "historical_predecessor": {
+    "path": "reports/AGCKO-AUD-006_AUDITORIA_CONFORMIDADE_NORMATIVA.md",
+    "commit": "51297b6b83b5822f80b310c09fe09e69991ce3a1",
+    "git_blob": "0e33fb8bed8ec6a45038b9dade8f550d4182d18c",
+    "profile": "AUD",
+    "relationship": "RECLASSIFICACAO_DE_PERFIL_SEM_REUTILIZAR_RESULTADOS"
+  },
+  "profile_content": {
+    "target_profile": "AUD",
+    "field_definitions": [
+      {
+        "field_id": "AGCKO-AUD-006.scope_ref",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.subject_ref",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.subject_version",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.subject_sha256",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.period",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.methodology",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.population",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.sampling_method",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.executor_ref",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.reviewer_ref",
+        "type": "string|null",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.approver_ref",
+        "type": "string|null",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.criteria",
+        "type": "array",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.findings",
+        "type": "array",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.conclusion",
+        "type": "enum_or_constant",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.limitations",
+        "type": "string",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.human_decision",
+        "type": "null",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.formal_approval",
+        "type": "enum_or_constant",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      },
+      {
+        "field_id": "AGCKO-AUD-006.production_authorized",
+        "type": "enum_or_constant",
+        "required": true,
+        "origin": "AGCKO-GOV-001"
+      }
+    ],
+    "filling_instructions": "Instanciar fora da árvore ativa em destino autorizado. Preencher campos e evidências reais; formulário em branco não é instância válida.",
+    "example_refs": [],
+    "validation_rules": [
+      "População de critérios única e completa",
+      "Resultado avaliado exige evidência vinculada",
+      "Sem autoaprovação, autorização produtiva ou alegação de conformidade integral"
+    ]
+  },
+  "criteria_catalog": [
+    {
+      "criterion_id": "NOR-SOURCE",
+      "description": "Identidade, edição, aplicabilidade e direitos da fonte",
+      "evidence_class": "E5",
+      "implementation_state": "NOT_DEMONSTRATED"
+    },
+    {
+      "criterion_id": "NOR-TRACE",
+      "description": "Requisito, cláusula verificada ou classe de evidência E2/E4/E5",
+      "evidence_class": "E5",
+      "implementation_state": "NOT_DEMONSTRATED"
+    },
+    {
+      "criterion_id": "NOR-DESIGN",
+      "description": "Mapeamento de controles e desenho",
+      "evidence_class": "E5",
+      "implementation_state": "NOT_DEMONSTRATED"
+    },
+    {
+      "criterion_id": "NOR-EFFECTIVENESS",
+      "description": "Evidência de execução e eficácia",
+      "evidence_class": "E5",
+      "implementation_state": "NOT_DEMONSTRATED"
+    },
+    {
+      "criterion_id": "NOR-GAP",
+      "description": "Lacunas, exceções, revisão independente e limites de conclusão",
+      "evidence_class": "E5",
+      "implementation_state": "NOT_DEMONSTRATED"
+    }
+  ],
+  "instance_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "scope_ref",
+      "subject_ref",
+      "subject_version",
+      "subject_sha256",
+      "period",
+      "methodology",
+      "population",
+      "sampling_method",
+      "executor_ref",
+      "reviewer_ref",
+      "approver_ref",
+      "criteria",
+      "findings",
+      "conclusion",
+      "limitations",
+      "human_decision",
+      "formal_approval",
+      "production_authorized"
+    ],
+    "properties": {
+      "scope_ref": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "subject_ref": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "subject_version": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "subject_sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "period": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "methodology": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "population": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "sampling_method": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "executor_ref": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "reviewer_ref": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "approver_ref": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "criteria": {
+        "type": "array",
+        "minItems": 5,
+        "items": {
+          "type": "object",
+          "required": [
+            "criterion_id",
+            "result",
+            "evidence_refs",
+            "limitations",
+            "remediation_ref"
+          ],
+          "properties": {
+            "criterion_id": {
+              "enum": [
+                "NOR-SOURCE",
+                "NOR-TRACE",
+                "NOR-DESIGN",
+                "NOR-EFFECTIVENESS",
+                "NOR-GAP"
+              ]
+            },
+            "result": {
+              "enum": [
+                "NOT_RUN",
+                "HOLD",
+                "FAIL",
+                "PASS_SCOPE",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": ".*\\S.*"
+              },
+              "uniqueItems": true
+            },
+            "limitations": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": ".*\\S.*"
+            },
+            "remediation_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "PASS_SCOPE",
+                      "FAIL",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "required": [
+                  "result"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "evidence_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": ".*\\S.*"
+                    },
+                    "uniqueItems": true,
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "maxItems": 5,
+        "allOf": [
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "criterion_id": {
+                  "const": "NOR-SOURCE"
+                }
+              },
+              "required": [
+                "criterion_id"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          },
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "criterion_id": {
+                  "const": "NOR-TRACE"
+                }
+              },
+              "required": [
+                "criterion_id"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          },
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "criterion_id": {
+                  "const": "NOR-DESIGN"
+                }
+              },
+              "required": [
+                "criterion_id"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          },
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "criterion_id": {
+                  "const": "NOR-EFFECTIVENESS"
+                }
+              },
+              "required": [
+                "criterion_id"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          },
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "criterion_id": {
+                  "const": "NOR-GAP"
+                }
+              },
+              "required": [
+                "criterion_id"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        ]
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "finding_id",
+            "description",
+            "severity",
+            "evidence_refs",
+            "owner_ref",
+            "due_date",
+            "retest_ref"
+          ],
+          "properties": {
+            "finding_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": ".*\\S.*"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": ".*\\S.*"
+            },
+            "severity": {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": ".*\\S.*"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "owner_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "due_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "retest_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "conclusion": {
+        "enum": [
+          "HOLD",
+          "FAIL",
+          "PASS_SCOPE"
+        ]
+      },
+      "limitations": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": ".*\\S.*"
+      },
+      "human_decision": {
+        "type": "null"
+      },
+      "formal_approval": {
+        "const": false
+      },
+      "production_authorized": {
+        "const": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "blank_instance": {
+    "scope_ref": null,
+    "subject_ref": null,
+    "subject_version": null,
+    "subject_sha256": null,
+    "period": null,
+    "methodology": null,
+    "population": null,
+    "sampling_method": null,
+    "executor_ref": null,
+    "reviewer_ref": null,
+    "approver_ref": null,
+    "criteria": [
+      {
+        "criterion_id": "NOR-SOURCE",
+        "result": "NOT_RUN",
+        "evidence_refs": [],
+        "limitations": "PENDING_CONTEXT",
+        "remediation_ref": null
+      },
+      {
+        "criterion_id": "NOR-TRACE",
+        "result": "NOT_RUN",
+        "evidence_refs": [],
+        "limitations": "PENDING_CONTEXT",
+        "remediation_ref": null
+      },
+      {
+        "criterion_id": "NOR-DESIGN",
+        "result": "NOT_RUN",
+        "evidence_refs": [],
+        "limitations": "PENDING_CONTEXT",
+        "remediation_ref": null
+      },
+      {
+        "criterion_id": "NOR-EFFECTIVENESS",
+        "result": "NOT_RUN",
+        "evidence_refs": [],
+        "limitations": "PENDING_CONTEXT",
+        "remediation_ref": null
+      },
+      {
+        "criterion_id": "NOR-GAP",
+        "result": "NOT_RUN",
+        "evidence_refs": [],
+        "limitations": "PENDING_CONTEXT",
+        "remediation_ref": null
+      }
+    ],
+    "findings": [],
+    "conclusion": "HOLD",
+    "limitations": null,
+    "human_decision": null,
+    "formal_approval": false,
+    "production_authorized": false
+  },
+  "semantic_test_plan": [
+    {
+      "test_id": "T-AGCKO-AUD-006-01",
+      "case": "missing_or_duplicate_criterion",
+      "expected": "REJECT",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "T-AGCKO-AUD-006-02",
+      "case": "pass_without_evidence",
+      "expected": "REJECT",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "T-AGCKO-AUD-006-03",
+      "case": "unsupported_approval_or_production",
+      "expected": "REJECT",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "T-AGCKO-AUD-006-04",
+      "case": "independence_and_evidence_identity",
+      "expected": "HOLD_UNTIL_INDEPENDENT_REVIEW",
+      "status": "NOT_RUN"
+    }
+  ],
+  "formal_approval": false,
+  "production_authorized": false,
+  "limits": [
+    "Blank instance deliberately incomplete; no evidence or results from historical reports",
+    "Schema validates shape and limited invariants; identity, custody, independence and effectiveness need separate validation",
+    "Historical ID reused by explicit owner-directed profile transition; frozen manifest unchanged"
+  ],
+  "history": [
+    {
+      "version": "0.5.0",
+      "change": "Conversão de relatório preenchido em template JSON sem resultados",
+      "approval": "PENDING"
+    }
+  ]
+}

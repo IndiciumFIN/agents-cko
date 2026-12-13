@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-DAT-001 |
-| Versão | 0.12.0 |
+| Versão | 0.13.0 |
 | Perfil documental | STD |
 | Tipo documental | Padrão interno |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1DkC4ZMZ_vy1FcuGx3QDA6VnXf-_bII3s |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Reconciliação conceitual e lógica das incidências; sem alteração do DDL |
+| Motivo da revisão | Critérios de validação DDL e parecer de homologação |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Ampliação controlada da fundação; escopo interno E5; sem homologação |
@@ -223,3 +223,12 @@ DAT-004 v0.3.0 registra alternativas e referências às regras; DAT-017 v0.4.0 c
 DAT-002 v0.3.0 distingue participação ordenada em PK/UQ e múltiplas FKs compostas; a forma escalar legada continua válida em rascunho isolado, não em validação de conjunto completo nem aprovação. O validador AGCKO-TST-DAT-001 v0.1.0 testa escala <= precisão (regra interna, não uma afirmação universal do PostgreSQL), cardinalidade, default, PK/UQ referenciadas, ordem/quantidade das colunas, correspondência de tipos conservadora, consistência das participações, nulabilidade, ações referenciais, segregação sintática e referência de aprovação. Aprovação de forma não comprova autoridade. Referências técnicas públicas: https://www.postgresql.org/docs/17/ddl-constraints.html e https://json-schema.org/understanding-json-schema/reference/conditionals (consulta 2026-12-05).
 
 Resultado local: 44/44 testes sintéticos de DAT-002 aprovados; nenhum registro real DAT-007 foi declarado instância integralmente válida, pois faltam conceitos, domínios, steward e outras referências. Sem execução PostgreSQL ou OPA; DDL v0.2.0 preservado. Próximo gate: revisar as 12 decomposições, 2 escopos integrais, domínios/conceitos, grãos e chaves por tenant; validar 3FN, dependências funcionais, RBAC/RLS e migrations em ambiente isolado. Homologação e direitos específicos pendentes.
+
+## Critérios de validação estrutural e parecer de homologação
+
+Consolidar AUD-004 e DAT-020: distinguir análise estática, execução PostgreSQL isolada, catálogo nativo, testes positivos/negativos, integridade e constraints, normalização/semântica, grão e chaves, tenant, RLS/GRANTS, transações e concorrência, restauração e rollback, proveniência, qualidade, OPA nativo e integração. Validar a identidade exata do DDL, modelos, dicionários e matrizes. Evidência sintética tem escopo limitado; não equivale a operação, aprovação ou equivalência semântica.
+
+O parecer exige critérios H01–H12, identidade e hash de cada insumo, resultado por critério, evidências, limitações, lacunas e decisão independente. Não aprovar pela quantidade de artefatos; ausência de validação física, autoridade ou revisão mantém HOLD. Usar [AUD-004](../templates/AGCKO-AUD-004_MODELO_VALIDACAO_DDL.json) e [DAT-020](../templates/AGCKO-DAT-020_MODELO_PARECER_HOMOLOGACAO.json); nenhum deles altera DDL ou autorização.
+
+### Revisão 0.13.0 — 2026-12-13
+Revisão de trabalho no Git, DRAFT / PENDING / NOT_EFFECTIVE. Não altera a versão zero, a representação histórica no Drive ou a aprovação. Reconciliação de incidência complementar, contratos, manifestos e validação funcional pendentes.

@@ -17,3 +17,5 @@ Fonte documental de regras internas, padrões e governança. Estado formal de ca
 | Padrão documental e templates | [AGCKO-TPL-STD-001](AGCKO-TPL-STD-001_PADRAO_TEMPLATES.md) |
 
 O código Rego candidato e seus testes permanecem em [tests/authorization/](../tests/authorization/). Resultados históricos não são políticas vigentes. O README anterior é recuperável no [commit de origem](https://github.com/IndiciumFIN/agents-cko/blob/65af0d1a1c1d0aec6dde86c0035666c28b37cc80/policies/README.md).
+
+Os critérios de auditoria e homologação são definidos em GOV-001, TPL-STD-001, DAT-001 e SRC-001. Os cinco modelos JSON correspondentes estão em templates/; não manter relatórios históricos preenchidos como políticas. AUD-002 e AUD-003 continuam como programa e contrato derivados.

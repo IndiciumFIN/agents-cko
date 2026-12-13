@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-TPL-STD-001 |
-| Versão | 0.9.0 |
+| Versão | 0.10.0 |
 | Perfil documental | STD |
 | Tipo documental | Padrão interno |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -38,7 +38,7 @@
 | Gatilho de revisão | A cada mudança material, referência ou gate; periodicidade formal a aprovar |
 | Identidade Drive | 1b9l85OjNfxnVoXZ-PvK5pS_2TWbJer31 |
 | Revisão e hash | AGCKO-REL-001 (registro externo à representação, sem auto-hash) |
-| Motivo da revisão | Normalização POL, resultados verificáveis e limites do mapeamento candidato |
+| Motivo da revisão | Critérios de auditoria documental e contratos reutilizáveis sem resultados preenchidos |
 | Pendências de controle | Titulares humanos, aprovação, vigência, calendário, acesso, retenção, direitos e mapeamento/validação semântica específicos pendentes |
 | Contexto — situação da revisão anterior | Estado: DRAFT_INTERNAL — não homologado; Aprovação: Pendente; autoridade competente a designar; Vigência: Condicionada à aprovação; não vigente como documento homologado |
 | Contexto — motivo anterior | Ampliação controlada da fundação; escopo interno E5; sem homologação |
@@ -469,3 +469,10 @@ Comandos: `python AGCKO-TST-STD-001_VALIDAR_CONTRATO_DOCUMENTAL.py --policies <p
 
 ### Revisão 0.9.0 — 2026-12-05
 Projeção POL e validação de incidência. DRAFT; sem vigência ou homologação.
+
+## Modelo reutilizável de auditoria documental
+
+Consolidar os critérios de AUD-001: identidade canônica, perfil, nome, localização, versão, metadados, autoridade, aprovação, vigência, direitos, acesso, retenção, dependências, origem, hashes e cobertura de requisitos/testes. Validar estrutura separadamente de conteúdo, semântica e eficácia. Divergência de hash, referência órfã, ausência de evidência ou autoridade implica HOLD ou FAIL conforme o critério. Modelos devem conter campos, contrato de instância, critérios, instruções e limites; não transportar achados, contagens observadas ou resultados PASS de uma execução anterior. O JSON [AUD-001](../templates/AGCKO-AUD-001_MODELO_AUDITORIA_DOCUMENTAL.json) é o modelo candidato reutilizável; [GOV-001](AGCKO-GOV-001_POLITICA_VERSIONAMENTO.md) define a segregação e custódia. A transição não muda o registro congelado de artefatos.
+
+### Revisão 0.10.0 — 2026-12-13
+Revisão de trabalho no Git, DRAFT / PENDING / NOT_EFFECTIVE. Não altera a versão zero, a representação histórica no Drive ou a aprovação. Reconciliação de incidência complementar, contratos, manifestos e validação funcional pendentes.
