@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "377173ad434097878b5dd9fad5a9aecd5c4dcc72",
-  "observed_run": 49068094861,
+  "observed_commit": "40b3c7ed810bc1743422faae367ff52c2ceb1155",
+  "observed_run": 49068729908,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -67,7 +67,7 @@
       "priority": "P1",
       "title": "Revisões históricas",
       "status": "PARTIAL",
-      "evidence": "8/252 recuperadas em texto; 244 restantes; hash original 0.",
+      "evidence": "rc.90 recovered 4 additional Drive text revisions; 12/252 recovered, source byte size matches, original hashes unverified. Four live revision populations reconfirmed (63 revisions).",
       "remaining": "Acesso a revisões e hash original"
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.87 confirmed 276 native tests and 83 tables, 94 FK edges, seven review waves; canonical 19/77 unchanged.",
+      "evidence": "rc.89 verified 276 native cases but metadata reconciliation failed due to interleaved stdout/stderr; rc.90 separates streams and rejects malformed metadata records. No canonical change.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

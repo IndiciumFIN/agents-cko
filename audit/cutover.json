@@ -829,6 +829,46 @@
         "utf8_size": 66385,
         "modified_at": "2026-12-06T02:41:13.157Z",
         "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AGT-002",
+        "revision_id": "0B1NnC8Uinv0BT0tNVEgxNHo5cXdaS2QxWmo2QnpVbkVxQ29rPQ",
+        "path": "history/drive-text/AGCKO-AGT-002/0B1NnC8Uinv0BT0tNVEgxNHo5cXdaS2QxWmo2QnpVbkVxQ29rPQ.md",
+        "git_blob": "4007b557933f5df470db28cc5aecb0d63ba278b5",
+        "reported_source_size": 4237,
+        "utf8_size": 4237,
+        "modified_at": "2026-12-05T21:19:41.232Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AGT-003",
+        "revision_id": "0B1NnC8Uinv0BNXF6bTdQM1M4S3U0K1AvVWtOZGtHTXltejBnPQ",
+        "path": "history/drive-text/AGCKO-AGT-003/0B1NnC8Uinv0BNXF6bTdQM1M4S3U0K1AvVWtOZGtHTXltejBnPQ.md",
+        "git_blob": "d0c9966c2874e2ec37a4cc9d97ce3860c62f75b7",
+        "reported_source_size": 2235,
+        "utf8_size": 2235,
+        "modified_at": "2026-12-05T21:24:19.969Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AGT-003",
+        "revision_id": "0B1NnC8Uinv0BL0tqeUxDYTNsVzd4ejgrWGdBNlhRa2R1S2F3PQ",
+        "path": "history/drive-text/AGCKO-AGT-003/0B1NnC8Uinv0BL0tqeUxDYTNsVzd4ejgrWGdBNlhRa2R1S2F3PQ.md",
+        "git_blob": "1297650a1ebc15ccfd3acd12ba250900da360674",
+        "reported_source_size": 5417,
+        "utf8_size": 5417,
+        "modified_at": "2026-12-05T22:56:23.831Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
+      },
+      {
+        "artifact_id": "AGCKO-AGT-003",
+        "revision_id": "0B1NnC8Uinv0Bcy92Nk9mWHB3b2hCb0pXRS9aREpLREkyelZnPQ",
+        "path": "history/drive-text/AGCKO-AGT-003/0B1NnC8Uinv0Bcy92Nk9mWHB3b2hCb0pXRS9aREpLREkyelZnPQ.md",
+        "git_blob": "781f929805dfea0f41e76ed9ee2fd111e5e9d056",
+        "reported_source_size": 7440,
+        "utf8_size": 7440,
+        "modified_at": "2026-12-05T23:32:16.735Z",
+        "state": "TEXT_RECOVERED_SIZE_MATCH_ORIGINAL_HASH_UNVERIFIED"
       }
     ],
     "exact_historical_hash_verified": 0,

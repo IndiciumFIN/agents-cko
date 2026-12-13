@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.90 — 2026-12-13 (candidate)
+
+- N07: re-observe four Drive revision populations; recover 4 additional text revisions with matching UTF-8 byte sizes, retained Git blobs and no original hash claim.
+- Correct rc.89 metadata capture by separating PostgreSQL stdout from stderr and rejecting malformed records; add one regression test.
+- Keep historical retention, independent review and decommission HOLD. No canonical DDL or source Drive mutation.
+
 ## v0.38.0-rc.89 — 2026-12-13 (candidate)
 
 - N06: recover and inspect rc.88 retained SBOM populations (130 deb, 46 apk, three other); add installed package identity, source package metadata and copyright hash reconciliation on exact local candidate images.

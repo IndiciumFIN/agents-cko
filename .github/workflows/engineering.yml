@@ -73,7 +73,11 @@ jobs:
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/agcko-physical.log"
-          docker exec -i "$TEST_DB_CONTAINER" psql -X -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/source_identity_candidate.sql 2>&1 | tee "$log"
+          if ! docker exec -i "$TEST_DB_CONTAINER" psql -X -q -U postgres -d agcko_test -v ON_ERROR_STOP=1 < tests/physical/source_identity_candidate.sql > "$RUNNER_TEMP/agcko-physical.stdout" 2>"$log"; then
+            cat "$RUNNER_TEMP/agcko-physical.stdout" "$log"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/agcko-physical.stdout" "$log"
           python3 scripts/check_document_race.py "$TEST_DB_CONTAINER" | tee -a "$log"
           python3 - "$log" <<'PYTEST'
           from pathlib import Path

@@ -14,6 +14,9 @@ class NativeModelTests(unittest.TestCase):
         line=self.line(self.sample())
         with self.assertRaises(ValueError):
             parse(line+"\n"+line)
+    def test_interleaved_output(self):
+        with self.assertRaises(ValueError):
+            parse(self.line(self.sample())[:-1]+"DO")
     def test_unvalidated(self):
         row=self.sample()
         row["constraints"][0]["validated"]=False

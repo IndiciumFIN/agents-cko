@@ -28,6 +28,7 @@ def parse(text):
     for line in text.splitlines():
         match=re.match(r"^(?:NOTICE:\s+)?NATIVE_SHAPE (\{.*\})$",line)
         if not match:
+            require("NATIVE_SHAPE " not in line,"malformed native metadata record")
             continue
         row=json.loads(match[1])
         table=row["table"]
