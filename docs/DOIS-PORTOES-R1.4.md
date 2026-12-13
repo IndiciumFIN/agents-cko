@@ -1,4 +1,6 @@
-# R1.4 — Two evidence gates (not homologation)
+# R1.4 — Two evidence gates (historical technical observation)
+
+Current governance criteria are consolidated in [AGCKO-RSK-002](../policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md), section Separação de evidência, remediação e adoção. The observations below describe the historical implementation and are not current approval evidence.
 
 Historical run 49126475218: 19/20 jobs; engineering closure FAIL. PostgreSQL artifact 16681625985 ZIP digest 420e8401ba7481617c90a0371c6f2d63be89f0595716f80e98fd4aa5591c2331. APK 45/46 binary observations; virtual .postgresql-rundeps identified. Old artifact has no raw APK database. New collection uses exact local candidate without running a container, binds database bytes to installed inventory digest. Direct dependencies only; ambiguous/unsupported constraints and unavailable provider bytes HOLD. Metadata hashes are never binary hashes. Binary, inventory and repeat reports are attested and verified again in closure.
 

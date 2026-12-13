@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-LIC-001 |
-| Versão | 0.7.0 |
+| Versão | 0.8.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -179,3 +179,10 @@ Registros: [decisões assinadas](../.github/administration/AGCKO-GH-004_REGISTRO
 
 ### Revisão 0.7.0 — 2026-12-13
 Consolidação do fluxo de decisão de licenciamento de engenharia. Revisão de trabalho no Git, sem alteração comprovada da representação histórica no Drive ou do manifesto de release de 2026-12-05. DRAFT; aprovação independente, vigência institucional e reconciliação dos contratos/manifestos pendentes. A versão zero não é alterada.
+
+## Custódia de evidências no fluxo REG-LIC-001
+
+O fluxo de decisões assinadas depende da recuperação dos bytes exatos do pacote atestado e das evidências públicas autorizadas, com validação de hash e assinatura. A reorganização não autoriza recriar diretórios retirados nem contornar os verificadores para satisfazer caminhos históricos. Enquanto o destino de custódia e os consumidores executáveis não estiverem reconciliados e testados, a entrada de novas decisões que dependam dessas evidências fica HOLD. A ausência de eventos no registro não demonstra eficácia da custódia; nenhum direito ou aprovação é inferido. O bloqueio operacional e o procedimento técnico estão em [LICENSE_APPROVAL_FLOW](../docs/LICENSE_APPROVAL_FLOW.md).
+
+### Revisão 0.8.0 — 2026-12-13
+Consolidação documental prospectiva de critérios existentes; DRAFT / PENDING / NOT_EFFECTIVE. Incidência, contratos derivados e validação funcional a reconciliar. Sem alteração da versão zero, aprovação ou autorização de produção.

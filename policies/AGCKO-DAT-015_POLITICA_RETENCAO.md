@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-DAT-015 |
-| Versão | 0.4.0 |
+| Versão | 0.5.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -12,7 +12,7 @@
 | Estado de implementação | NOT_DEMONSTRATED — avaliação específica no corpo; não implica ausência ou presença de implementação |
 | Estado de conformidade | NOT_ASSESSED — sem homologação |
 | Emissão | 2026-12-05 |
-| Revisão documental | 2026-12-05 |
+| Revisão documental | 2026-12-13 |
 | Aprovação em | NULL — pendente |
 | Publicação em | NULL — pendente |
 | Vigente desde | NULL — não vigente |
@@ -169,3 +169,10 @@ Operações classificam os pontos de controle, **não concedem autorização**. 
 
 ### Revisão 0.4.0 — 2026-12-05
 Normalização da incidência POL e dos códigos de operação; mapeamento físico e controles/testes de execução pendentes. DRAFT; sem aprovação ou vigência.
+
+## Custódia histórica diferida e evidência operacional
+
+A recuperação de revisões anteriores à versão zero permanece diferida, conforme decisão registrada em [VERSION_ZERO](../docs/VERSION_ZERO.md). Não constitui operação corrente nem pré-requisito da baseline ou gate de release atual. Isso não dispensa retenção aplicável, legal hold, direitos, custódia ou requisitos atuais de recuperação e restauração. Não excluir, sobrescrever, redistribuir ou alterar retenção dos originais no Drive por reorganização do Git. A retirada de procedimentos históricos da árvore ativa não autoriza descarte de objetos; uma retomada exige escopo e autorização específicos. Evidência obrigatória sem custódia autorizada ou recuperação demonstrada permanece HOLD. Artefatos temporários do Actions não demonstram custódia permanente.
+
+### Revisão 0.5.0 — 2026-12-13
+Consolidação documental prospectiva de critérios existentes; DRAFT / PENDING / NOT_EFFECTIVE. Incidência, contratos derivados e validação funcional a reconciliar. Sem alteração da versão zero, aprovação ou autorização de produção.

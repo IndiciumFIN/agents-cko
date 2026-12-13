@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-GOV-001 |
-| Versão | 0.9.0 |
+| Versão | 0.10.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -198,3 +198,12 @@ Nomenclatura e ciclo de vida de scripts; proposta interna DRAFT/PENDING/NOT_EFFE
 ## Nomenclatura transversal e exceções técnicas
 
 Identidade documental AGCKO permanece estável; novos nomes de documentos controlados usam identificador único e descrição ASCII em maiúsculas, sem sufixos de rodada. Documentação técnica não controlada usa nome funcional estável; testes e pilotos seguem a nomenclatura técnica definida acima. Configurações com nome convencional exigido pela ferramenta (README.md, .gitignore, .python-version, devcontainer.json, dependabot.yml) não recebem identificadores artificiais. Locks de dependências identificam runtime/plataforma e não são renomeados sem atualizar as referências protegidas. Registros preenchidos vigentes de direitos e decisões ficam em gestão, não em templates vazios; o registro de direitos LIC-003 permanece CSV com estado HOLD. Conteúdo de terceiros e referências congeladas são preservados. O inventário de nomenclatura é preliminar e não representa aprovação ou verificação de conteúdo.
+
+## Classificação por autoridade e finalidade
+
+A classificação é determinada pelo conteúdo, perfil e finalidade, não pelo título isolado ou extensão. A regra institucional e o padrão interno de autoridade ficam em policies/ em Markdown controlado; a representação estruturada derivada, o contrato de instância, o schema, o formulário e os exemplos sintéticos ficam em templates/. O perfil POL de um template JSON não o torna uma política institucional aprovada ou uma segunda fonte de autoridade. Especificações técnicas SPC não se tornam políticas por conterem regras de implementação. Manuais e explicações operacionais ficam em docs/; registros preenchidos em management/ ou na custódia autorizada segundo sua natureza. Arquivos convencionais exigidos pela plataforma permanecem onde a ferramenta os reconhece.
+
+Separar o conteúdo normativo de documentos mistos e consolidá-lo na política existente de competência material, sem duplicação de regras. Se não houver fonte de autoridade suficiente, elaborar proposta de política controlada e reconciliar os modelos derivados, sem promover exemplos sintéticos a regras vigentes. Histórico de execução não deve ser convertido em obrigação permanente. Reconciliar consumidores, versões, IDs, incidência e evidências antes da retirada de arquivos. Não alterar aprovação, vigência, versão zero ou gates por reorganização.
+
+### Revisão 0.10.0 — 2026-12-13
+Consolidação documental prospectiva de critérios existentes; DRAFT / PENDING / NOT_EFFECTIVE. Incidência, contratos derivados e validação funcional a reconciliar. Sem alteração da versão zero, aprovação ou autorização de produção.

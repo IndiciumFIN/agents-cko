@@ -3,7 +3,7 @@
 | Campo de controle | Valor |
 |---|---|
 | Identificador canônico | AGCKO-RSK-002 |
-| Versão | 0.5.0 |
+| Versão | 0.6.0 |
 | Perfil documental | POL |
 | Tipo documental | Política |
 | Estado documental | DRAFT |
@@ -152,3 +152,12 @@ Implementações de referência: [medium_plus_policy.py](../scripts/medium_plus_
 
 ### Revisão 0.5.0 — 2026-12-13
 Consolidação dos controles técnicos Medium+ e governança de triagem. Revisão de trabalho no Git, sem alteração comprovada da representação histórica no Drive ou do manifesto de release de 2026-12-05. DRAFT; aprovação independente, vigência institucional e reconciliação dos contratos/manifestos pendentes. A versão zero não é alterada.
+
+## Separação de evidência, remediação e adoção
+
+Os controles técnicos existentes exigem que os relatórios primário e secundário sejam reconciliados com insumos atestados da mesma execução/tentativa, e que ausência, divergência ou erro de verificação não seja convertido em PASS. A duplicação de implementações que compartilham especificação ou validadores não demonstra independência de revisão humana. PASS_SCOPE limita-se ao escopo provado; não equivale a homologação global.
+
+Observações de versão, grafo SPDX, VEX, hash de metadados, inventário instalado, ausência de redetecção ou resultados de scan complementar não demonstram isoladamente aplicabilidade, proveniência de instalação, identidade dos bytes originais ou correção. Candidatos e baseline são avaliados separadamente; nenhuma troca de pin ou adoção automática. Insumos autenticados, identidade exata, compatibilidade, revarredura e revisão competente permanecem necessários conforme o escopo. Nenhum achado Medium+ é dispensado por classificação diagnóstica.
+
+### Revisão 0.6.0 — 2026-12-13
+Consolidação documental prospectiva de critérios existentes; DRAFT / PENDING / NOT_EFFECTIVE. Incidência, contratos derivados e validação funcional a reconciliar. Sem alteração da versão zero, aprovação ou autorização de produção.

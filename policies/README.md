@@ -19,3 +19,7 @@ Fonte documental de regras internas, padrões e governança. Estado formal de ca
 O código Rego candidato e seus testes permanecem em [tests/authorization/](../tests/authorization/). Resultados históricos não são políticas vigentes. O README anterior é recuperável no [commit de origem](https://github.com/IndiciumFIN/agents-cko/blob/65af0d1a1c1d0aec6dde86c0035666c28b37cc80/policies/README.md).
 
 Os critérios de auditoria e homologação são definidos em GOV-001, TPL-STD-001, DAT-001 e SRC-001. Os cinco modelos JSON correspondentes estão em templates/; não manter relatórios históricos preenchidos como políticas. AUD-002 e AUD-003 continuam como programa e contrato derivados.
+
+## Classificação de documentos derivados
+
+A fonte institucional de autoridade permanece nesta pasta, em Markdown controlado. Os JSON com perfil POL e contrato de instância, schema e exemplo sintético em templates/ são propostas reutilizáveis, não políticas institucionais instanciadas. Especificações SPC, inclusive OPA-002 e EVD-002, permanecem derivadas. Ver GOV-001. Regras de custódia, risco e licenciamento foram consolidadas em DAT-015, RSK-002 e LIC-001; manuais técnicos não substituem essas fontes.
