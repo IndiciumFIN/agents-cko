@@ -36,6 +36,14 @@ def main():
     expected = {r["path"] for r in registry["records"]}
     if observed != expected:
         raise ValueError("template population drift")
+    for r in registry["records"]:
+        for obsolete in r.get("historical_paths", []):
+            if obsolete in files or (ROOT / obsolete).exists() or (ROOT / obsolete).is_symlink():
+                raise ValueError("obsolete template path: "+obsolete)
+            # Historical aliases may be retained only in the transition register itself.
+            remaining = [p for p in consumers(obsolete) if p != "management/repository-reorganization.json"]
+            if remaining:
+                raise ValueError("obsolete template references: "+str(remaining))
     template_rows = []
     ids = set()
     for r in registry["records"]:

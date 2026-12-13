@@ -14,3 +14,6 @@ An existing per-component/role chain can be extended only by its original signer
 
 ## Isolated pip alternative (R1.6)
 The separate seed-license-review-packet.json is generated from seven individually attested inputs and a reconstituted distribution matrix. It uses the distinct scope ISOLATED_SEED_LICENSE_REVIEW_PACKET_NOT_APPROVAL and component image_key development-pip-seed. Preserve exact original bytes in the same historical packet directory; the same signed ledger supports these components without mixing them with canonical queue counts or transferring decisions. Master reports separate populations. 135 alternative records observed in run 49131920851, zero approved, 27 unresolved declarations, 115 unresolved conclusions, 11 missing reference filenames, six vendored launchers reconciled by byte identity only. The new CI is pending; no adoption or distribution authorized.
+
+## Manual templates — engineering licensing
+Use [AGCKO-GH-008 — example decision payload](../templates/AGCKO-GH-008_MODELO_PAYLOAD_DECISAO_LICENCA.json) and [AGCKO-GH-009 — decision form](../templates/AGCKO-GH-009_MODELO_REGISTRO_DECISAO_LICENCA.md). These are templates only; the internal form code REG-LIC-001 remains unchanged. Neither a completed form nor the example grants approval or distribution authority.
