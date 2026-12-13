@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "F01_TECHNICAL_SCOPE_CLOSURE_NOT_PLATFORM_APPROVAL",
+  "status": "TECHNICALLY_CLOSED_SCOPE",
+  "decision_date": "2026-12-13",
+  "decision_basis": "User instructed technical closure; no independent approval or production authorization",
+  "criteria": [
+    "F01.01",
+    "F01.02",
+    "F01.03",
+    "F01.04",
+    "F01.05",
+    "F01.06",
+    "F01.07",
+    "F01.08",
+    "F01.09",
+    "F01.10",
+    "F01.11",
+    "F01.12"
+  ],
+  "source_commit": "4def8819f8ee839b1212e8a4f0d742525310c7df",
+  "evidence_run": "49134437061",
+  "integrity_job": 151144824134,
+  "crypto_artifact": {
+    "id": 16685016247,
+    "sha256": "1a4a2c848df8a65a5a668196f379001108e91dca2d1a434c89e5573435b131e5"
+  },
+  "checks": {
+    "positive_verified": true,
+    "tampering_rejected": true,
+    "wrong_principal_rejected": true,
+    "integrity": "PASS",
+    "portable_bootstrap": "PASS"
+  },
+  "remaining_cross_scope_items": [
+    "GOV-002: explicit volume isolation lifecycle evidence remains partial",
+    "DOC-003: global engineering closure remains blocked"
+  ],
+  "formal_approval": false,
+  "production_authorized": false,
+  "promotion_authorized": false
+}

@@ -72,7 +72,7 @@ class R14Tests(unittest.TestCase):
     def secondary_fixture(self):
         ident=("a"*40,"123","1")
         rows=[{"scope":s,"facts":{"n":1},"source_sha256":{"closure":"f"*64},"status":"OBSERVED_PARTIAL","completion":"HOLD"} for s in SCOPES]
-        rows[0]["status"]="PASS_SCOPE";rows[0]["facts"]={"positive_verified":True,"tampering_rejected":True,"wrong_principal_rejected":True}
+        rows[0]["completion"]="TECHNICALLY_CLOSED_SCOPE";rows[-1]["completion"]="DEFERRED";rows[0]["status"]="PASS_SCOPE";rows[0]["facts"]={"positive_verified":True,"tampering_rejected":True,"wrong_principal_rejected":True}
         for row in (rows[11],rows[12]):
             row["status"]="HOLD_NO_SOURCE";row["facts"]={"local_candidate_executed":True,"external_operation_verified":False,"production_iam_verified":False}
         rows[1]["facts"]={"binaries":{"postgres":{"observed":45,"total":46}},

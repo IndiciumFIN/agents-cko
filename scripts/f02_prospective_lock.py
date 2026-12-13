@@ -70,13 +70,14 @@ def snapshot(directory,manifest,binary,rr,ident):
             result["indexes"]=[{"name":p.name,"sha256":file_hash(p),"bytes":p.stat().st_size} for p in sorted((capture/"indexes").iterdir()) if p.is_file() and not p.is_symlink() and p.stat().st_size>0]
             base=package_database(image_id(rr["base"]),key);target=package_database(manifest["local_image_id"],key)
             result["required_delta"]=[list(k) for k in needed(base["identities"],target["identities"])]
+            result["base_database"]=base
             result["target_database"]=target
             indexed={tuple(r["identity"]):r for r in result["packages"]}
             selected=[indexed[tuple(k)] for k in result["required_delta"]]
             # No artificial virtual binary, no package replacement with a new version.
             require(proc.returncode==0 and selected and all(x["matches_prior_observation"] for x in selected) and result["indexes"],"incomplete prospective capture")
             result["snapshot_verified_in_runner"]=True
-            result["lock_sha256"]=sha(canonical({k:result[k] for k in ("base","packages","indexes","required_delta")}))
+            result["lock_sha256"]=sha(canonical({k:result[k] for k in ("base","base_database","target_database","packages","indexes","required_delta")}))
             result["stage"]="OFFLINE_BUILD"
             context=root/"build";context.mkdir();(context/"packages").mkdir()
             for row in selected:
@@ -117,8 +118,10 @@ def validate(d,m,binary,rr,ident):
             if x["matches_prior_observation"]:require(x["sha256"]==by[k] and re.fullmatch(r"[a-f0-9]{64}",x["sha256"]) and x["file"]==x["sha256"]+(".apk" if m["image_key"]=="postgres" else ".deb"),"package hash")
     require(len(d["offline_builds"])<=2,"repeat population")
     if d["snapshot_verified_in_runner"]:
+        compare_package_databases(d["base_database"],d["target_database"])
+        require(d["target_database"]["image_id"]==m["local_image_id"] and d["required_delta"]==[list(k) for k in needed(d["base_database"]["identities"],d["target_database"]["identities"])],"delta reconstruction")
         require(d["required_delta"] and d["indexes"] and all(rows[tuple(k)]["matches_prior_observation"] for k in d["required_delta"]),"lock incomplete")
-        require(d["lock_sha256"]==sha(canonical({k:d[k] for k in ("base","packages","indexes","required_delta")})),"lock hash")
+        require(d["lock_sha256"]==sha(canonical({k:d[k] for k in ("base","base_database","target_database","packages","indexes","required_delta")})),"lock hash")
         require(all(re.fullmatch(r"[a-f0-9]{64}",x["sha256"]) and count(x["bytes"])>0 for x in d["indexes"]),"index hashes")
     if len(d["offline_builds"])==2:
         a,b=d["offline_builds"];target=d["target_database"]
@@ -128,6 +131,7 @@ def validate(d,m,binary,rr,ident):
         equal=same and all(a[k]==b[k] for k in ("local_image_id","config_sha256","config_json_sha256","diff_ids"))
         require(d["snapshot_verified_in_runner"] and d["package_population_matches_candidate"]==same and d["offline_reproducibility_verified"]==equal and d["status"]==("PASS_SCOPE" if equal else "HOLD_NON_IDENTICAL_OR_POPULATION"),"offline comparison")
     else:require(not d["offline_reproducibility_verified"] and not d["package_population_matches_candidate"] and d["status"]=="HOLD","incomplete repeat")
+    require(not d["offline_builds"] or d["snapshot_verified_in_runner"],"offline proof without captured input")
     return {k:d[k] for k in ("image_key","status","stage","snapshot_verified_in_runner","offline_reproducibility_verified","package_population_matches_candidate","original_build_inputs_verified","durable_snapshot_verified")} | {"locked_packages":sum(x["matches_prior_observation"] for x in d["packages"]),"index_files":len(d["indexes"]),"delta_packages":len(d["required_delta"]),"offline_builds":len(d["offline_builds"])}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--directory",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args()

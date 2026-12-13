@@ -22,7 +22,7 @@ def additional(report,ident):
         require(all(re.fullmatch(r"[0-9a-f]{64}",v) for v in row["source_sha256"].values()),"source hashes")
         if row["status"]=="OBSERVED_PARTIAL":
             require(bool(row["facts"]) and bool(row["source_sha256"]),"empty observations")
-        require(row["completion"] in ("HOLD","DEFERRED"),"scope approval")
+        require(row["completion"]==("TECHNICALLY_CLOSED_SCOPE" if row["scope"]==SCOPES[0] else "DEFERRED" if row["scope"]==SCOPES[-1] else "HOLD"),"scope approval")
     require(count(report["observed_partial"])==sum(r["status"]=="OBSERVED_PARTIAL" for r in rows),"observations")
     require(count(report["hold_no_source"])==sum(r["status"]=="HOLD_NO_SOURCE" for r in rows),"holds")
     f02=rows[1]["facts"]
