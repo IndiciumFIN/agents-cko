@@ -1,0 +1,72 @@
+"""Regression tests against the frozen documentary requirement population."""
+import copy
+import json
+import unittest
+from prepare_document_requirement_review import ROOT,REQ,SRC,MANIFEST,MIGRATION,read_csv,reconcile,derive
+
+
+class DocumentReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.req=read_csv(ROOT,REQ)
+        cls.src=read_csv(ROOT,SRC)
+        cls.manifest=json.loads((ROOT/MANIFEST).read_text(encoding="utf-8-sig"))
+        cls.migration=json.loads((ROOT/MIGRATION).read_text(encoding="utf-8"))
+
+    def run_rows(self,rows):
+        return reconcile(rows,self.src,self.manifest,self.migration)
+
+    def test_actual_population_and_hashes(self):
+        r=derive()
+        self.assertEqual((r["requirements"],r["artifact_links"],r["source_links"],r["unique_artifacts"]),(24,74,68,27))
+        self.assertEqual(r["linked_tests_executed"],0)
+        self.assertEqual(r["approved"],0)
+        self.assertEqual(len(r["input_sha256"]),4)
+
+    def test_duplicate_requirement(self):
+        r=copy.deepcopy(self.req)
+        r[1]=r[0]
+        with self.assertRaises(ValueError):
+            self.run_rows(r)
+
+    def test_missing_requirement(self):
+        with self.assertRaises(ValueError):
+            self.run_rows(self.req[:-1])
+
+    def test_reference_integrity(self):
+        for field in ("artifact_refs","source_refs_thematic"):
+            r=copy.deepcopy(self.req)
+            r[0][field]+=";missing"
+            with self.assertRaises(ValueError):
+                self.run_rows(r)
+            r=copy.deepcopy(self.req)
+            r[0][field]+=";"+r[0][field].split(";")[0]
+            with self.assertRaises(ValueError):
+                self.run_rows(r)
+
+    def test_wrong_control_or_test(self):
+        for field in ("control_id","test_ref_candidate"):
+            r=copy.deepcopy(self.req)
+            r[0][field]="wrong"
+            with self.assertRaises(ValueError):
+                self.run_rows(r)
+
+    def test_false_approval_or_test_execution(self):
+        for field,value in (("approval_state","APPROVED"),("test_ref_state","EXECUTED"),
+                            ("normative_claim_status","VERIFIED")):
+            r=copy.deepcopy(self.req)
+            r[0][field]=value
+            with self.assertRaises(ValueError):
+                self.run_rows(r)
+
+    def test_changed_migration_digest(self):
+        m=copy.deepcopy(self.migration)
+        aid=self.req[0]["artifact_refs"].split(";")[0]
+        name=next(x["name"] for x in self.manifest["artifacts"] if x["artifact_id"]==aid)
+        next(x for x in m["records"] if x["path"]=="canonical/"+name)["sha256"]="0"*64
+        with self.assertRaises(ValueError):
+            reconcile(self.req,self.src,self.manifest,m)
+
+
+if __name__=="__main__":
+    unittest.main()

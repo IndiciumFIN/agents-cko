@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.146 — 2026-12-13 (candidate)
+
+- Produce a hash-bound review worklist for 24 documentary requirements, 74 artifact links, 68 thematic source links and 27 distinct artifacts. Preserve control/test IDs, acceptance criteria and unresolved section/field/reviewer decisions. Seven regression methods integrated in L03; CI pending. No linked test execution, normative approval or production authorization claimed.
+
 ## v0.38.0-rc.145 — 2026-12-13 (candidate)
 
 - Reconcile exact 73-source/730-action rights matrix and historical identities; bind 58 physical review items to fixture/catalog hashes. Six new regression methods; CI pending. No source recovery, risk acceptance, production or formal approval.

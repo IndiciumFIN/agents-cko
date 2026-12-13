@@ -158,3 +158,7 @@ L06 inclui `test_candidate_authenticated_gateway.py` no executor único. O envel
 ## rc.145 — reconciliação transversal de registros
 
 A rodada reforça a população histórica L01/L02, as 730 avaliações fonte/ação e os 58 itens físicos de revisão L04/L08. Os demais lotes preservam os controles existentes. Evidência técnica não substitui revisão, custódia, remediação de imagem ou homologação. O push aciona todos os oito lotes.
+
+## rc.146 — matriz de revisão documental
+
+L03 deriva a matriz de 24 requisitos, 74 incidências documentais e 68 referências temáticas. Para gerar a fila em JSON: `python scripts/prepare_document_requirement_review.py --output document-requirement-review.json`. Os 27 artefatos referenciados têm bytes confrontados com a migração; vínculos de seção/campo, testes executados e decisões humanas continuam pendentes. O executor global mantém os oito lotes.
