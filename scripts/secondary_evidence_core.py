@@ -90,7 +90,7 @@ def project(d,h,ident,z,backlog):
         require(len(rows)==len(out)==2 and set(out)=={"postgres","development"},"image population")
         return out
     b=by_image(l["L01"]); repeats=by_image(l["L02"]); norm=by_image(r["normative_macrolot"]["images"]); plans=by_image(r["medium_macrolot"]["plans"]); adopt=by_image(l["L04"])
-    from f03_runtime_evidence import validate as validate_f03
+    from generate_normative_runtime_evidence import validate as validate_f03
     f03_local=validate_f03(d["f03"],ident)
     for row in norm.values():
         require(row["f03_extension"]["risk_accepted"] is False and row["f03_extension"]["publisher_authentication"]=="HOLD_NO_APPROVED_ANCHOR","F03 authority")
@@ -107,7 +107,7 @@ def project(d,h,ident,z,backlog):
         require(count(x["medium_matches"])==medium[key] and count(x["dependency_path_matches"])==count(plans[key]["dependency_path_matches"]) and count(x["dependency_gap_matches"])==medium[key]-x["dependency_path_matches"],"F04 population")
         require(sum(count(n) for n in x["base_gap_counts"].values())==x["dependency_gap_matches"] and sum(count(n) for n in x["action_counts"].values())==medium[key],"F04 totals")
         require(count(x["remediation_verified_matches"])==0 and x["remediation_status"]=="HOLD","F04 authority")
-    from f04_alternative_comparison import validate_report as validate_alternative
+    from compare_medium_candidate_alternatives import validate_report as validate_alternative
     alt=d["alternative"];validate_alternative(alt,ident,medium["development"])
     require(q["per_image"]==medium and count(q["medium_matches"])==sum(medium.values())==count(t["medium_matches"]),"Medium population")
     require(sum(count(n) for n in q["action_counts"].values())==sum(count(n) for n in q["dependency_counts"].values())==q["medium_matches"],"queue totals")
@@ -130,7 +130,7 @@ def project(d,h,ident,z,backlog):
     require(policy==backlog["scope_revision"] and policy["baseline_commit"]==ZERO and policy["historical_custody_is_release_dependency"] is False and all(policy[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"prospective scope")
     ids=[x["id"] for x in backlog["items"]]; require(len(ids)==len(set(ids))==98,"master population")
     mods=backlog["modules"]; require(len(mods)==15 and {x["id"] for x in mods}=={f"P{i:02d}" for i in range(1,16)},"module population")
-    from f01_runtime_stabilizer import validate as validate_crypto
+    from verify_host_crypto_runtime import validate as validate_crypto
     from generate_candidate_runtime_evidence import validate as validate_runtime
     validate_crypto(d["f01"],dict(zip(("commit","run_id","run_attempt"),ident),repository=REPO))
     f12=validate_runtime(d["f12"],"f12",ident);f13=validate_runtime(d["f13"],"f13",ident)

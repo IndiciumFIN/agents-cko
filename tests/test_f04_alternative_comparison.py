@@ -1,6 +1,6 @@
 import copy
 import unittest
-from f04_alternative_comparison import compare,validate_report,KEYS
+from compare_medium_candidate_alternatives import compare,validate_report,KEYS
 class Tests(unittest.TestCase):
     def fixture(self):
         i=("a"*40,"1","1");ident=dict(zip(("commit","run_id","run_attempt"),i))

@@ -44,7 +44,7 @@ def context():
     return ident
 
 def source_hashes():
-    return {n:sha((ROOT/n).read_bytes()) for n in ("scripts/f01_runtime_stabilizer.py","scripts/triage_governance.py","tests/test_triage_governance.py")}
+    return {n:sha((ROOT/n).read_bytes()) for n in ("scripts/verify_host_crypto_runtime.py","scripts/triage_governance.py","tests/test_triage_governance.py")}
 
 def host_ready():
     state=identity()

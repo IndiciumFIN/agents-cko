@@ -43,7 +43,7 @@ def main():
         raise SystemExit("HOLD: Git is required")
     # The portable bootstrap does not perform host cryptographic proof.
     # Record the actual runtime environment without modifying NSS or pretending PASS.
-    from f01_runtime_stabilizer import diagnostic
+    from verify_host_crypto_runtime import diagnostic
     import json
     print("F01 portable runtime: "+json.dumps(diagnostic(),sort_keys=True),flush=True)
     directory = Path(tempfile.mkdtemp(prefix="agcko-dev-"))

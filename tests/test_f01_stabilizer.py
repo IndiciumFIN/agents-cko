@@ -1,9 +1,9 @@
 import os
 import unittest
 from unittest.mock import patch
-from f01_runtime_stabilizer import diagnostic,host_ready,context,validate,SCOPE
+from verify_host_crypto_runtime import diagnostic,host_ready,context,validate,SCOPE
 class F01Tests(unittest.TestCase):
-    @patch("f01_runtime_stabilizer.identity",return_value={"uid":1001,"gid":1001,"nss_entry_present":False,"ssh_keygen_available":False})
+    @patch("verify_host_crypto_runtime.identity",return_value={"uid":1001,"gid":1001,"nss_entry_present":False,"ssh_keygen_available":False})
     def test_portable_is_not_signature_pass(self,mock):
         with patch.dict(os.environ,{"AGCKO_SSH_SIGNATURE_TEST":"host-only"}):
             d=diagnostic()
@@ -11,7 +11,7 @@ class F01Tests(unittest.TestCase):
             self.assertFalse(d["signature_test_executed"])
             self.assertTrue(d["mandatory_ci_host_proof_required"])
             with self.assertRaises(ValueError):host_ready()
-    @patch("f01_runtime_stabilizer.identity",return_value={"uid":1001,"gid":1001,"nss_entry_present":True,"ssh_keygen_available":False})
+    @patch("verify_host_crypto_runtime.identity",return_value={"uid":1001,"gid":1001,"nss_entry_present":True,"ssh_keygen_available":False})
     def test_missing_binary_blocks_host(self,mock):
         with self.assertRaises(ValueError):host_ready()
     def test_no_ci_identity(self):

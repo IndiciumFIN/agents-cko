@@ -86,8 +86,8 @@ jobs:
           -r requirements/ci-python312-linux-x86_64.txt
       - name: Mandatory real Ed25519 signature verification on CI host
         run: |
-          python scripts/f01_runtime_stabilizer.py --output f01-crypto-evidence.json
-          python scripts/f01_runtime_stabilizer.py --verify f01-crypto-evidence.json
+          python scripts/verify_host_crypto_runtime.py --output f01-crypto-evidence.json
+          python scripts/verify_host_crypto_runtime.py --verify f01-crypto-evidence.json
           python tests/test_license_signature_host.py
       - name: Retain mandatory same-run cryptographic evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -613,7 +613,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python scripts/f01_runtime_stabilizer.py --verify f01-evidence/f01-crypto-evidence.json
+          python scripts/verify_host_crypto_runtime.py --verify f01-evidence/f01-crypto-evidence.json
           gh attestation verify f01-evidence/f01-crypto-evidence.json --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/engineering.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
       - name: Revalidate retained VEX interoperability
         if: ${{ always() }}
@@ -657,7 +657,7 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/f04_alternative_comparison.py --packages candidate-package-evidence --alternative alternative-evidence --output f04-alternative-comparison.json
+        run: python3 scripts/compare_medium_candidate_alternatives.py --packages candidate-package-evidence --alternative alternative-evidence --output f04-alternative-comparison.json
       - name: Attest canonical closure observations for separate master verification
         if: ${{ always() }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
@@ -744,7 +744,7 @@ jobs:
           python -m pip install --isolated --require-hashes --only-binary=:all:
           --index-url https://pypi.org/simple -r requirements/ci-python312-linux-x86_64.txt
       - name: Execute F03 reference calculator and synthetic detached signature verification
-        run: python scripts/f03_runtime_evidence.py --output f03-runtime-evidence.json
+        run: python scripts/generate_normative_runtime_evidence.py --output f03-runtime-evidence.json
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: f03-runtime-evidence.json

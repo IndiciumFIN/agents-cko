@@ -12426,7 +12426,7 @@
         "git_blob": "2182613eb0a52d83a0e4dc159230b049a4012744",
         "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
         "proposed_path": "scripts/verify_host_crypto_runtime.py",
-        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+        "state": "RENAMED_THIS_COMMIT"
       },
       {
         "path": "scripts/f02_layer_diagnostics.py",
@@ -12447,14 +12447,14 @@
         "git_blob": "8de8be3aec9b97fb6606af42aafd3a512ed68eb9",
         "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
         "proposed_path": "scripts/generate_normative_runtime_evidence.py",
-        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+        "state": "RENAMED_THIS_COMMIT"
       },
       {
         "path": "scripts/f04_alternative_comparison.py",
         "git_blob": "cc1857977485534f7a30e27505ab762e5ebddc32",
         "classification": "RUN_BOUND_EVIDENCE_OR_DIAGNOSTIC",
         "proposed_path": "scripts/compare_medium_candidate_alternatives.py",
-        "state": "RETAIN_PENDING_CONSUMER_AND_SEMANTIC_REVIEW"
+        "state": "RENAMED_THIS_COMMIT"
       },
       {
         "path": "scripts/f04_next_step.py",
@@ -13109,6 +13109,29 @@
     "reference_census": "PARTIAL_KNOWN_CONSUMERS_REVIEWED",
     "functional_validation": "PENDING",
     "formal_approval": false,
-    "production_authorized": false
+    "production_authorized": false,
+    "second_moves": [
+      {
+        "source": "scripts/f01_runtime_stabilizer.py",
+        "destination": "scripts/verify_host_crypto_runtime.py",
+        "git_blob": "2182613eb0a52d83a0e4dc159230b049a4012744",
+        "mode": "100644",
+        "reference_commit": "4c797f92ddd4e4c345af53390ae408afa04b0658"
+      },
+      {
+        "source": "scripts/f03_runtime_evidence.py",
+        "destination": "scripts/generate_normative_runtime_evidence.py",
+        "git_blob": "8de8be3aec9b97fb6606af42aafd3a512ed68eb9",
+        "mode": "100644",
+        "reference_commit": "4c797f92ddd4e4c345af53390ae408afa04b0658"
+      },
+      {
+        "source": "scripts/f04_alternative_comparison.py",
+        "destination": "scripts/compare_medium_candidate_alternatives.py",
+        "git_blob": "cc1857977485534f7a30e27505ab762e5ebddc32",
+        "mode": "100644",
+        "reference_commit": "4c797f92ddd4e4c345af53390ae408afa04b0658"
+      }
+    ]
   }
 }
