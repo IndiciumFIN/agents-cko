@@ -629,7 +629,7 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/license_governance.py --packages candidate-package-evidence --rebuilds rebuilt-results --packet license-review-packet.json --output license-governance.json
+        run: python3 scripts/license_governance.py --packages candidate-package-evidence --rebuilds rebuilt-results --packet license-review-packet.json --seed-directory alternative-evidence --seed-packet seed-license-review-packet.json --output license-governance.json
       - name: Compare attested Development candidate and isolated pip alternative
         if: ${{ always() }}
         env:
@@ -646,6 +646,7 @@ jobs:
             medium-review-queues.json
             triage-governance.json
             license-review-packet.json
+            seed-license-review-packet.json
             license-governance.json
             f04-alternative-comparison.json
       - name: Retain closure report even when findings block acceptance
@@ -664,6 +665,7 @@ jobs:
             triage-review-packet.json
             triage-governance.json
             license-review-packet.json
+            seed-license-review-packet.json
             license-governance.json
             f04-alternative-comparison.json
             f01-evidence/f01-crypto-evidence.json
@@ -965,6 +967,12 @@ jobs:
             seed-manifest.json
             seed-residual.json
             seed-archive-rescan.json
+            seed-sbom.spdx.json
+            seed-license-review.json
+            seed-installed-rights.json
+            seed-publications.json
+            seed-wheel-rights.json
+            seed-distribution-review.json
       - name: Retain alternative inventory evidence only
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

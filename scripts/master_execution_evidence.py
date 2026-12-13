@@ -113,6 +113,10 @@ def project(d,h,ident,z,backlog):
     require(count(license["records"])==lic["records"] and canonical(license["priorities"])==canonical(lic["priorities"]),"license queue reconciliation")
     require(all(count(license[k])<=license["records"] for k in ("owner_approvals_current","independent_approvals_current")),"license decision population")
     count(license["trusted_identities"])
+    seed=license["isolated_seed"]
+    require(count(seed["records"])>0 and sum(count(n) for n in seed["priorities"].values())==seed["records"],"seed license population")
+    require(all(count(seed[k])<=seed["records"] for k in ("owner_approvals_current","independent_approvals_current")) and seed["review_status"]=="HOLD" and seed["distribution_authorized"] is False and seed["promotion_authorized"] is False,"seed license authority")
+    require(seed["archive_sha256"]==alt["alternative_archive_sha256"] and all(re.fullmatch(r"[a-f0-9]{64}",seed[k]) for k in ("packet_sha256","archive_sha256","sbom_sha256")),"seed license identity")
     require(t["scanner_suppression_authorized"] is False and t["esm_purchase_authorized"] is False,"governance authority")
     require(backlog["scope"]=="MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL" and backlog["baseline_commit"]==ZERO and all(backlog[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"backlog boundary")
     ids=[x["id"] for x in backlog["items"]]; require(len(ids)==len(set(ids))==98,"master population")
@@ -123,7 +127,7 @@ def project(d,h,ident,z,backlog):
       row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
       row(3,{"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status")} for k in norm}},["corrective"]),
       row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"f04_base_diagnostics":f04,"isolated_alternative":{k:alt[k] for k in ("candidate_medium","alternative_medium","common_medium","not_redetected_matches","new_matches","not_redetected_by_package","alternative_rescan_population_identical","alternative_repeated_medium","alternative_adoption_status")},"p0_02":gates["P0-02"]},["closure","corrective","queues","alternative"]),
-      row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"],"owner_approvals_current":license["owner_approvals_current"],"independent_approvals_current":license["independent_approvals_current"]},["corrective","license"]),
+      row(5,{"records":lic["records"],"approved":lic["approved"],"priorities":lic["priorities"],"owner_approvals_current":license["owner_approvals_current"],"independent_approvals_current":license["independent_approvals_current"],"isolated_seed":seed},["corrective","license","alternative"]),
       row(6,{"trusted_identities":count(t["trusted_identities"]),"events":count(t["events"]),"review_status":t["review_status"],"license_trusted_identities":license["trusted_identities"],"license_events":license["events"]},["triage","license"]),
       row(7,{"gates":{k:gates[k] for k in ("P0-01","P0-03","P0-04","P1-01")},"scorecard":l["L05"]["score"]},["closure","corrective"]),
       row(8,{"candidate_registry_manifest_digests":{k:adopt[k]["candidate_registry_manifest_digest"] for k in adopt},"closure":c["status"]},["closure","corrective"]),

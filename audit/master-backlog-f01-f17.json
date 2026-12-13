@@ -1255,6 +1255,18 @@
           "sha256": "2734a6ecc93160e3e7102c0140936cfd812eda7af11b1e449ae526d3a9ce6417"
         }
       }
+    },
+    "seed_license_observed": {
+      "run_id": "49131920851",
+      "records": 135,
+      "declared_unresolved": 27,
+      "concluded_unresolved": 115,
+      "missing_reference_files": 11,
+      "vendored_launchers_reconciled": 6,
+      "linked_security_matches": 217,
+      "reviewed_approved": 0,
+      "separate_signed_packet": "IMPLEMENTED_CI_PENDING",
+      "adoption": "HOLD"
     }
   }
 }

@@ -17,6 +17,7 @@ OWNER="IndiciumFIN"
 LEDGER="audit/license-decision-events.json"
 REGISTRY="audit/license-reviewer-registry.json"
 SCOPE="LICENSE_REVIEW_PACKET_NOT_APPROVAL"
+SEED_SCOPE="ISOLATED_SEED_LICENSE_REVIEW_PACKET_NOT_APPROVAL"
 AUTH={"promotion_authorized":False,"distribution_authorized":False,"production_authorized":False,"formal_approval":False}
 ROLES={"upstream_license_and_copyright","applicable_distribution_obligations","source_and_notice_delivery_if_required"}
 FIELDS={"schema_version","event_id","packet_sha256","component_ids","previous_event_sha256","principal","issued_at","expires_at","decision","justification","evidence","issue_number","promotion_authorized","distribution_authorized"}
@@ -40,11 +41,13 @@ def people_index(reg):
 def target(row):
     return {k:row[k] for k in ("image_key","archive_sha256","sbom_sha256","spdx_id","package","version")}
 def packet_index(p):
-    require(type(p["schema_version"]) is int and p["schema_version"]==1 and p["scope"]==SCOPE and all(p[k] is False for k in AUTH),"packet boundary")
+    require(type(p["schema_version"]) is int and p["schema_version"]==1 and p["scope"] in (SCOPE,SEED_SCOPE) and all(p[k] is False for k in AUTH),"packet boundary")
     require(re.fullmatch(r"[a-f0-9]{40}",p["commit"]) and all(re.fullmatch(r"[1-9][0-9]*",p[k]) for k in ("run_id","run_attempt")),"packet identity")
     rows={}
+    if p["scope"]==SEED_SCOPE:
+        require(set(p["input_sha256"])=={"sbom","manifest","register","installed","publications","wheel","matrix"} and all(goodhash(h) for h in p["input_sha256"].values()),"seed source hashes")
     for r in p["components"]:
-        require(r["component_id"]==digest(target(r)) and r["component_id"] not in rows and r["image_key"] in ("postgres","development") and goodhash(r["archive_sha256"]) and goodhash(r["sbom_sha256"]) and r["priority"] in ("P0","P1","P2"),"component binding")
+        require(r["component_id"]==digest(target(r)) and r["component_id"] not in rows and r["image_key"] in (("postgres","development") if p["scope"]==SCOPE else ("development-pip-seed",)) and goodhash(r["archive_sha256"]) and goodhash(r["sbom_sha256"]) and r["priority"] in ("P0","P1","P2"),"component binding")
         rows[r["component_id"]]=r
     require(rows and p["priorities"]==dict(Counter(r["priority"] for r in rows.values())),"packet population")
     return rows
@@ -54,6 +57,37 @@ def make_packet(packages,rebuilds,ident):
     rows=[{"component_id":digest(target(r)),**target(r),**{k:r[k] for k in ("declared","concluded","flags","priority","required_evidence")},"purl_sha256":r["investigation"]["purl_sha256"]} for r in q["records"]]
     require(len(rows)==q["verified_records"],"queue count")
     p={"schema_version":1,"scope":SCOPE,"commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],"components":sorted(rows,key=lambda r:r["component_id"]),"priorities":q["priorities"],**AUTH}
+    packet_index(p);return p
+def make_seed_packet(directory,ident,verify=attest):
+    from seed_license_review_matrix import matrix
+    from reconcile_container_packages import prioritize_license_records
+    names={"sbom":"seed-sbom.spdx.json","manifest":"seed-manifest.json","register":"seed-license-review.json","installed":"seed-installed-rights.json","publications":"seed-publications.json","wheel":"seed-wheel-rights.json","matrix":"seed-distribution-review.json"}
+    raw={}
+    for k,n in names.items():
+        p=directory/n
+        require(p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=32*1024*1024,"seed source file")
+        raw[k]=p.read_bytes();verify(p,ident);require(p.read_bytes()==raw[k],"seed bytes changed")
+    docs={k:parse(v) for k,v in raw.items() if k!="sbom"}
+    m=docs["manifest"];require(m["scope"]=="PIP_SEED_ARCHIVE_EVIDENCE_NOT_ADOPTION" and m["image_key"]=="development" and tuple(m[k] for k in ("commit","run_id","run_attempt"))==ident and m["smoke_status"]=="success","seed manifest identity")
+    result=matrix(raw["sbom"],*(docs[k] for k in ("manifest","register","installed","publications","wheel")))
+    hashes={k:sha(v) for k,v in raw.items()}
+    result["input_sha256"]={k:v for k,v in hashes.items() if k!="matrix"}
+    require(canonical(result)==canonical(docs["matrix"]),"seed matrix drift")
+    idx={r["spdx_id"]:r for r in result["records"]}
+    records=[]
+    for r in docs["register"]["records"]:
+        extra=idx[r["spdx_id"]]
+        source=extra["source"]
+        records.append(dict(r,image_key="development-pip-seed",archive_sha256=m["archive_sha256"],
+                           sbom_sha256=m["sbom"]["sha256"],source_publication_identity_observed=bool(source and source["publication_verified"] is True)))
+    rows=[]
+    for r in prioritize_license_records(records):
+        extra=idx[r["spdx_id"]]
+        rows.append({"component_id":digest(target(r)),**target(r),**{k:r[k] for k in ("declared","concluded","flags","priority","required_evidence")},
+                     "purl_sha256":r["investigation"]["purl_sha256"],"review_tasks":extra["review_tasks"],
+                     "wheel_component":extra["wheel_component"],"copyright_sha256":extra["copyright_sha256"]})
+    require(len(rows)==result["package_records"]==m["sbom"]["packages"] and count(result["reviewed_approved"])==0,"seed population")
+    p={"schema_version":1,"scope":SEED_SCOPE,"commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],"components":sorted(rows,key=lambda r:r["component_id"]),"priorities":dict(Counter(r["priority"] for r in rows)),"input_sha256":hashes,**AUTH}
     packet_index(p);return p
 def historical(root,h):
     require(goodhash(h),"packet digest")
@@ -120,6 +154,7 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("packages","rebuilds","packet"):p.add_argument("--"+k,type=Path)
     p.add_argument("--output",type=Path,required=True);p.add_argument("--event-id")
+    p.add_argument("--seed-directory",type=Path);p.add_argument("--seed-packet",type=Path)
     a=p.parse_args();ident=identity(os.environ);require(os.environ.get("GITHUB_REF")=="refs/heads/main","main only")
     verify_history(ROOT)
     people,active,history=evaluate(read(ROOT/REGISTRY),read(ROOT/LEDGER),datetime.now(timezone.utc),lambda h:historical(ROOT,h),lambda h:evidence(ROOT,h))
@@ -129,6 +164,12 @@ def main():
         packet=make_packet(a.packages,a.rebuilds,ident);write(a.packet,packet)
     else:require(a.event_id and any(x["event_id"]==a.event_id for x in history),"signed committed event required")
     result=report(packet,ident,people,active,history)
+    require(bool(a.seed_directory)==bool(a.seed_packet) and (not a.seed_packet or a.packet),"seed packet mode")
+    if a.seed_packet:
+        seed=make_seed_packet(a.seed_directory,ident);write(a.seed_packet,seed)
+        observations=report(seed,ident,people,active,history)
+        result["isolated_seed"]={k:observations[k] for k in ("records","priorities","owner_approvals_current","independent_approvals_current","review_status")}
+        result["isolated_seed"].update(packet_sha256=sha(a.seed_packet.read_bytes()),archive_sha256=seed["components"][0]["archive_sha256"],sbom_sha256=seed["components"][0]["sbom_sha256"],distribution_authorized=False,promotion_authorized=False)
     if a.event_id:result["validated_event_id"]=a.event_id
     write(a.output,result);print("License governance PASS_SCOPE; records",result["records"],"events",result["events"],"; HOLD")
 if __name__=="__main__":main()
