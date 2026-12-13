@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.63 — 2026-12-12 (candidate)
+
+- B03/B04: specify candidate cardinality, representation and reference boundaries for 31 roles in 12 decompositions across 13 entities. Explicit tenant-key candidates, unresolved identity/scope contracts and bridge requirements; existing lifecycle event DDL unchanged. Add structural guard and 11 regression cases. No physical or authorization promotion; CI pending.
+
 ## v0.38.0-rc.62 — 2026-12-12 (candidate)
 
 - B03: reconcile frozen DAT-004 and DAT-017 populations (290 logical fields, 503 incidences, 77 entities). Register 12 unresolved composite role designs and negative acceptance candidates, preserve 89 single-owner proposals and two external scope holds. Add source-digest and identity verifier with nine regression cases. Historic 73/172 denominator not reconciled; no semantic approval, DDL or authorization change. CI pending.

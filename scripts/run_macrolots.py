@@ -55,6 +55,8 @@ CHECKS = {
         ("column_contract", [PY, C + "AGCKO-TST-DAT-001_VALIDAR_CONTRATO_COLUNA.py", C + "AGCKO-DAT-002_CONTRATO_COLUNA.json"]),
         ("semantic_reconciliation", [PY, "scripts/verify_semantic_reconciliation.py"]),
         ("semantic_reconciliation_tests", [PY, "scripts/test_semantic_reconciliation.py"]),
+        ("semantic_contracts", [PY, "scripts/verify_semantic_contracts.py"]),
+        ("semantic_contract_tests", [PY, "scripts/test_semantic_contracts.py"]),
         ("database_reference_cases", [PY, C + "AGCKO-DAT-016_PLANO_TESTES_BANCO.py", C + "AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
         ("data_quality", [PY, C + "AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "canonical"]),
     ],

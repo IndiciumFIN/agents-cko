@@ -31,3 +31,5 @@ rc.60 candidata: 119/119 canônicos, 773/778 legados, 892/897 físicos, 164 vazi
 rc.61: 892/897 physical unchanged; 5/5 withheld bytes reverified in private working environment; rights HOLD, no publication or original deletion. UCUM 208/208 by correct declared source. Explicit preflight and current-tree guard candidate; CI pending.
 
 rc.62: B03 candidate reconciliation, 290 fields / 503 incidences; 12 design cases; 0 approvals. Physical migration unchanged 892/897. CI pending.
+
+rc.63: 31 candidate role contracts, 13 entities, 12 decompositions, zero physical additions/approvals. CI pending. Physical migration 892/897 unchanged.

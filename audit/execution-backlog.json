@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "bed67b8dc4cd23422735dafea6a9a9dcd2880442",
-  "observed_run": 49047159520,
+  "observed_commit": "b1b544081e49f4249ecace28d60b798cf76a8535",
+  "observed_run": 49048849909,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -75,8 +75,8 @@
       "priority": "P1",
       "title": "Alocações semânticas",
       "status": "PARTIAL",
-      "evidence": "DAT-004/DAT-017: 290 campos, 503 incidências, 101 compostos (89 proprietários candidatos, 12 decomposições HOLD), 2 escopos externos HOLD; 12 casos com grão, chaves e origem rastreados. Métrica histórica 73/172 ainda sem denominador reconciliado.",
-      "remaining": "Validação de definição, cardinalidade, tenant, identidade, equivalência física e revisão independente; CI rc.62 pendente. Nenhuma aprovação semântica."
+      "evidence": "290 campos/503 incidências reconciliados na CI rc.62; 12 decomposições / 31 papéis / 13 entidades com cardinalidade, referências e chaves tenant candidatas rc.63. Métrica 73/172 histórica não reconciliada.",
+      "remaining": "Definições de negócio, autoridade, chaves naturais, tipos, escopo e aprovação independente; 2 escopos Drive HOLD; sem validação física dos contratos."
     },
     {
       "id": "B04",
@@ -84,7 +84,7 @@
       "title": "DDL restante",
       "status": "PARTIAL",
       "evidence": "19/77 tabelas; 58 restantes.",
-      "remaining": "B03, tenant, chaves, RLS, SQL real"
+      "remaining": "13 entidades no recorte de contratos B03 (12 conceituais e 1 DDL declarado); tenant, chaves, backfill de documentos, RLS e SQL real HOLD. 19/77 baseline inalterada."
     },
     {
       "id": "B05",

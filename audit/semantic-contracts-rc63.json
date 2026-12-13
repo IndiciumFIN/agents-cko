@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "baseline": "b1b544081e49f4249ecace28d60b798cf76a8535",
+  "source_register": "audit/semantic-reconciliation-rc62.json",
+  "source_register_git_blob": "61a7d33b1d33286b07656b07dd6e522b139cc24a",
+  "state": "E5_CANDIDATE_NOT_EXECUTABLE_DDL",
+  "formal_approval": false,
+  "production_authorized": false,
+  "counts": {
+    "cases": 12,
+    "roles": 31,
+    "entities": 13,
+    "physical_columns_added": 0,
+    "physical_tables_added": 0
+  },
+  "assumptions": [
+    "Tenant-bound identity is a conservative candidate, not an approved classification of global/reference entities.",
+    "No tenant from untrusted request, no scope inheritance, and no access grant by identifier match.",
+    "Composite tenant/reference keys require compatible types and unique target key, non-null tenant, and explicit referential actions.",
+    "Bridge structures require independent identity, lifecycle, cardinality and retention review; not JSON arrays masquerading as relationships.",
+    "Existing documents.lifecycle_events lacks tenant_id; migration and backfill decision HOLD. No changes to existing DDL.",
+    "All optionalities are proposals. Missing required operational evidence stays HOLD. No full DAT-002 instance asserted."
+  ],
+  "entities": [
+    {
+      "entity_ref": "data_governance.legal_holds",
+      "grain": "Bloqueio de disposição com fundamento, escopo e intervalo",
+      "baseline_key": [
+        "hold_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "hold_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "documents.lifecycle_events",
+      "grain": "Uma linha conforme PK declarada; definição de negócio e tenant a revisar.",
+      "baseline_key": [
+        "event_id"
+      ],
+      "baseline_state": "DECLARED_IN_DDL_NOT_DEPLOYED",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "event_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "evidence.items",
+      "grain": "Identidade de evidência e integridade de conteúdo; versão/custódia a detalhar",
+      "baseline_key": [
+        "evidence_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "evidence_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "provenance.derivations",
+      "grain": "Vínculo de derivação entre entrada e saída versionadas, por atividade",
+      "baseline_key": [
+        "derivation_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "derivation_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "rights.authorizations",
+      "grain": "Autorização formal associada a titular/decisão e intervalo",
+      "baseline_key": [
+        "authorization_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "authorization_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "rights.revocations",
+      "grain": "Evento de revogação de autorização ou decisão",
+      "baseline_key": [
+        "revocation_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "revocation_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "rights.takedown_requests",
+      "grain": "Solicitação de retirada e sua resolução",
+      "baseline_key": [
+        "takedown_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "takedown_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "rights.usage_decisions",
+      "grain": "Decisão por edição, ação, finalidade, contexto, beneficiário e jurisdição, com intervalo",
+      "baseline_key": [
+        "usage_decision_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "usage_decision_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "rights.violations",
+      "grain": "Incidente de uso de conteúdo ou violação de direitos",
+      "baseline_key": [
+        "violation_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "violation_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "source.authority_assessments",
+      "grain": "Avaliação de autoridade de fonte com evidência e localizador",
+      "baseline_key": [
+        "authority_assessment_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "authority_assessment_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "source.editions",
+      "grain": "Edição específica de uma fonte, distinta da família",
+      "baseline_key": [
+        "edition_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "edition_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "source.registry",
+      "grain": "Identidade estável de referência",
+      "baseline_key": [
+        "source_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "source_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    },
+    {
+      "entity_ref": "source.verifications",
+      "grain": "Verificação de fonte/edição com evidência, agente e instante",
+      "baseline_key": [
+        "verification_id"
+      ],
+      "baseline_state": "CONCEPTUAL_CANDIDATE",
+      "tenant_scope": "HOLD_SCOPE_AND_IDENTITY",
+      "tenant_key_candidate": [
+        "tenant_id",
+        "verification_id"
+      ],
+      "identity_type": "HOLD_COMPATIBILITY",
+      "business_key": "HOLD_DEFINITION_AND_UNIQUENESS",
+      "rls": "NOT_IMPLEMENTED",
+      "existing_ddl_change": "NONE"
+    }
+  ],
+  "cases": [
+    {
+      "logical_field_id": "LF-5a1eea504573db7bc184926c",
+      "source_field": "source_edition_id",
+      "mapping_ids": [
+        "b5b209d593ba034c1a576f7aaf590516d106dcc21ae113c130610b2aecad1155",
+        "225ac37292d1dcda39e05a0555ef338aa73b2c401276c97c46b60ba4908ff538",
+        "015f80c16b21afafac64bb76db1525907dcc2195485e776a1e80257454cc75c5",
+        "2a5a1c34a7eec2532910b49980fcb5224344bd8bf439cf1ee1a30ef1dd9c88d9",
+        "cad39bf4cfe484cd26582c2aee017b8ff9b843845415772b255052026be44ef5"
+      ],
+      "roles": [
+        {
+          "entity_ref": "provenance.derivations",
+          "attribute_candidate": "input_edition_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": "source.editions",
+          "constraint_candidate": "Edição efetivamente consumida; vínculo por tenant e edição, não por digest.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "source_edition_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": "source.editions",
+          "constraint_candidate": "Edição específica da decisão; confrontar com entrada, ação e finalidade.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-04e249b4199ea2d8c003b0dc",
+      "source_field": "reviewer",
+      "mapping_ids": [
+        "80514934ee344d2e6f6c960f7026f4f4b1f35b669860e13cd6e4c1a24fd6afa1",
+        "331d423ad5f05e5cf054a561c1161e4056444d867de04ffc970126ef3859a206"
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_reviewer_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_SUBJECT_CONTRACT",
+          "constraint_candidate": "Obrigatório antes de aprovação quando revisão exigida; autoridade contextual.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_reviewer_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_SUBJECT_CONTRACT",
+          "constraint_candidate": "Revisão da autorização específica; sem herança implícita.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.revocations",
+          "attribute_candidate": "revocation_reviewer_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_SUBJECT_CONTRACT",
+          "constraint_candidate": "Revisão do evento, quando exigida; não atrasar revogação de segurança.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-c2c4795d1cfb6cb1f13327ae",
+      "source_field": "scope",
+      "mapping_ids": [
+        "acba4fb078a7dfcce223037b9a4718a7259287b68ee133a7920c75225a71da1a",
+        "7b741890d233a880f018f2c31e33c743aa6d4d5b28aa770a599e044569dd0904"
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": "UNRESOLVED_SCOPE_CONTRACT",
+          "constraint_candidate": "Escopo decidido: ação, recurso, finalidade e contexto; schema versionado.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": "UNRESOLVED_SCOPE_CONTRACT",
+          "constraint_candidate": "Subconjunto comprovado da decisão; não ampliar autoridade.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.revocations",
+          "attribute_candidate": "revocation_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": "UNRESOLVED_SCOPE_CONTRACT",
+          "constraint_candidate": "Escopo retirado; sem ampliação nem efeitos por mera igualdade textual.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-6c152328892049ce3671bff6",
+      "source_field": "valid_from",
+      "mapping_ids": [
+        "52f9db62d8be3f6c41051caddb371ac013604a005066d5758017d37d69c94494",
+        "8c9ee45b53dcb15460cd7a5bc88ec0a91edcf478f7289f21931f064f78bd3e6a"
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_valid_from",
+          "representation": "TIMESTAMPTZ",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Início explícito da decisão; sem default now().",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_valid_from",
+          "representation": "TIMESTAMPTZ",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Início da autorização dentro da vigência da decisão.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-b122140e347461f18b374dd0",
+      "source_field": "valid_to",
+      "mapping_ids": [
+        "60016d5826391f0df8c301a0ce4d5127bb31956fa6412745581065a97649367a",
+        "7ae96af9346047f10655720bf400c52aa098f403cf85c1e3a18d550aa4f0258c"
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_valid_to",
+          "representation": "TIMESTAMPTZ",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Fim exclusivo; ausência não significa autoridade permanente sem decisão explícita.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_valid_to",
+          "representation": "TIMESTAMPTZ",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Fim exclusivo limitado à vigência da decisão.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-e307633966c74012eee84759",
+      "source_field": "hash",
+      "mapping_ids": [
+        "d276a663d12d12fec0ff0f760c48283352c08ef50eea2a9dbd60d7b17fa94e17"
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "content_digest",
+          "representation": "DIGEST",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Algoritmo e digest de bytes capturados legalmente; ausência não é integridade.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "observed_digest",
+          "representation": "DIGEST",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Observação da verificação; preservar método e evidência.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "documents.lifecycle_events",
+          "attribute_candidate": "revision_digest_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_REVISION_DIGEST_CONTRACT",
+          "constraint_candidate": "Referência à evidência de digest documental, não cópia do digest editorial.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-86b85d28bc09da9fe0900e5e",
+      "source_field": "revision_id",
+      "mapping_ids": [
+        "e52a13a67df2f51c8667b7c4b0616a3aec1ada5817454f303f77f0819e65b687"
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "edition_revision_ref",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Namespace e autoridade editorial; não usar identificador Drive como substituto.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "observed_revision_ref",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Observação datada, autoridade e origem verificáveis.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "documents.lifecycle_events",
+          "attribute_candidate": "drive_revision_ref",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Contrato e escopo Drive ainda HOLD; não confundir com revisão editorial.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-7b5f209f793955003b15939b",
+      "source_field": "external_id",
+      "mapping_ids": [
+        "68de0dac447a4eb7a51dc0f481ebe820628ce28beafabd27701bc956d6fbccae"
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.registry",
+          "attribute_candidate": "work_external_id",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Namespace, autoridade, tipo obra; unicidade contextual a verificar.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "edition_external_id",
+          "representation": "EXTERNAL_IDENTIFIER",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": null,
+          "constraint_candidate": "Namespace, autoridade, tipo edição; não identificar obra por ID de edição.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-e995293e6ff0d4b1a26a3e23",
+      "source_field": "applicability",
+      "mapping_ids": [
+        "61ee3ab1387c620afac0f1de05c6e9516280eba879c8496f9ca2de70c0b8fc5e"
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "applicability_assessment_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_APPLICABILITY_CONTRACT",
+          "constraint_candidate": "Referência a avaliação de aplicabilidade; não equivale a direito.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "source.authority_assessments",
+          "attribute_candidate": "authority_scope",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": "UNRESOLVED_SCOPE_CONTRACT",
+          "constraint_candidate": "Limites da autoridade da fonte; sem efeito de concessão.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "usage_context",
+          "representation": "STRUCTURED_SCOPE",
+          "cardinality_candidate": "1..1",
+          "reference_target_candidate": "UNRESOLVED_SCOPE_CONTRACT",
+          "constraint_candidate": "Contexto específico da decisão; direitos dependem também dos demais atributos.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-67f5d81b2f2a047ef51c4133",
+      "source_field": "affected_derivatives",
+      "mapping_ids": [
+        "0f69609507c7b7dd71246c0b6061eda54bd58ad95ee86bf21f39ee756146ff6e",
+        "d36269d70de5f577fb0c4d50305c608df9f044fd545a06c2e106515363756220"
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "affected_derivative_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N",
+          "reference_target_candidate": "provenance.derivations",
+          "constraint_candidate": "Vínculos de derivados afetados; confirmar se derivation_id identifica alvo ou se saída versionada é necessária.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "target_derivative_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N",
+          "reference_target_candidate": "provenance.derivations",
+          "constraint_candidate": "Alvos de retirada; vínculo explícito, sem exclusão automática; mesma ressalva de identidade.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-0d46c75fdcae4b7cbfd16dd1",
+      "source_field": "containment",
+      "mapping_ids": [
+        "71afeb5ac042a39b704956cd70c8de8bb8618d78892d48b0d20ef300bd3cd544",
+        "89308f2cba25bee22ec7175b4e2502621e46f2ca0352115eddf4809a06744a3c"
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "containment_action_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N",
+          "reference_target_candidate": "UNRESOLVED_CONTAINMENT_ACTION_CONTRACT",
+          "constraint_candidate": "Relação ação-incidente; identidade da ação a definir.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "removal_action_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N",
+          "reference_target_candidate": "UNRESOLVED_REMOVAL_ACTION_CONTRACT",
+          "constraint_candidate": "Relação ação-retirada; execução e autorização distintas.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "evidence.items",
+          "attribute_candidate": "containment_evidence_refs",
+          "representation": "BRIDGE",
+          "cardinality_candidate": "0..N",
+          "reference_target_candidate": "UNRESOLVED_CONTAINMENT_EVIDENCE_LINK",
+          "constraint_candidate": "Relação ação-evidência; direção e grão da associação pendentes; sem autorreferência presumida.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "logical_field_id": "LF-bc9b6fb069d37aa8fc8094e3",
+      "source_field": "owner",
+      "mapping_ids": [
+        "e264bf6ccabfa0f08608cdc03c792ae461dbf4746af182ad36b7c767881b524d",
+        "b2869d2876057408067814c706cfe34f9476d95f9aaaa850479e6a2b26b1507a"
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "incident_owner_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_SUBJECT_CONTRACT",
+          "constraint_candidate": "Responsável contextual por incidente; exigir atribuição antes de encerramento.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "request_owner_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_SUBJECT_CONTRACT",
+          "constraint_candidate": "Responsável contextual por retirada; exigir atribuição antes de encerramento.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        },
+        {
+          "entity_ref": "data_governance.legal_holds",
+          "attribute_candidate": "hold_owner_ref",
+          "representation": "REFERENCE",
+          "cardinality_candidate": "0..1",
+          "reference_target_candidate": "UNRESOLVED_SUBJECT_CONTRACT",
+          "constraint_candidate": "Responsável pelo bloqueio; ausência nunca libera retenção.",
+          "tenant_binding": "HOLD_TRUSTED_TENANT_CONTEXT",
+          "physical_type": "HOLD",
+          "business_definition": "PENDING",
+          "approval": "PENDING",
+          "physical_validation": "NOT_RUN",
+          "authorization_effect": "NONE"
+        }
+      ]
+    }
+  ]
+}
