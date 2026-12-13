@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.115 — 2026-12-13 (candidate)
+
+- L03 only: consolidate experimental upstream pip image evidence. rc.113 observed 217 residual matches versus 265; zero critical/high, bootstrap PASS. rc.114 integrity 14 vendor tests PASS.
+- Add separate scan-bound archive eligibility, export and temporary restore, SPDX and license inventory, installed identities, source publication and residual vendor checks. Evidence artifacts only; no distribution, durable retention, adoption or approval. One additional eligibility regression covering five rejection cases.
+
 ## v0.38.0-rc.114 — 2026-12-13 (candidate)
 
 - L03 only: reconcile frozen rc.112 residual artifacts and record exact manual official vendor observations (Git two matches vulnerable, GnuTLS one deferred, Alpine BusyBox three matches possibly vulnerable). Keep automated coverage separate from manual observations and preserve unresolved evidence.
