@@ -16,7 +16,6 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
-C = "canonical/"
 STD = "tests/AGCKO-TST-STD-001_VALIDAR_CONTRATO_DOCUMENTAL.py"
 
 # GitHub engineering is a transversal prerequisite, irrespective of selection.
@@ -89,7 +88,7 @@ CHECKS = {
             ("source_history_register_tests", [PY, "tests/test_register_boundaries.py"])],
     "L03": [
         ("document_contract", [PY, STD, "templates/AGCKO-TPL-CON-001_CONTRATO_DOCUMENTAL.json"]),
-        ("document_requirements", [PY, STD, "--requirements", "canonical"]),
+        ("document_requirements", [PY, STD, "--requirements", "templates"]),
         ("document_requirement_review", [PY, "scripts/prepare_document_requirement_review.py"]),
         ("document_requirement_review_tests", [PY, "tests/test_document_requirement_review.py"]),
         ("document_representation_review", [PY, "scripts/document_representation_review.py"]),
@@ -124,7 +123,7 @@ CHECKS = {
         ("private_revision_retention_tests", [PY, "tests/test_private_revision_retention.py"]),
         ("migration_dependency_tests", [PY, "tests/test_dependency_migration.py"]),
         ("database_reference_cases", [PY, "tests/AGCKO-DAT-016_PLANO_TESTES_BANCO.py", "templates/AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
-        ("data_quality", [PY, "tests/AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "canonical"]),
+        ("data_quality", [PY, "tests/AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "templates", "tests/physical"]),
     ],
     "L05": [
         ("authorization_input", [PY, "tests/AGCKO-TST-OPA-002_VALIDAR_CONTRATO_ENTRADA.py"]),
@@ -197,11 +196,10 @@ def runtime(lot):
                 execute("native_receipt_integration", [PY,"tests/check_native_receipt_integration.py"])]
     if lot == "L05":
         return [execute("opa_native", ["docker", "run", "--rm", "--network", "none",
-                "-v", str(ROOT/"canonical")+":/work:ro",
                 "-v", str(ROOT/"tests/authorization")+":/candidate:ro",
                 "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
-                "test", "-v", "/work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
-                "/work/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego",
+                "test", "-v", "/candidate/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+                "/candidate/AGCKO-TST-OPA-001_AUTORIZACAO_AGENTES_test.rego",
                 "/candidate/candidate_gateway.rego","/candidate/candidate_gateway_test.rego",
                 "/candidate/receipt_gateway_candidate.rego","/candidate/receipt_gateway_candidate_test.rego"])]
     # No exposed ports, no production credentials, unique container and guaranteed cleanup attempt.

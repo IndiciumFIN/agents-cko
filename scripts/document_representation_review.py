@@ -3,8 +3,13 @@ import hashlib
 import json
 import re
 from pathlib import Path
+import sys
+from verify_legacy_rights import historical_json
+from verify_migration import zero_bytes
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tests"))
+from reorganization_layout import resolve
 
 
 def inspect(raw):
@@ -42,8 +47,8 @@ def inspect(raw):
 
 
 def derive(root=ROOT):
-    manifest=json.loads((root/"canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
-    migration=json.loads((root/"history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json").read_text(encoding="utf-8"))
+    manifest=json.loads(zero_bytes("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"))
+    migration=historical_json("history/AGCKO-HIS-006_MANIFESTO_MIGRACAO_CANONICA.json")
     sha={r["path"]:r["sha256"] for r in migration["records"]}
     docs=[a for a in manifest["artifacts"] if a["name"].endswith(".md")]
     if len(docs)!=35 or len({a["artifact_id"] for a in docs})!=35:
@@ -51,14 +56,15 @@ def derive(root=ROOT):
     rows=[]
     for doc in docs:
         path="canonical/"+doc["name"]
-        p=root/path
-        if not p.resolve().is_relative_to(root/"canonical") or p.is_symlink():
+        p=resolve(root,path)
+        if not p.resolve().is_relative_to(root) or not p.is_file() or p.is_symlink():
             raise ValueError("invalid Markdown path")
         raw=p.read_bytes()
         digest=hashlib.sha256(raw).hexdigest()
-        if digest!=sha[path] or digest!=doc["sha256"]:
-            raise ValueError("Markdown digest mismatch")
-        rows.append({"artifact_id":doc["artifact_id"],"sha256":digest,**inspect(raw)})
+        baseline=hashlib.sha256(zero_bytes(path)).hexdigest()
+        if baseline!=sha[path] or baseline!=doc["sha256"]:
+            raise ValueError("frozen Markdown digest mismatch")
+        rows.append({"artifact_id":doc["artifact_id"],"current_path":p.relative_to(root).as_posix(),"sha256":digest,"baseline_sha256":baseline,"current_differs_from_baseline":digest!=baseline,**inspect(raw)})
     return {"scope":"MARKDOWN_REPRESENTATION_OBSERVATION_NOT_ACCESSIBILITY_ACCEPTANCE",
             "documents":len(rows),"utf8_readable":sum(r["utf8_readable"] for r in rows),
             "language_declared":sum(r["language_declared"] is not None for r in rows),

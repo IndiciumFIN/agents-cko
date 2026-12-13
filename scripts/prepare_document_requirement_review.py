@@ -9,6 +9,8 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tests"))
 from reorganization_layout import resolve
+from verify_legacy_rights import historical_bytes
+from verify_migration import zero_bytes
 REQ="canonical/AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv"
 SRC="canonical/AGCKO-SRC-002_INVENTARIO_FONTES.csv"
 MANIFEST="canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json"
@@ -85,17 +87,22 @@ def reconcile(requirements,sources,manifest,migration):
 
 
 def derive(root=ROOT):
-    manifest=json.loads(resolve(root,MANIFEST).read_text(encoding="utf-8-sig"))
-    migration=json.loads(resolve(root,MIGRATION).read_text(encoding="utf-8"))
+    manifest_raw=zero_bytes(MANIFEST)
+    migration_raw=historical_bytes(MIGRATION)
+    manifest=json.loads(manifest_raw)
+    migration=json.loads(migration_raw)
     report=reconcile(read_csv(root,REQ),read_csv(root,SRC),manifest,migration)
-    report["input_sha256"]={p:hashlib.sha256(resolve(root,p).read_bytes()).hexdigest()
-                            for p in (REQ,SRC,MANIFEST,MIGRATION)}
+    inputs={REQ:resolve(root,REQ).read_bytes(),SRC:resolve(root,SRC).read_bytes(),MANIFEST:manifest_raw,MIGRATION:migration_raw}
+    report["input_sha256"]={p:hashlib.sha256(raw).hexdigest() for p,raw in inputs.items()}
     for item in report["records"]:
         for doc in item["artifacts"]:
             p=resolve(root,doc["path"])
             require(doc["path"].startswith("canonical/") and p.resolve().is_relative_to(root) and p.is_file() and not p.is_symlink(),
                     "invalid artifact path")
-            require(hashlib.sha256(p.read_bytes()).hexdigest()==doc["sha256"],"artifact bytes drift")
+            require(hashlib.sha256(zero_bytes(doc["path"])).hexdigest()==doc["sha256"],"frozen artifact bytes drift")
+            doc["current_path"]=p.relative_to(root).as_posix()
+            doc["current_sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
+            doc["current_differs_from_baseline"]=doc["current_sha256"]!=doc["sha256"]
     return report
 
 

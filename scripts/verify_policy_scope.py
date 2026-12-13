@@ -12,7 +12,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-C = ROOT / "canonical"
+sys.path.insert(0, str(ROOT / "tests"))
+from reorganization_layout import resolve
+MANIFEST = ROOT / "releases/AGCKO-REL-001_MANIFESTO_RELEASE.json"
 EXPECTED = {"AGCKO-AGT-003", "AGCKO-DAT-015", "AGCKO-DAT-021",
             "AGCKO-GOV-001", "AGCKO-GOV-002", "AGCKO-LIC-001",
             "AGCKO-RSK-002", "AGCKO-SRC-001"}
@@ -57,15 +59,21 @@ def select_scope(root, artifacts):
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in {"--policies", "--policy-mutations"}:
         raise SystemExit("usage: verify_policy_scope.py --policies|--policy-mutations")
-    manifest = json.loads((C/"AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8"))
-    rows, specs = select_scope(C, manifest["artifacts"])
-    print("Scope: 8 POL; 1 SPC routed to authorization contract and native OPA controls", flush=True)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8-sig"))
+    names = {x["name"] for x in manifest["artifacts"] if x["name"].endswith(".md") and "POLITICA" in x["name"]}
+    observed = [p.name for folder in ("policies", "templates") for p in (ROOT / folder).glob("*POLITICA*.md")]
+    require(len(observed) == len(set(observed)) and set(observed) == names, "policy-like document population")
     with tempfile.TemporaryDirectory(prefix="agcko-pol-") as directory:
         temp = Path(directory)
-        for row in rows:
-            shutil.copyfile(C/row["name"], temp/row["name"])
-        shutil.copyfile(C/SCHEMA, temp/SCHEMA)
-        proc = subprocess.run([sys.executable, str(C/VALIDATOR), sys.argv[1], str(temp)],
+        for name in sorted(names):
+            source = resolve(ROOT, "canonical/" + name)
+            require(source.is_file() and not source.is_symlink() and source.resolve().is_relative_to(ROOT), "unsafe source")
+            shutil.copyfile(source, temp / name)
+        rows, specs = select_scope(temp, manifest["artifacts"])
+        (temp / specs[0]["name"]).unlink()
+        print("Scope: 8 POL; 1 SPC routed to authorization contract and native OPA controls", flush=True)
+        shutil.copyfile(ROOT / "templates" / SCHEMA, temp / SCHEMA)
+        proc = subprocess.run([sys.executable, str(ROOT / "tests" / VALIDATOR), sys.argv[1], str(temp)],
                               cwd=ROOT, timeout=120)
         return proc.returncode
 

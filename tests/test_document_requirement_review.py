@@ -2,6 +2,8 @@
 import copy
 import json
 import unittest
+from verify_migration import zero_bytes
+from verify_legacy_rights import historical_bytes
 from prepare_document_requirement_review import ROOT,REQ,SRC,MANIFEST,MIGRATION,read_csv,reconcile,derive
 
 
@@ -10,8 +12,8 @@ class DocumentReviewTests(unittest.TestCase):
     def setUpClass(cls):
         cls.req=read_csv(ROOT,REQ)
         cls.src=read_csv(ROOT,SRC)
-        cls.manifest=json.loads((ROOT/MANIFEST).read_text(encoding="utf-8-sig"))
-        cls.migration=json.loads((ROOT/MIGRATION).read_text(encoding="utf-8"))
+        cls.manifest=json.loads(zero_bytes(MANIFEST))
+        cls.migration=json.loads(historical_bytes(MIGRATION))
 
     def run_rows(self,rows):
         return reconcile(rows,self.src,self.manifest,self.migration)
@@ -22,6 +24,10 @@ class DocumentReviewTests(unittest.TestCase):
         self.assertEqual(r["linked_tests_executed"],0)
         self.assertEqual(r["approved"],0)
         self.assertEqual(len(r["input_sha256"]),4)
+        for row in r["records"]:
+            for artifact in row["artifacts"]:
+                self.assertTrue((ROOT/artifact["current_path"]).is_file())
+                self.assertEqual(artifact["current_differs_from_baseline"], artifact["current_sha256"]!=artifact["sha256"])
 
     def test_duplicate_requirement(self):
         r=copy.deepcopy(self.req)

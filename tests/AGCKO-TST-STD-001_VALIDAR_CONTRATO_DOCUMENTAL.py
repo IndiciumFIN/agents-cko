@@ -256,11 +256,18 @@ def validate_release(root, manifest):
 def validate_requirement_register(root, schema):
     import csv
     root=Path(root)
-    def rows(name):
-        with (root/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
-    reqs=rows('AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv')
-    sources={r['source_id'] for r in rows('AGCKO-SRC-002_INVENTARIO_FONTES.csv')}
-    artifacts={a['artifact_id'] for a in json.loads((root/'AGCKO-REL-001_MANIFESTO_RELEASE.json').read_text())['artifacts']}
+    def input_path(name, folder):
+        path=root/name
+        if root.name == 'templates' and folder != 'templates':
+            path=root.parent/folder/name
+        if not path.is_file() or path.is_symlink():
+            raise ValueError('missing or unsafe requirement input: '+name)
+        return path
+    def rows(name, folder):
+        with input_path(name,folder).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+    reqs=rows('AGCKO-REQ-002_REGISTRO_REQUISITOS_DOCUMENTAIS.csv','templates')
+    sources={r['source_id'] for r in rows('AGCKO-SRC-002_INVENTARIO_FONTES.csv','normative')}
+    artifacts={a['artifact_id'] for a in json.loads(input_path('AGCKO-REL-001_MANIFESTO_RELEASE.json','releases').read_text(encoding='utf-8-sig'))['artifacts']}
     profile=next(a['then']['properties']['content'] for a in schema['allOf'] if a.get('if',{}).get('properties',{}).get('profile',{}).get('const')=='REQ')
     validator=Draft202012Validator(profile,format_checker=FormatChecker());results=[];seen=set();tests=set()
     for r in reqs:

@@ -12170,5 +12170,23 @@
     "formal_approval": false,
     "production_authorized": false,
     "reference_census": "PARTIAL_PENDING_SCRIPT_AND_FUNCTIONAL_RECONCILIATION"
+  },
+  "script_documentary_path_reconciliation": {
+    "scope": "ORG02.05_DOCUMENTARY_CONSUMER_RECONCILIATION_NOT_HOMOLOGATION",
+    "source_commit": "3ba9106f88df1149d539f18416c7b625683368a7",
+    "modified": [
+      "scripts/verify_policy_scope.py",
+      "scripts/document_representation_review.py",
+      "scripts/prepare_document_requirement_review.py",
+      "scripts/run_macrolots.py",
+      "tests/AGCKO-TST-STD-001_VALIDAR_CONTRATO_DOCUMENTAL.py",
+      "tests/test_document_requirement_review.py"
+    ],
+    "historical_hashes_kept": true,
+    "live_paths_resolved": true,
+    "ci_functional_validation": "PENDING",
+    "remaining": "Other script consumers, full path census and regression verification",
+    "formal_approval": false,
+    "production_authorized": false
   }
 }
