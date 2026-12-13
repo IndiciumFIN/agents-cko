@@ -3,7 +3,7 @@ import argparse
 import os
 from pathlib import Path
 import re
-from master_execution_evidence import (ROOT,ZERO,ZERO_TREE,SCOPES,identity,zero_boundary,
+from secondary_evidence_core import (ROOT,ZERO,ZERO_TREE,SCOPES,identity,zero_boundary,
     collect,parse,project,verify_report,require,count)
 
 def additional(report,ident):
@@ -22,13 +22,13 @@ def additional(report,ident):
         require(row["completion"] in ("HOLD","DEFERRED"),"scope approval")
     require(count(report["observed_partial"])==sum(r["status"]=="OBSERVED_PARTIAL" for r in rows),"observations")
     require(count(report["hold_no_source"])==sum(r["status"]=="HOLD_NO_SOURCE" for r in rows),"holds")
-    f02=rows[0]["facts"]
+    f02=rows[1]["facts"]
     v=f02["apk_virtual_reconciliation"]
     apk=f02["binaries"]["postgres"]
     require(count(v["binary_hash_observations"])==count(apk["observed"])<=count(apk["total"]),"binary count")
     require(count(v["installed_identities"])==apk["total"] and count(v["reconciled_components"])<=apk["total"],"identity count")
     require(all(v[k] is False for k in ("original_build_inputs_verified","reproducibility_verified","promotion_authorized")),"virtual authority")
-    medium=rows[2]["facts"]
+    medium=rows[3]["facts"]
     require(not count(medium["medium_matches"]) or medium["p0_02"]=="FAIL","Medium+")
     return True
 
@@ -46,7 +46,7 @@ def main():
     require(actual["source_sha256"]==h,"source digest mismatch")
     for row in actual["rows"]:
         require(all(k in h and h[k]==v for k,v in row["source_sha256"].items()),"row source digest mismatch")
-    require(count(actual["rows"][2]["facts"]["medium_matches"])==count(d["queues"]["medium_matches"])==count(d["triage"]["medium_matches"]),"independent Medium population check")
+    require(count(actual["rows"][3]["facts"]["medium_matches"])==count(d["queues"]["medium_matches"])==count(d["triage"]["medium_matches"]),"independent Medium population check")
     verify_report(actual,expected)
     print("Secondary R1.4: PASS_SCOPE; program HOLD")
 if __name__=="__main__": main()

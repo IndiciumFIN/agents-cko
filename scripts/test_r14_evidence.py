@@ -72,11 +72,11 @@ class R14Tests(unittest.TestCase):
     def secondary_fixture(self):
         ident=("a"*40,"123","1")
         rows=[{"scope":s,"facts":{"n":1},"source_sha256":{"closure":"f"*64},"status":"OBSERVED_PARTIAL","completion":"HOLD"} for s in SCOPES]
-        rows[0]["facts"]={"binaries":{"postgres":{"observed":45,"total":46}},
+        rows[1]["facts"]={"binaries":{"postgres":{"observed":45,"total":46}},
             "apk_virtual_reconciliation":{"binary_hash_observations":45,"installed_identities":46,
                 "reconciled_components":46,"original_build_inputs_verified":False,"reproducibility_verified":False,
                 "promotion_authorized":False}}
-        rows[2]["facts"]={"medium_matches":255,"p0_02":"FAIL"}
+        rows[3]["facts"]={"medium_matches":255,"p0_02":"FAIL"}
         return {"schema_version":1,"commit":ident[0],"run_id":ident[1],"run_attempt":ident[2],
                 "version_zero_preserved":True,"baseline_commit":ZERO,"baseline_tree":ZERO_TREE,
                 "verification_status":"PASS_SCOPE","program_status":"HOLD","formal_approval":False,
@@ -91,7 +91,7 @@ class R14Tests(unittest.TestCase):
         variants.append(dict(report,rows=report["rows"]+[report["rows"][0]]))
         variants.append(dict(report,rows=report["rows"]+[dict(report["rows"][0],scope="F99")]))
         empty=copy.deepcopy(report);empty["rows"][1]["facts"]={};variants.append(empty)
-        altered=copy.deepcopy(report);altered["rows"][2]["facts"]["medium_matches"]=0
+        altered=copy.deepcopy(report);altered["rows"][3]["facts"]["medium_matches"]=0
         for bad in variants:
             with self.subTest(bad=bad),self.assertRaises((ValueError,KeyError,TypeError)):
                 additional(bad,ident)

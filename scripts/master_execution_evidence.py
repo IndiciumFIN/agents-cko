@@ -18,10 +18,10 @@ REPO="IndiciumFIN/agents-cko"
 BASE="c7015533ae106b852322114623590ccec578cb5e"
 ZERO="0e1740017bb2634ca1842a8eec35d220211dd056"
 ZERO_TREE="77627e77731fb75665d79c4773f325a5461e0bfb"
-SOURCES={"closure":"engineering-closure.json","corrective":"corrective-macrolot-evidence.json",
+SOURCES={"f01":"f01-crypto-evidence.json","f12":"f12-runtime-evidence.json","f13":"f13-runtime-evidence.json","closure":"engineering-closure.json","corrective":"corrective-macrolot-evidence.json",
          "global":"global-execution-evidence.json","queues":"medium-review-queues.json",
          "triage":"triage-governance.json","license":"license-governance.json","alternative":"f04-alternative-comparison.json"}
-SCOPES=("F02_SUPPLY_CHAIN_REPRODUCTION","F03_NORMATIVE_INTEGRATION","F04_MEDIUM_PLUS_REMEDIATION","F05_LICENSE_REVIEW",
+SCOPES=("F01_CRYPTOGRAPHIC_RUNTIME","F02_SUPPLY_CHAIN_REPRODUCTION","F03_NORMATIVE_INTEGRATION","F04_MEDIUM_PLUS_REMEDIATION","F05_LICENSE_REVIEW",
         "F06_GOVERNANCE_DECISIONS","F07_ADMIN_SECURITY","F08_ADOPTION_AND_CLOSURE","F09_DATA_AND_POLICIES",
         "F10_BACKEND_IAM_KERNEL","F11_AGENTS_ORCHESTRATION","F12_AI_KNOWLEDGE_CONNECTORS","F13_ADMIN_PORTAL_TELEMETRY",
         "F14_INFRASTRUCTURE","F15_HOMOLOGATION","F16_RELEASE","F17_DEFERRED_HISTORY")
@@ -121,9 +121,14 @@ def project(d,h,ident,z,backlog):
     require(backlog["scope"]=="MASTER_BACKLOG_NOT_COMPLETION_OR_APPROVAL" and backlog["baseline_commit"]==ZERO and all(backlog[k] is False for k in ("formal_approval","production_authorized","promotion_authorized")),"backlog boundary")
     ids=[x["id"] for x in backlog["items"]]; require(len(ids)==len(set(ids))==98,"master population")
     mods=backlog["modules"]; require(len(mods)==15 and {x["id"] for x in mods}=={f"P{i:02d}" for i in range(1,16)},"module population")
+    from f01_runtime_stabilizer import validate as validate_crypto
+    from r17_runtime_evidence import validate as validate_runtime
+    validate_crypto(d["f01"],dict(zip(("commit","run_id","run_attempt"),ident),repository=REPO))
+    f12=validate_runtime(d["f12"],"f12",ident);f13=validate_runtime(d["f13"],"f13",ident)
     def row(i,fields,refs,status="OBSERVED_PARTIAL"):
-        return {"scope":SCOPES[i-2],"status":status,"facts":fields,"source_sha256":{k:h[k] for k in refs},"completion":"DEFERRED" if i==17 else "HOLD"}
+        return {"scope":SCOPES[i-1],"status":status,"facts":fields,"source_sha256":{k:h[k] for k in refs},"completion":"DEFERRED" if i==17 else "HOLD"}
     rows=[
+      row(1,{"positive_verified":True,"tampering_rejected":True,"wrong_principal_rejected":True,"scope_limit":"ephemeral CI host signature only"},["f01"],"PASS_SCOPE"),
       row(2,{"binaries":{k:{"observed":b[k]["observed"],"total":b[k]["total"],"collection_status":b[k]["collection_status"]} for k in b},"apk_virtual_reconciliation":b["postgres"]["virtual_reconciliation"],"layer_comparison":{k:repeats[k]["layer_comparison"] for k in repeats},"package_database_comparison":{k:repeats[k]["database_comparison"] for k in repeats},"identical_rebuilds":sum(all(x["equal"].values()) for x in repeats.values()),"rebuilds":len(repeats)},["corrective"]),
       row(3,{"images":{k:{n:norm[k][n] for n in ("osv_documents_observed","oval_status","csaf_status","scap_status","cdx_status")} for k in norm}},["corrective"]),
       row(4,{"medium_matches":q["medium_matches"],"per_image":medium,"action_counts":q["action_counts"],"dependency_counts":q["dependency_counts"],"f04_base_diagnostics":f04,"isolated_alternative":{k:alt[k] for k in ("candidate_medium","alternative_medium","common_medium","not_redetected_matches","new_matches","not_redetected_by_package","alternative_rescan_population_identical","alternative_repeated_medium","alternative_adoption_status")},"p0_02":gates["P0-02"]},["closure","corrective","queues","alternative"]),
@@ -134,8 +139,8 @@ def project(d,h,ident,z,backlog):
       row(9,{"native_entities":count(g["physical_evidence"]["native_entities"]),"native_tables":count(g["physical_evidence"]["native_tables"]),"identity_contracts":count(g["physical_evidence"]["identity_contracts"]),"operational_restore":g["physical_evidence"]["operational_restore"]},["global"]),
       row(10,{"native_integration_cases_shared":count(g["native_integration_cases"]),"native_authentication_verified":g["native_authentication_verified"],"scope_limit":"synthetic integration only"},["global"]),
       row(11,{"native_integration_cases_shared":count(g["native_integration_cases"]),"scope_limit":"synthetic integration only; not independent extra tests"},["global"]),
-      row(12,{},[],"HOLD_NO_SOURCE"),
-      row(13,{},[],"HOLD_NO_SOURCE"),
+      row(12,f12,["f12"],"HOLD_NO_SOURCE"),
+      row(13,f13,["f13"],"HOLD_NO_SOURCE"),
       row(14,{"lifecycle_gate":gates["P1-03"],"codespaces_gate":gates["P1-04"],"cd_gate":gates["P1-02"],"operational_restore":g["physical_evidence"]["operational_restore"]},["closure","global"]),
       row(15,{"formal_approval":False,"closure":c["status"],"gates":gates},["closure","global"]),
       row(16,{"release_gate":gates["P2-01"],"release_authorized":False},["closure","global"]),

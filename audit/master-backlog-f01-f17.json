@@ -1268,5 +1268,26 @@
       "separate_signed_packet": "IMPLEMENTED_CI_PENDING",
       "adoption": "HOLD"
     }
+  },
+  "r17": {
+    "status": "IMPLEMENTED_CI_PENDING",
+    "scopes": 17,
+    "local_runtime": {
+      "F12": "CANDIDATE_LOCAL_SQLITE",
+      "F13": "CANDIDATE_READ_ONLY_HTML_AND_TELEMETRY"
+    },
+    "operational_holds": [
+      "F12_EXTERNAL_MODEL_KNOWLEDGE_CONNECTORS",
+      "F13_DEPLOYED_ADMIN_IAM_TELEMETRY"
+    ],
+    "separate_jobs": [
+      "r17-local-runtime (f12)",
+      "r17-local-runtime (f13)"
+    ],
+    "secondary_core": "SEPARATE_CODE_COPY_SHARED_SPEC_AND_DOMAIN_VALIDATORS",
+    "license_batch_drafts": "UNSIGNED_HOLD",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }
