@@ -29,3 +29,5 @@ rc.59 candidata: 119/119 canônicos, 756/778 legados, 875/897 físicos, 164 vazi
 rc.60 candidata: 119/119 canônicos, 773/778 legados, 892/897 físicos, 164 vazios, 609/610 auxiliares não vazios, uma extração UCUM e quatro fontes externas HOLD. 42/43 grupos operacionais completos; UCUM parcial. CI pendente; sem exclusão ou homologação.
 
 rc.61: 892/897 physical unchanged; 5/5 withheld bytes reverified in private working environment; rights HOLD, no publication or original deletion. UCUM 208/208 by correct declared source. Explicit preflight and current-tree guard candidate; CI pending.
+
+rc.62: B03 candidate reconciliation, 290 fields / 503 incidences; 12 design cases; 0 approvals. Physical migration unchanged 892/897. CI pending.

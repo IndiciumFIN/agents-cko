@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.62 — 2026-12-12 (candidate)
+
+- B03: reconcile frozen DAT-004 and DAT-017 populations (290 logical fields, 503 incidences, 77 entities). Register 12 unresolved composite role designs and negative acceptance candidates, preserve 89 single-owner proposals and two external scope holds. Add source-digest and identity verifier with nine regression cases. Historic 73/172 denominator not reconciled; no semantic approval, DDL or authorization change. CI pending.
+
 ## v0.38.0-rc.61 — 2026-12-12 (candidate)
 
 - Re-download five held sources privately: 5/5 historical SHA-256 matched, 1,125,107 bytes. Revalidate UCUM extraction by declared source: 207 specification text and one license record, zero mismatches. Add explicit preflight denylist and current-tree path/blob guard with negative tests. No source text published or rights approved. 892/897 physical unchanged; CI pending.

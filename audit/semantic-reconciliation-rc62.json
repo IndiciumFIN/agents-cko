@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "baseline": "bed67b8dc4cd23422735dafea6a9a9dcd2880442",
+  "scope": "E5_DESIGN_CANDIDATE_NOT_HOMOLOGATION",
+  "canonical_model": {
+    "path": "canonical/AGCKO-DAT-004_MODELO_LOGICO.json",
+    "version": "0.3.0",
+    "sha256": "828f8cf476069b866c7672fabfc4f1340393b6eb2447a4e832be99e73193e0a7"
+  },
+  "canonical_matrix": {
+    "path": "canonical/AGCKO-DAT-017_MATRIZ_INCIDENCIA_POLITICAS_CAMPOS.csv",
+    "version": "0.4.0",
+    "sha256": "084b3d098c3a46a61b92682ceb1da146697b27bc69b9a09d9c6c19f3eb78e541"
+  },
+  "counts": {
+    "entities": 77,
+    "declared_entities": 19,
+    "conceptual_candidates": 58,
+    "source_objects": 64,
+    "logical_fields": 290,
+    "mappings": 503,
+    "policies": 8,
+    "composite_fields": 101,
+    "single_owner_proposed": 89,
+    "decomposition_hold": 12,
+    "external_contract_hold": 2,
+    "semantic_approvals": 0,
+    "physical_validations": 0,
+    "authorization_effects": 0
+  },
+  "historical_metric": {
+    "candidate": 73,
+    "total": 172,
+    "state": "NOT_RECONCILED_TO_CURRENT_POPULATION",
+    "note": "Do not combine with 290 fields, 503 incidences, or 101 composite fields; retain historical metric until exact population is located."
+  },
+  "cases": [
+    {
+      "logical_field_id": "LF-5a1eea504573db7bc184926c",
+      "source_object": "logical.ai_derivative_group",
+      "source_field": "source_edition_id",
+      "mapping_ids": [
+        "b5b209d593ba034c1a576f7aaf590516d106dcc21ae113c130610b2aecad1155",
+        "225ac37292d1dcda39e05a0555ef338aa73b2c401276c97c46b60ba4908ff538",
+        "015f80c16b21afafac64bb76db1525907dcc2195485e776a1e80257454cc75c5",
+        "2a5a1c34a7eec2532910b49980fcb5224344bd8bf439cf1ee1a30ef1dd9c88d9",
+        "cad39bf4cfe484cd26582c2aee017b8ff9b843845415772b255052026be44ef5"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P04",
+          "source_row_hashes": "dcc668954921efb106c40c397b5960348805fadd1ff7567c2a778a4dde685c82"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "provenance.derivations",
+          "attribute_candidate": "input_edition_ref",
+          "meaning": "edição de entrada efetiva",
+          "grain": "Vínculo de derivação entre entrada e saída versionadas, por atividade",
+          "key_fields": [
+            "derivation_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "source_edition_ref",
+          "meaning": "edição autorizada na decisão; deve corresponder à entrada",
+          "grain": "Decisão por edição, ação, finalidade, contexto, beneficiário e jurisdição, com intervalo",
+          "key_fields": [
+            "usage_decision_id"
+          ]
+        }
+      ],
+      "design_candidate": "Derivação e decisão são registros separados; edição de entrada efetiva deve corresponder à edição autorizada para a ação e finalidade.",
+      "negative_acceptance_candidate": "Edição divergente ou ausência de decisão mantém HOLD; não autorizar por coincidência de identificador.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-04e249b4199ea2d8c003b0dc",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "reviewer",
+      "mapping_ids": [
+        "80514934ee344d2e6f6c960f7026f4f4b1f35b669860e13cd6e4c1a24fd6afa1",
+        "331d423ad5f05e5cf054a561c1161e4056444d867de04ffc970126ef3859a206"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P05",
+          "source_row_hashes": "abcbbb4dac64625ccf41d616a24e04e6764319513ed448c22cd861fb40393044"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_reviewer_ref",
+          "meaning": "revisor da decisão",
+          "grain": "Decisão por edição, ação, finalidade, contexto, beneficiário e jurisdição, com intervalo",
+          "key_fields": [
+            "usage_decision_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_reviewer_ref",
+          "meaning": "revisor da autorização",
+          "grain": "Autorização formal associada a titular/decisão e intervalo",
+          "key_fields": [
+            "authorization_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.revocations",
+          "attribute_candidate": "revocation_reviewer_ref",
+          "meaning": "revisor do evento, se exigido",
+          "grain": "Evento de revogação de autorização ou decisão",
+          "key_fields": [
+            "revocation_id"
+          ]
+        }
+      ],
+      "design_candidate": "Separar revisor de decisão, autorização e revogação; identificar papel e evento antes da associação.",
+      "negative_acceptance_candidate": "Revisor de uma decisão não comprova revisão dos demais eventos.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-c2c4795d1cfb6cb1f13327ae",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "scope",
+      "mapping_ids": [
+        "acba4fb078a7dfcce223037b9a4718a7259287b68ee133a7920c75225a71da1a",
+        "7b741890d233a880f018f2c31e33c743aa6d4d5b28aa770a599e044569dd0904"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P05",
+          "source_row_hashes": "abcbbb4dac64625ccf41d616a24e04e6764319513ed448c22cd861fb40393044"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_scope",
+          "meaning": "ação/finalidade/contexto da decisão",
+          "grain": "Decisão por edição, ação, finalidade, contexto, beneficiário e jurisdição, com intervalo",
+          "key_fields": [
+            "usage_decision_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_scope",
+          "meaning": "escopo concedido pelo titular",
+          "grain": "Autorização formal associada a titular/decisão e intervalo",
+          "key_fields": [
+            "authorization_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.revocations",
+          "attribute_candidate": "revocation_scope",
+          "meaning": "escopo retirado, sem ampliação",
+          "grain": "Evento de revogação de autorização ou decisão",
+          "key_fields": [
+            "revocation_id"
+          ]
+        }
+      ],
+      "design_candidate": "Separar escopo decidido, escopo concedido e escopo retirado; preservar contexto e beneficiário.",
+      "negative_acceptance_candidate": "Revogação não amplia escopo; divergência ou ausência de escopo mantém HOLD.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-6c152328892049ce3671bff6",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "valid_from",
+      "mapping_ids": [
+        "52f9db62d8be3f6c41051caddb371ac013604a005066d5758017d37d69c94494",
+        "8c9ee45b53dcb15460cd7a5bc88ec0a91edcf478f7289f21931f064f78bd3e6a"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P05",
+          "source_row_hashes": "abcbbb4dac64625ccf41d616a24e04e6764319513ed448c22cd861fb40393044"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_valid_from",
+          "meaning": "início de decisão",
+          "grain": "Decisão por edição, ação, finalidade, contexto, beneficiário e jurisdição, com intervalo",
+          "key_fields": [
+            "usage_decision_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_valid_from",
+          "meaning": "início da autorização",
+          "grain": "Autorização formal associada a titular/decisão e intervalo",
+          "key_fields": [
+            "authorization_id"
+          ]
+        }
+      ],
+      "design_candidate": "Início de vigência é propriedade do respectivo registro de decisão ou autorização.",
+      "negative_acceptance_candidate": "Não copiar início entre objetos sem fundamento; início futuro não habilita uso.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-b122140e347461f18b374dd0",
+      "source_object": "logical.rights_authorization_group",
+      "source_field": "valid_to",
+      "mapping_ids": [
+        "60016d5826391f0df8c301a0ce4d5127bb31956fa6412745581065a97649367a",
+        "7ae96af9346047f10655720bf400c52aa098f403cf85c1e3a18d550aa4f0258c"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P05",
+          "source_row_hashes": "abcbbb4dac64625ccf41d616a24e04e6764319513ed448c22cd861fb40393044"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "decision_valid_to",
+          "meaning": "fim exclusivo de decisão",
+          "grain": "Decisão por edição, ação, finalidade, contexto, beneficiário e jurisdição, com intervalo",
+          "key_fields": [
+            "usage_decision_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.authorizations",
+          "attribute_candidate": "authorization_valid_to",
+          "meaning": "fim exclusivo da autorização",
+          "grain": "Autorização formal associada a titular/decisão e intervalo",
+          "key_fields": [
+            "authorization_id"
+          ]
+        }
+      ],
+      "design_candidate": "Fim de vigência pertence ao intervalo do respectivo registro; limite final exclusivo conforme modelo.",
+      "negative_acceptance_candidate": "Intervalo expirado, invertido ou incompatível não habilita uso.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-e307633966c74012eee84759",
+      "source_object": "logical.source_document_revision_group",
+      "source_field": "hash",
+      "mapping_ids": [
+        "d276a663d12d12fec0ff0f760c48283352c08ef50eea2a9dbd60d7b17fa94e17"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-SRC-001",
+          "rule_ids": "SRC-R09",
+          "source_row_hashes": "e4cde6e9b97660387d8d0eb01038a6e1d1fcb443450586a3243addd91c141a7e"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "content_digest",
+          "meaning": "hash da edição capturada quando autorizado",
+          "grain": "Edição específica de uma fonte, distinta da família",
+          "key_fields": [
+            "edition_id"
+          ]
+        },
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "observed_digest",
+          "meaning": "hash observado e método de verificação",
+          "grain": "Verificação de fonte/edição com evidência, agente e instante",
+          "key_fields": [
+            "verification_id"
+          ]
+        },
+        {
+          "entity_ref": "documents.lifecycle_events",
+          "attribute_candidate": "revision_digest_ref",
+          "meaning": "referência a digest da revisão de cadastro",
+          "grain": "Uma linha conforme PK declarada; definição de negócio e tenant a revisar.",
+          "key_fields": [
+            "event_id"
+          ]
+        }
+      ],
+      "design_candidate": "Distinguir digest de edição, digest observado em verificação e referência a digest de revisão documental.",
+      "negative_acceptance_candidate": "Igualdade de digest não identifica obra, edição ou evento; ausência de bytes não demonstra integridade.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-86b85d28bc09da9fe0900e5e",
+      "source_object": "logical.source_document_revision_group",
+      "source_field": "revision_id",
+      "mapping_ids": [
+        "e52a13a67df2f51c8667b7c4b0616a3aec1ada5817454f303f77f0819e65b687"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-SRC-001",
+          "rule_ids": "SRC-R09",
+          "source_row_hashes": "e4cde6e9b97660387d8d0eb01038a6e1d1fcb443450586a3243addd91c141a7e"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "edition_revision_ref",
+          "meaning": "revisão do editor, quando existente",
+          "grain": "Edição específica de uma fonte, distinta da família",
+          "key_fields": [
+            "edition_id"
+          ]
+        },
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "observed_revision_ref",
+          "meaning": "revisão observada na verificação",
+          "grain": "Verificação de fonte/edição com evidência, agente e instante",
+          "key_fields": [
+            "verification_id"
+          ]
+        },
+        {
+          "entity_ref": "documents.lifecycle_events",
+          "attribute_candidate": "drive_revision_ref",
+          "meaning": "revisão Drive de cadastro, distinta da edição",
+          "grain": "Uma linha conforme PK declarada; definição de negócio e tenant a revisar.",
+          "key_fields": [
+            "event_id"
+          ]
+        }
+      ],
+      "design_candidate": "Revisão do editor, observação de revisão e revisão Drive são referências distintas, com autoridade própria.",
+      "negative_acceptance_candidate": "Não substituir ID de revisão editorial por ID Drive nem deduzir equivalência pelo valor textual.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-7b5f209f793955003b15939b",
+      "source_object": "logical.source_identity_group",
+      "source_field": "external_id",
+      "mapping_ids": [
+        "68de0dac447a4eb7a51dc0f481ebe820628ce28beafabd27701bc956d6fbccae"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-SRC-001",
+          "rule_ids": "SRC-R01",
+          "source_row_hashes": "04348612f04bf34397e4574abe168c7f503b6c7d976bc38fa692b2d08209acb1"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.registry",
+          "attribute_candidate": "work_external_id",
+          "meaning": "identificador externo da obra",
+          "grain": "Identidade estável de referência",
+          "key_fields": [
+            "source_id"
+          ]
+        },
+        {
+          "entity_ref": "source.editions",
+          "attribute_candidate": "edition_external_id",
+          "meaning": "identificador externo da edição",
+          "grain": "Edição específica de uma fonte, distinta da família",
+          "key_fields": [
+            "edition_id"
+          ]
+        }
+      ],
+      "design_candidate": "Identificador externo de obra e de edição pertencem a grãos separados.",
+      "negative_acceptance_candidate": "Uma edição nova não cria obra duplicada; colisão sem autoridade e tipo de identificador mantém HOLD.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-e995293e6ff0d4b1a26a3e23",
+      "source_object": "logical.source_rights_verification_group",
+      "source_field": "applicability",
+      "mapping_ids": [
+        "61ee3ab1387c620afac0f1de05c6e9516280eba879c8496f9ca2de70c0b8fc5e"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-SRC-001",
+          "rule_ids": "SRC-R03",
+          "source_row_hashes": "de40346da9a4572b60c426580077ee6ab5beb33c8a7d7c2411bc5c22b83637ac"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "source.verifications",
+          "attribute_candidate": "applicability_assessment_ref",
+          "meaning": "referência à análise de aplicabilidade, não direito de uso",
+          "grain": "Verificação de fonte/edição com evidência, agente e instante",
+          "key_fields": [
+            "verification_id"
+          ]
+        },
+        {
+          "entity_ref": "source.authority_assessments",
+          "attribute_candidate": "authority_scope",
+          "meaning": "escopo da autoridade, distinto de aplicabilidade",
+          "grain": "Avaliação de autoridade de fonte com evidência e localizador",
+          "key_fields": [
+            "authority_assessment_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.usage_decisions",
+          "attribute_candidate": "usage_context",
+          "meaning": "contexto da decisão, distinto de aplicabilidade normativa",
+          "grain": "Decisão por edição, ação, finalidade, contexto, beneficiário e jurisdição, com intervalo",
+          "key_fields": [
+            "usage_decision_id"
+          ]
+        }
+      ],
+      "design_candidate": "Aplicabilidade normativa, autoridade de fonte e contexto da decisão de uso são dimensões independentes.",
+      "negative_acceptance_candidate": "Fonte pública ou aplicável não concede autorização de uso automaticamente.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-67f5d81b2f2a047ef51c4133",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "affected_derivatives",
+      "mapping_ids": [
+        "0f69609507c7b7dd71246c0b6061eda54bd58ad95ee86bf21f39ee756146ff6e",
+        "d36269d70de5f577fb0c4d50305c608df9f044fd545a06c2e106515363756220"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P07",
+          "source_row_hashes": "17a56ba0c402ddcefc8dd6dbfa050bbeb973bd08f15e369321edb346ff4bb7b8"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "affected_derivative_refs",
+          "meaning": "relação N:M de derivados afetados; não array livre em SQL",
+          "grain": "Incidente de uso de conteúdo ou violação de direitos",
+          "key_fields": [
+            "violation_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "target_derivative_refs",
+          "meaning": "alvos da retirada; subconjunto ou vínculo explícito",
+          "grain": "Solicitação de retirada e sua resolução",
+          "key_fields": [
+            "takedown_id"
+          ]
+        }
+      ],
+      "design_candidate": "Modelar afetados do incidente e alvos de retirada como relações distintas; cardinalidade N:M candidata.",
+      "negative_acceptance_candidate": "Alvo não relacionado ao incidente requer vínculo explícito; nenhum DELETE automático.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-0d46c75fdcae4b7cbfd16dd1",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "containment",
+      "mapping_ids": [
+        "71afeb5ac042a39b704956cd70c8de8bb8618d78892d48b0d20ef300bd3cd544",
+        "89308f2cba25bee22ec7175b4e2502621e46f2ca0352115eddf4809a06744a3c"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P07",
+          "source_row_hashes": "17a56ba0c402ddcefc8dd6dbfa050bbeb973bd08f15e369321edb346ff4bb7b8"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "containment_action_refs",
+          "meaning": "ações de contenção do incidente",
+          "grain": "Incidente de uso de conteúdo ou violação de direitos",
+          "key_fields": [
+            "violation_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "removal_action_refs",
+          "meaning": "ações de retirada",
+          "grain": "Solicitação de retirada e sua resolução",
+          "key_fields": [
+            "takedown_id"
+          ]
+        },
+        {
+          "entity_ref": "evidence.items",
+          "attribute_candidate": "containment_evidence_refs",
+          "meaning": "evidência das ações, não decisão",
+          "grain": "Identidade de evidência e integridade de conteúdo; versão/custódia a detalhar",
+          "key_fields": [
+            "evidence_id"
+          ]
+        }
+      ],
+      "design_candidate": "Distinguir ação de contenção, ação de retirada e evidência da ação.",
+      "negative_acceptance_candidate": "Evidência não substitui ação executada nem autorização; retenção prevalece sobre remoção automática.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    },
+    {
+      "logical_field_id": "LF-bc9b6fb069d37aa8fc8094e3",
+      "source_object": "logical.violation_takedown_group",
+      "source_field": "owner",
+      "mapping_ids": [
+        "e264bf6ccabfa0f08608cdc03c792ae461dbf4746af182ad36b7c767881b524d",
+        "b2869d2876057408067814c706cfe34f9476d95f9aaaa850479e6a2b26b1507a"
+      ],
+      "origin": [
+        {
+          "policy_id": "AGCKO-LIC-001",
+          "rule_ids": "LIC-P07",
+          "source_row_hashes": "17a56ba0c402ddcefc8dd6dbfa050bbeb973bd08f15e369321edb346ff4bb7b8"
+        }
+      ],
+      "roles": [
+        {
+          "entity_ref": "rights.violations",
+          "attribute_candidate": "incident_owner_ref",
+          "meaning": "responsável pelo incidente",
+          "grain": "Incidente de uso de conteúdo ou violação de direitos",
+          "key_fields": [
+            "violation_id"
+          ]
+        },
+        {
+          "entity_ref": "rights.takedown_requests",
+          "attribute_candidate": "request_owner_ref",
+          "meaning": "responsável pela retirada",
+          "grain": "Solicitação de retirada e sua resolução",
+          "key_fields": [
+            "takedown_id"
+          ]
+        },
+        {
+          "entity_ref": "data_governance.legal_holds",
+          "attribute_candidate": "hold_owner_ref",
+          "meaning": "responsável pelo bloqueio, quando aplicável",
+          "grain": "Bloqueio de disposição com fundamento, escopo e intervalo",
+          "key_fields": [
+            "hold_id"
+          ]
+        }
+      ],
+      "design_candidate": "Responsáveis por incidente, retirada e bloqueio legal são papéis contextuais distintos.",
+      "negative_acceptance_candidate": "Não presumir equivalência de papéis, tenant ou delegação por coincidência de titular.",
+      "pending": [
+        "business_definition",
+        "cardinality_and_optionalities",
+        "tenant_and_identity_scope",
+        "independent_review",
+        "physical_mapping_and_tests"
+      ],
+      "semantic_approval": "PENDING",
+      "physical_validation": "NOT_RUN",
+      "authorization_effect": "NONE"
+    }
+  ],
+  "formal_approval": false,
+  "production_authorized": false
+}

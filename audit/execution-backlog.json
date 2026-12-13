@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "c600d011c782150aa8649df00385efe49d85def1",
-  "observed_run": 49046364995,
+  "observed_commit": "bed67b8dc4cd23422735dafea6a9a9dcd2880442",
+  "observed_run": 49047159520,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -74,9 +74,9 @@
       "id": "B03",
       "priority": "P1",
       "title": "Alocações semânticas",
-      "status": "HOLD",
-      "evidence": "73/172 relevâncias candidatas; 99 pendentes.",
-      "remaining": "Revisão de grão e equivalência de campos"
+      "status": "PARTIAL",
+      "evidence": "DAT-004/DAT-017: 290 campos, 503 incidências, 101 compostos (89 proprietários candidatos, 12 decomposições HOLD), 2 escopos externos HOLD; 12 casos com grão, chaves e origem rastreados. Métrica histórica 73/172 ainda sem denominador reconciliado.",
+      "remaining": "Validação de definição, cardinalidade, tenant, identidade, equivalência física e revisão independente; CI rc.62 pendente. Nenhuma aprovação semântica."
     },
     {
       "id": "B04",

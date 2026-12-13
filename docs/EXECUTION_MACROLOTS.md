@@ -110,3 +110,5 @@ rc.58: ASTM E29, ALCOA++ and COPSOQ III 42/42 recovered; 857/897 physical, 36 pe
 rc.59: ABNT 18/18 operational records preserved, external catalog HTML HOLD. 875/897 physical, 18 UCUM pending and four external HOLD. Historical local manifest self-entry stale, preserved. Independent review and CI pending.
 
 rc.60: UCUM 17/18 project records preserved; exact-text extraction and four external sources HOLD. 892/897 physical, M04 105/106. Official license v1.2 observed; historical v1.1 and test states preserved but not revalidated. Independent review and CI pending.
+
+rc.62 B03: 290 logical fields / 503 incidences reconciled by ID and object/field; 12 decomposition design candidates with role/grain/key and negative acceptance conditions. 89 existing single-owner proposals, 2 external scope HOLD, zero semantic approval. Historical 73/172 not yet reconciled. L04 verifies frozen sources and mutations; CI pending.
