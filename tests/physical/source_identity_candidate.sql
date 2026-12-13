@@ -1303,6 +1303,151 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.75: candidate rule, run and decision linkage. No executable permission.
+ALTER TABLE agent_candidate.action_requests ADD UNIQUE(tenant_id,request_id,agent_version_id,resource_ref,action_digest);
+CREATE TABLE agent_candidate.agent_action_rules (
+ tenant_id uuid NOT NULL, rule_id uuid NOT NULL, agent_version_id uuid NOT NULL,
+ resource_ref text NOT NULL CHECK(btrim(resource_ref)<>''),
+ policy_ref text NOT NULL CHECK(btrim(policy_ref)<>''),
+ operation text NOT NULL CHECK(operation IN ('read','draft')),
+ PRIMARY KEY(tenant_id,rule_id),
+ UNIQUE(tenant_id,rule_id,agent_version_id,resource_ref,policy_ref),
+ FOREIGN KEY(tenant_id,agent_version_id) REFERENCES agent_candidate.agent_versions(tenant_id,agent_version_id)
+);
+CREATE TABLE agent_candidate.runs (
+ tenant_id uuid NOT NULL, run_id uuid NOT NULL, request_id uuid NOT NULL,
+ agent_version_id uuid NOT NULL, resource_ref text NOT NULL,
+ action_digest text NOT NULL,
+ correlation_ref text NOT NULL CHECK(btrim(correlation_ref)<>''),
+ PRIMARY KEY(tenant_id,run_id),
+ UNIQUE(tenant_id,run_id,agent_version_id,resource_ref,action_digest),
+ FOREIGN KEY(tenant_id,request_id,agent_version_id,resource_ref,action_digest)
+ REFERENCES agent_candidate.action_requests(tenant_id,request_id,agent_version_id,resource_ref,action_digest)
+);
+CREATE TABLE agent_candidate.decision_observations (
+ tenant_id uuid NOT NULL, decision_id uuid NOT NULL, run_id uuid NOT NULL,
+ rule_id uuid NOT NULL, agent_version_id uuid NOT NULL,
+ resource_ref text NOT NULL, action_digest text NOT NULL, policy_ref text NOT NULL,
+ observed_at timestamptz NOT NULL CHECK(isfinite(observed_at)),
+ outcome text NOT NULL CHECK(outcome IN ('HOLD','DENY')),
+ PRIMARY KEY(tenant_id,decision_id),
+ FOREIGN KEY(tenant_id,run_id,agent_version_id,resource_ref,action_digest)
+ REFERENCES agent_candidate.runs(tenant_id,run_id,agent_version_id,resource_ref,action_digest),
+ FOREIGN KEY(tenant_id,rule_id,agent_version_id,resource_ref,policy_ref)
+ REFERENCES agent_candidate.agent_action_rules(tenant_id,rule_id,agent_version_id,resource_ref,policy_ref)
+);
+CREATE TRIGGER rule_no_mutation BEFORE UPDATE OR DELETE ON agent_candidate.agent_action_rules
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER run_no_mutation BEFORE UPDATE OR DELETE ON agent_candidate.runs
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER decision_no_mutation BEFORE UPDATE OR DELETE ON agent_candidate.decision_observations
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER rule_no_truncate BEFORE TRUNCATE ON agent_candidate.agent_action_rules
+ FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER run_no_truncate BEFORE TRUNCATE ON agent_candidate.runs
+ FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER decision_no_truncate BEFORE TRUNCATE ON agent_candidate.decision_observations
+ FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+ALTER TABLE agent_candidate.agent_action_rules ENABLE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.agent_action_rules FORCE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.runs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.runs FORCE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.decision_observations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE agent_candidate.decision_observations FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_read ON agent_candidate.agent_action_rules FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+CREATE POLICY tenant_read ON agent_candidate.runs FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+CREATE POLICY tenant_read ON agent_candidate.decision_observations FOR SELECT USING(tenant_id=source_candidate.current_tenant());
+REVOKE ALL ON agent_candidate.agent_action_rules,agent_candidate.runs,agent_candidate.decision_observations FROM PUBLIC;
+GRANT SELECT ON agent_candidate.agent_action_rules,agent_candidate.runs,agent_candidate.decision_observations
+ TO agcko_src_test_a,agcko_src_test_b,agcko_src_test_unmapped;
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ b constant uuid:='00000000-0000-0000-0000-000000000002';
+ av uuid;
+ req uuid;
+ r uuid:=gen_random_uuid();
+ wrong_rule uuid:=gen_random_uuid();
+ run uuid:=gen_random_uuid();
+ dec uuid:=gen_random_uuid();
+ stamp timestamptz:=statement_timestamp();
+BEGIN
+ SELECT agent_version_id,request_id INTO STRICT av,req FROM agent_candidate.action_requests WHERE tenant_id=a ORDER BY request_id LIMIT 1;
+ INSERT INTO agent_candidate.agent_action_rules VALUES(a,r,av,'fixture-resource','policy-v1','read'),
+ (a,wrong_rule,av,'other-resource','policy-v1','read');
+ INSERT INTO agent_candidate.runs VALUES(a,run,req,av,'fixture-resource',repeat('b',64),'fixture-correlation');
+ INSERT INTO agent_candidate.decision_observations VALUES(a,dec,run,r,av,'fixture-resource',repeat('b',64),'policy-v1',stamp,'HOLD');
+ RAISE NOTICE 'PASS T123 exact run request and rule evidence linked';
+ BEGIN
+ INSERT INTO agent_candidate.runs VALUES(a,gen_random_uuid(),req,av,'fixture-resource',repeat('c',64),'fixture');
+ RAISE EXCEPTION 'digest mismatch accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T124 run digest must match immutable request'; END;
+ BEGIN
+ INSERT INTO agent_candidate.runs VALUES(b,gen_random_uuid(),req,av,'fixture-resource',repeat('b',64),'fixture');
+ RAISE EXCEPTION 'cross tenant run accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T125 foreign request cannot be linked'; END;
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),run,wrong_rule,av,'fixture-resource',repeat('b',64),'policy-v1',stamp,'HOLD');
+ RAISE EXCEPTION 'resource scope widened';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T126 rule resource mismatch rejected'; END;
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),run,r,av,'fixture-resource',repeat('b',64),'policy-v2',stamp,'HOLD');
+ RAISE EXCEPTION 'policy mismatch accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T127 rule policy version mismatch rejected'; END;
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),run,r,av,'fixture-resource',repeat('b',64),'policy-v1',stamp,'ALLOW');
+ RAISE EXCEPTION 'permission issued';
+ EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T128 fixture cannot issue ALLOW'; END;
+ BEGIN
+ UPDATE agent_candidate.decision_observations SET outcome='DENY' WHERE decision_id=dec;
+ RAISE EXCEPTION 'decision overwritten';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T129 decision evidence immutable'; END;
+ BEGIN
+ DELETE FROM agent_candidate.runs WHERE run_id=run;
+ RAISE EXCEPTION 'run removed';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T130 run record immutable'; END;
+ BEGIN
+ TRUNCATE agent_candidate.decision_observations;
+ RAISE EXCEPTION 'decision log truncated';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T131 bulk decision removal blocked'; END;
+ INSERT INTO agent_candidate.decision_observations VALUES(a,gen_random_uuid(),run,r,av,'fixture-resource',repeat('b',64),'policy-v1',stamp,'DENY');
+ IF (SELECT count(*) FROM agent_candidate.decision_observations WHERE tenant_id=a AND run_id=run)<>2
+ THEN RAISE EXCEPTION 'append failed'; END IF;
+ RAISE NOTICE 'PASS T132 multiple observations retained without overwriting';
+END
+$test$;
+SET SESSION AUTHORIZATION agcko_src_test_a;
+DO $test$
+BEGIN
+ IF (SELECT count(*) FROM agent_candidate.runs)<>1 OR (SELECT count(*) FROM agent_candidate.decision_observations)<>2
+ THEN RAISE EXCEPTION 'scope wrong'; END IF;
+ RAISE NOTICE 'PASS T133 owning tenant sees run and observations';
+ BEGIN
+ INSERT INTO agent_candidate.decision_observations VALUES(gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),gen_random_uuid(),'fixture',repeat('a',64),'fixture',statement_timestamp(),'HOLD');
+ RAISE EXCEPTION 'reader wrote observation';
+ EXCEPTION WHEN insufficient_privilege THEN RAISE NOTICE 'PASS T134 reader cannot write decision'; END;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_b;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM agent_candidate.runs) OR EXISTS(SELECT FROM agent_candidate.decision_observations) OR EXISTS(SELECT FROM agent_candidate.agent_action_rules)
+ THEN RAISE EXCEPTION 'foreign data visible'; END IF;
+ RAISE NOTICE 'PASS T135 orchestration isolated by tenant';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION agcko_src_test_unmapped;
+DO $test$
+BEGIN
+ IF EXISTS(SELECT FROM agent_candidate.runs) OR EXISTS(SELECT FROM agent_candidate.decision_observations) OR EXISTS(SELECT FROM agent_candidate.agent_action_rules)
+ THEN RAISE EXCEPTION 'unmapped data visible'; END IF;
+ RAISE NOTICE 'PASS T136 unmapped principal sees no orchestration';
+END
+$test$;
+RESET SESSION AUTHORIZATION;
 ROLLBACK;
 DO $test$
 BEGIN

@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.75 — 2026-12-13 (candidate)
+
+- B04/B06: three rollback-only structures for candidate rules, orchestration runs and immutable decision observations; 14 physical cases T123–T136. No ALLOW or dispatch.
+- L06: 40 synthetic transition/delegation checks, including terminal states, scope, hop limits, cycles and evidence. No operational execution.
+- Frozen canonical DDL unchanged; CI, independent reviews and production gates remain mandatory.
+
 ## v0.38.0-rc.74 — 2026-12-13 (candidate)
 
 - B04/B06: disposable agent version and action request fixtures; ten physical tests T113–T122 for tenant boundaries, immutability, replay and reference integrity. No dispatch or canonical DDL change.
