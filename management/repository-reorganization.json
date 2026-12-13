@@ -12,9 +12,9 @@
   ],
   "counts": {
     "CONTENT_PROFILE_REVIEWED": 107,
-    "CONTENT_REVIEWED": 26,
+    "CONTENT_REVIEWED": 32,
     "PENDING_CONTENT_REVIEW": 136,
-    "PATH_HINT_REVIEW_REQUIRED": 80
+    "PATH_HINT_REVIEW_REQUIRED": 74
   },
   "total": 349,
   "baseline_protection": {
@@ -2701,10 +2701,10 @@
       "git_blob": "eea92a9171f52314e6f3c55b15396b65d904c98f",
       "mode": "100644",
       "bytes": 1493,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Inspeção do blob eea92a9171f52314e6f3c55b15396b65d904c98f: 6 métodos/funções de teste (test_forward_reverse, test_cycle, test_self_reference); reconciliação de imports e consumidores pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2712,10 +2712,10 @@
       "git_blob": "d97dd24b75b83fe9e522991ecdcc53cb625f4623",
       "mode": "100644",
       "bytes": 1852,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Inspeção do blob d97dd24b75b83fe9e522991ecdcc53cb625f4623: 3 métodos/funções de teste (test_transitive_lock, test_missing_lock_is_hold, test_invalid_graph); reconciliação de imports e consumidores pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2723,10 +2723,10 @@
       "git_blob": "940409f1344864892e0b6bfa3afd45afaf050322",
       "mode": "100644",
       "bytes": 3394,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Inspeção do blob 940409f1344864892e0b6bfa3afd45afaf050322: 13 métodos/funções de teste (test_actual_markdown_population, test_heading_observations, test_missing_metadata_and_fence); reconciliação de imports e consumidores pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2734,10 +2734,10 @@
       "git_blob": "d6703505053f343dae7f06ff85151baed84e40a7",
       "mode": "100644",
       "bytes": 2785,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Inspeção do blob d6703505053f343dae7f06ff85151baed84e40a7: 7 métodos/funções de teste (test_actual_population_and_hashes, test_duplicate_requirement, test_missing_requirement); reconciliação de imports e consumidores pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2745,10 +2745,10 @@
       "git_blob": "c77c049bd0abd6e7d8d701818ae36d7f9d189228",
       "mode": "100644",
       "bytes": 1468,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Inspeção do blob c77c049bd0abd6e7d8d701818ae36d7f9d189228: 5 métodos/funções de teste (test_portable_is_not_signature_pass, test_missing_binary_blocks_host, test_no_ci_identity); reconciliação de imports e consumidores pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -2756,10 +2756,10 @@
       "git_blob": "d7474d64ae00aa18d786c75dea70fd851db4ea55",
       "mode": "100644",
       "bytes": 1465,
-      "classification": "TEST_CANDIDATE",
+      "classification": "TEST_CODE",
       "destination_directory": "tests/",
-      "review_state": "PATH_HINT_REVIEW_REQUIRED",
-      "basis": "Caminho/nome observado; conteúdo e dependências ainda não revisados.",
+      "review_state": "CONTENT_REVIEWED",
+      "basis": "Inspeção do blob d7474d64ae00aa18d786c75dea70fd851db4ea55: 3 métodos/funções de teste (test_fail_closed, test_boolean_exit, test_current_observed_only); reconciliação de imports e consumidores pendente.",
       "migration_state": "NOT_MOVED"
     },
     {
@@ -3885,11 +3885,11 @@
     "RELEASE_RECORD": 1,
     "SOURCE_REGISTER": 1,
     "DERIVED_TEMPLATE_CONTRACT": 1,
-    "TEST_CODE": 16,
+    "TEST_CODE": 22,
     "MIGRATION_README": 1,
     "UNCLASSIFIED": 136,
-    "TEST_CANDIDATE": 74,
+    "TEST_CANDIDATE": 68,
     "EXISTING_TEST_TREE": 6
   },
-  "last_reviewed_commit": "3acb503155d4ce95da8bc35c9a597e20ebad316a"
+  "last_reviewed_commit": "c349e231b723c6b781b2c120469af91fb1772885"
 }
