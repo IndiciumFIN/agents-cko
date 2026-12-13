@@ -3072,104 +3072,19 @@ DO $test$
 DECLARE
  a constant uuid:='00000000-0000-0000-0000-000000000001';
  b constant uuid:='00000000-0000-0000-0000-000000000002';
- av uuid:=gen_random_uuid(); req uuid:=gen_random_uuid();
+ av uuid:=gen_random_uuid(); req uuid:=gen_random_uuid(); req2 uuid:=gen_random_uuid();
 BEGIN
- -- Subtransaction is rolled back after the checks; existing catalog census is unchanged.
  BEGIN
  CREATE TABLE agent_candidate.agcko_receipt_request (
   tenant_id uuid NOT NULL, request_id uuid NOT NULL, request_sha256 text NOT NULL,
   PRIMARY KEY(tenant_id,request_id),
   UNIQUE(tenant_id,request_id,request_sha256),
   FOREIGN KEY(tenant_id,request_id) REFERENCES agent_candidate.action_requests(tenant_id,request_id),
-  CHECK(request_sha256 ~ '^[0-9a-f]{64}
-DO $test$
-DECLARE rec record; relation regclass; shape jsonb; n integer:=0;
-BEGIN
- FOR rec IN SELECT ns.nspname AS schema_name,c.relname AS table_name,c.oid AS relation_oid
- FROM pg_class c JOIN pg_namespace ns ON ns.oid=c.relnamespace
- WHERE c.relkind='r' AND ns.nspname IN
- ('metadata','documents','policy','requirements','testing','source_candidate','rights_candidate','agent_candidate',
-  'identity_candidate','governance_candidate','risk_candidate','security_candidate','release_candidate')
- ORDER BY ns.nspname,c.relname
- LOOP
- relation:=rec.relation_oid;
- SELECT jsonb_build_object(
- 'table',rec.schema_name||'.'||rec.table_name,
- 'columns',(SELECT jsonb_agg(jsonb_build_object('name',a.attname,'type',format_type(a.atttypid,a.atttypmod),
- 'not_null',a.attnotnull,'generated',a.attgenerated::text) ORDER BY a.attnum)
- FROM pg_attribute a WHERE a.attrelid=relation AND a.attnum>0 AND NOT a.attisdropped),
- 'constraints',COALESCE((SELECT jsonb_agg(jsonb_build_object('kind',con.contype::text,'definition',pg_get_constraintdef(con.oid),
- 'validated',con.convalidated) ORDER BY con.conname) FROM pg_constraint con WHERE con.conrelid=relation),'[]'::jsonb))
- INTO shape;
- IF jsonb_array_length(shape->'columns')=0 OR EXISTS(SELECT FROM pg_constraint WHERE conrelid=relation AND NOT convalidated)
- THEN RAISE EXCEPTION 'invalid native metadata %',relation; END IF;
- RAISE NOTICE 'NATIVE_SHAPE %',shape::text;
- n:=n+1;
- END LOOP;
- -- 19 canonical declarations plus 64 non-private fixtures, including bridges.
- IF n<>83 THEN RAISE EXCEPTION 'native metadata population %',n; END IF;
- RAISE NOTICE 'PASS T276 native column and constraint metadata captured for 83 tables';
-END
-$test$;
-ROLLBACK;
-DO $test$
-BEGIN
-    IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
-       EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('release_candidate') IS NOT NULL OR to_regnamespace('security_candidate') IS NOT NULL OR to_regnamespace('risk_candidate') IS NOT NULL OR to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
-       to_regnamespace('source_candidate_private') IS NOT NULL OR
-       EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
-    THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;
-    RAISE NOTICE 'PASS T18 fixture rollback removed schemas and principals';
-END
-$test$;
-)
+  CHECK(request_sha256 ~ '^[0-9a-f]{64}$')
  );
  CREATE TABLE agent_candidate.agcko_receipt_context (
   tenant_id uuid NOT NULL, request_id uuid NOT NULL, request_sha256 text NOT NULL,
-  context_sha256 text NOT NULL CHECK(context_sha256 ~ '^[0-9a-f]{64}
-DO $test$
-DECLARE rec record; relation regclass; shape jsonb; n integer:=0;
-BEGIN
- FOR rec IN SELECT ns.nspname AS schema_name,c.relname AS table_name,c.oid AS relation_oid
- FROM pg_class c JOIN pg_namespace ns ON ns.oid=c.relnamespace
- WHERE c.relkind='r' AND ns.nspname IN
- ('metadata','documents','policy','requirements','testing','source_candidate','rights_candidate','agent_candidate',
-  'identity_candidate','governance_candidate','risk_candidate','security_candidate','release_candidate')
- ORDER BY ns.nspname,c.relname
- LOOP
- relation:=rec.relation_oid;
- SELECT jsonb_build_object(
- 'table',rec.schema_name||'.'||rec.table_name,
- 'columns',(SELECT jsonb_agg(jsonb_build_object('name',a.attname,'type',format_type(a.atttypid,a.atttypmod),
- 'not_null',a.attnotnull,'generated',a.attgenerated::text) ORDER BY a.attnum)
- FROM pg_attribute a WHERE a.attrelid=relation AND a.attnum>0 AND NOT a.attisdropped),
- 'constraints',COALESCE((SELECT jsonb_agg(jsonb_build_object('kind',con.contype::text,'definition',pg_get_constraintdef(con.oid),
- 'validated',con.convalidated) ORDER BY con.conname) FROM pg_constraint con WHERE con.conrelid=relation),'[]'::jsonb))
- INTO shape;
- IF jsonb_array_length(shape->'columns')=0 OR EXISTS(SELECT FROM pg_constraint WHERE conrelid=relation AND NOT convalidated)
- THEN RAISE EXCEPTION 'invalid native metadata %',relation; END IF;
- RAISE NOTICE 'NATIVE_SHAPE %',shape::text;
- n:=n+1;
- END LOOP;
- -- 19 canonical declarations plus 64 non-private fixtures, including bridges.
- IF n<>83 THEN RAISE EXCEPTION 'native metadata population %',n; END IF;
- RAISE NOTICE 'PASS T276 native column and constraint metadata captured for 83 tables';
-END
-$test$;
-ROLLBACK;
-DO $test$
-BEGIN
-    IF EXISTS(SELECT FROM documents.artifacts WHERE artifact_id='AGCKO-TST-969') OR
-       EXISTS(SELECT FROM pg_constraint WHERE conrelid='documents.versions'::regclass AND conname='uq_fixture_version_digest') OR
-       to_regnamespace('release_candidate') IS NOT NULL OR to_regnamespace('security_candidate') IS NOT NULL OR to_regnamespace('risk_candidate') IS NOT NULL OR to_regnamespace('governance_candidate') IS NOT NULL OR to_regnamespace('identity_candidate') IS NOT NULL OR to_regnamespace('agent_candidate') IS NOT NULL OR to_regnamespace('rights_candidate') IS NOT NULL OR to_regnamespace('source_candidate') IS NOT NULL OR
-       to_regnamespace('source_candidate_private') IS NOT NULL OR
-       EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('agcko_src_test_a','agcko_src_test_b','agcko_src_test_unmapped'))
-    THEN RAISE EXCEPTION 'fixture rollback incomplete'; END IF;
-    RAISE NOTICE 'PASS T18 fixture rollback removed schemas and principals';
-END
-$test$;
-),
+  context_sha256 text NOT NULL CHECK(context_sha256 ~ '^[0-9a-f]{64}$'),
   PRIMARY KEY(tenant_id,request_id),
   FOREIGN KEY(tenant_id,request_id,request_sha256)
    REFERENCES agent_candidate.agcko_receipt_request(tenant_id,request_id,request_sha256)
@@ -3180,7 +3095,8 @@ $test$;
   FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
  INSERT INTO agent_candidate.agent_versions VALUES(a,av,'receipt-fixture','1',repeat('a',64));
  INSERT INTO agent_candidate.action_requests VALUES(a,req,av,repeat('b',64),'receipt-fixture',statement_timestamp());
- INSERT INTO agent_candidate.agcko_receipt_request VALUES(a,req,repeat('c',64));
+ INSERT INTO agent_candidate.action_requests VALUES(a,req2,av,repeat('b',64),'receipt-fixture',statement_timestamp());
+ INSERT INTO agent_candidate.agcko_receipt_request VALUES(a,req,repeat('c',64)),(a,req2,repeat('c',64));
  INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req,repeat('c',64),repeat('d',64));
  IF (SELECT count(*) FROM agent_candidate.agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt missing'; END IF;
  RAISE NOTICE 'PASS T288 exact tenant/request/digest receipt binding';
@@ -3193,15 +3109,15 @@ $test$;
  RAISE EXCEPTION 'cross-tenant request binding accepted';
  EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T290 cross-tenant request binding rejected'; END;
  BEGIN
- INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req,repeat('e',64),repeat('d',64));
- RAISE EXCEPTION 'conflicting receipt accepted';
- EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T291 conflicting receipt identity rejected'; END;
+ INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req2,repeat('e',64),repeat('d',64));
+ RAISE EXCEPTION 'wrong request digest accepted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T291 wrong request digest rejected'; END;
  BEGIN
  INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,gen_random_uuid(),repeat('c',64),repeat('d',64));
  RAISE EXCEPTION 'orphan receipt accepted';
  EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T292 orphan receipt rejected'; END;
  BEGIN
- INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,gen_random_uuid(),repeat('c',64),'bad');
+ INSERT INTO agent_candidate.agcko_receipt_context VALUES(a,req2,repeat('c',64),'bad');
  RAISE EXCEPTION 'invalid context hash accepted';
  EXCEPTION WHEN check_violation THEN RAISE NOTICE 'PASS T293 invalid context digest rejected'; END;
  IF (SELECT count(*) FROM agent_candidate.agcko_receipt_context)<>1 THEN RAISE EXCEPTION 'receipt population changed'; END IF;
@@ -3209,7 +3125,7 @@ $test$;
  EXCEPTION WHEN SQLSTATE 'P9999' THEN NULL;
  END;
  IF to_regclass('agent_candidate.agcko_receipt_request') IS NOT NULL OR to_regclass('agent_candidate.agcko_receipt_context') IS NOT NULL
- OR EXISTS(SELECT FROM agent_candidate.action_requests WHERE tenant_id=a AND request_id=req)
+ OR EXISTS(SELECT FROM agent_candidate.action_requests WHERE tenant_id=a AND request_id IN (req,req2))
  THEN RAISE EXCEPTION 'receipt experiment rollback incomplete'; END IF;
  RAISE NOTICE 'PASS T294 receipt experiment rollback removed all transient experiment data';
 END
