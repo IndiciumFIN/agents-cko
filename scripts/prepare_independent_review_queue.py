@@ -1,0 +1,50 @@
+"""Derive a hash-bound independent review worklist; no approval or publication."""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+def load(name):
+    return json.loads((ROOT/name).read_text(encoding="utf-8"))
+
+def derive():
+    migration=load("audit/migration.json")
+    manifest=load("canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json")
+    cut=load("audit/cutover.json")
+    source={"canonical/"+item["name"]:item for item in manifest["artifacts"]}
+    migrated={item["path"]:item for item in migration["records"]}
+    require(len(source)==len(migrated)==len(migration["records"])==len(manifest["artifacts"])==119
+            and set(source)==set(migrated),"population drift")
+    rows=[]
+    for path,item in sorted(source.items()):
+        p=ROOT/path
+        require(p.resolve().is_relative_to(ROOT/"canonical") and p.is_file() and not p.is_symlink(),"invalid path")
+        digest=hashlib.sha256(p.read_bytes()).hexdigest()
+        require(digest==migrated[path]["sha256"],"digest mismatch")
+        require(item.get("sha256") in (None,digest),"source digest mismatch")
+        rows.append({"artifact_id":item["artifact_id"],"path":path,"sha256":digest,
+                     "review_state":"HOLD_INDEPENDENT_REVIEW","reviewer":None,
+                     "required":["business_semantics","source_authority_and_rights","applicable_controls",
+                                 "physical_or_runtime_evidence","independent_decision"]})
+    require(len({r["artifact_id"] for r in rows})==119,"duplicate identities")
+    historical=cut["revisions"]["historical_count"]
+    recovered=len(cut["revisions"]["text_recoveries"])
+    require(0<=recovered<=historical and cut["decommission"]["drive_removed"]==0,"history scope drift")
+    return {"scope":"INDEPENDENT_REVIEW_WORKLIST_NOT_APPROVAL","records":rows,
+            "documents":len(rows),"approved":0,"historical_total":historical,
+            "historical_text_recovered":recovered,"historical_text_remaining":historical-recovered,
+            "original_revision_hashes_verified":cut["revisions"]["exact_historical_hash_verified"],
+            "production_authorized":False,"formal_approval":False}
+
+def main():
+    result=derive()
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+    print(f"PASS: {result['documents']} hash-bound review work items; approval HOLD; historical recovery HOLD")
+
+if __name__=="__main__":
+    main()

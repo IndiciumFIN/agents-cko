@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.77 — 2026-12-13 (candidate)
+
+- L06: compose existing boundary, evidence and delegation checks in a local synthetic flow with immutable replay observation; 17 integrated scenarios, no dispatch or authority.
+- L08: generate 119 hash-bound independent review work items with explicit history gap and no approval; reconcile backlog against confirmed rc.75 closure and rc.76 scoped tests.
+- Frozen sources and canonical DDL unchanged; all operational and licensing gates remain in force.
+
 ## v0.38.0-rc.76 — 2026-12-13 (candidate)
 
 - B04/B06: exact operation binding from request to run, rule and decision; immutable agent version fixtures, twelve additional PostgreSQL cases T137–T148. Existing candidate read rows reconciled within the rollback-only fixture.

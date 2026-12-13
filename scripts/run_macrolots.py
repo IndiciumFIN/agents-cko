@@ -71,8 +71,10 @@ CHECKS = {
     ],
     "L06": [("agent_contracts", [PY, "scripts/verify_macro_baseline.py", "agents"]),
             ("agent_boundary_fixture", [PY, "scripts/check_candidate_agent_boundary.py"]),
-            ("orchestration_fixture", [PY, "scripts/check_candidate_orchestration.py"])],
-    "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"])],
+            ("orchestration_fixture", [PY, "scripts/check_candidate_orchestration.py"]),
+            ("integrated_flow_fixture", [PY, "scripts/check_candidate_integrated_flow.py"])],
+    "L08": [("cutover_baseline", [PY, "scripts/verify_cutover.py"]),
+            ("independent_review_queue", [PY, "scripts/prepare_independent_review_queue.py"])],
 }
 PENDING = {
     "L01": ["remaining auxiliary files, external rights and historical revisions"],

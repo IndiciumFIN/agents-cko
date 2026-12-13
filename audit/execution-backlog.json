@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "5b127f8cdb16da5da2f88d798860e2a4c0977a21",
-  "observed_run": 49060802972,
+  "observed_commit": "5ec57ba04e98abb892f66ca399854d8aa1028a05",
+  "observed_run": 49061948208,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.71 CI confirms 179 verified package records, 0 independent approvals, local SPDX investigation enabled; baseline images remain FAIL.",
+      "evidence": "rc.75 closure: 179 verified package records with locators, 99 local license texts, zero external verifications or independent approvals; official image gate FAIL.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan."
     },
     {
@@ -51,7 +51,7 @@
       "priority": "P0",
       "title": "Proteção e segurança administrativa",
       "status": "HOLD_ADMIN",
-      "evidence": "rc.71 main protected, active ruleset, deletion and force push blocked; CodeQL zero open alerts PASS_SCOPE; secret scanning API unavailable HOLD.",
+      "evidence": "rc.75 closure: CodeQL zero open alerts PASS_SCOPE; main protected, one ruleset, missing five strict checks and independent review; Secret Scanning unavailable HOLD.",
       "remaining": "Administrator activation and review of effective checks, trusted publishers, bypasses and independent review coverage."
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.75 physical CI 136/136 confirmed; rc.76 adds twelve exact operation and immutable agent identity tests; canonical 19/77 unchanged.",
+      "evidence": "rc.76 physical CI 148/148 confirmed; canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -99,7 +99,7 @@
       "priority": "P1",
       "title": "Agentes",
       "status": "PARTIAL",
-      "evidence": "rc.75 confirms 13 boundary and 40 orchestration scenarios; rc.76 adds 14 malformed-input scenarios, without dispatch or authorization.",
+      "evidence": "rc.76 confirms 23 boundary and 44 orchestration scenarios; rc.77 composes 17 synthetic flow scenarios; no operational dispatch.",
       "remaining": "B04, B05, integração, testes E2E"
     },
     {
@@ -107,7 +107,7 @@
       "priority": "P2",
       "title": "Homologação",
       "status": "HOLD",
-      "evidence": "0/119 aprovações independentes.",
+      "evidence": "rc.77 derives 119 hash-bound independent review work items from frozen manifest; 0/119 approved.",
       "remaining": "A01–B06 e revisão humana"
     },
     {
