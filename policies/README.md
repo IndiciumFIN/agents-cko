@@ -26,7 +26,7 @@ A fonte institucional de autoridade permanece nesta pasta, em Markdown controlad
 
 ## Mapa de autoridade dos 14 templates POL
 
-A tabela registra a política de destino para as 56 regras candidatas (quatro por template). Não atribui aprovação, vigência nem implementação ao template. Os contratos JSON mantêm seus IDs, schemas, exemplos e referências de teste; a atualização de authority_ref, snapshots e projeção de incidência requer reconciliação específica.
+A tabela registra a política de destino para as 56 regras candidatas (quatro por template). Não atribui aprovação, vigência nem implementação ao template. Os 14 contratos JSON v0.2.0 agora vinculam `profile_content.authority_ref` à política candidata, preservam IDs, estrutura dos schemas, exemplos e IDs de testes. SEC-003-R04 e sua documentação de teste foram alinhados ao Medium+. Snapshots anteriores permanecem históricos; atualização de projeções de incidência, verificação de hashes e testes funcionais continuam pendentes. Commits: [50f631d2](https://github.com/IndiciumFIN/agents-cko/commit/50f631d2e00f09f4158e923adf7c6fb6275e987e) e [a4f553f5](https://github.com/IndiciumFIN/agents-cko/commit/a4f553f5bea2536779d8aaeb2ed4b593e0ea63d2).
 
 | Template de origem | Política de autoridade candidata |
 |---|---|

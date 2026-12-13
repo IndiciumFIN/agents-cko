@@ -34,3 +34,7 @@ Engenharia GitHub é prioridade P0 transversal às oito frentes. Consulte [plano
 ## Direitos e revisão documental
 
 A visibilidade pública do repositório não constitui por si só concessão de licença de uso. A definição do licenciamento permanece pendente de decisão do titular e análise dos direitos de terceiros; não se presume autorização de redistribuição. Consulte o [tratamento da revisão documental](docs/CONSULTATION_REVIEW_REMEDIATION.md), a [observação administrativa atualizada](.github/administration/AGCKO-GH-002_OBSERVACAO_ADMINISTRATIVA_GITHUB.json) e o [índice de artefatos extensos](docs/CANONICAL_LARGE_FILE_INDEX.md).
+
+## Dependências vendorizadas
+
+`vendor/` contém uma única dependência externa: o calculador de referência CVSS 4.0 da FIRST, sob `vendor/normative/cvss4/`. Os cinco módulos JavaScript, o LICENSE BSD-2-Clause e o registro [PROVENANCE.json](vendor/normative/cvss4/PROVENANCE.json) são artefatos distintos. O consumidor [normative_cvss.py](scripts/normative_cvss.py) verifica os blobs fixados antes de executar o cálculo diagnóstico. A pasta `normative/` contém documentação e registros referenciais, não outra cópia desse software. A análise de identidade da árvore em a4f553f5 não encontrou blobs duplicados. Não remover arquivos por semelhança de nome; alterações de caminho exigem reconciliação de consumidores e testes. A origem declarada, licença preservada e uso diagnóstico não equivalem a homologação independente ou autorização de distribuição/produção.
