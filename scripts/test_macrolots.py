@@ -50,5 +50,17 @@ class MacrolotTests(unittest.TestCase):
     def test_missing_runtime_blocks_full_check(self, runtime, execute):
         self.assertEqual(run(["L07","L04"])["check_status"], "HOLD")
 
+    @patch("run_macrolots.execute", return_value={"check":"synthetic","status":"PASS"})
+    @patch("run_macrolots.runtime", return_value=[{"check":"native","status":"PASS"}])
+    def test_full_agent_runtime(self, runtime, execute):
+        result=run(["L07","L06"])
+        runtime.assert_called_once_with("L06")
+        self.assertEqual(result["check_status"],"PASS")
+
+    @patch("run_macrolots.execute", return_value={"check":"synthetic","status":"PASS"})
+    def test_agent_native_delegated_in_ci(self, execute):
+        report=run(["L07","L06"],True)
+        self.assertEqual(report["lots"][1]["checks"][-1]["status"],"DELEGATED")
+
 if __name__ == "__main__":
     unittest.main()

@@ -21,7 +21,7 @@ jobs:
           --index-url https://pypi.org/simple --report python-install-report.json
           -r requirements/ci-python312-linux-x86_64.txt
       - name: Run all eight macrolot static checks
-        run: python scripts/run_macrolots.py --all --static-only --report macrolot-report.json --pip-report python-install-report.json --sbom python-sbom.json
+        run: python scripts/run_macrolots.py --all --static-only --ci-identity --report macrolot-report.json --pip-report python-install-report.json --sbom python-sbom.json
       - name: Execute and reconcile native integration evidence
         run: |
           python -m unittest discover -s scripts -p test_integration_evidence.py
@@ -418,6 +418,18 @@ jobs:
         with:
           name: native-integration-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: native-integration-review
+      - name: Retrieve same-run macrolot report
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: macrolot-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: global-static-evidence
+      - name: Retrieve same-run core evidence
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: engineering-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: global-core-evidence
       - name: Run all nine closure assessments
         env:
           GH_TOKEN: ${{ github.token }}
@@ -438,6 +450,11 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_seed_independent_review_packet.py
           python3 scripts/seed_independent_review_packet.py --directory alternative-evidence --companion alternative-closure-evidence.json --closure engineering-closure.json --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --integration native-integration-review/native-integration-evidence.json --output independent-review-packet.json
+      - name: Reconcile global execution evidence
+        if: ${{ always() }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_global_execution_evidence.py
+          python3 scripts/global_execution_evidence.py --static global-static-evidence/macrolot-report.json --core global-core-evidence/engineering-evidence.json --closure engineering-closure.json --packet independent-review-packet.json --output global-execution-evidence.json
       - name: Cross-reference sanitized findings with CISA KEV
         if: ${{ always() }}
         run: python3 scripts/kev_triage.py --closure engineering-closure.json --output kev-triage.json
@@ -451,6 +468,7 @@ jobs:
             kev-triage.json
             alternative-closure-evidence.json
             independent-review-packet.json
+            global-execution-evidence.json
           retention-days: 30
           if-no-files-found: error
 

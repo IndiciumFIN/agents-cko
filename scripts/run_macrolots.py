@@ -4,6 +4,7 @@ Read-only against tracked sources. Runtime checks use disposable containers.
 PASS is a test result, never a claim of full completion or homologation.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -145,6 +146,9 @@ def docker_ready():
 def runtime(lot):
     if not docker_ready():
         return [{"check": "container_runtime", "status": "HOLD", "reason": "Docker unavailable"}]
+    if lot == "L06":
+        return [execute("journal_opa_integration", [PY,"scripts/check_journal_opa_integration.py"]),
+                execute("native_receipt_integration", [PY,"scripts/check_native_receipt_integration.py"])]
     if lot == "L05":
         return [execute("opa_native", ["docker", "run", "--rm", "--network", "none",
                 "-v", str(ROOT/"canonical")+":/work:ro",
@@ -166,7 +170,7 @@ def runtime(lot):
             return results
         ready = False
         for _ in range(30):
-            probe = subprocess.run(["docker", "exec", name, "pg_isready", "-U", "postgres",
+            probe = subprocess.run(["docker", "exec", name, "pg_isready", "-h", "127.0.0.1", "-U", "postgres",
                                     "-d", "agcko_test"], stdout=subprocess.DEVNULL,
                                    stderr=subprocess.DEVNULL, timeout=10)
             if probe.returncode == 0:
@@ -234,10 +238,10 @@ def run(lots, static_only=False, sbom_args=None):
                     checks.append(execute("python_supply_chain", [PY, "scripts/audit_python_supply_chain.py",
                                           "--sbom", str(sbom_path), "--output",
                                           str(sbom_path.with_name("python-security-report.json"))]))
-            if lot in {"L04", "L05"}:
+            if lot in {"L04", "L05", "L06"}:
                 if static_only:
                     checks.append({"check": "native_runtime", "status": "DELEGATED",
-                                   "reason": "Separate native CI job; not executed by static runner"})
+                                   "reason": "Separate native CI job or integration step; not executed by static runner"})
                 elif summarize(checks) == "PASS":
                     checks.extend(runtime(lot))
         results.append({"lot": lot, "check_status": summarize(checks),
@@ -253,6 +257,7 @@ def main():
     mode.add_argument("--all", action="store_true")
     mode.add_argument("--lots", nargs="+", choices=ORDER)
     parser.add_argument("--static-only", action="store_true")
+    parser.add_argument("--ci-identity", action="store_true", help="bind report to current CI checkout and backlog")
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--pip-report", type=Path)
     parser.add_argument("--sbom", type=Path)
@@ -265,6 +270,13 @@ def main():
     sbom_args = (["--pip-report", str(args.pip_report.resolve()), "--output", str(args.sbom.resolve())]
                  if args.pip_report else None)
     report = run(select(args.all, args.lots or []), args.static_only, sbom_args)
+    if args.ci_identity:
+        commit=os.environ["GITHUB_SHA"]
+        if subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()!=commit:
+            raise ValueError("CI checkout identity mismatch")
+        report.update(commit=commit,run_id=os.environ["GITHUB_RUN_ID"],
+                      run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                      backlog_sha256=hashlib.sha256((ROOT/"audit/execution-backlog.json").read_bytes()).hexdigest())
     with target.open("x", encoding="utf-8") as out:
         json.dump(report, out, ensure_ascii=False, indent=2)
         out.write("\n")

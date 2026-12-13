@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.143 — 2026-12-13 (candidate)
+
+- rc.142 completed 16/16 technical jobs; all eight static macrolots PASS; 124 decomposition checks, 56 policy rules and 15 native integration cases PASS; closure FAIL. Independent native review PASS_SCOPE; no approvals.
+- Extend one-command local execution to include both L06 native integration suites and TCP PostgreSQL readiness. Bind CI macrolot report to checkout/run/attempt/backlog. Reconcile all eight exact check populations, core jobs, nine closure gates and 14 backlog items in a same-run global evidence artifact; seven regression tests plus two executor tests. Retain failed closure evidence; no release approval.
+
 ## v0.38.0-rc.142 — 2026-12-13 (candidate)
 
 - All-pending batch: execute 124 synthetic shape/cardinality checks over the 31 frozen decomposition roles in 12 cases, four regressions, and reject oversized numeric candidates (one regression). Business semantics, reference targets and physical mapping remain HOLD.

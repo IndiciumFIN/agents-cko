@@ -1,0 +1,79 @@
+import unittest
+from global_execution_evidence import CHECKS, ORDER, GATES, JOBS, ROUTES, reconcile
+
+
+def fixture():
+    identity={"commit":"c","run_id":"1","run_attempt":"2"}
+    hashes={"backlog":"a"*64,"closure":"b"*64}
+    rows=[]
+    for lot in ORDER:
+        names=[k for k,_ in CHECKS[lot]]
+        if lot=="L07":
+            names+=["python_sbom","python_supply_chain"]
+        if lot in {"L04","L05","L06"}:
+            names+=["native_runtime"]
+        rows.append({"lot":lot,"check_status":"PASS","completion_status":"HOLD",
+                     "checks":[{"check":k,"status":"DELEGATED" if k=="native_runtime" else "PASS"} for k in names]})
+    static=dict(identity,scope="AVAILABLE_CHECKS_NOT_FORMAL_HOMOLOGATION",mode="STATIC_ONLY",
+                check_status="PASS",completion_status="HOLD",backlog_sha256=hashes["backlog"],lots=rows)
+    core=dict(identity,scope="CI_ONLY_NOT_FORMAL_HOMOLOGATION",jobs={k:"success" for k in JOBS},
+              all_required_jobs_passed=True)
+    gates=[{"id":k,"status":"FAIL" if k=="P0-02" else "HOLD"} for k in sorted(GATES)]
+    closure=dict(identity,scope="ENGINEERING_CLOSURE_NOT_HOMOLOGATION",status="FAIL",rows=gates,
+                 formal_approval=False,production_authorized=False)
+    packet=dict(identity,scope="INDEPENDENT_REVIEW_PACKET_NOT_APPROVAL",status="HOLD",
+                reviewed_approved=0,risk_accepted=0,promotion_authorized=False,public_archive_distribution_authorized=False,
+                native_integration_review={"status":"PASS_SCOPE","cases":15},
+                baseline_gates=[dict(r) for r in gates],input_sha256={"closure":hashes["closure"]})
+    backlog={"formal_approval":False,"production_authorized":False,
+             "rows":[{"id":k,"remaining":"review","status":"PARTIAL"} for k in ROUTES]}
+    return [static,core,closure,packet,backlog,hashes,"c","1","2"]
+
+
+class GlobalTests(unittest.TestCase):
+    def test_all_lots(self):
+        r=reconcile(*fixture())
+        self.assertEqual(r["macrolots"],8)
+        self.assertEqual(len(r["backlog_items"]),14)
+        self.assertEqual(r["closure_status"],"FAIL")
+        self.assertFalse(r["release_authorized"])
+
+    def test_missing_lot(self):
+        x=fixture()
+        x[0]["lots"].pop()
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_duplicate_check(self):
+        x=fixture()
+        x[0]["lots"][0]["checks"][1]=x[0]["lots"][0]["checks"][0]
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_other_attempt(self):
+        x=fixture()
+        x[3]["run_attempt"]="3"
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_failed_core(self):
+        x=fixture()
+        x[1]["jobs"]["ddl-smoke"]="failure"
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_packet_drift(self):
+        x=fixture()
+        x[3]["baseline_gates"][0]["status"]="PASS"
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_approval_injection(self):
+        x=fixture()
+        x[3]["promotion_authorized"]=True
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+
+if __name__=="__main__":
+    unittest.main()
