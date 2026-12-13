@@ -25,3 +25,7 @@ O job engineering-closure aguarda também o experimento development-pip-seed e v
 ## rc.128 — pacote de revisão independente
 
 A CI produz independent-review-packet.json com identidade de commit, execução e tentativa, hashes dos insumos, pendências agrupadas de licenças compartilhadas, fila de componentes e riscos, e os nove gates baseline. Decisões permanecem nulas; a revisão independente exige identificação, escopo, justificativa e evidências exatas. Inventários somente leitura, testes sintéticos e revisão de desenho não autorizam produção. Custódia privada durável continua HOLD; nenhuma chave de criptografia foi validada nesta rodada.
+
+## Vinculação integral de tentativa CI
+
+A observação de cada imagem baseline e o relatório de encerramento passam a registrar `run_id` e `run_attempt`; o pacote independente e a reconciliação dos oito macrolotes rejeitam tentativa divergente, duplicação de gates, divergência do resultado agregado e injeção de autorização no resumo nativo. Relatórios antigos sem essa identidade não satisfazem o novo gate. Nenhum risco, licença, implantação ou aprovação é liberado. O push dispara a rodada integral.

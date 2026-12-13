@@ -23,7 +23,8 @@ def fixture():
                  formal_approval=False,production_authorized=False)
     packet=dict(identity,scope="INDEPENDENT_REVIEW_PACKET_NOT_APPROVAL",status="HOLD",
                 reviewed_approved=0,risk_accepted=0,promotion_authorized=False,public_archive_distribution_authorized=False,
-                native_integration_review={"status":"PASS_SCOPE","cases":15},
+                native_integration_review={"status":"PASS_SCOPE","cases":15,"formal_approval":False,
+                                           "production_authorized":False,"dispatch":False,"durability_verified":False},
                 baseline_gates=[dict(r) for r in gates],input_sha256={"closure":hashes["closure"]})
     backlog={"formal_approval":False,"production_authorized":False,
              "rows":[{"id":k,"remaining":"review","status":"PARTIAL"} for k in ROUTES]}
@@ -53,6 +54,30 @@ class GlobalTests(unittest.TestCase):
     def test_other_attempt(self):
         x=fixture()
         x[3]["run_attempt"]="3"
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_closure_attempt_mismatch(self):
+        x=fixture()
+        x[2]["run_attempt"]="1"
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_closure_result_drift(self):
+        x=fixture()
+        x[2]["status"]="HOLD"
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_duplicate_packet_gate(self):
+        x=fixture()
+        x[3]["baseline_gates"].append(dict(x[3]["baseline_gates"][0]))
+        with self.assertRaises(ValueError):
+            reconcile(*x)
+
+    def test_native_authority_injection(self):
+        x=fixture()
+        x[3]["native_integration_review"]["dispatch"]=True
         with self.assertRaises(ValueError):
             reconcile(*x)
 

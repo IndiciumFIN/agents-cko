@@ -17,7 +17,7 @@ class PacketTests(unittest.TestCase):
                  "state": "HOLD_REFERENCE_FILE_UNAVAILABLE"} for n in (1, 2)])
         d["queue"]["security_work"][0].update(spdx_id="x", risk_accepted=False)
         c = assess(d, "c", "1", "2")
-        b = {"commit": "c", "run_id": "1", "formal_approval": False,
+        b = {"commit": "c", "run_id": "1", "run_attempt": "2", "formal_approval": False,
              "production_authorized": False, "rows": [
                  {"id": i, "status": "HOLD"} for i in
                  ("P0-01", "P0-02", "P0-03", "P0-04", "P1-01", "P1-02", "P1-03", "P1-04", "P2-01")]}
@@ -118,6 +118,12 @@ class PacketTests(unittest.TestCase):
         c["archive_sha256"] = "other"
         with self.assertRaises(ValueError):
             packet(d, c, b, "c", "1", "2")
+
+    def test_closure_attempt_mismatch(self):
+        d,c,b=self.fixture()
+        b["run_attempt"]="1"
+        with self.assertRaises(ValueError):
+            packet(d,c,b,"c","1","2")
 
     def test_missing_gate(self):
         d, c, b = self.fixture()

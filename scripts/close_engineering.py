@@ -49,6 +49,7 @@ def summarize_scan(raw, key, ref, commit):
     # The image identity is supplied by the immutable CI scan input, not inferred
     # from Grype's platform-specific image IDs.
     return {"image_key":key,"image":ref,"commit":commit,"scanner":"Grype",
+            "run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),
             "scanner_version":version,"counts":counts,"high_critical_fix_states":fix_states,
             "result":"FAIL" if counts["Critical"]+counts["High"] else "PASS",
             "scope":"reported_matches_not_unique_CVEs", "vulnerability_triage":triage(raw)}
@@ -170,6 +171,8 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
             x=json.loads((scan_dir/(key+".json")).read_text())
             c=x["counts"]
             if (x["image_key"]!=key or x["image"]!=ref or x["commit"]!=commit
+                    or x["run_id"]!=os.environ.get("GITHUB_RUN_ID")
+                    or x["run_attempt"]!=os.environ.get("GITHUB_RUN_ATTEMPT")
                     or set(c)!=set(SEVERITIES) or any(type(v) is not int or v<0 for v in c.values())
                     or x["result"]!=("FAIL" if c["Critical"]+c["High"] else "PASS")):
                 raise ValueError("scan identity or counts mismatch")
@@ -209,6 +212,7 @@ def audit(scan_dir, commit, core_status, scan_status, get=query, remediation_dir
     ]
     return {"schema_version":1,"scope":"ENGINEERING_CLOSURE_NOT_HOMOLOGATION",
             "repository":REPO,"commit":commit,"run_id":os.environ.get("GITHUB_RUN_ID"),
+            "run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),
             "checked_at":datetime.now(timezone.utc).isoformat(),
             "status":"FAIL" if any(r["status"]=="FAIL" for r in rows) else "HOLD",
             "formal_approval":False,"production_authorized":False,"rows":rows}

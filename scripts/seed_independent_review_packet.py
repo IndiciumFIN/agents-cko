@@ -17,6 +17,7 @@ def packet(docs, companion, closure, commit, run, attempt):
     verified = assess(docs, commit, run, attempt)
     require(all(companion.get(k) == v for k, v in verified.items()), "companion mismatch")
     require(closure["commit"] == commit and str(closure["run_id"]) == run
+            and closure["run_attempt"] == attempt
             and closure["formal_approval"] is False and closure["production_authorized"] is False,
             "baseline closure identity or approval boundary")
     gates = {r["id"]: r for r in closure["rows"]}

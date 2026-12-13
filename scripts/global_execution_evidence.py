@@ -24,7 +24,7 @@ def sha(raw):
 def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
     for doc in (static,core,packet):
         require((doc["commit"],doc["run_id"],doc["run_attempt"])==(commit,run,attempt),"run identity")
-    require(closure["commit"]==commit and str(closure["run_id"])==run,"closure identity")
+    require((closure["commit"],closure["run_id"],closure["run_attempt"])==(commit,run,attempt),"closure identity")
     require(static["backlog_sha256"]==hashes["backlog"],"backlog digest")
     require(packet["input_sha256"]["closure"]==hashes["closure"],"closure digest")
     require(static["scope"]=="AVAILABLE_CHECKS_NOT_FORMAL_HOMOLOGATION" and static["mode"]=="STATIC_ONLY"
@@ -50,12 +50,16 @@ def reconcile(static,core,closure,packet,backlog,hashes,commit,run,attempt):
             and closure["production_authorized"] is False,"closure boundary")
     gates={r["id"]:r["status"] for r in closure["rows"]}
     require(len(gates)==len(closure["rows"])==9 and set(gates)==GATES,"closure gate population")
+    require(set(gates.values())<={"PASS_SCOPE","FAIL","HOLD","HOLD_ADMIN"},"closure gate status")
+    require(closure["status"]==("FAIL" if "FAIL" in gates.values() else "HOLD"),"closure status drift")
     require(packet["scope"]=="INDEPENDENT_REVIEW_PACKET_NOT_APPROVAL"
             and packet["status"]=="HOLD" and packet["reviewed_approved"]==packet["risk_accepted"]==0
             and packet["promotion_authorized"] is False and packet["public_archive_distribution_authorized"] is False
             and packet["native_integration_review"]["status"]=="PASS_SCOPE"
             and packet["native_integration_review"]["cases"]==15,"independent packet")
-    require({r["id"]:r["status"] for r in packet["baseline_gates"]}==gates,"packet gate drift")
+    require(len(packet["baseline_gates"])==9 and {r["id"]:r["status"] for r in packet["baseline_gates"]}==gates,"packet gate drift")
+    require(all(packet["native_integration_review"][k] is False for k in
+                ("formal_approval","production_authorized","dispatch","durability_verified")),"native boundary")
     require(backlog["formal_approval"] is False and backlog["production_authorized"] is False
             and len(backlog["rows"])==14 and {r["id"] for r in backlog["rows"]}==set(ROUTES),"backlog boundary")
     items=[{"id":r["id"],"lot":ROUTES[r["id"]][0],"next_action_class":ROUTES[r["id"]][1],

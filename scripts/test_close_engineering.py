@@ -108,6 +108,25 @@ class ClosureTests(unittest.TestCase):
         self.assertEqual(result["status"],"HOLD")
         self.assertFalse(result["promotion_authorized"])
 
+    def test_scan_attempt_binding(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict("os.environ",{"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"2"}):
+            root=Path(d)
+            for key,ref in images().items():
+                row=summarize_scan({"matches":[],"descriptor":{"version":"0.110.0"}},key,ref,"a"*40)
+                self.assertEqual(row["run_attempt"],"2")
+                (root/(key+".json")).write_text(json.dumps(row))
+            result=audit(root,"a"*40,"success","success",lambda *a:None)
+            self.assertEqual(result["run_attempt"],"2")
+            self.assertEqual(result["rows"][1]["status"],"PASS_SCOPE")
+            for field,value in (("run_attempt","1"),("run_id","124")):
+                target=root/"postgres.json"
+                original=json.loads(target.read_text())
+                changed=dict(original,**{field:value})
+                target.write_text(json.dumps(changed))
+                result=audit(root,"a"*40,"success","success",lambda *a:None)
+                self.assertEqual(result["rows"][1]["status"],"HOLD")
+                target.write_text(json.dumps(original))
+
     def test_scan_high_blocks(self):
         row=summarize_scan({"matches":[{"vulnerability":{"severity":"High"}}],"descriptor":{"version":"1.0"}},"opa","test","a"*40)
         self.assertEqual(row["result"],"FAIL")
