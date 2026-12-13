@@ -2,6 +2,12 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.73 — 2026-12-13 (candidate)
+
+- B04: append-only lifecycle evidence fixture; six new physical scenarios T107–T112. No canonical DDL changes.
+- B05: exercise all 56 JSON policy rule references with synthetic scoped evidence, missing, foreign-tenant and unverified mutations, plus instance schema checks; no semantic enforcement or authorization implied.
+- Integrated into existing engineering workflow; rights, historical recovery, license approval and production remain HOLD.
+
 ## v0.38.0-rc.72 — 2026-12-13 (candidate)
 
 - Integrated batch: B04 lifecycle-evidence bridge (11 added physical scenarios, T96–T106); frozen DDL unchanged.

@@ -1157,6 +1157,56 @@ BEGIN
 END
 $test$;
 RESET SESSION AUTHORIZATION;
+
+-- rc.73: lifecycle observations are append-only in this disposable fixture.
+CREATE FUNCTION source_candidate_private.guard_lifecycle_observation() RETURNS trigger
+ LANGUAGE plpgsql SET search_path=pg_catalog AS $guard$
+ BEGIN
+ RAISE EXCEPTION 'lifecycle evidence immutable in fixture' USING ERRCODE='P7301';
+ END
+ $guard$;
+REVOKE ALL ON FUNCTION source_candidate_private.guard_lifecycle_observation() FROM PUBLIC;
+CREATE TRIGGER lifecycle_no_mutation BEFORE UPDATE OR DELETE ON source_candidate.lifecycle_evidence
+ FOR EACH ROW EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+CREATE TRIGGER lifecycle_no_truncate BEFORE TRUNCATE ON source_candidate.lifecycle_evidence
+ FOR EACH STATEMENT EXECUTE FUNCTION source_candidate_private.guard_lifecycle_observation();
+DO $test$
+DECLARE
+ a constant uuid:='00000000-0000-0000-0000-000000000001';
+ doc uuid;
+ evt uuid;
+ stamp timestamptz:=statement_timestamp();
+BEGIN
+ SELECT event_id,version_id INTO STRICT evt,doc FROM source_candidate.lifecycle_evidence WHERE tenant_id=a;
+ BEGIN
+ UPDATE source_candidate.lifecycle_evidence SET revision_ref='tampered' WHERE event_id=evt;
+ RAISE EXCEPTION 'mutation accepted';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T107 lifecycle reference immutable'; END;
+ BEGIN
+ DELETE FROM source_candidate.lifecycle_evidence WHERE event_id=evt;
+ RAISE EXCEPTION 'deletion accepted';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T108 lifecycle observation cannot be deleted'; END;
+ BEGIN
+ TRUNCATE source_candidate.lifecycle_evidence;
+ RAISE EXCEPTION 'truncate accepted';
+ EXCEPTION WHEN SQLSTATE 'P7301' THEN RAISE NOTICE 'PASS T109 lifecycle bulk deletion rejected'; END;
+ BEGIN
+ DELETE FROM documents.lifecycle_events WHERE event_id=evt;
+ RAISE EXCEPTION 'referenced event deleted';
+ EXCEPTION WHEN foreign_key_violation THEN RAISE NOTICE 'PASS T110 referenced lifecycle event preserved'; END;
+ BEGIN
+ INSERT INTO source_candidate.lifecycle_evidence VALUES(a,evt,doc,'fixture','duplicate',repeat('c',64),stamp);
+ RAISE EXCEPTION 'duplicate observation accepted';
+ EXCEPTION WHEN unique_violation THEN RAISE NOTICE 'PASS T111 duplicate event binding rejected'; END;
+ INSERT INTO documents.lifecycle_events(event_id,version_id,event_type,actor_id,occurred_at)
+ VALUES(gen_random_uuid(),doc,'FIXTURE_OBSERVATION','synthetic-actor',stamp)
+ RETURNING event_id INTO evt;
+ INSERT INTO source_candidate.lifecycle_evidence VALUES(a,evt,doc,'fixture','second-observation',repeat('c',64),stamp);
+ IF (SELECT count(*) FROM source_candidate.lifecycle_evidence WHERE tenant_id=a AND version_id=doc)<>2
+ THEN RAISE EXCEPTION 'append failed'; END IF;
+ RAISE NOTICE 'PASS T112 second lifecycle observation appended without overwrite';
+END
+$test$;
 ROLLBACK;
 DO $test$
 BEGIN

@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.71 95/95 physical scenarios confirmed; rc.72 adds scoped lifecycle candidate bridge, 106 scenarios expected; canonical 19/77 unchanged.",
+      "evidence": "rc.72 physical CI 106/106 confirmed; rc.73 adds six append-only lifecycle scenarios; canonical 19/77 unchanged.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {
@@ -91,7 +91,7 @@
       "priority": "P1",
       "title": "Políticas restantes",
       "status": "PARTIAL",
-      "evidence": "rc.72 adds structural traceability for 14 JSON policy candidates and their rule/test links; semantic execution and DAT-017/REQ/OPA integration remain HOLD.",
+      "evidence": "rc.72 confirmed 14 JSON policies and 56 rule/test links; rc.73 adds synthetic missing, wrong-tenant and unverified reference tests for all 56 rules; semantic enforcement HOLD.",
       "remaining": "B03, contratos, testes de autorização"
     },
     {

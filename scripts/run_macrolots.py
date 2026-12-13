@@ -65,6 +65,7 @@ CHECKS = {
         ("policy_scope_tests", [PY, "scripts/test_policy_scope.py"]),
         ("candidate_policy_register", [PY, "scripts/verify_candidate_policy_register.py"]),
         ("candidate_policy_register_tests", [PY, "scripts/test_candidate_policy_register.py"]),
+        ("candidate_policy_evidence_cases", [PY, "scripts/check_candidate_policy_evidence.py"]),
         ("policy_incidence", [PY, "scripts/verify_policy_scope.py", "--policies"]),
         ("policy_mutations", [PY, "scripts/verify_policy_scope.py", "--policy-mutations"]),
     ],
