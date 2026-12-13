@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "scope": "GitHub Actions remote uses references, not a complete SBOM",
+  "observed_at": "2026-12-13",
+  "actions": [
+    {
+      "action": "actions/checkout",
+      "observed_tag": "v7",
+      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/checkout/commits/v7"
+    },
+    {
+      "action": "actions/setup-python",
+      "observed_tag": "v7",
+      "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/setup-python/commits/v7"
+    },
+    {
+      "action": "actions/upload-artifact",
+      "observed_tag": "v7",
+      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/upload-artifact/commits/v7"
+    },
+    {
+      "action": "actions/attest",
+      "observed_tag": "v4",
+      "commit": "1e69f48acb82d1966a394da916b4c1698aa569d6",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/attest/commits/v4"
+    },
+    {
+      "action": "actions/download-artifact",
+      "observed_tag": "v8.0.2",
+      "commit": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/actions/download-artifact/commits/9000827ccba6bdab643e8b6fd33ac0654aef8333"
+    },
+    {
+      "action": "github/codeql-action/init",
+      "observed_tag": "v4",
+      "commit": "819595899d1cfe1cc8699600736abce75d59edb3",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/github/codeql-action/commits/819595899d1cfe1cc8699600736abce75d59edb3"
+    },
+    {
+      "action": "github/codeql-action/analyze",
+      "observed_tag": "v4",
+      "commit": "819595899d1cfe1cc8699600736abce75d59edb3",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/github/codeql-action/commits/819595899d1cfe1cc8699600736abce75d59edb3"
+    },
+    {
+      "action": "anchore/scan-action",
+      "observed_tag": "v7.4.3",
+      "commit": "11983a512817154c80a9db660c1a184be7513ed6",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/anchore/scan-action/commits/11983a512817154c80a9db660c1a184be7513ed6"
+    },
+    {
+      "action": "anchore/sbom-action",
+      "observed_tag": "v0.24.4",
+      "commit": "dfcb83b97731532d72be422cbc51ee64adb6fd56",
+      "upstream_signature_verified": true,
+      "source": "https://api.github.com/repos/anchore/sbom-action/commits/dfcb83b97731532d72be422cbc51ee64adb6fd56"
+    }
+  ],
+  "other_dependencies": [
+    {
+      "name": "jsonschema",
+      "version": "4.23.0",
+      "state": "CI_TRANSITIVE_HASH_LOCK_VALIDATED"
+    },
+    {
+      "name": "postgres",
+      "version": "17",
+      "state": "CI_DIGEST_PIN_VALIDATED",
+      "digest": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+    },
+    {
+      "name": "openpolicyagent/opa",
+      "version": "1.23.0-static",
+      "state": "CI_VALIDATED_ZERO_REPORTED_MATCHES_AND_35_REGO_TESTS",
+      "digest": "sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d"
+    },
+    {
+      "name": "mcr.microsoft.com/devcontainers/python",
+      "version": "1-3.12-bookworm",
+      "state": "CI_DIGEST_PIN_VALIDATED",
+      "digest": "sha256:7876580dc67fd460fd962f004cbeb480027e9bbc0657096f1087db11f9eaff39"
+    },
+    {
+      "name": "ghcr.io/devcontainers/features/github-cli",
+      "version": "1",
+      "state": "DEVCONTAINER_FEATURE_PIN_PENDING"
+    },
+    {
+      "name": "ubuntu-latest",
+      "state": "HOSTED_RUNNER_ROLLING_IMAGE"
+    }
+  ],
+  "python_lock": {
+    "path": "requirements/ci-python312-linux-x86_64.txt",
+    "platform": "CPython 3.12 Linux x86_64",
+    "distributions": 6,
+    "source_ci": 47614371708
+  },
+  "ci_container_images": [
+    {
+      "name": "postgres",
+      "tag": "17",
+      "digest": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "source_run": 47614633725,
+      "source_job": 145971855921
+    },
+    {
+      "name": "openpolicyagent/opa",
+      "tag": "1.23.0-static",
+      "digest": "sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+      "source_run": 47618511112,
+      "source_job": 145984031664
+    }
+  ],
+  "cyclonedx_schema_source": {
+    "repository": "CycloneDX/specification",
+    "commit": "55343ba19dee1785acf1ce9191540d5fd7b590db",
+    "upstream_commit_signature_verified": false,
+    "files": [
+      {
+        "name": "bom-1.6.schema.json",
+        "git_blob": "d52d4631b42c3c6370bc545e369611327ff6e1c8",
+        "id": "http://cyclonedx.org/schema/bom-1.6.schema.json"
+      },
+      {
+        "name": "spdx.schema.json",
+        "git_blob": "d081ef979232166476cb25eb4e33edb1f6ba83da",
+        "id": "http://cyclonedx.org/schema/spdx.schema.json"
+      },
+      {
+        "name": "jsf-0.82.schema.json",
+        "git_blob": "f46bfb1e52731ad1280123ff3e2bd29bd18d4bc2",
+        "id": "http://cyclonedx.org/schema/jsf-0.82.schema.json"
+      }
+    ]
+  },
+  "python_vulnerability_audit": {
+    "source": "https://api.osv.dev/v1/querybatch",
+    "scope": "reviewed PyPI lock only",
+    "state": "CI_VALIDATED_SCOPE_ONLY",
+    "failure_policy": "BLOCK_ON_FINDINGS_OR_INCOMPLETE_RESPONSE"
+  },
+  "attestation": {
+    "state": "CI_VERIFIED_FOUR_SUBJECTS",
+    "scope": "four CI JSON evidence subjects",
+    "trigger": "push refs/heads/main",
+    "verification": "gh attestation verify repository signer workflow source ref and source digest",
+    "no_release_or_production": true,
+    "validated_run": 47615402806,
+    "attestation_id": 77015732
+  },
+  "candidate_package": {
+    "state": "CI_VALIDATED_ARTIFACT_RECOVERED",
+    "scope": "evidence-only reproducible ZIP, four attested inputs and manifest",
+    "publication": "NONE",
+    "retention_days": 30,
+    "validated_run": 47615670496,
+    "artifact_id": 15973835294
+  },
+  "rollback_drill": {
+    "state": "CI_SYNTHETIC_REVERT_AND_CONFLICT_ABORT_VALIDATED",
+    "scope": "disposable synthetic clone without remote; no database or live project rollback"
+  },
+  "developer_bootstrap": {
+    "state": "BASE_IMAGE_DIGEST_PIN_CI_VALIDATED",
+    "platform": "CPython 3.12 Linux x86_64",
+    "lock": "requirements/ci-python312-linux-x86_64.txt",
+    "codespaces_provisioned": false,
+    "feature_runtime_verified": false,
+    "validated_run": 47616528975
+  },
+  "development_image": {
+    "name": "mcr.microsoft.com/devcontainers/python",
+    "tag": "1-3.12-bookworm",
+    "digest": "sha256:7876580dc67fd460fd962f004cbeb480027e9bbc0657096f1087db11f9eaff39",
+    "platform": "linux/amd64",
+    "source_run": 47616226652,
+    "source_job": 145976846029
+  },
+  "codeql": {
+    "state": "CI_SCAN_UPLOAD_VALIDATED_TRIAGE_PENDING",
+    "language": "python",
+    "build_mode": "none",
+    "tools": "linked",
+    "upload": "github_code_scanning",
+    "alert_disposition": "INDEPENDENT_TRIAGE_PENDING",
+    "gate": "scan_execution_and_upload_not_zero_alerts",
+    "validated_run": 47616807562
+  },
+  "closure": {
+    "state": "BASELINE_CONTAINER_FINDINGS_BLOCK_ACCEPTANCE",
+    "fronts": 9,
+    "scanner": "Anchore/Grype",
+    "scanner_version": "v0.110.0 release tag fixed for both matrices",
+    "scope": "three pinned images and read-only closure assessment",
+    "gate": "FAIL on high or critical findings, scanner or core failure; HOLD not approval",
+    "validated_run": 47617409271
+  },
+  "remediation": {
+    "state": "OPA_REVALIDATED_OTHER_TWO_FAIL_SECOND_WAVE_PENDING",
+    "auto_promotion": false,
+    "config": "audit/container-remediation.json",
+    "baseline_scan": [
+      {
+        "key": "development",
+        "job": 145980594738,
+        "counts": {
+          "Critical": 150,
+          "High": 1022,
+          "Medium": 1135,
+          "Low": 257,
+          "Negligible": 989,
+          "Unknown": 69
+        },
+        "result": "FAIL"
+      },
+      {
+        "key": "opa",
+        "job": 145980594812,
+        "counts": {
+          "Critical": 14,
+          "High": 126,
+          "Medium": 109,
+          "Low": 14,
+          "Negligible": 0,
+          "Unknown": 35
+        },
+        "result": "FAIL"
+      },
+      {
+        "key": "postgres",
+        "job": 145980594852,
+        "counts": {
+          "Critical": 7,
+          "High": 190,
+          "Medium": 164,
+          "Low": 37,
+          "Negligible": 116,
+          "Unknown": 3
+        },
+        "result": "FAIL"
+      }
+    ],
+    "resolved_run": 47617825521,
+    "resolved_refs": {
+      "postgres": "postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+      "opa": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+      "development": "python:3.12.16-trixie@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab"
+    },
+    "scanner_release": "v0.110.0",
+    "latest_candidate_run": 47618511112,
+    "candidate_results": [
+      {
+        "image_key": "postgres",
+        "image": "postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+        "commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
+        "scanner": "Grype",
+        "scanner_version": "0.110.0",
+        "counts": {
+          "Critical": 6,
+          "High": 109,
+          "Medium": 64,
+          "Low": 6,
+          "Negligible": 0,
+          "Unknown": 2
+        },
+        "result": "FAIL",
+        "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+        "smoke_status": "success",
+        "run_id": "47618511112",
+        "run_attempt": "1",
+        "disposition": "HOLD",
+        "promotion_authorized": false,
+        "job": 145984031622
+      },
+      {
+        "image_key": "opa",
+        "image": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+        "commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
+        "scanner": "Grype",
+        "scanner_version": "0.110.0",
+        "counts": {
+          "Critical": 0,
+          "High": 0,
+          "Medium": 0,
+          "Low": 0,
+          "Negligible": 0,
+          "Unknown": 0
+        },
+        "result": "PASS",
+        "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+        "smoke_status": "success",
+        "run_id": "47618511112",
+        "run_attempt": "1",
+        "disposition": "REVIEW_CANDIDATE",
+        "promotion_authorized": false,
+        "job": 145984031664
+      },
+      {
+        "image_key": "development",
+        "image": "python:3.12.16-trixie@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab",
+        "commit": "1c63b4e6524bf1faa24e8e0e3a0249b7a14d0fc4",
+        "scanner": "Grype",
+        "scanner_version": "0.110.0",
+        "counts": {
+          "Critical": 42,
+          "High": 393,
+          "Medium": 830,
+          "Low": 227,
+          "Negligible": 1047,
+          "Unknown": 7
+        },
+        "result": "FAIL",
+        "scope": "CANDIDATE_EXPERIMENT_NOT_HOMOLOGATION",
+        "smoke_status": "success",
+        "run_id": "47618511112",
+        "run_attempt": "1",
+        "disposition": "HOLD",
+        "promotion_authorized": false,
+        "job": 145984031482
+      }
+    ],
+    "test_pin_change": {
+      "previous": {
+        "name": "openpolicyagent/opa",
+        "tag": "1.0.0",
+        "digest": "sha256:c0609fecc0924743f8648dc4a035d2f57ca163dc723ed1d13f3197ba5bd122b3",
+        "source_run": 47614633725,
+        "source_job": 145971856069
+      },
+      "current": "openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d",
+      "scope": "CI and local disposable OPA test only",
+      "full_reexecution_pending": true
+    },
+    "second_wave": {
+      "state": "IDENTITY_AND_POSTGRES_READINESS_FIX_PENDING_CI",
+      "postgres": "upgrade packages on pinned Alpine candidate",
+      "development": "slim-trixie plus minimal Git",
+      "auto_promotion": false,
+      "publication": false,
+      "failed_run": 47619265556
+    }
+  }
+}
