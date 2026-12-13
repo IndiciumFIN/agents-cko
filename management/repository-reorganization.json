@@ -3894,5 +3894,131 @@
     "TEST_CANDIDATE": 61,
     "EXISTING_TEST_TREE": 6
   },
-  "last_reviewed_commit": "9805d0c3a459efc8fe2431713bec822a43460390"
+  "last_reviewed_commit": "9805d0c3a459efc8fe2431713bec822a43460390",
+  "sequential_review": {
+    "source_commit": "52de58fb73f1fc13653b7ad3cb148a79e114268f",
+    "scope": "SEQUENTIAL_ROOT_REVIEW_NOT_HOMOLOGATION",
+    "ordered_entries": [
+      {
+        "path": ".devcontainer/devcontainer.json",
+        "blob": "5c46cc13b3dbb868296b3cc52a5c26903351d33a",
+        "classification": "OPERATIONAL_CONFIGURATION",
+        "decision": "KEEP_NATIVE_PATH"
+      },
+      {
+        "path": ".github/workflows/engineering.yml",
+        "blob": "cf21b20011de0f4a4e18bd84f34805e39098c2d9",
+        "classification": "OPERATIONAL_CI",
+        "decision": "KEEP_NATIVE_PATH"
+      },
+      {
+        "path": ".github/workflows/licensing.yml",
+        "blob": "2a3606bc932e3e85395566534bd6c88d6960dbb7",
+        "classification": "OPERATIONAL_LICENSE_VALIDATION",
+        "decision": "KEEP_NATIVE_PATH"
+      },
+      {
+        "path": ".github/dependabot.yml",
+        "blob": "a779a7b17264845cb3a6beb840fa948601e7eb80",
+        "classification": "OPERATIONAL_DEPENDENCY_CONFIGURATION",
+        "decision": "KEEP_NATIVE_PATH"
+      },
+      {
+        "path": "audit/engineering-evidence/",
+        "files": 23,
+        "classification": "QA_EVIDENCE",
+        "review": "SAMPLE_REVIEWED_NOT_ALL_FILES",
+        "decision": "HOLD_QUALITY_DESTINATION_AND_REFERENCE_CENSUS"
+      },
+      {
+        "path": "audit/legacy-census/",
+        "files": 15,
+        "classification": "SOURCE_MIGRATION_CENSUS",
+        "review": "SAMPLE_REVIEWED_NOT_ALL_FILES",
+        "decision": "HOLD_REFERENCE_CENSUS"
+      },
+      {
+        "path": "audit/legacy-review/",
+        "files": 43,
+        "classification": "HISTORICAL_RIGHTS_AND_MIGRATION_REVIEW",
+        "review": "SAMPLE_REVIEWED_NOT_ALL_FILES",
+        "decision": "HOLD_REFERENCE_CENSUS"
+      },
+      {
+        "path": "audit/action-dependencies.json",
+        "blob": "ff5a17c3efd4a14bc58ffa7709c3929c3e7d7bca",
+        "classification": "CI_DEPENDENCY_REGISTER",
+        "decision": "HOLD_REFERENCE_CENSUS",
+        "basis": "Registro preenchido de pins, fontes e consumidores; não template nem SBOM completo."
+      },
+      {
+        "path": "audit/alpine-recipe-observation-rc110.json",
+        "blob": "209b26a65106ffe599c3aeea78b7c15eb5b2431e",
+        "classification": "QA_OBSERVATION",
+        "decision": "HOLD_QUALITY_DESTINATION_AND_REFERENCE_CENSUS",
+        "basis": "Observação histórica de receitas; não aprovação."
+      },
+      {
+        "path": "audit/architecture-product-v1.json",
+        "blob": "439de7de0a9236d462c235e7b229a14088ef1904",
+        "classification": "DESIGN_REGISTER",
+        "decision": "HOLD_REFERENCE_CENSUS",
+        "basis": "Especificação de arquitetura candidata; sem aprovação; reconciliar vínculo com documentos de autoridade antes de decidir destino."
+      },
+      {
+        "path": "audit/consultation-review-remediation.json",
+        "blob": "a26147b2ad264bcedbbb770523bcacb4778b19ab",
+        "classification": "MANAGEMENT_REMEDIATION_TRACKER",
+        "decision": "HOLD_REFERENCE_CENSUS",
+        "basis": "Registro preenchido de achados e ações; destino proposto management/."
+      },
+      {
+        "path": "audit/container-package-observation-rc47.json",
+        "blob": "a5bcdfa4688f2983b6900c0ee322b130dd22249a",
+        "classification": "QA_OBSERVATION",
+        "decision": "HOLD_QUALITY_DESTINATION_AND_REFERENCE_CENSUS",
+        "basis": "Resultados de execução e escopo de distribuição."
+      },
+      {
+        "path": "audit/container-pin-policy.json",
+        "blob": "c301c93c6fbbe25e60f323478e1100655ccf8b89",
+        "classification": "DERIVED_CONTROL_CONTRACT",
+        "decision": "HOLD_REFERENCE_CENSUS",
+        "basis": "Mapa de consumidores e limites do controle de pins, não política textual autônoma; destino candidato templates/security/ sujeito a reconciliação."
+      },
+      {
+        "path": "audit/container-remediation.json",
+        "blob": "6fb8da1046c6878a73201a6f1725b0e8a8045fcf",
+        "classification": "PILOT_CONFIGURATION",
+        "decision": "HOLD_REFERENCE_CENSUS",
+        "basis": "Pins de imagens candidatas para avaliação, sem promoção."
+      },
+      {
+        "path": "audit/cutover.json",
+        "blob": "72317c212c9a1758c79748073881569d1bd55fcf",
+        "classification": "HISTORICAL_MIGRATION_REGISTER",
+        "decision": "HOLD_BASELINE_REFERENCE_CENSUS",
+        "basis": "Registro de migração e reconciliação de origem, 119 artefatos; preservar baseline."
+      },
+      {
+        "path": "audit/engineering-acceptance.json",
+        "blob": "57e069637dd34855db9f6ea45a17102cd8b45c1c",
+        "classification": "QA_ACCEPTANCE_OBSERVATION",
+        "decision": "HOLD_QUALITY_DESTINATION_AND_REFERENCE_CENSUS",
+        "basis": "Registro preenchido de aceitação candidata, não homologação."
+      },
+      {
+        "path": "audit/engineering-closure-e09.json",
+        "blob": "63acedd80cf10d3d11f494ddaf4edc6badb68bea",
+        "classification": "QA_CLOSURE_REPORT",
+        "decision": "HOLD_QUALITY_DESTINATION_AND_REFERENCE_CENSUS",
+        "basis": "Relatório de encerramento E09, sem aprovação."
+      }
+    ],
+    "next_path": "audit/engineering-observation-rc66.json",
+    "reference_census": {
+      "status": "PENDING_CI",
+      "purpose": "read-only consumer census before manual physical moves; no relocation or approval by CI"
+    }
+  }
 }
