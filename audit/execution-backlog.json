@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "de68148a628fd9f733a3b9ec25cd1e30cfacff7d",
-  "observed_run": 49078254197,
+  "observed_commit": "4080393afd5ecd3a16bc7e15487dd80dc5e048cf",
+  "observed_run": 49078449203,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -43,7 +43,7 @@
       "priority": "P0",
       "title": "Remediação containers",
       "status": "FAIL",
-      "evidence": "rc.109 integrity PASS five Ubuntu vendor review tests. Downloaded rc.108 source-publication artifact 16660498403, verified 33/36 Alpine groups; remaining gcc 15.2.0-r5, llvm21 21.1.8-r1 dynamic names and .postgresql-rundeps virtual dependency metadata. rc.110 checks two exact reviewed recipe patterns pinned to observed commits and versions, without shell evaluation; virtual dependency record remains HOLD; two additional regression cases. No legal approval, risk waiver or promotion.",
+      "evidence": "rc.110 integrity failed one prior source-publication fixture (KeyError on missing source_package in virtual dependency classification); 8/8 Alpine recipe fixtures passed. rc.111 fixes optional metadata access and adds explicit virtual dependency/absent-origin HOLD regression. No risk acceptance, adoption or license approval; live rc.110 rebuilds pending at observation.",
       "remaining": "Durable private custody, independent license and residual risk review, adoption by verified digest, rescan. M02 fixture is documentary only, not actual package license review."
     },
     {

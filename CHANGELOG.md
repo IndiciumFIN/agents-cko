@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.111 — 2026-12-13 (candidate)
+
+- L03 only: fix regression identified by rc.110 integrity job 150967773864 (KeyError in virtual dependency classification when source_package absent). Preserve generic and virtual dependency HOLD; add explicit regression coverage. All eight Alpine recipe fixtures passed in rc.110. No acceptance or image promotion.
+
 ## v0.38.0-rc.110 — 2026-12-13 (candidate)
 
 - L03 only: inspect the three pending Alpine origin groups from rc.108 artifact 16660498403. GCC and LLVM exact recipe versions and dynamic names observed in official aports mirror. Add strictly scoped commit/version-bound source recipe identity checks and two regression cases; never evaluate shell. Separate virtual dependency metadata HOLD. No risk or license approval.

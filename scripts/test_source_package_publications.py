@@ -42,6 +42,15 @@ class SourcePublicationTests(unittest.TestCase):
             self.fail("unexpected external call")
         self.assertFalse(publication({"kind":"ALPINE_ORIGIN_VERSION_UNVERIFIED"},fail)["verified"])
 
+    def test_virtual_dependency_stays_hold(self):
+        def fail(url):
+            self.fail("unexpected external call")
+        group={"kind":"ALPINE_ORIGIN_VERSION_UNVERIFIED","source_package":".postgresql-rundeps"}
+        result=publication(group,fail)
+        self.assertEqual(result,{"state":"HOLD_VIRTUAL_DEPENDENCY_METADATA_REVIEW","verified":False})
+        self.assertEqual(publication({"kind":"ALPINE_ORIGIN_VERSION_UNVERIFIED"},fail),
+                         {"state":"HOLD_EXACT_ALPINE_SOURCE_VERSION","verified":False})
+
     def test_reject_mismatched_sbom(self):
         raw,m,i=self.fixture()
         with self.assertRaises(ValueError):
