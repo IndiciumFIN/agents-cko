@@ -69,6 +69,7 @@ CHECKS = {
         ("logical_restore_rehearsal_tests", [PY, "scripts/test_logical_restore_rehearsal.py"]),
         ("lote02_revision_metadata", [PY, "scripts/verify_lote02_revision_metadata.py"]),
         ("private_revision_recovery_tests", [PY, "scripts/test_private_revision_recovery.py"]),
+        ("private_revision_retention_tests", [PY, "scripts/test_private_revision_retention.py"]),
         ("migration_dependency_tests", [PY, "scripts/test_dependency_migration.py"]),
         ("database_reference_cases", [PY, C + "AGCKO-DAT-016_PLANO_TESTES_BANCO.py", C + "AGCKO-DAT-018_INVENTARIO_DEPENDENCIAS.json"]),
         ("data_quality", [PY, C + "AGCKO-DAT-014_CONTROLES_QUALIDADE.py", "canonical"]),

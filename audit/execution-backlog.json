@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "88d1ab54e5d6610789a14376af8cde7c7e941953",
-  "observed_run": 49075715109,
+  "observed_commit": "e7ce63f710b0ef4fc2630fdf13991d9c1b33b24e",
+  "observed_run": 49076154496,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -67,7 +67,7 @@
       "priority": "P1",
       "title": "Revisões históricas",
       "status": "PARTIAL",
-      "evidence": "rc.104: rc.103 CI 15 technical jobs PASS. Official Drive API requires Keep Forever for historical stored-blob download; 85 pending revisions unpinned. Owner-run private read-only census/download script prepared for 252 revisions; six offline tests; never modifies retention or downloads screening holds. No local authenticated run or additional bytes recovered.",
+      "evidence": "rc.105: direct nontruncated Git tree reconciled all 167 historical text blobs and sizes (4490986 bytes); all 892 migrated file blobs match manifests; five exact held paths/blobs absent from HEAD. rc.104 integrity passed six offline recovery tests. Prepared separately owner-approved exact digest retention plan for 242 eligible histories excluding ten screening holds; four offline tests. No real retention or bytes recovered. Lote 02 HOLD.",
       "remaining": "85 historical revisions; safe access path for other formats, credential pattern review, source hashes, retention authorization and independent review."
     },
     {

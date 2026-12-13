@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.105 — 2026-12-13 (candidate)
+
+- Lote 02 only: reconcile current Git tree against 892 physical migration identities and 167 historical text identities/sizes (4,490,986 bytes); no exact held paths/blobs in HEAD.
+- Prepare private owner-approved retention plan and guarded apply operation for 242 eligible revisions, excluding ten screening holds. Four offline tests, exact digest, live census, per-file cap, readback and durable partial-failure journal. No actual retention change, byte recovery, publication or new macrolot. rc.104 integrity passed all six private recovery tests.
+
 ## v0.38.0-rc.104 — 2026-12-13 (candidate)
 
 - Lote 02 only: owner-run, read-only private historical revision census/recovery utility, 6 offline tests and private custody runbook. Retention gate and screening holds enforced; no source changes, no uploads or private credential use in CI.

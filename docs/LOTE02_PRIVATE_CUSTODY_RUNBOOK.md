@@ -23,3 +23,15 @@ python scripts/private_revision_recovery.py --custody-dir /volume-privado/agents
 Os cinco registros de audit/legacy-rights-observation-rc61.json tiveram correspondência histórica de SHA-256 em leitura temporária privada (1.125.107 bytes), mas não comprovam custódia permanente independente ou direito de distribuição. Mantê-los HOLD; a solução de custódia privada deve ser comprovada e os termos aplicáveis às versões exatas revisados independentemente. Não republicar conteúdo UCUM/ABNT nem modificar originais.
 
 Estado: PREPARED_NOT_EXECUTED. Lote 02 permanece HOLD. Lote 03 não iniciado.
+
+## Planejamento de retenção pelo proprietário — rc.105
+
+A retenção muda metadados e consome quota; uma revisão fixada não volta ao estado descartável pela rotina. A API oficial limita a 200 por arquivo e exige escopo autorizado de escrita para revisions.update. O conector ChatGPT não expõe essa operação. A ferramenta abaixo deve rodar no ambiente privado do proprietário, não em Actions. O plano exclui as dez revisões sob screening; inclui 242 revisões, inclusive as 167 anteriormente recuperadas como texto, para permitir futura verificação binária. Não há alteração automática nem publicação.
+
+```bash
+python scripts/private_revision_retention.py --custody-dir /volume-privado/agents-cko-plano
+# Somente após revisar o plano e autorizar conscientemente retenção permanente:
+python scripts/private_revision_retention.py --custody-dir /volume-privado/agents-cko-retencao --apply-plan /volume-privado/agents-cko-plano/retention-plan.private.json --approve-sha256 HASH_REAL_DO_PLANO
+```
+
+A etapa de escrita exige credencial local com escopo Drive autorizado e consentimento do proprietário. Revalida o censo integral antes do primeiro PATCH; verifica tamanho, identidade e checksum disponíveis; confirma a retenção por GET; interrompe e registra falha parcial sem excluir revisões ou tentar desfazer retenções. O marcador de retenção não demonstra recuperação de bytes nem custódia independente. Nenhuma execução real foi realizada pelo ChatGPT.
