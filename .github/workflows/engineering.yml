@@ -55,6 +55,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
+      - name: Test offline normative registry identity pilot
+        run: python -m unittest discover -s tests/pilots/normative-r17 -p 'test_*.py' -v
       - name: Observe audit path consumers for manual reorganization
         run: python tests/reorganization_reference_census.py --output "$RUNNER_TEMP/agcko-reorganization-references.json"
       - name: Retain read-only reorganization reference census
