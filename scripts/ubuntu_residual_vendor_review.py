@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 BASE="https://ubuntu.com/security/cves/"
@@ -24,12 +26,27 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch(cve):
+def fetch_once(cve):
     require(CVE.fullmatch(cve),"invalid CVE identity")
     with build_opener(NoRedirect).open(Request(BASE+cve+".json",headers={"Accept":"application/json","User-Agent":"Agents-CKO-vendor-audit/1"}),timeout=10) as response:
         data=response.read(2*1024*1024+1)
         require(len(data)<=2*1024*1024,"oversized vendor evidence")
         return data
+
+
+def fetch(cve, get=fetch_once, sleep=time.sleep):
+    # Retry transient failures only, with bounded deterministic delay.
+    for attempt in range(3):
+        try:
+            return get(cve)
+        except HTTPError as error:
+            if error.code not in (429,500,502,503,504) or attempt==2:
+                raise
+        except (URLError,TimeoutError,ConnectionError):
+            if attempt==2:
+                raise
+        sleep(2**attempt)
+    raise RuntimeError("unreachable retry state")
 
 
 def observe(cve,get):
@@ -95,6 +112,7 @@ def classify(row,compare=compare_debian):
 def check(residual,pub,get=fetch):
     require(residual["image_key"]==pub["image_key"]=="development","only Ubuntu candidate")
     require(residual["commit"]==pub["commit"],"commit mismatch")
+    require(isinstance(residual.get("local_image_id"),str) and residual["local_image_id"]==pub.get("local_image_id"),"local image identity mismatch")
     require(residual["promotion_authorized"] is False and pub["promotion_authorized"] is False,"promotion boundary")
     require(residual["risk_accepted"]==0,"unexpected risk acceptance")
     findings=residual["findings"]
@@ -134,6 +152,7 @@ def check(residual,pub,get=fetch):
         applicability_counts[r["version_applicability"]["state"]]+=r["match_count"]
     return {"scope":"VENDOR_STATUS_OBSERVATION_NOT_APPLICABILITY_OR_RISK_ACCEPTANCE",
             "commit":residual["commit"],"scan_sha256":residual["scan_sha256"],
+            "local_image_id":residual["local_image_id"],
             "source_sbom_sha256":pub["sbom_sha256"],"image_key":"development",
             "unique_cve_ids":len(cves),"observed_cve_documents":sum(doc is not None for doc,_ in docs.values()),
             "match_total":sum(r["match_count"] for r in rows),

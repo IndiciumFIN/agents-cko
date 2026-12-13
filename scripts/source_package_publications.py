@@ -117,6 +117,7 @@ def review(sbom_bytes,manifest,installed,get=get_public):
     return {"scope":"SOURCE_PUBLICATION_IDENTITY_NOT_LICENSE_APPROVAL",
             "image_key":manifest["image_key"],"commit":manifest["commit"],
             "archive_sha256":manifest["archive_sha256"],"sbom_sha256":manifest["sbom"]["sha256"],
+            "local_image_id":manifest["local_image_id"],
             "package_records":len(installed["records"]),"source_groups":len(groups),
             "source_publications_verified":sum(g["publication_evidence"]["verified"] for g in groups),
             "member_records_with_verified_source_publication":sum(len(g["members"]) for g in groups if g["publication_evidence"]["verified"]),

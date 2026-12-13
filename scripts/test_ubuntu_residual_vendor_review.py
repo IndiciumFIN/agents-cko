@@ -1,14 +1,15 @@
 import json
 import unittest
-from ubuntu_residual_vendor_review import check, classify, compare_debian
+from ubuntu_residual_vendor_review import check, classify, compare_debian, fetch
+from urllib.error import HTTPError, URLError
 
 
 class VendorReviewTests(unittest.TestCase):
     def fixture(self):
-        residual={"image_key":"development","commit":"test","scan_sha256":"test","promotion_authorized":False,
+        residual={"image_key":"development","commit":"test","scan_sha256":"test","local_image_id":"fixture-image","promotion_authorized":False,
                   "risk_accepted":0,"counts":{"Medium":2},"findings":[{"vulnerability_id":"CVE-2026-12345",
                   "package":"libx","installed_version":"1","severity":"Medium","fix_state":"not-fixed","match_count":2}]}
-        pub={"image_key":"development","commit":"test","sbom_sha256":"test","promotion_authorized":False,
+        pub={"image_key":"development","commit":"test","sbom_sha256":"test","local_image_id":"fixture-image","promotion_authorized":False,
              "groups":[{"kind":"UBUNTU_EXACT_SOURCE_VERSION","source_package":"x","source_version":"1",
                         "publication_evidence":{"verified":True},"members":[{"name":"libx","version":"1"}]}]}
         return residual,pub
@@ -61,6 +62,44 @@ class VendorReviewTests(unittest.TestCase):
         def get(cve):
             raise OSError("offline")
         self.assertEqual(check(a,b,get)["status_counts"],{"HOLD_VENDOR_EVIDENCE":2})
+
+    def test_retry_transient_then_success(self):
+        calls=[]
+        delays=[]
+        def get(cve):
+            calls.append(cve)
+            if len(calls)==1:
+                raise HTTPError("https://ubuntu.com",503,"unavailable",None,None)
+            if len(calls)==2:
+                raise URLError("timeout")
+            return b"fixture"
+        self.assertEqual(fetch("CVE-2026-12345",get,delays.append),b"fixture")
+        self.assertEqual(delays,[1,2])
+        self.assertEqual(len(calls),3)
+
+    def test_permanent_http_error_not_retried(self):
+        calls=[]
+        def get(cve):
+            calls.append(cve)
+            raise HTTPError("https://ubuntu.com",404,"missing",None,None)
+        with self.assertRaises(HTTPError):
+            fetch("CVE-2026-12345",get,lambda n:self.fail("unexpected delay"))
+        self.assertEqual(len(calls),1)
+
+    def test_retry_exhaustion_is_bounded(self):
+        calls=[]
+        def get(cve):
+            calls.append(cve)
+            raise URLError("offline")
+        with self.assertRaises(URLError):
+            fetch("CVE-2026-12345",get,lambda n:None)
+        self.assertEqual(len(calls),3)
+
+    def test_image_mismatch_rejected_before_network(self):
+        a,b=self.fixture()
+        b["local_image_id"]="other"
+        with self.assertRaises(ValueError):
+            check(a,b,lambda cve:self.fail("unexpected lookup"))
 
     def test_wrong_commit_rejected(self):
         a,b=self.fixture()

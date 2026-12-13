@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.114 — 2026-12-13 (candidate)
+
+- L03 only: reconcile frozen rc.112 residual artifacts and record exact manual official vendor observations (Git two matches vulnerable, GnuTLS one deferred, Alpine BusyBox three matches possibly vulnerable). Keep automated coverage separate from manual observations and preserve unresolved evidence.
+- Add bounded transient HTTP retry and strict same local image identity across residual and source-publication reports. Four regression tests. rc.113 isolated pip seed smoke pending at observation. No risk waiver, license approval or adoption.
+
 ## v0.38.0-rc.113 — 2026-12-13 (candidate)
 
 - L03 only: rc.112 confirms 251/265 official vendor status observations; 14 evidence holds, 37 not-affected requiring review; 3 at fixed source version and 9 ESM.
