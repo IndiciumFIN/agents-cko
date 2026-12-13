@@ -2,6 +2,10 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.129 — 2026-12-13 (candidate)
+
+- Investigate missing common-license references against the exact local image directory and hash-bound copyright stanzas. Separate literal missing files, exact-read discrepancies and punctuation/case filename hypotheses; record candidate hashes only. Six regression tests. Never substitute texts or infer legal equivalence. No publication, approval, adoption or durable custody. rc.128 CI still running at implementation.
+
 ## v0.38.0-rc.128 — 2026-12-13 (candidate)
 
 - rc.126/127 technical 16/16 PASS each; 297 explicit reference stanzas, 263 observed, 34 unavailable; 14/25 common files. Alternative closure PASS_SCOPE; baseline closure FAIL.

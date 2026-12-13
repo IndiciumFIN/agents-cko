@@ -564,6 +564,11 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_seed_common_license_evidence.py
           python3 scripts/seed_common_license_evidence.py --manifest seed-manifest.json --installed seed-installed-rights.json --matrix seed-distribution-review.json --output seed-common-license-evidence.json
+      - name: Investigate missing common-license filenames
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_missing_license_review.py
+          python3 scripts/seed_missing_license_review.py --manifest seed-manifest.json --common seed-common-license-evidence.json --installed seed-installed-rights.json --output seed-missing-license-review.json
       - name: Reconcile alternative residual findings
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         env:
@@ -678,6 +683,7 @@ jobs:
             seed-wheel-rights.json
             seed-distribution-review.json
             seed-common-license-evidence.json
+            seed-missing-license-review.json
             seed-homologation-queue.json
             seed-archive-rescan.json
             seed-apt-update-review.json
