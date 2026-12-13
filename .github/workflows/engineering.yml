@@ -534,6 +534,11 @@ jobs:
       - name: Reconcile wheel and installed license evidence
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         run: python3 scripts/pip_seed_license_evidence.py --wheel seed-wheel/pip-26.3.1-py3-none-any.whl --manifest seed-manifest.json --sbom seed-sbom.spdx.json --output seed-wheel-rights.json
+      - name: Derive distribution review matrix
+        if: ${{ steps.seed_package.outputs.eligible == 'true' }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_seed_license_review_matrix.py
+          python3 scripts/seed_license_review_matrix.py --sbom seed-sbom.spdx.json --manifest seed-manifest.json --register seed-license-review.json --installed seed-installed-rights.json --publications seed-publications.json --wheel seed-wheel-rights.json --output seed-distribution-review.json
       - name: Reconcile alternative residual findings
         if: ${{ steps.seed_package.outputs.eligible == 'true' }}
         env:
@@ -555,6 +560,7 @@ jobs:
             seed-residual.json
             seed-vendor-review.json
             seed-wheel-rights.json
+            seed-distribution-review.json
           retention-days: 30
           if-no-files-found: error
       - name: Retain experiment evidence only

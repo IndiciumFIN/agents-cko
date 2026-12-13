@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.119 — 2026-12-13 (candidate)
+
+- L03 only: cross-bind SPDX, installed evidence, exact source publications, wheel and launcher records into a per-component distribution review queue. Preserve unresolved DEP5 diagnostics and input digests; reject mismatched populations and approval injection.
+- Five regression tests and CI-retained queue. No license conclusions, legal approval, risk acceptance, durable archive custody or image promotion. rc.118 CI not yet fully observed at implementation.
+
 ## v0.38.0-rc.118 — 2026-12-13 (candidate)
 
 - L03 only: rc.117 CI 16/16 technical PASS; six vendored launcher identities matched and 217/217 vendor status observations (93/93 CVE documents). Closure FAIL remains.
