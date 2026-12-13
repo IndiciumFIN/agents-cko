@@ -2,6 +2,11 @@
 
 This ledger distinguishes a candidate engineering milestone from a formally homologated release. Version identifiers here are documentary labels; no Git tag, signed release or production deployment is implied.
 
+## v0.38.0-rc.103 — 2026-12-13 (candidate)
+
+- Lote 01 technical closure: 7/7 criteria at rc.102, all 15 technical jobs passed; global engineering closure remains FAIL and production NO-GO.
+- Lote 02 only: live Drive metadata reconciles 85 pending revisions across 20 artifacts (14148805 reported bytes); native MIME probes fail for JSON, SQL and Python. No new source bytes recovered, no original hash certification, no retention change, no publication of restricted content. Add machine-readable observation and static cross-validation.
+
 ## v0.38.0-rc.102 — 2026-12-13 (candidate)
 
 - Lote 01 only: rc.101 confirmed all 15 technical jobs, 287 physical tests, 240 shape checks and complete synthetic logical restore (85 tables, 108 rows, 94 FKs, 97 triggers, 70 policies, 174 role/table comparisons and cleanup).

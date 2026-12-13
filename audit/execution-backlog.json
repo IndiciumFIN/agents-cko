@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scope": "EXECUTION_BACKLOG_NOT_HOMOLOGATION",
-  "observed_commit": "55a172104b7761020dec036e016403e572aae780",
-  "observed_run": 49074648695,
+  "observed_commit": "011aa8beae5c086e10d4bcec614970bf212a08eb",
+  "observed_run": 49075087503,
   "formal_approval": false,
   "production_authorized": false,
   "rows": [
@@ -67,7 +67,7 @@
       "priority": "P1",
       "title": "Revisões históricas",
       "status": "PARTIAL",
-      "evidence": "rc.92: 66 additional text revisions (47 Markdown, 19 CSV), 1,889,389 UTF-8 bytes; 167/252 recovered; source revision identity, size and Git blob reconciled. 10 withheld by credential pattern screening; 75 pending JSON/SQL/Python (sample formats rejected by connector). No original hash verification.",
+      "evidence": "rc.103: live Drive revision list metadata for 85 pending revisions across 20 artifacts reconciled against rc.92 cutover and canonical manifest; 14148805 reported bytes, zero keepForever, zero new bytes recovered; explicit native MIME probes rejected JSON/SQL/Python. 75 format HOLD and 10 secret pattern HOLD. Lote 01 passed at rc.102; Lote 02 only.",
       "remaining": "85 historical revisions; safe access path for other formats, credential pattern review, source hashes, retention authorization and independent review."
     },
     {
@@ -83,7 +83,7 @@
       "priority": "P1",
       "title": "DDL restante",
       "status": "PARTIAL",
-      "evidence": "rc.101 CI 15/16 PASS (all technical jobs); native restore confirmed 85 tables, 58 mapped entities, 108 rows, 94 FKs, 97 triggers, 70 policies, 64 forced-RLS tables, 174 role/table checks, source preservation and cleanup. rc.102 reproduces rc.98 raw catalog query after strict normalized comparison to identify ACL representation-only differences; historical cause confirmation pending. No operational restore or canonical migration approval. Lote 01 only.",
+      "evidence": "rc.102 15/15 technical jobs PASS, 287 native tests and 240 shape checks; 85-table synthetic restore PASS; original rc.98 discrepancy reproduced in two private tables as ACL representation only. Lote 01 technically complete; canonical migration and operational restoration remain HOLD.",
       "remaining": "Confirm native run, model and IAM review, trusted version ownership, operational hold release, durable audit and canonical migration."
     },
     {

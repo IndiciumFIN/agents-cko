@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "scope": "LOTE_02_PENDING_REVISION_METADATA_ONLY",
+  "observed_commit": "011aa8beae5c086e10d4bcec614970bf212a08eb",
+  "lote_01": {
+    "status": "PASS_TECHNICAL_SCOPE",
+    "ci_run": 49075087503,
+    "technical_jobs_pass": 15,
+    "technical_jobs_total": 15,
+    "criteria_pass": 7,
+    "criteria_total": 7,
+    "global_engineering_closure": "FAIL",
+    "production_authorized": false
+  },
+  "historical_total": 252,
+  "text_recovered": 167,
+  "metadata_pending_confirmed": 85,
+  "pending_documents": 20,
+  "pending_reported_bytes": 14148805,
+  "pending_keep_forever": 0,
+  "content_newly_recovered": 0,
+  "original_historical_hash_verified": 0,
+  "records": [
+    {
+      "artifact_id": "AGCKO-DAT-005",
+      "format": "sql",
+      "historical_pending": 2,
+      "source_reported_bytes": 20781,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-REL-001",
+      "format": "json",
+      "historical_pending": 34,
+      "source_reported_bytes": 5153312,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-TST-STD-001",
+      "format": "py",
+      "historical_pending": 5,
+      "source_reported_bytes": 79964,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-CMP-002",
+      "format": "json",
+      "historical_pending": 7,
+      "source_reported_bytes": 602773,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-DAT-002",
+      "format": "json",
+      "historical_pending": 2,
+      "source_reported_bytes": 17247,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-DAT-004",
+      "format": "json",
+      "historical_pending": 2,
+      "source_reported_bytes": 634595,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-DAT-012",
+      "format": "json",
+      "historical_pending": 1,
+      "source_reported_bytes": 47368,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-DAT-018",
+      "format": "json",
+      "historical_pending": 2,
+      "source_reported_bytes": 287463,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-DAT-023",
+      "format": "sql",
+      "historical_pending": 1,
+      "source_reported_bytes": 1257,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-EVD-001",
+      "format": "md",
+      "historical_pending": 4,
+      "source_reported_bytes": 31329,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-LIC-003",
+      "format": "csv",
+      "historical_pending": 1,
+      "source_reported_bytes": 392363,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-NOR-003",
+      "format": "md",
+      "historical_pending": 1,
+      "source_reported_bytes": 3102,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-OPA-004",
+      "format": "json",
+      "historical_pending": 1,
+      "source_reported_bytes": 1702,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-OPA-005",
+      "format": "py",
+      "historical_pending": 1,
+      "source_reported_bytes": 2246,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-SRC-002",
+      "format": "csv",
+      "historical_pending": 4,
+      "source_reported_bytes": 114352,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_SECRET_PATTERN_REVIEW_NO_PUBLICATION",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-TPL-CON-001",
+      "format": "json",
+      "historical_pending": 4,
+      "source_reported_bytes": 316419,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-TST-OPA-002",
+      "format": "py",
+      "historical_pending": 2,
+      "source_reported_bytes": 5236,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-DAT-013",
+      "format": "json",
+      "historical_pending": 6,
+      "source_reported_bytes": 4697883,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-DAT-019",
+      "format": "json",
+      "historical_pending": 1,
+      "source_reported_bytes": 134622,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    },
+    {
+      "artifact_id": "AGCKO-REQ-001",
+      "format": "json",
+      "historical_pending": 4,
+      "source_reported_bytes": 1604791,
+      "keep_forever_count": 0,
+      "metadata_reconciled": true,
+      "disposition": "HOLD_CONNECTOR_FORMAT",
+      "content_recovered": 0,
+      "original_hash_verified": 0
+    }
+  ],
+  "format_probes": [
+    {
+      "artifact_id": "AGCKO-REL-001",
+      "format": "json",
+      "revision_id": "0B1NnC8Uinv0BakVFVVk0RGx0SFc5d0JYeUowK3JpVHBIZmpJPQ",
+      "status": "INVALID_ARGUMENT_UNSUPPORTED_REVISION_MIME"
+    },
+    {
+      "artifact_id": "AGCKO-DAT-005",
+      "format": "sql",
+      "revision_id": "0B1NnC8Uinv0BelJDYU40OEs1SDh4Q0JPblNEV2RHY29FOEZjPQ",
+      "status": "INVALID_ARGUMENT_UNSUPPORTED_REVISION_MIME"
+    },
+    {
+      "artifact_id": "AGCKO-TST-STD-001",
+      "format": "py",
+      "revision_id": "0B1NnC8Uinv0BZm0yNlErSjZaUFdrOThQOWV6eHJPdUJveHRnPQ",
+      "status": "INVALID_ARGUMENT_UNSUPPORTED_REVISION_MIME"
+    }
+  ],
+  "source_mutated": false,
+  "restricted_content_published": false,
+  "formal_approval": false,
+  "lote_02_status": "HOLD_RAW_REVISION_ACCESS_AND_RIGHTS",
+  "lote_03_started": false
+}
