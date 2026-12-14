@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agcko:template:sheet-projection:0.0.0",
+  "type": "object",
+  "required": [
+    "source_workbook",
+    "source_sha256",
+    "sheet",
+    "sheet_state",
+    "dimension",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source_workbook": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sheet": {
+      "type": "string"
+    },
+    "sheet_state": {
+      "type": "string"
+    },
+    "dimension": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "row",
+          "cells"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cells": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[A-Z]+[1-9][0-9]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "type",
+                "value"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "formula": {
+                  "type": "string"
+                },
+                "formula_attributes": {
+                  "type": "object"
+                },
+                "style_index": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
