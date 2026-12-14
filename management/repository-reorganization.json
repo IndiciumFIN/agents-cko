@@ -23015,6 +23015,646 @@
     "deleted_files": 0,
     "formal_approval": false,
     "production_authorized": false,
-    "promotion_authorized": false
+    "promotion_authorized": false,
+    "tree_identity_revalidation": {
+      "scope": "GIT_TREE_IDENTITY_ONLY_NOT_CONTENT_OR_FUNCTIONAL_APPROVAL",
+      "observed_commit": "f77d430cfdf5a8b95942b79c8e028e4772e46310",
+      "historical_commit": "2fe100bd7636b04fc5c22b0434b21602e2eb4291",
+      "active_files": 450,
+      "historical_files": 1489,
+      "active_unique_blobs": 450,
+      "historical_revision_count": 105,
+      "historical_revision_hash_matches": 105,
+      "registered_routes": 51,
+      "route_sources_hash_verified": 51,
+      "routes_all_destinations_present": 51,
+      "routes_with_identical_destination_bytes": 0,
+      "pinned_inventory_count": 39,
+      "pinned_inventory_matches": 39,
+      "pinned_inventory_mismatches": [],
+      "module_route_count": 15,
+      "route_records": [
+        {
+          "source": "audit/architecture-product-v1.json",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "templates/architecture-product-v1.json",
+              "git_blob": "95104a01c4eb273d9399aa9f639bc3fe201779ae",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "audit/container-pin-policy.json",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "templates/container-pin-policy.json",
+              "git_blob": "a7d0b40b98dd488b455b766ff44132718d8e9e59",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "canonical/README.md",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "docs/CANONICAL_MIGRATION_README.md",
+              "git_blob": "902c45d35e85d95940effe8fd2e3ead7ebdc31f3",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/check_candidate_policy_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/check_candidate_policy_evidence.py",
+              "git_blob": "0b46232ac800674594bfce7e76797deb707a52b5",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/check_f02_completion.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/check_container_acceptance_projection.py",
+              "git_blob": "1e81ba9fa3577f3e84c5d1cbe42fe376d1af518e",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/check_native_receipt_integration.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/check_native_receipt_integration.py",
+              "git_blob": "15d6101ea172284791585bef66c4f74727ae682f",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/f01_runtime_stabilizer.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/verify_host_crypto_runtime.py",
+              "git_blob": "54043666d522358ff35822c61aab46af349b9afe",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/f03_runtime_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/generate_normative_runtime_evidence.py",
+              "git_blob": "8367947c4c056046dcc2ff13d08f431f731bc191",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/f12_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/candidate_runtime_observations.py",
+              "git_blob": "05cdba247a25bf99111b59e8b259321f6de716a4",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/f13_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/candidate_runtime_observations.py",
+              "git_blob": "05cdba247a25bf99111b59e8b259321f6de716a4",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/pending_front_routes.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/verify_execution_backlog.py",
+              "git_blob": "0624f7c3a00c3ab11a8b65839a1daa69b791df62",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/r17_runtime_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/generate_candidate_runtime_evidence.py",
+              "git_blob": "5a3b0c75f0d32574738eb4a66ce27e9398d1971b",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/reconcile_pending_fronts.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/verify_execution_backlog.py",
+              "git_blob": "0624f7c3a00c3ab11a8b65839a1daa69b791df62",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/seed_apt_update_review.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/observe_apt_update_candidates.py",
+              "git_blob": "b21ea0c71bf793cfe2d2d1233f60c1b363101926",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/seed_common_license_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/observe_common_license_evidence.py",
+              "git_blob": "ba7afe5676d2a5b58ad5e4c6cd415ab208084cb3",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/seed_independent_review_packet.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/generate_independent_review_packet.py",
+              "git_blob": "d3be8a050bffb48ef69b09caaa5cd620456cf68c",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/seed_missing_license_review.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/observe_common_license_evidence.py",
+              "git_blob": "ba7afe5676d2a5b58ad5e4c6cd415ab208084cb3",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/seed_optional_dependency_experiment.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/seed_optional_dependency_experiment.py",
+              "git_blob": "19f3746fc1147303252298c8b4f6d4e0bcfa8d3d",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/seed_verified_update_experiment.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/seed_verified_update_experiment.py",
+              "git_blob": "6f301c85cf100660d7211e7c00c85d843326c709",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_candidate_policy_register.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_candidate_policy_register.py",
+              "git_blob": "113913e5aae68fd83bdd266525dd3f5596144337",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_close_engineering.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_close_engineering.py",
+              "git_blob": "380ce01f30bf985d8b36db5c76c24da655bd9a68",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_container_pins.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_container_pins.py",
+              "git_blob": "c506bb10576b5358283d2ebf9fa2303ab5427067",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_document_requirement_review.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_document_requirement_review.py",
+              "git_blob": "f36e03374043f7aa374e793c184406c62aa7fe7d",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_f01_stabilizer.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_host_crypto_runtime.py",
+              "git_blob": "ea372646beda4fc3f850e205ca8c39834ec2909b",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_f02_completion.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_container_acceptance_projection.py",
+              "git_blob": "c4549720bfc40b61849bcf97a994b2442773c4b4",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_f02_prospective.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_container_transaction_lock.py",
+              "git_blob": "026ad24681f342276ec08257ca39e8943622269f",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_f03_integration.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_normative_integration.py",
+              "git_blob": "76a25204290763d09fcb627d9812f8b5c3be1d65",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_f04_alternative_comparison.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_medium_candidate_alternatives.py",
+              "git_blob": "b4f6984fc70f1e19dcd55e95c3c5ac0a24909c17",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_f04_next_step.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_medium_base_ancestry_evidence.py",
+              "git_blob": "98d47ede045b2a10b9b20318aa9b7dc47b4cedc1",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_gaps_runtime.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_gaps_runtime.py",
+              "git_blob": "6aa9b63edb414b942cf53f17613bff2cb0b7e0b2",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_global_execution_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_global_execution_evidence.py",
+              "git_blob": "f3ca0d57c354936115c5aa6808ab6b7d108ee466",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_legacy_rights.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_legacy_rights.py",
+              "git_blob": "535dd85742c0fe1f85ce24ac010f8636891e43cf",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_license_governance.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_license_governance.py",
+              "git_blob": "51f40a9ba9b7c762d3dcd6178b1e4b90433627b6",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_license_signature_host.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_license_signature_host.py",
+              "git_blob": "a16cec9bf022a781fdc1512ddfc080bacbfb4862",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_macrolots.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_macrolots.py",
+              "git_blob": "cbcabc38c28f82c89e6642d707394ba8887bf875",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_pip_seed_license_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_pip_wheel_license_evidence.py",
+              "git_blob": "dabc1917b2a23930cadd055c14c12545e12b6b3a",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_product_architecture.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_product_architecture.py",
+              "git_blob": "bf4c7e921fc479daacf9df59686cf8ed2f5b6231",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_r12_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_master_execution_evidence.py",
+              "git_blob": "1027b143c9cc2a50f095fb3e2b7f0e6fac108deb",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_r14_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_independent_evidence_gates.py",
+              "git_blob": "0ede645029eccadde5b615f796d69aa04c3b22bb",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_register_boundaries.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_register_boundaries.py",
+              "git_blob": "15ac6c63ef19eff365a9297300bea14fcc47dd5d",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_residual_migration_review.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_residual_migration_review.py",
+              "git_blob": "5868f738831a69eb84e8bed815565824f5ec01bb",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_apt_update_review.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_apt_update_candidates.py",
+              "git_blob": "c7c4e31d1c4e0637ec240e71fa60f770a21fcfe0",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_archive_rescan.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_retained_archive_scans.py",
+              "git_blob": "7d505101c327cb54dceb77f2e65b8e5bb3f108ce",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_closure_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_alternative_closure_evidence.py",
+              "git_blob": "c068a339c3351daacf610d1bc50c4130917999ca",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_common_license_evidence.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_common_license_observation.py",
+              "git_blob": "35904728abec77aa869b5ae24f7df29534f8c4a9",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_homologation_queue.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_supply_chain_review_queue.py",
+              "git_blob": "87129822dd027c5c551d0799c77aa18b560c5610",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_independent_review_packet.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_independent_review_packet.py",
+              "git_blob": "44d5d205411e38aec6bca94be90490ca7aaf73bd",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_license_review_matrix.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_package_license_review_matrix.py",
+              "git_blob": "181f7bd80c2631be2e8b2f40449d83bbaa4b0455",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_seed_missing_license_review.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_missing_license_diagnostics.py",
+              "git_blob": "2760e819f2754f33d233e336ac2336821b935d57",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/test_ubuntu_residual_vendor_review.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "tests/test_ubuntu_vendor_vulnerabilities.py",
+              "git_blob": "149ab061bf1bd7fc61eeea233bd9134b00d0f241",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        },
+        {
+          "source": "scripts/verify_migration.py",
+          "source_blob_verified": true,
+          "destinations": [
+            {
+              "path": "scripts/verify_baseline_integrity.py",
+              "git_blob": "779d2c1133cc1756603393343d8ceb8a9f4f58a8",
+              "identical_to_source": false
+            }
+          ],
+          "semantic_review": "HOLD"
+        }
+      ],
+      "full_content_scan": "HOLD_NO_FULL_CHECKOUT",
+      "functional_regression": "PENDING",
+      "ci": "HOLD_MANUAL_DISPATCH_ONLY",
+      "formal_approval": false,
+      "production_authorized": false,
+      "promotion_authorized": false,
+      "automatic_merges": 0,
+      "deleted_files": 0
+    }
   }
 }
