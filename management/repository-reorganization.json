@@ -23780,4 +23780,102 @@
     "functional_regression": "PENDING",
     "historical_references_preserved": true
   }
+,
+  "reorganization_task_completion_gate": {
+    "revision": "1.0.0",
+    "recorded_on": "2026-12-14",
+    "scope": "ORGANIZATIONAL_TASK_COMPLETION_NOT_FORMAL_HOMOLOGATION",
+    "status": "ACTIVE_EXECUTION_CRITERIA_USER_AUTHORIZED",
+    "observed_commit": "05001401c309f6faf7ac771a11f7b0beda6c343a",
+    "observed_tree": "c91cf8009c92be7aa562b7925cca21c0b416c355",
+    "observed_active_files": 439,
+    "completion_rule": {
+      "task_structural_pass_requires": [
+        "Bounded and explicit task scope and denominator; every applicable item classified and disposition implemented.",
+        "Canonical identity, location, naming and authority checked; no duplicate active representation or orphaned consumer within verified scope.",
+        "All affected consumers, paths, contracts, validators and documentation reconciled; no unresolved applicable structural defects.",
+        "Deletion or relocation authorized; original evidence retained by immutable commit and byte identity verified where required; rights and retention constraints preserved.",
+        "Exact change committed, main updated without force, resulting tree verified; evidence and limitations recorded.",
+        "Applicable structural checks executed with zero unresolved failures; any unexecuted check remains explicitly pending, never inferred PASS."
+      ],
+      "states": {
+        "OPEN": "Work remains",
+        "PASS_SCOPE": "Only specifically evidenced subcriterion complete",
+        "HOLD": "Missing evidence, unresolved dependency or required check",
+        "STRUCTURAL_COMPLETE": "All applicable structural criteria demonstrated; CI may remain pending during authorized suspension",
+        "FINAL_COMPLETE": "Structural completion plus all applicable tests, restored CI and required approvals independently evidenced; zero unresolved failures"
+      },
+      "percentage": "100% only for the explicitly named denominator and satisfied criteria; classification, implementation, structural closure and final homologation are separate measures. No rounding to completion.",
+      "ci": "Automatic CI remains suspended during reorganization by user direction. Record NOT_RUN separately; restore at L12 and test exact final commit. No bypass, suppression or security threshold relaxation.",
+      "regression": "Reopen affected task when later change invalidates evidence; retain previous observation and commit.",
+      "release_gate": "No release, promotion, production authorization, license grant or independent approval inferred from structural closure."
+    },
+    "observations": [
+      {
+        "task": "L04",
+        "criterion": "Authorized physical historical document removal",
+        "state": "PASS_SCOPE",
+        "completed": 12,
+        "total": 24,
+        "removed_paths": [
+          "docs/DOIS-PORTOES-R1.4.md",
+          "docs/F04_MEDIUM_EVIDENCE_R1.6.md",
+          "docs/ENGINEERING_ACCEPTANCE.md",
+          "docs/normative-r17/R18_CLOSEOUT.md",
+          "docs/normative-r17/R19_CLOSEOUT.md",
+          "docs/normative-r17/R20_CLOSEOUT.md",
+          "docs/normative-r17/R21_CLOSEOUT.md",
+          "docs/normative-r17/R22_DECOMPOSITION_CLOSEOUT.md",
+          "docs/normative-r17/R22_EXTERNAL_RECONCILIATION.md",
+          "docs/normative-r17/R22_PROPOSAL_INTAKE.md",
+          "docs/normative-r17/R22_SOURCE_REVALIDATION.md",
+          "docs/normative-r17/HANDOFF.md"
+        ],
+        "evidence_commits": [
+          "fd77db82445fdb2ece57820233d4baebf3b91436",
+          "dd93a89dad9f40bddbd236e2cbc5b79f6d77c32a",
+          "05001401c309f6faf7ac771a11f7b0beda6c343a"
+        ],
+        "limitations": [
+          "Global consumer census and remaining consolidation not completed",
+          "CI NOT_RUN"
+        ],
+        "lot_state": "OPEN"
+      },
+      {
+        "task": "L05",
+        "criterion": "R17 custody record relocation byte identity",
+        "state": "PASS_SCOPE",
+        "source": "templates/normative-r17/handoff.json",
+        "destination": "management/AGCKO-NRM-HOF-001_REGISTRO_CUSTODIA_R17.json",
+        "blob": "b64234faa9bf019f2146d26b825f638a7c0cee73",
+        "evidence_commit": "8f64d478de8e8947685259b2447bdfbf3163b75b",
+        "limitations": [
+          "Global consumer census pending",
+          "Custody and rights HOLD"
+        ],
+        "lot_state": "OPEN"
+      },
+      {
+        "task": "L05",
+        "criterion": "R17 projection schema test incorporated",
+        "state": "PASS_SCOPE",
+        "paths": [
+          "templates/normative-r17/sheet-projection.schema.json",
+          "tests/test_sheet_projection_contract.py",
+          "scripts/run_macrolots.py"
+        ],
+        "evidence_commit": "8f64d478de8e8947685259b2447bdfbf3163b75b",
+        "limitations": [
+          "Independent test replay NOT_RUN",
+          "Real workbook validation HOLD"
+        ],
+        "lot_state": "OPEN"
+      }
+    ],
+    "global_state": "HOLD",
+    "ci_status": "NOT_RUN_AUTHORIZED_SUSPENSION",
+    "medium_plus_unchanged": true,
+    "version_zero_unchanged": true
+  }
 }
