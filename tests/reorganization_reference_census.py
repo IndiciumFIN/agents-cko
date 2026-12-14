@@ -99,13 +99,6 @@ def main():
             raise ValueError("report move drift: "+old)
     if final_canonical and any(p.startswith("canonical/") for p in files):
         raise ValueError("canonical directory unexpectedly retained")
-    # Staged identities registered in the template reconciliation registry are
-    # not bulk reorganization moves: they enter the population only while bound
-    # to approval=false / production_authorized=false (e.g. R17 normative
-    # staging), and the blob identity loop below still verifies every record.
-    for r in registry["records"]:
-        if str(r.get("disposition", "")).startswith("STAGING") and r["path"].startswith("templates/"):
-            expected.add(r["path"])
     if observed != expected:
         raise ValueError("template population drift")
     for r in registry["records"]:
