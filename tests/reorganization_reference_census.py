@@ -2,6 +2,7 @@
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,10 @@ def consumers(term):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    output_mode = parser.add_mutually_exclusive_group(required=True)
+    output_mode.add_argument("--output", type=Path)
+    output_mode.add_argument("--summary-only", action="store_true",
+                             help="Print aggregate historical counts without writing a file or exposing paths")
     parser.add_argument("--historical", nargs="+", metavar="COMMIT", help="Full immutable commits; local output only")
     parser.add_argument("--all-recovery", action="store_true",
                         help="Scan the recorded historical snapshots and current HEAD in one read-only command")
@@ -30,6 +34,22 @@ def main():
         refs = [row["commit"] for row in record["historical_repository_census"]["snapshots"]]
         refs.append(git("rev-parse", "HEAD").decode().strip())
         args.historical = list(dict.fromkeys(refs))
+    if args.summary_only:
+        if not args.historical:
+            parser.error("--summary-only requires --historical or --all-recovery")
+        result = historical_content(args.historical)
+        summary = {"scope": result["scope"], "snapshots": [
+            {"commit": row["commit"], "files": row["files"], "parse_states": row["parse_states"],
+             **{key: len(row[key]) for key in ("exact_duplicates", "normalized_text_candidates",
+                 "filename_id_collisions", "schema_id_collisions", "declared_id_collisions",
+                 "filename_declared_id_mismatches", "python_function_candidates", "citation_tokens")}}
+            for row in result["snapshots"]],
+            **{key: result[key] for key in ("automatic_merges", "formal_approval",
+                                            "production_authorized", "promotion_authorized")},
+            "limitations": result["limitations"]}
+        json.dump(summary, sys.stdout, ensure_ascii=False, indent=2)
+        sys.stdout.write("\n")
+        return
     if args.historical:
         output = args.output.resolve()
         if output.is_relative_to(ROOT.resolve()):
