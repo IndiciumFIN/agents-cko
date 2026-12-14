@@ -238,7 +238,7 @@
       "id": "NOR-002",
       "title": "Condições OVAL imagem exata",
       "lot": "F03",
-      "status": "TOTAL"
+      "status": "PARTIAL"
     },
     {
       "id": "NOR-003",
