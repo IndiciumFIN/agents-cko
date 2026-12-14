@@ -1675,5 +1675,228 @@
       "RIFC, exact editions, independent applicability and rights review",
       "F03 technical gaps remain unchanged"
     ]
+  },
+  "global_normative_recovery": {
+    "scope": "GLOBAL_NORMATIVE_RECOVERY_PUBLIC_SAFE_CONTROL_NOT_ADOPTION",
+    "observed_commit": "64da9bf3db4beb58a2cfdf871f29aa424c38dff0",
+    "source": "management/repository-reorganization.json#global_normative_recovery",
+    "lots": [
+      {
+        "id": "REC-NRM-01",
+        "state": "PRIVATE_CUSTODY_VERIFIED_LOCALLY_NOT_REMOTE"
+      },
+      {
+        "id": "REC-NRM-02",
+        "state": "HOLD_EXHAUSTIVE_HISTORICAL_TEXT_CENSUS"
+      },
+      {
+        "id": "REC-NRM-03",
+        "state": "BASELINE_ALIAS_COVERAGE_VERIFIED_ADOPTION_HOLD"
+      },
+      {
+        "id": "REC-NRM-04",
+        "state": "HOLD_COMPLETE_REFERENCE_UNION"
+      },
+      {
+        "id": "REC-NRM-05",
+        "state": "SOURCE_ALIAS_COVERAGE_VERIFIED_SEMANTIC_REVIEW_HOLD"
+      },
+      {
+        "id": "REC-NRM-06",
+        "state": "HOLD_APPROVED_RELATIONSHIPS"
+      },
+      {
+        "id": "REC-NRM-07",
+        "state": "HOLD_MODULE_APPLICABILITY"
+      },
+      {
+        "id": "REC-NRM-08",
+        "state": "HOLD_NO_EXTERNAL_ACQUISITION_APPROVAL"
+      },
+      {
+        "id": "REC-NRM-09",
+        "state": "HOLD_RIGHTS_AND_REQUIREMENT_REVIEW"
+      },
+      {
+        "id": "REC-NRM-10",
+        "state": "HOLD_PHYSICAL_AND_RUNTIME_INTEGRATION"
+      },
+      {
+        "id": "REC-NRM-11",
+        "state": "HOLD_CI_ORG08"
+      },
+      {
+        "id": "REC-NRM-12",
+        "state": "HOLD_INDEPENDENT_APPROVAL"
+      }
+    ],
+    "module_routes": [
+      {
+        "id": "P01",
+        "canonical_refs": [
+          "AGCKO-ARC-001",
+          "AGCKO-KRN-001",
+          "AGCKO-TOL-001"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P02",
+        "canonical_refs": [
+          "AGCKO-DAT-004",
+          "AGCKO-DAT-005",
+          "AGCKO-DAT-012",
+          "AGCKO-DAT-018"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P03",
+        "canonical_refs": [
+          "AGCKO-IAM-001",
+          "AGCKO-IAM-002",
+          "AGCKO-IAM-003",
+          "AGCKO-DAT-012"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P04",
+        "canonical_refs": [
+          "AGCKO-KRN-001",
+          "AGCKO-SEC-001",
+          "AGCKO-HUM-001"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P05",
+        "canonical_refs": [
+          "AGCKO-OPA-001",
+          "AGCKO-OPA-003",
+          "AGCKO-OPA-004",
+          "AGCKO-AGT-003"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P06",
+        "canonical_refs": [
+          "AGCKO-AGT-001",
+          "AGCKO-AGT-002",
+          "AGCKO-AGT-003",
+          "AGCKO-KRN-001"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P07",
+        "canonical_refs": [
+          "AGCKO-MAS-001",
+          "AGCKO-MAS-002",
+          "AGCKO-KRN-001"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P08",
+        "canonical_refs": [
+          "AGCKO-MDL-001",
+          "AGCKO-MDL-002",
+          "AGCKO-PMT-001",
+          "AGCKO-SUP-001"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P09",
+        "canonical_refs": [
+          "AGCKO-MEM-001",
+          "AGCKO-SRC-001",
+          "AGCKO-LIC-001",
+          "AGCKO-DAT-013",
+          "AGCKO-DAT-015"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P10",
+        "canonical_refs": [
+          "AGCKO-TOL-001",
+          "AGCKO-TOL-002",
+          "AGCKO-MAS-002",
+          "AGCKO-IAM-002"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P11",
+        "canonical_refs": [
+          "AGCKO-ARC-001",
+          "AGCKO-GOV-005",
+          "AGCKO-HUM-001"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P12",
+        "canonical_refs": [
+          "AGCKO-OBS-001",
+          "AGCKO-OBS-002",
+          "AGCKO-EVD-002",
+          "AGCKO-AUD-003"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P13",
+        "canonical_refs": [
+          "AGCKO-BCP-001",
+          "AGCKO-PRC-001",
+          "AGCKO-INC-002",
+          "AGCKO-SEC-002"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P14",
+        "canonical_refs": [
+          "AGCKO-EVL-001",
+          "AGCKO-RED-001",
+          "AGCKO-TST-001",
+          "AGCKO-REL-002"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      },
+      {
+        "id": "P15",
+        "canonical_refs": [
+          "AGCKO-REL-002",
+          "AGCKO-CHG-002",
+          "AGCKO-RET-004",
+          "AGCKO-GOV-001"
+        ],
+        "state": "HOLD_APPLICABILITY_REVIEW",
+        "approval": false
+      }
+    ],
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "ci_state": "PENDING_ORG08"
   }
 }

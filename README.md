@@ -42,3 +42,7 @@ Os cinco módulos originais do calculador CVSS 4.0 da FIRST estão em [scripts/c
 ## Integração normativa R17–R22
 
 A PR #8 incorporou o handoff público seguro, complementado pela PR #9. Consulte o [índice normativo](normative/README.md#integração-r17r22), os [pilotos offline](tests/pilots/normative-r17/) e o registro incremental `normative_r17_r22_integration` em [repository-reorganization.json](management/repository-reorganization.json). A integração Git não é adoção normativa, autorização de aquisição, licenciamento ou homologação. ORG-08 permanece HOLD.
+
+## Recuperação normativa global
+
+Consultar o [índice normativo](normative/README.md#recuperação-global-normativa--escopo-rec-nrm-01-a-rec-nrm-12) e o registro `global_normative_recovery` em [repository-reorganization.json](management/repository-reorganization.json). Recuperação local da baseline R11+R12, sem publicação do corpus privado, aquisição, homologação ou fechamento de F03.
