@@ -1,5 +1,6 @@
 """Synthetic evidence-reference checks for every candidate rule, not policy enforcement."""
 import copy
+import hashlib
 import json
 from jsonschema import Draft202012Validator
 from verify_candidate_policy_register import ROOT, derive, require
@@ -28,7 +29,9 @@ def run():
     register=derive(ROOT)
     rows=[]
     for policy in register["rows"]:
-        doc=json.loads((ROOT/policy["path"]).read_text(encoding="utf-8-sig"))
+        raw=(ROOT/policy["path"]).read_bytes()
+        require(hashlib.sha256(raw).hexdigest()==policy["sha256"],"candidate source drift")
+        doc=json.loads(raw)
         schema=doc["instance_schema"]
         Draft202012Validator.check_schema(schema)
         validator=Draft202012Validator(schema)

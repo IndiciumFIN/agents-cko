@@ -1,5 +1,7 @@
 """Reconcile JSON candidate policy rule/test references; never authorize."""
+import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -63,20 +65,57 @@ def verify_rule_identities(identity, rules):
     require(all(r["test_ref"]=="T-"+r["rule_id"] for r in rules),
             "candidate test identity binding")
 
+def verified_candidate(raw, pin, historical):
+    """Require separately pinned active bytes; never substitute historical digests."""
+    require(pin["artifact_id"] == historical["artifact_id"] and
+            pin["historical_path"] == "canonical/" + historical["name"] and
+            pin["historical_sha256"] == historical["sha256"] and
+            pin["historical_version"] == historical["semantic_version"], "historical identity drift")
+    require(pin["approval"] is False and pin["production_authorized"] is False,
+            "candidate authority")
+    require(re.fullmatch(r"[a-f0-9]{64}", pin["sha256"]) is not None and
+            re.fullmatch(r"[a-f0-9]{40}", pin["git_blob"]) is not None, "candidate pin format")
+    digest = hashlib.sha256(raw).hexdigest()
+    git_blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw,
+                            usedforsecurity=False).hexdigest()
+    require(digest == pin["sha256"] and git_blob == pin["git_blob"], "candidate source drift")
+    d = json.loads(raw)
+    require(d["artifact_id"] == pin["artifact_id"] and d["version"] == pin["version"],
+            "candidate source identity or version")
+    require(d["approval"] == "PENDING" and d["effective"] == "NOT_EFFECTIVE", "candidate authority")
+    return d
+
+
 def derive(root):
     from reorganization_layout import resolve
-    manifest=json.loads(resolve(root, "canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
-    selected=[r for r in manifest["artifacts"] if r["document_profile"]=="POL" and r["name"].endswith(".json")]
-    require(len(selected)==len(EXPECTED) and {r["artifact_id"] for r in selected}==EXPECTED,"policy population")
-    rows=[]
+    root = Path(root)
+    manifest_path = resolve(root, "canonical/AGCKO-REL-001_MANIFESTO_RELEASE.json")
+    manifest = json.loads(manifest_path.read_bytes())
+    selected = [r for r in manifest["artifacts"] if r["document_profile"] == "POL" and r["name"].endswith(".json")]
+    require(len(selected) == len(EXPECTED) and {r["artifact_id"] for r in selected} == EXPECTED, "policy population")
+    registry = json.loads((root / "management/repository-reorganization.json").read_bytes())["candidate_policy_source_reconciliation"]
+    require(registry["scope"] == "CURRENT_CANDIDATE_POLICY_SOURCE_PINS_NOT_HOMOLOGATION" and
+            all(registry[k] is False for k in ("formal_approval", "production_authorized", "promotion_authorized")) and
+            registry["semantic_equivalence"] == "HOLD" and
+            registry["historical_manifest_version"] == manifest["version"], "registry scope")
+    pins = {r["artifact_id"]: r for r in registry["records"]}
+    require(len(registry["records"]) == len(pins) == len(EXPECTED) and set(pins) == EXPECTED, "candidate pin population")
+    rows = []
     for r in selected:
-        path="canonical/"+r["name"]
-        require(Path(r["name"]).name==r["name"],"invalid policy path")
-        d=json.loads(resolve(root, path).read_text(encoding="utf-8-sig"))
+        require(Path(r["name"]).name == r["name"], "invalid policy path")
+        pin = pins[r["artifact_id"]]
+        path = resolve(root, "canonical/" + r["name"])
+        require(path.is_file() and not path.is_symlink() and
+                path.resolve().is_relative_to((root / "templates").resolve()) and
+                not (root / "templates").is_symlink() and
+                path.relative_to(root).as_posix() == pin["path"], "candidate path drift")
+        d = verified_candidate(path.read_bytes(), pin, r)
         verify_authority(root, d, r["artifact_id"])
-        rules=derive_policy(d,r["artifact_id"])
-        verify_rule_identities(r["artifact_id"],rules)
-        rows.append({"artifact_id":r["artifact_id"],"path":path,"rules":rules})
+        rules = derive_policy(d, r["artifact_id"])
+        verify_rule_identities(r["artifact_id"], rules)
+        rows.append({"artifact_id": r["artifact_id"], "path": pin["path"],
+                     "historical_path": pin["historical_path"], "version": pin["version"],
+                     "sha256": pin["sha256"], "rules": rules})
     return {"scope":"STRUCTURAL_TRACEABILITY_ONLY","formal_approval":False,"production_authorized":False,
             "policies":len(rows),"rules":sum(len(r["rules"]) for r in rows),"rows":rows}
 

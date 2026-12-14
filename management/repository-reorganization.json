@@ -17331,5 +17331,187 @@
       "ORG-08 manual CI and closure suspension remains",
       "Private corpus rights, RIFC identity, applicability and independent acceptance"
     ]
+  },
+  "candidate_policy_source_reconciliation": {
+    "scope": "CURRENT_CANDIDATE_POLICY_SOURCE_PINS_NOT_HOMOLOGATION",
+    "observed_commit": "29f16effde970c4b6aef583921af32007aa84479",
+    "historical_manifest_version": "0.37.0",
+    "historical_manifest_git_blob": "2b8dea2fecad30fda2866308eff3473a1ce8806c",
+    "records": [
+      {
+        "artifact_id": "AGCKO-SUP-001",
+        "historical_path": "canonical/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "d8ad372076ed0a25355a77903c07833587bfbe893f2e7c10c0237252b4932972",
+        "path": "templates/AGCKO-SUP-001_POLITICA_FORNECEDORES.json",
+        "version": "0.2.0",
+        "sha256": "35353474a387a7bd272315069e39f0c94996d08c0fe20bcb62620c613b0e139e",
+        "git_blob": "509da72682748de2dc5dc5528a120a1a902c6fc5",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-INC-001",
+        "historical_path": "canonical/AGCKO-INC-001_POLITICA_INCIDENTES_CRISE.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "3f168415e0e211f7af0b49d90a4dfe924c3839eabcf3d54e96442b62da8558d0",
+        "path": "templates/AGCKO-INC-001_POLITICA_INCIDENTES_CRISE.json",
+        "version": "0.2.0",
+        "sha256": "0c568cd376ea424f7c666decbda11a2a442ff0eab83f2010a5e48b521cd396e5",
+        "git_blob": "00d3cb3f6756845016568cecc1217d2b428e5c0a",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-MEM-001",
+        "historical_path": "canonical/AGCKO-MEM-001_POLITICA_MEMORIA.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "7e87304825f851b2aa8d37be7aa4f7012d69d16f0aeb2fec25b2293df9a59f9c",
+        "path": "templates/AGCKO-MEM-001_POLITICA_MEMORIA.json",
+        "version": "0.2.0",
+        "sha256": "ac578f08d7046c42651d1424335480898caec1a36f97126ae1fd08c145e73319",
+        "git_blob": "7aedff193bd22f8c109f04ec0a783cb1ae698ebc",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-CHG-002",
+        "historical_path": "canonical/AGCKO-CHG-002_POLITICA_MUDANCAS_RELEASES.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "1e44b4c42428604f23fcd0f7859c633bbe2bfac86e5047385ddfa6ba5f87816c",
+        "path": "templates/AGCKO-CHG-002_POLITICA_MUDANCAS_RELEASES.json",
+        "version": "0.2.0",
+        "sha256": "95405f0be6ac0dce7fcfea50571f1d6301cd93ce987f6beaa6900b7e95abd5ae",
+        "git_blob": "33a3ec737e46b0d332f6b490ebbadb6cab6a6402",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-PRI-004",
+        "historical_path": "canonical/AGCKO-PRI-004_POLITICA_PROTECAO_DADOS.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "aeb109da1f586059936fb880bd28a3ed80393719eaeb1e700ef63c3ca88a121c",
+        "path": "templates/AGCKO-PRI-004_POLITICA_PROTECAO_DADOS.json",
+        "version": "0.2.0",
+        "sha256": "5776eb30147746060669a71c7f0e2d06e68c2d4b176edc04bf44ca21cf041efb",
+        "git_blob": "1b7176d6612345a89ab7777a985df45391c24b90",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-SEC-003",
+        "historical_path": "canonical/AGCKO-SEC-003_POLITICA_SEGURANCA.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "fe58cb7e9900263dc6589b00cec2976d8f379afcaa6227aebedbf23bcf76f98b",
+        "path": "templates/AGCKO-SEC-003_POLITICA_SEGURANCA.json",
+        "version": "0.2.0",
+        "sha256": "68f7a08f65d8f3260751101965640504251dcb9d0a124f115c4594fb2c5f06c9",
+        "git_blob": "bf647ba794a1641a09cc37b63b60580abf214a18",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-IAM-003",
+        "historical_path": "canonical/AGCKO-IAM-003_POLITICA_IDENTIDADES_ACESSO.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "1164733bd32642fbe542726bd5dd276fd7717665963773b90799bb36be83f4ac",
+        "path": "templates/AGCKO-IAM-003_POLITICA_IDENTIDADES_ACESSO.json",
+        "version": "0.2.0",
+        "sha256": "fd4bf44e12045b5c9f55504e328ce0b6e75afe24d08f6b4bedbeea054b4422fa",
+        "git_blob": "2bc9ff783bfb269a1fc3b3af43960b64a0b83684",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-HUM-002",
+        "historical_path": "canonical/AGCKO-HUM-002_POLITICA_SUPERVISAO_HUMANA.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "afde2287531caa5a8fc9348117071e33f7fa8f4795eb2dd4592bcef460835851",
+        "path": "templates/AGCKO-HUM-002_POLITICA_SUPERVISAO_HUMANA.json",
+        "version": "0.2.0",
+        "sha256": "c8c07f6b334deb3ff066b19b96d6a81b85d92a340e126af07c44dd24eaa6e9dc",
+        "git_blob": "5fd2a73d6c03f1dd533142aee15074f1ebf10985",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-PMT-002",
+        "historical_path": "canonical/AGCKO-PMT-002_POLITICA_PROMPTS.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "5184d35de296734241a883889590c8e73636dbe6d73654e8ad7bd229fe54a7b1",
+        "path": "templates/AGCKO-PMT-002_POLITICA_PROMPTS.json",
+        "version": "0.2.0",
+        "sha256": "983c7b5f529ae0caf5d5dbb0cd68a0472f6771bbb8494ff7003355d726ca6e5f",
+        "git_blob": "3f8c95a07113c8520be99299bab1a9ef16bb1d59",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-MDL-002",
+        "historical_path": "canonical/AGCKO-MDL-002_POLITICA_MODELOS.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "67fa630a0f340bbf11904f5966c4f24463e16b1c95e5496c73b15d92a917670d",
+        "path": "templates/AGCKO-MDL-002_POLITICA_MODELOS.json",
+        "version": "0.2.0",
+        "sha256": "28dd96d4940fbdd72893aed45ca93d1cf34182f42b7c42a23f4f1e8c2fed9f82",
+        "git_blob": "203380feb1bcecfb6563837dafb778dbe162cd2c",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-OBS-004",
+        "historical_path": "canonical/AGCKO-OBS-004_POLITICA_OBSERVABILIDADE.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "c6e2cd4dff524730d65b4aacde00cf4400300106c74f2313345ddbe671e17300",
+        "path": "templates/AGCKO-OBS-004_POLITICA_OBSERVABILIDADE.json",
+        "version": "0.2.0",
+        "sha256": "14b1704eddd438dbc6e3daa9f50bdb0a949a2dc2e7043848a89618a005ac651b",
+        "git_blob": "501131d916f75a377541bca4de2ef8700e5f7521",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-EVL-002",
+        "historical_path": "canonical/AGCKO-EVL-002_POLITICA_AVALIACOES.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "13e12d5e1aeaa86f596599ffe59bddbe1323e0426c2e6a8a5515716a78bc0cd8",
+        "path": "templates/AGCKO-EVL-002_POLITICA_AVALIACOES.json",
+        "version": "0.2.0",
+        "sha256": "f53f8076b738fe04732b1afc211e8ba18ad0c4629fc3426c08556a3f4319c84f",
+        "git_blob": "e51073c15c162f10085cb511e9364ca869f54bad",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-AUD-003",
+        "historical_path": "canonical/AGCKO-AUD-003_POLITICA_AUDITORIA_ASSURANCE.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "a68c9d81a1c1f95b8952c2310b3bcb3e9fc5790caed37773916ea9978d80d666",
+        "path": "templates/AGCKO-AUD-003_POLITICA_AUDITORIA_ASSURANCE.json",
+        "version": "0.2.0",
+        "sha256": "8c7ba354068d1a6a25706dc21a4ac571284db6a9bb0fb068c38b95fea0843aa1",
+        "git_blob": "d780beee5cfcfc1f79b13aaef68f873668c289de",
+        "approval": false,
+        "production_authorized": false
+      },
+      {
+        "artifact_id": "AGCKO-RET-004",
+        "historical_path": "canonical/AGCKO-RET-004_POLITICA_DESCOMISSIONAMENTO.json",
+        "historical_version": "0.1.0",
+        "historical_sha256": "23d36621cf6ff53d028ecfdb2e5c0c9dd4a067f57fc4c9ceeb5ddbaa128934ea",
+        "path": "templates/AGCKO-RET-004_POLITICA_DESCOMISSIONAMENTO.json",
+        "version": "0.2.0",
+        "sha256": "baea62f27c271612078e1eac114750330b8e5f927a03e1e4d347cb30824f1ecc",
+        "git_blob": "01af1f135c6b82028c6f76b5ab515c46215f0101",
+        "approval": false,
+        "production_authorized": false
+      }
+    ],
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "semantic_equivalence": "HOLD",
+    "ci_state": "PENDING",
+    "reported_failures": "28 policy-source related failures; runtime rerun required. Separate ssh-keygen environment failure not waived."
   }
 }

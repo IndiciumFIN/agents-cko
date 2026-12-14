@@ -2,7 +2,7 @@ import json
 import unittest
 import tempfile
 from pathlib import Path
-from verify_candidate_policy_register import ROOT, derive, derive_policy, verify_authority, AUTHORITIES, EXPECTED, verify_rule_identities
+from verify_candidate_policy_register import ROOT, derive, derive_policy, verify_authority, AUTHORITIES, EXPECTED, verify_rule_identities, verified_candidate
 from reorganization_layout import resolve
 
 class RegisterTests(unittest.TestCase):
@@ -42,6 +42,27 @@ class RegisterTests(unittest.TestCase):
                 self.assertEqual(doc["effective"],"NOT_EFFECTIVE")
                 self.assertEqual(doc["profile_content"]["authority_ref"],expected)
                 self.assertIn(expected,doc["dependencies"])
+
+    def test_separate_candidate_pins_and_historical_identity(self):
+        manifest=json.loads((ROOT/"releases/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_bytes())
+        history={r["artifact_id"]:r for r in manifest["artifacts"]}
+        register=json.loads((ROOT/"management/repository-reorganization.json").read_bytes())
+        pins=register["candidate_policy_source_reconciliation"]["records"]
+        self.assertEqual(len(pins),14)
+        for pin in pins:
+            with self.subTest(identity=pin["artifact_id"]):
+                row=history[pin["artifact_id"]]
+                raw=(ROOT/pin["path"]).read_bytes()
+                self.assertEqual(verified_candidate(raw,pin,row)["version"],"0.2.0")
+                self.assertEqual(row["semantic_version"],"0.1.0")
+                self.assertNotEqual(pin["sha256"],row["sha256"])
+                for key,value in (("sha256","0"*64),("git_blob","0"*40),
+                                  ("version","9.9.9"),("historical_sha256","0"*64),
+                                  ("approval",True),("production_authorized",True)):
+                    with self.subTest(key=key), self.assertRaises(ValueError):
+                        verified_candidate(raw,dict(pin,**{key:value}),row)
+                with self.assertRaises(ValueError):
+                    verified_candidate(raw+b" ",pin,row)
 
     def test_no_duplicate_authority_documents(self):
         policies=list((ROOT/"policies").glob("AGCKO-*_*.md"))

@@ -47,22 +47,17 @@ def fixture(fields,scope):
     return instance,catalog
 
 def rule_contracts():
-    """Load the exact frozen candidate rule population; no caller-defined fields."""
-    manifest=json.loads((ROOT/"releases/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
-    artifacts={a["artifact_id"]:a for a in manifest["artifacts"]}
+    """Load the exact pinned current candidate rule population; no caller-defined fields."""
     contracts={}
     for policy in derive(ROOT)["rows"]:
-        raw=(ROOT/policy["path"]).read_bytes()
-        doc=json.loads(raw)
-        artifact=artifacts[policy["artifact_id"]]
-        digest=hashlib.sha256(raw).hexdigest()
-        require(digest==artifact["sha256"] and doc["version"]==artifact["semantic_version"],"policy source drift")
+        digest=policy["sha256"]
+        version=policy["version"]
         for rule in policy["rules"]:
-            ref=policy["artifact_id"]+"@"+doc["version"]+"#"+rule["rule_id"]+":"+digest
+            ref=policy["artifact_id"]+"@"+version+"#"+rule["rule_id"]+":"+digest
             require(ref not in contracts,"duplicate policy reference")
             fields=tuple(rule["target_fields"])
             require(fields and len(set(fields))==len(fields),"invalid target fields")
-            contracts[ref]={"policy_id":policy["artifact_id"],"policy_version":doc["version"],
+            contracts[ref]={"policy_id":policy["artifact_id"],"policy_version":version,
                             "policy_sha256":digest,"rule_id":rule["rule_id"],
                             "test_ref":rule["test_ref"],"fields":fields}
     require(len(contracts)==56,"rule population")
@@ -70,18 +65,13 @@ def rule_contracts():
 
 
 def run():
-    manifest=json.loads((ROOT/"releases/AGCKO-REL-001_MANIFESTO_RELEASE.json").read_text(encoding="utf-8-sig"))
-    artifacts={a["artifact_id"]:a for a in manifest["artifacts"]}
     rows=[]
     for policy in derive(ROOT)["rows"]:
-        raw=(ROOT/policy["path"]).read_bytes()
-        doc=json.loads(raw)
-        artifact=artifacts[policy["artifact_id"]]
-        digest=hashlib.sha256(raw).hexdigest()
-        require(digest==artifact["sha256"] and doc["version"]==artifact["semantic_version"],"policy source drift")
+        digest=policy["sha256"]
+        version=policy["version"]
         for rule in policy["rules"]:
             fields=rule["target_fields"]
-            scope={"tenant":"fixture-a","policy_id":policy["artifact_id"],"policy_version":doc["version"],
+            scope={"tenant":"fixture-a","policy_id":policy["artifact_id"],"policy_version":version,
                    "policy_sha256":digest,"rule_id":rule["rule_id"],"test_ref":rule["test_ref"],
                    "resource":"fixture-resource","request_sha256":"a"*64}
             instance,catalog=fixture(fields,scope)

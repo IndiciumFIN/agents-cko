@@ -48,3 +48,7 @@ A tabela registra a política de destino para as 56 regras candidatas (quatro po
 ## Aquisição normativa R17–R22 — proposta
 
 [AGCKO-GOV-NRM-001](normative-r17/AGCKO-GOV-NRM-001_REGISTRO_AQUISICAO.md) é uma proposta especializada em identidade, proveniência, aquisição e interoperabilidade normativa, em HOLD. Interpretá-la em conjunto com SRC-001 (fontes), LIC-001 (direitos por ação/finalidade), DAT-021 (governança de dados), DAT-015 (custódia), TPL-STD-001 (contratos derivados) e RSK-002 (Medium+). Em conflito ou falta de decisão independente, manter HOLD/BLOCK; testes sintéticos não concedem direitos. Não há promoção canônica ou vigência por merge.
+
+## Identidade de candidatos e evidências
+
+Os 14 modelos POL v0.2.0 e suas 56 regras são vinculados por SHA-256 e Git blob no overlay `candidate_policy_source_reconciliation` do [registro de reorganização](../management/repository-reorganization.json). O manifesto de release anterior conserva as identidades e hashes v0.1.0; não é substituído por hashes da árvore ativa. Os consumidores usam o caminho atual resolvido, rejeitam deriva e mantêm a equivalência semântica e a homologação em HOLD. A regressão da CI permanece pendente.
