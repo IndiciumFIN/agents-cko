@@ -57,3 +57,16 @@ Não confundir integração técnica com homologação. PR não-draft significa 
 - [ ] Aprovação ligada ao head e ao digest efetivos, invalidada por alteração material.
 
 FAIL, HOLD e NOT_RUN impedem integração quando o controle é obrigatório. Não existe override, waiver ou dispensa de gate obrigatório. Aplicabilidade é resolvida pelo perfil versionado antes da execução, não pelo autor da PR. A verificação piloto de bytes e escopo não demonstra equivalência semântica; revisão especializada continua obrigatória. Nenhuma alteração de baseline, Medium+, proteção de branches ou ativação CI nesta PR.
+
+## Integridade horizontal e vertical obrigatória
+
+Cada artefato e unidade de código governada (módulo, função, classe, operação, tabela, regra ou configuração) deve resolver identidade e versão no Master Data e possuir as relações tipificadas exigidas pelo perfil previamente aprovado. Cobertura integral das relações obrigatórias, sem dispensa e sem vínculos artificiais.
+
+Vertical: normativo/edição → requisito → aplicabilidade → política/regra → Master Data → contrato/schema → implementação → validador/teste → evidência → decisão humana quando exigida → autorização do Kernel → operação/monitoramento. Navegação inversa obrigatória. Horizontal: dependências, produtores, consumidores, interfaces, dados, eventos, ferramentas, agentes, validadores e controles relacionados, com análise transitiva do impacto. Referências devem resolver identidade, versão e digest em snapshot confiável; ciclos proibidos em relações de dependência estrita, não em associações legítimas. Ausência de perfil, referência, cobertura, evidência ou decisão do Kernel resulta em HOLD/DENY; nenhum gate obrigatório pode ser dispensado.
+
+A aprovação humana independente e a autorização computacional do Kernel são distintas e cumulativas quando exigidas. O Kernel não autoaprova o próprio código nem substitui a autoridade humana; seu bootstrap é ancorado em baseline confiável e revisão segregada. Alterações invalidam decisões afetadas e exigem nova avaliação antes de integração ou efeito. A CI e CLI devem consumir a mesma decisão, sem caminho de bypass. A cobertura é relações obrigatórias verificadas / relações obrigatórias determinadas pelo perfil e inventário confiáveis; denominador ausente ou incompleto é HOLD, nunca 100%.
+
+- [ ] Inventário de unidades de código e artefatos reconciliado com Master Data.
+- [ ] Relações obrigatórias verificadas nos dois eixos, sem órfãos ou destinos inexistentes.
+- [ ] Fechamento transitivo do impacto confrontado com testes e consumidores.
+- [ ] Decisão do Kernel vinculada ao escopo, snapshot, política e digest efetivos, verificada por mecanismo confiável.
