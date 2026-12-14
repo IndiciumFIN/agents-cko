@@ -23659,8 +23659,7 @@
       "automatic_merges": 0,
       "deleted_files": 0
     }
-  }
-,
+  },
   "targeted_template_review": {
     "scope": "TARGETED_16_ARTIFACT_CLASSIFICATION_AND_BYTE_PRESERVING_RELOCATION_NOT_APPROVAL",
     "observed_commit": "0750860a5c33a4ab7f7684352e7cbda228cd1429",
@@ -23779,8 +23778,7 @@
     "promotion_authorized": false,
     "functional_regression": "PENDING",
     "historical_references_preserved": true
-  }
-,
+  },
   "reorganization_task_completion_gate": {
     "revision": "1.0.0",
     "recorded_on": "2026-12-14",
@@ -24008,6 +24006,22 @@
         "limitations": [
           "Independent test replay NOT_RUN",
           "Real workbook validation HOLD"
+        ],
+        "lot_state": "OPEN"
+      },
+      {
+        "task": "L04",
+        "criterion": "F01 documentary consolidation and retirement",
+        "state": "PASS_SCOPE",
+        "source": "docs/F01_TECHNICAL_CLOSURE.md",
+        "destination": "management/f01-technical-closure.json",
+        "historical_commit": "0704d6fd0fc8c91212318de915ff3e30b52ff432",
+        "historical_blob": "007f15099b08a29517d1d17d81b1e79d8610fd0a",
+        "completed_physical_retirements_after_change": 13,
+        "total": 24,
+        "limitations": [
+          "Indexed search and selected consumer checks only; exhaustive consumer census pending",
+          "CI NOT_RUN"
         ],
         "lot_state": "OPEN"
       }

@@ -38,5 +38,19 @@
   ],
   "formal_approval": false,
   "production_authorized": false,
-  "promotion_authorized": false
+  "promotion_authorized": false,
+  "documentary_consolidation": {
+    "historical_document": {
+      "path": "docs/F01_TECHNICAL_CLOSURE.md",
+      "commit": "0704d6fd0fc8c91212318de915ff3e30b52ff432",
+      "git_blob": "007f15099b08a29517d1d17d81b1e79d8610fd0a"
+    },
+    "requirements": [
+      "Real Ed25519 proof must be revalidated in subsequent executions; portable bootstrap does not substitute for it.",
+      "F02 requires durable inputs and exact reproducibility.",
+      "Technical scope closure does not confer independent homologation, global approval or production authorization."
+    ],
+    "version_zero_preserved": true,
+    "medium_plus_preserved": true
+  }
 }
