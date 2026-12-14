@@ -1908,5 +1908,15 @@
     "production_authorized": false,
     "promotion_authorized": false,
     "ci": "PENDING_ORG08"
+  },
+  "historical_repository_census": {
+    "scope": "HISTORICAL_FIVE_SNAPSHOT_CENSUS_NOT_SEMANTIC_EQUIVALENCE_OR_RESTORATION",
+    "observed_commit": "3b53e0ffa8fe47e4d0a057caf78e4a791f24db69",
+    "source": "management/repository-reorganization.json#historical_repository_census",
+    "state": "FIVE_SNAPSHOT_METADATA_CENSUS_RECORDED_FULL_CONTENT_REPLAY_PENDING",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "ci": "PENDING_ORG08"
   }
 }

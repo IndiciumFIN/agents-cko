@@ -19,7 +19,17 @@ def consumers(term):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--historical", nargs="+", metavar="COMMIT", help="Full immutable commits; local output only")
     args = parser.parse_args()
+    if args.historical:
+        output = args.output.resolve()
+        if output.is_relative_to(ROOT.resolve()):
+            raise ValueError("historical content census output must be outside the repository")
+        result = historical_content(args.historical)
+        with output.open("x", encoding="utf-8") as out:
+            json.dump(result, out, ensure_ascii=False, indent=2)
+            out.write("\n")
+        return
     files = sorted(x.decode("utf-8") for x in git("ls-tree", "-r", "--name-only", "-z", "HEAD").split(b"\0") if x)
     audit = [p for p in files if p.startswith("audit/")]
     groups = ["audit/", "audit/engineering-evidence", "audit/legacy-census", "audit/legacy-review"]
@@ -138,6 +148,123 @@ def main():
     with args.output.open("x", encoding="utf-8") as out:
         json.dump(result, out, ensure_ascii=False, indent=2)
         out.write("\n")
+
+
+# Historical inspection is a separate opt-in mode; the existing live-path gate
+# and its callers remain unchanged. No Git mutation or import of historical code.
+def historical_content(refs):
+    import ast
+    import collections
+    import csv
+    import hashlib
+    import io
+    import re
+
+    filename_id = re.compile(r"^(AGCKO-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d{3})_", re.I)
+    citation = re.compile(r"\b(?:ISO(?:/IEC)?(?:/IEEE)?|IEC|IEEE|ABNT\s+NBR|RFC|NIST\s+SP)\s*[- ]?\d{3,}(?:[-.]\d+)*(?::\d{4})?\b", re.I)
+    def key_groups(entries, key):
+        found = collections.defaultdict(list)
+        for entry in entries:
+            value = key(entry)
+            if value:
+                found[value].append(entry["path"])
+        return [{"key": k, "paths": sorted(set(v))} for k,v in sorted(found.items()) if len(set(v))>1]
+    def tree(ref):
+        if not re.fullmatch(r"[a-f0-9]{40}", ref):
+            raise ValueError("immutable full commit required")
+        result = []
+        for row in git("ls-tree", "-r", "-z", "-l", ref).split(b"\0"):
+            if not row:
+                continue
+            meta, path = row.split(b"\t",1)
+            mode, kind, blob, size = meta.decode().split()
+            if kind == "blob":
+                result.append({"path":path.decode("utf-8"),"blob":blob,"size":int(size),"mode":mode})
+        return result
+    def inspect(raw, path):
+        suffix = Path(path).suffix.lower()
+        result = {"declared_ids": [], "citations": [], "definitions": [], "parse_state": "TEXT_NOT_PARSED"}
+        try:
+            source = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            result["parse_state"] = "BINARY_OR_UNSUPPORTED_ENCODING"
+            return result
+        result["citations"] = sorted(set(re.sub(r"\s+", " ", x.upper()) for x in citation.findall(source)))
+        result["normalized_text_sha256"] = hashlib.sha256(source.replace("\r\n","\n").encode()).hexdigest()
+        try:
+            if suffix == ".py":
+                parsed = ast.parse(source)
+                result["parse_state"] = "PYTHON_AST"
+                for node in ast.walk(parsed):
+                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and len(node.body) >= 3:
+                        # Includes signature, decorators and body; ignores location/formatting.
+                        # Exact AST similarity is a candidate, not behavioral equivalence.
+                        shape = ast.dump(node, include_attributes=False)
+                        result["definitions"].append({"name": node.name, "fingerprint": hashlib.sha256(shape.encode()).hexdigest()})
+            elif suffix == ".json":
+                doc = json.loads(source)
+                if isinstance(doc,dict):
+                    value = doc.get("artifact_id")
+                    if isinstance(value,str):
+                        result["declared_ids"].append(value)
+                    if isinstance(doc.get("$id"),str):
+                        result["schema_id"] = doc["$id"]
+                result["parse_state"] = "JSON"
+            elif suffix == ".csv":
+                first = source.splitlines()[0] if source.splitlines() else ""
+                reader = csv.DictReader(io.StringIO(source), delimiter=";" if first.count(";")>first.count(",") else ",")
+                result["declared_ids"] = sorted({row["artifact_id"] for row in reader if row.get("artifact_id")})
+                result["parse_state"] = "CSV"
+            elif suffix == ".md":
+                result["declared_ids"] = sorted(set(re.findall(r"^\|\s*Identificador canônico\s*\|\s*(AGCKO-[A-Z0-9-]+)\s*\|",source,re.M)))
+                result["parse_state"] = "MARKDOWN_DECLARED_ID_ONLY"
+            elif suffix in (".js",".ts",".sql",".rego",".sh",".yml",".yaml"):
+                result["parse_state"] = "TEXT_FINGERPRINT_ONLY_NO_LANGUAGE_PARSER"
+        except (SyntaxError, ValueError, csv.Error, TypeError):
+            result["parse_state"] = "PARSE_ERROR_REVIEW"
+        return result
+    snapshots = []
+    cache = {}
+    for ref in refs:
+        entries = tree(ref)
+        for e in entries:
+            # The same blob may be interpreted differently under different extensions.
+            cache_key = (e["blob"], Path(e["path"]).suffix.lower())
+            if cache_key not in cache:
+                if e["size"] > 16*1024*1024:
+                    cache[cache_key] = {"parse_state":"SIZE_LIMIT_HOLD","declared_ids":[],"citations":[],"definitions":[]}
+                else:
+                    raw = git("cat-file","blob",e["blob"])
+                    if len(raw) != e["size"]:
+                        raise ValueError("blob size mismatch")
+                    cache[cache_key] = inspect(raw,e["path"])
+            e.update(cache[cache_key])
+            match = filename_id.match(Path(e["path"]).name)
+            e["filename_id"] = match.group(1).upper() if match else None
+        fn = collections.defaultdict(list)
+        for e in entries:
+            for d in e["definitions"]:
+                fn[d["fingerprint"]].append({"path":e["path"],"name":d["name"]})
+        declared = collections.defaultdict(set)
+        for e in entries:
+            for ident in e["declared_ids"]:
+                declared[ident].add(e["path"])
+        snapshots.append({"commit":ref,"files":len(entries),
+                          "exact_duplicates":key_groups(entries,lambda x:x["blob"]),
+                          "normalized_text_candidates":key_groups(entries,lambda x:x.get("normalized_text_sha256")),
+                          "filename_id_collisions":key_groups(entries,lambda x:x["filename_id"]),
+                          "declared_id_collisions":[{"id":k,"paths":sorted(v)} for k,v in sorted(declared.items()) if len(v)>1],
+                          "filename_declared_id_mismatches":[{"path":e["path"],"filename_id":e["filename_id"],"declared_ids":e["declared_ids"]} for e in entries if e["filename_id"] and e["declared_ids"] and e["filename_id"] not in e["declared_ids"]],
+                          "python_function_candidates":[{"fingerprint":k,"definitions":v} for k,v in sorted(fn.items()) if len({x["path"] for x in v})>1],
+                          "citation_tokens":sorted({v for e in entries for v in e["citations"]}),
+                          "parse_states":dict(collections.Counter(e["parse_state"] for e in entries)),
+                          "records":entries})
+    return {"scope":"OFFLINE_HISTORICAL_CONTENT_CANDIDATES_NOT_SEMANTIC_EQUIVALENCE",
+            "snapshots":snapshots,"automatic_merges":0,"formal_approval":False,"production_authorized":False,
+            "promotion_authorized":False,"limitations":["Citation tokens are not a normative identity count; editions and authorities require review.",
+            "JS/SQL/Rego/Shell/YAML text fingerprints are not AST or execution equivalence.",
+            "No historical code executed; parse failures, size skips and binary files remain reviewable.",
+            "Keep output in authorized local custody; do not publish historical text or findings indiscriminately."]}
 
 if __name__ == "__main__":
     main()

@@ -41,3 +41,15 @@ python tests/pilots/normative-r17/audit_recovery_bundle.py /caminho/privado/agen
 ```
 
 O resultado em `normative_recovery_offline_replay` registra 134.800 células, quatro testes sintéticos e duas mutações privadas rejeitadas. A CI existente descobre apenas os testes sintéticos; o corpus não deve ser copiado para o GitHub público. Integridade referencial não é aprovação da semântica do índice. F03 OPEN e ORG-08 HOLD.
+
+## Censo histórico global
+
+O registro `historical_repository_census` em [repository-reorganization.json](../management/repository-reorganization.json) compara cinco commits imutáveis (1.343, 1.489, 663, 440 e 449 arquivos). Dos 1.123 caminhos do snapshot pré-reorganização sem correspondência direta por caminho, blob ou ID de nome, 609 estão preservados byte a byte no NOR-009 e 164 eram estruturas vazias; os demais 350 estão discriminados com hash, estado e eventual destino. Rotas registradas e nomes de testes coincidentes não provam equivalência funcional. A baseline privada R11 apresenta cinco colisões de chave fraca (10 registros), zero colisões de chave família/edição, três grupos de designação repetida e quatro identidades sem fonte primária; não há fusão automática. Preservar a independência dos dois gates de evidência. Não declarar mais de 300 normativos por contagem de tokens de citações.
+
+O modo `--historical` de [reorganization_reference_census.py](../tests/reorganization_reference_census.py) é um piloto somente leitura que, em checkout Git completo e autorizado, examina blobs, IDs declarados, fingerprints textuais, funções Python AST e tokens de citações. JavaScript, SQL, Rego, Shell e YAML têm comparação textual, não equivalência executável. O relatório deve ser salvo fora do checkout, em custódia local autorizada. Exemplo:
+
+```sh
+python tests/reorganization_reference_census.py --historical 3b53e0ffa8fe47e4d0a057caf78e4a791f24db69 2fe100bd7636b04fc5c22b0434b21602e2eb4291 0e1740017bb2634ca1842a8eec35d220211dd056 1896ae0e6e62d15d881c4d8bc8d530c61f439d6a 51297b6b83b5822f80b310c09fe09e69991ce3a1 --output /caminho/privado/censo-historico.json
+```
+
+O modo de análise de conteúdo integral ainda requer execução em checkout completo; não foi realizada clonagem nesta sessão. F03 OPEN e ORG-08 HOLD.
