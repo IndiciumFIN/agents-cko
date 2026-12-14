@@ -90,6 +90,7 @@ CHECKS = {
         ("document_requirement_review", [PY, "scripts/prepare_document_requirement_review.py"]),
         ("document_requirement_review_tests", [PY, "tests/test_document_requirement_review.py"]),
         ("document_representation_review", [PY, "scripts/document_representation_review.py"]),
+        ("sheet_projection_contract_tests", [PY, "tests/test_sheet_projection_contract.py"]),
         ("product_architecture", [PY, "scripts/verify_product_architecture.py"]),
         ("product_architecture_tests", [PY, "tests/test_product_architecture.py"]),
         ("document_lifecycle_candidate_tests", [PY, "tests/test_document_lifecycle_candidates.py"]),

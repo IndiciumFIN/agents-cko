@@ -4336,14 +4336,17 @@
         "byte_identity_preserved": true
       },
       {
-        "path": "templates/normative-r17/handoff.json",
+        "path": "management/AGCKO-NRM-HOF-001_REGISTRO_CUSTODIA_R17.json",
+        "historical_paths": [
+          "templates/normative-r17/handoff.json"
+        ],
         "artifact_id": "AGCKO-NRM-HOF-001",
         "profile": "REG",
         "basis": "Manifesto de handoff e custódia da baseline normativa R17; não é autorização de aquisição ou publicação.",
         "identity_state": "PROPOSED_NEW",
         "git_blob": "b64234faa9bf019f2146d26b825f638a7c0cee73",
         "disposition": "STAGING_R17_CI_PENDING",
-        "proposed_path": "templates/normative-r17/handoff.json",
+        "proposed_path": "management/AGCKO-NRM-HOF-001_REGISTRO_CUSTODIA_R17.json",
         "approval": false,
         "production_authorized": false,
         "assignment_authority": "CANDIDATE_ID_BRANCH_STAGING_NOT_FORMAL_HOMOLOGATION",
@@ -23717,6 +23720,14 @@
         "destination": "management/semantic-reconciliation.json",
         "classification": "FILLED_RECONCILIATION_REGISTER",
         "git_blob": "61a7d33b1d33286b07656b07dd6e522b139cc24a",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      },
+      {
+        "source": "templates/normative-r17/handoff.json",
+        "destination": "management/AGCKO-NRM-HOF-001_REGISTRO_CUSTODIA_R17.json",
+        "classification": "CUSTODY_RECORD_NOT_REUSABLE_TEMPLATE",
+        "git_blob": "b64234faa9bf019f2146d26b825f638a7c0cee73",
         "mode": "100644",
         "byte_identity_preserved": true
       }

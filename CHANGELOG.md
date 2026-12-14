@@ -2,6 +2,10 @@
 
 Este registro distingue marcos candidatos de engenharia de releases formalmente homologadas. Os identificadores são rótulos documentais; não implicam tag Git, release assinada ou implantação produtiva. Novas entradas em português; histórico preservado.
 
+## Custódia e contrato de projeção R17 — 2026-12-13 (candidato)
+
+- Mover o registro de custódia `handoff.json`, byte a byte, de `templates/normative-r17/` para `management/AGCKO-NRM-HOF-001_REGISTRO_CUSTODIA_R17.json`; atualizar referências e o registro de reorganização. Incluir teste do contrato `sheet-projection.schema.json` contra a saída do conversor, com dados sintéticos, no lote L03. Estado `HOLD` mantido; sem aprovação, aquisição ou publicação de corpus restrito.
+
 ## Tratamento de revisão documental — 2026-12-13
 
 - Registrar A1–A10 e R1–R9, pontos de controle propostos, observação administrativa datada e evidência do ciclo de vida descartável. Documentar convenções e índice de artefatos extensos. Sem concessão de licença, alteração de baseline ou aprovação formal.
