@@ -1918,5 +1918,14 @@
     "production_authorized": false,
     "promotion_authorized": false,
     "ci": "PENDING_ORG08"
+  },
+  "bounded_global_review": {
+    "scope": "BOUNDED_SINGLE_MACROLOT_REVIEW_NOT_FULL_CONTENT_CENSUS",
+    "observed_commit": "47fe64b689cf1c3d2d5ced74e9d3d877c864d58a",
+    "source": "management/repository-reorganization.json#bounded_global_review",
+    "state": "EIGHT_HISTORICAL_DISPOSITIONS_RECORDED_FULL_CONTENT_SCAN_HOLD",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false
   }
 }

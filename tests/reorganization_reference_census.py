@@ -20,7 +20,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--historical", nargs="+", metavar="COMMIT", help="Full immutable commits; local output only")
+    parser.add_argument("--all-recovery", action="store_true",
+                        help="Scan the recorded historical snapshots and current HEAD in one read-only command")
     args = parser.parse_args()
+    if args.all_recovery:
+        if args.historical:
+            parser.error("--all-recovery and --historical are mutually exclusive")
+        record = json.loads((ROOT / "management/repository-reorganization.json").read_bytes())
+        refs = [row["commit"] for row in record["historical_repository_census"]["snapshots"]]
+        refs.append(git("rev-parse", "HEAD").decode().strip())
+        args.historical = list(dict.fromkeys(refs))
     if args.historical:
         output = args.output.resolve()
         if output.is_relative_to(ROOT.resolve()):
@@ -253,6 +262,7 @@ def historical_content(refs):
                           "exact_duplicates":key_groups(entries,lambda x:x["blob"]),
                           "normalized_text_candidates":key_groups(entries,lambda x:x.get("normalized_text_sha256")),
                           "filename_id_collisions":key_groups(entries,lambda x:x["filename_id"]),
+                          "schema_id_collisions":key_groups(entries,lambda x:x.get("schema_id")),
                           "declared_id_collisions":[{"id":k,"paths":sorted(v)} for k,v in sorted(declared.items()) if len(v)>1],
                           "filename_declared_id_mismatches":[{"path":e["path"],"filename_id":e["filename_id"],"declared_ids":e["declared_ids"]} for e in entries if e["filename_id"] and e["declared_ids"] and e["filename_id"] not in e["declared_ids"]],
                           "python_function_candidates":[{"fingerprint":k,"definitions":v} for k,v in sorted(fn.items()) if len({x["path"] for x in v})>1],

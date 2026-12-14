@@ -57,6 +57,23 @@ class HistoricalCensusTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(changed)
 
+    def test_eight_historical_dispositions(self):
+        register = json.loads((ROOT/"management/repository-reorganization.json").read_bytes())
+        batch = register["bounded_global_review"]
+        expected = {x["path"]:x["git_blob"] for x in
+                    self.record["historical_preorganization"]["other_unmatched_records"]
+                    if x["state"] == "UNRESOLVED"}
+        self.assertEqual(len(batch["records"]), 8)
+        self.assertEqual({x["path"]:x["git_blob"] for x in batch["records"]}, expected)
+        self.assertTrue(all(x["automatic_restore"] is False for x in batch["records"]))
+        self.assertTrue(all((ROOT/p).is_file() for x in batch["records"] for p in x["current_routes"]))
+        self.assertEqual(batch["reconciliation"]["embedded_exact"], 609)
+        self.assertEqual(batch["reconciliation"]["restricted_digests_in_current_gate"], 5)
+        self.assertEqual(batch["automatic_merges"], 0)
+        self.assertEqual(batch["deleted_files"], 0)
+        self.assertTrue(all(batch[k] is False for k in ("formal_approval", "production_authorized", "promotion_authorized")))
+        self.assertEqual(batch["remaining"]["unmatched_historical_revision_rows"], 105)
+
     def test_reject_approval(self):
         changed = copy.deepcopy(self.record)
         changed["production_authorized"] = True
