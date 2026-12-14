@@ -13,6 +13,18 @@ O acervo original é preservado no histórico Git e no [manifesto de migração]
 
 A pasta history/ foi excluída da árvore ativa; referências históricas usam commit fixo, sem recriar arquivos. A versão zero permanece preservada; a frente normativa pública R17–R22 foi integrada pelas PRs #8 e #9. O acervo privado não foi incorporado.
 
+## Revalidação de edições externas — 2026-12-13
+
+O NOR-010 registra perfis técnicos fixados, não um catálogo das edições mais recentes. A consulta às fontes oficiais identificou as seguintes edições posteriores:
+
+| Perfil | Versão fixada | Edição posterior identificada | Fonte oficial | Disposição |
+|---|---|---|---|---|
+| N01 CycloneDX | 1.6 | 1.7 | [Especificação](https://cyclonedx.org/specification/overview/) | HOLD de migração |
+| N02 SPDX | 2.3 | 3.0 | [Especificações](https://spdx.dev/use/specifications/) | HOLD de migração |
+| N06 CSAF | 2.0 | 2.1 | [OASIS](https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html) | HOLD de migração e de insumos externos |
+
+A observação não altera os perfis fixados, schemas, pins, direitos ou estados de aprovação. Antes de migrar, reconciliar edição e status de publicação, compatibilidade de schemas e ferramentas, direitos, consumidores, testes positivos e adversariais e revisão independente. Não presumir equivalência entre versões. Os outros seis perfis do NOR-010 não foram revalidados nesta rodada. Medium+ e Versão Zero permanecem preservados.
+
 ## Implementação externa de referência — CVSS 4.0
 
 O código JavaScript original da FIRST está em [scripts/cvss4/](../scripts/cvss4/), separado dos referenciais documentais. A [licença](../.github/administration/cvss4/LICENSE) e o [registro de proveniência](../.github/administration/cvss4/PROVENANCE.json) estão na administração de engenharia. O adaptador próprio fica em [scripts/normative_cvss.py](../scripts/normative_cvss.py); testes em [tests/test_normative_integration.py](../tests/test_normative_integration.py). Os sete arquivos de origem foram preservados sem modificação. O cálculo é diagnóstico, não certificação, aprovação de licença ou autorização operacional; as decisões existentes e o Medium+ permanecem intactos.
