@@ -56,10 +56,10 @@ O modo de análise de conteúdo integral ainda requer execução em checkout com
 
 ## Comando único de censo global
 
-O registro `bounded_global_review` classifica os oito caminhos históricos restantes, preserva 609 blobs e cinco digests restritos, e confronta as quatro populações do backlog mestre. A revisão dos 13 arquivos de políticas, cinco JS e 14 candidatos POL não implica equivalência funcional. A tentativa de leitura integral dos 450 arquivos atingiu o limite do conector e não foi concluída. Em checkout Git completo, o modo único abaixo lê os snapshots fixados e o HEAD, sem alterar fontes ou publicar o relatório:
+O registro `bounded_global_review` classifica os oito caminhos históricos restantes, preserva 609 blobs e cinco digests restritos, e confronta as quatro populações do backlog mestre. A revisão dos 13 arquivos de políticas, cinco JS e 14 candidatos POL não implica equivalência funcional. A tentativa de leitura integral dos 450 arquivos atingiu o limite do conector e não foi concluída. Em checkout Git completo, o modo único abaixo lê os snapshots fixados e o HEAD, sem alterar fontes, criar arquivo de saída ou publicar caminhos individuais:
 
 ```sh
-python tests/reorganization_reference_census.py --all-recovery --output /caminho/privado/censo-global.json
+python -B tests/reorganization_reference_census.py --all-recovery --summary-only
 ```
 
 O comando requer histórico local completo; ainda não executado neste ambiente. Os 105 registros históricos e as rotas pendentes mantêm revisão aberta. Nenhum gate promovido.
