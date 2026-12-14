@@ -12,7 +12,7 @@ KEYS=("postgres","opa","development")
 def run(*args, **kwargs):
     return subprocess.run(args,check=True,timeout=600,**kwargs)
 def candidate(key):
-    data=json.loads((ROOT/"templates/container-remediation.json").read_text())
+    data=json.loads((ROOT/"tests/fixture_container_candidates.json").read_text())
     if data["auto_promotion"] is not False or set(data["images"])!=set(KEYS):
         raise ValueError("unexpected remediation scope")
     tag=data["images"][key]["tag"]
@@ -32,7 +32,7 @@ def pinned(tag,digests):
     return tag+"@"+ds.pop()
 def candidate_ref(key):
     tag=candidate(key)
-    data=json.loads((ROOT/"templates/container-remediation.json").read_text())
+    data=json.loads((ROOT/"tests/fixture_container_candidates.json").read_text())
     digest=data["images"][key]["digest"]
     if not re.fullmatch(r"sha256:[0-9a-f]{64}",digest):
         raise ValueError("invalid reviewed candidate digest")

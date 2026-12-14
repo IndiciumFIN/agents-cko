@@ -2,6 +2,24 @@
 import json
 from pathlib import Path, PurePosixPath
 
+def targeted_moves(root):
+    registry = Path(root) / "management/repository-reorganization.json"
+    if not registry.is_file():
+        return {}
+    data = json.loads(registry.read_text(encoding="utf-8"))
+    rows = data.get("targeted_template_review", {}).get("moves", [])
+    moves = {r["source"]: r["destination"] for r in rows}
+    if len(moves) != len(rows) or len(set(moves.values())) != len(rows):
+        raise ValueError("duplicate targeted move")
+    for source, dest in moves.items():
+        for name in (source, dest):
+            p = PurePosixPath(name)
+            if p.is_absolute() or ".." in p.parts or not p.parts or p.as_posix() != name or "\\" in name or ":" in name:
+                raise ValueError("unsafe targeted move")
+        if dest in moves:
+            raise ValueError("chained targeted move")
+    return moves
+
 def records(root):
     registry = Path(root) / "management/repository-reorganization.json"
     if not registry.is_file():
@@ -36,7 +54,8 @@ def records(root):
             else:
                 raise ValueError("unknown ORG-01 disposition")
         result.append(r)
-    return result
+    moves = targeted_moves(root)
+    return [dict(r, destination=moves.get(r["destination"], r["destination"])) for r in result]
 
 def resolve(root, original):
     name = str(original)
@@ -46,6 +65,7 @@ def resolve(root, original):
     if matches and matches[0].get("retired_historical_only"):
         raise ValueError("retired artifact; use the immutable historical reference: "+name)
     target = matches[0]["destination"] if matches else name
+    target = targeted_moves(root).get(target, target)
     p = PurePosixPath(target)
     if p.is_absolute() or ".." in p.parts or not p.parts or p.as_posix() != target or "\\" in target or ":" in target:
         raise ValueError("unsafe artifact path")

@@ -57,6 +57,21 @@ class LayoutResolutionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 resolve(root,"audit/cutover.json")
 
+    def test_targeted_relocation_preserves_original_alias(self):
+        from reorganization_layout import resolve
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry = self.fixture(root, [])
+            data = json.loads(registry.read_text())
+            data["targeted_template_review"] = {"moves":[{"source":"tests/test_old.py","destination":"tests/test_current.py"}]}
+            registry.write_text(json.dumps(data))
+            self.assertEqual(resolve(root,"scripts/test_old.py"),root/"tests/test_current.py")
+            self.assertEqual(resolve(root,"tests/test_old.py"),root/"tests/test_current.py")
+            data["targeted_template_review"]["moves"].append({"source":"tests/test_old.py","destination":"tests/other.py"})
+            registry.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                resolve(root,"scripts/test_old.py")
+
     def test_invalid_overlay_fails_closed(self):
         from reorganization_layout import resolve
         with tempfile.TemporaryDirectory() as tmp:

@@ -55,12 +55,14 @@ class GlobalRecoveryTests(unittest.TestCase):
         self.assertTrue(all(x["effective_outcome"] == "HOLD_RIGHTS" for x in rights))
         legacy = load("normative/AGCKO-NOR-009_RECONCILIACAO_REFERENCIAIS.json")
         self.assertEqual(len(legacy["groups"]), self.record["identity_reconciliation"]["public_legacy_ids_matched_as_aliases"])
-        architecture = load("templates/architecture-product-v1.json")
+        architecture = load("docs/architecture/product-architecture-index.json")
         self.assertEqual({x["id"]: x["canonical_refs"] for x in architecture["modules"]},
                          {x["id"]: x["canonical_refs"] for x in self.record["module_routes"]})
+        register = load("management/repository-reorganization.json")
+        moves = {r["source"]:r["destination"] for r in register.get("targeted_template_review", {}).get("moves", [])}
         for lot in self.record["lots"]:
             for path in lot["paths"]:
-                self.assertTrue((ROOT / path).is_file(), path)
+                self.assertTrue((ROOT / moves.get(path,path)).is_file(), path)
 
     def test_reject_promotion(self):
         for key in ("formal_approval", "production_authorized", "promotion_authorized", "external_acquisition_authorized"):

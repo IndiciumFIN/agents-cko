@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 def read(n):
-    paths = {"execution-backlog.json": "management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json", "architecture-product-v1.json": "templates/architecture-product-v1.json", "version-zero.json": "versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json", "prospective-acceptance-scope.json": "templates/prospective-acceptance-scope.json", "f01-technical-closure.json": "management/f01-technical-closure.json"}
+    paths = {"execution-backlog.json": "management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json", "product-architecture-index.json": "docs/architecture/product-architecture-index.json", "version-zero.json": "versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json", "prospective-acceptance-scope.json": "templates/prospective-acceptance-scope.json", "f01-technical-closure.json": "management/f01-technical-closure.json"}
     if n not in paths:
         raise ValueError("unknown backlog source: "+n)
     return json.loads((ROOT/paths[n]).read_bytes())
@@ -27,7 +27,7 @@ def main():
     official=json.loads((ROOT/"management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json").read_bytes())["rows"]
     require({r["id"]:r["status"] for r in m["official"]}=={r["id"]:r["status"] for r in official} and len(m["official"])==14,"official coverage")
     require(all(set(r["lots"])<=set(lots) for r in m["official"]),"official routes")
-    arch=read("architecture-product-v1.json")["modules"]
+    arch=read("product-architecture-index.json")["modules"]
     require(len(m["modules"])==15 and {r["id"]:(r["implementation_state"],r["acceptance_state"],r["approval"]) for r in m["modules"]}=={r["id"]:(r["implementation_state"],r["acceptance_state"],r["approval"]) for r in arch},"architecture coverage")
     require(all(r["lot"] in lots for r in m["modules"]),"module routes")
     require(m["baseline_commit"]==read("version-zero.json")["source"]["commit"],"zero boundary")

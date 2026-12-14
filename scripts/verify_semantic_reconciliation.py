@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = "templates/semantic-reconciliation-rc62.json"
+REGISTER = "management/semantic-reconciliation.json"
 
 
 def require(ok, reason):

@@ -108,7 +108,7 @@ def main():
                                 json.loads((ROOT/".devcontainer/devcontainer.json").read_text()))
     sources=pin_sources()
     verify_consumers(inv,sources)
-    policy=json.loads((ROOT/"templates/container-pin-policy.json").read_text())
+    policy=json.loads((ROOT/"templates/container-pin-contract.json").read_text())
     verify_required_consumers(inv,sources,policy)
     print(f"PASS: {count} observed images pinned across scoped execution configurations")
 

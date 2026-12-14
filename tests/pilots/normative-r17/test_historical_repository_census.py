@@ -66,7 +66,8 @@ class HistoricalCensusTests(unittest.TestCase):
         self.assertEqual(len(batch["records"]), 8)
         self.assertEqual({x["path"]:x["git_blob"] for x in batch["records"]}, expected)
         self.assertTrue(all(x["automatic_restore"] is False for x in batch["records"]))
-        self.assertTrue(all((ROOT/p).is_file() for x in batch["records"] for p in x["current_routes"]))
+        moves = {r["source"]:r["destination"] for r in register.get("targeted_template_review", {}).get("moves", [])}
+        self.assertTrue(all((ROOT/moves.get(p,p)).is_file() for x in batch["records"] for p in x["current_routes"]))
         self.assertEqual(batch["reconciliation"]["embedded_exact"], 609)
         self.assertEqual(batch["reconciliation"]["restricted_digests_in_current_gate"], 5)
         self.assertEqual(batch["automatic_merges"], 0)

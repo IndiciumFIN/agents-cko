@@ -73,6 +73,14 @@ def main():
     inventory = json.loads((ROOT / "management/repository-reorganization.json").read_text(encoding="utf-8"))
     registry = inventory["template_identity_reconciliation"]
     bulk = inventory["bulk_reorganization"]
+    from reorganization_layout import targeted_moves
+    relocated = targeted_moves(ROOT)
+    for source, dest in relocated.items():
+        if source in files or dest not in files:
+            raise ValueError("targeted relocation drift: "+source)
+    for row in inventory.get("targeted_template_review", {}).get("moves", []):
+        if git("rev-parse", inventory["targeted_template_review"]["observed_commit"]+":"+row["source"]).decode().strip() != row["git_blob"] or git("rev-parse", "HEAD:"+row["destination"]).decode().strip() != row["git_blob"]:
+            raise ValueError("targeted relocation blob drift: "+row["source"])
     changes = [r for r in bulk["records"] if r["source"] != r["destination"]]
     # Historical manifest data is not rewritten. Track consumers for explicit correction.
     bulk_rows = []
@@ -101,6 +109,7 @@ def main():
             if entry["disposition"] != "ACTIVE_RECLASSIFIED":
                 raise ValueError("invalid disposition: "+old)
             new = entry["destination"]
+        new = relocated.get(new, new)
         if new not in files:
             raise ValueError("staged move missing: "+old)
         actual_blob = git("rev-parse", "HEAD:"+new).decode().strip()
@@ -116,6 +125,7 @@ def main():
     final_audit = inventory.get("audit_final_cleanup", {})
     for r in final_audit.get("moves", []):
         old, new = r["source"], r["destination"]
+        new = relocated.get(new, new)
         if old in files or new not in files or git("rev-parse", "HEAD:"+new).decode().strip() != r["git_blob"]:
             raise ValueError("audit input move drift: "+old)
         if new.startswith("templates/"):
@@ -145,6 +155,8 @@ def main():
     for r in registry["records"]:
         if str(r.get("disposition", "")).startswith("STAGING") and r["path"].startswith("templates/"):
             expected.add(r["path"])
+    expected = {relocated.get(p, p) for p in expected}
+    expected = {p for p in expected if p.startswith("templates/")}
     if observed != expected:
         raise ValueError("template population drift")
     for r in registry["records"]:

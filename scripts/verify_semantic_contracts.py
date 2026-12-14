@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTER = "templates/semantic-contracts-rc63.json"
+REGISTER = "templates/semantic-contracts.json"
 
 
 def require(ok, reason):
@@ -14,8 +14,8 @@ def require(ok, reason):
 
 def load_inputs(root=ROOT):
     report = json.loads((root / REGISTER).read_text(encoding="utf-8"))
-    require(report["source_register"] in ("audit/semantic-reconciliation-rc62.json", "templates/semantic-reconciliation-rc62.json"), "unexpected source register identity")
-    raw = (root / "templates/semantic-reconciliation-rc62.json").read_bytes()
+    require(report["source_register"] in ("audit/semantic-reconciliation-rc62.json", "templates/semantic-reconciliation-rc62.json", "management/semantic-reconciliation.json"), "unexpected source register identity")
+    raw = (root / "management/semantic-reconciliation.json").read_bytes()
     blob = hashlib.sha1(("blob %d\0" % len(raw)).encode() + raw).hexdigest()
     require(blob == report["source_register_git_blob"], "source register drift")
     return json.loads(raw), report

@@ -12,7 +12,7 @@ Interface candidata JSON/WSGI de observações, ligada aos ensaios nativos e à 
 
 ## Arquitetura do produto — desenho v1.0.0
 
-[Arquitetura instanciada](docs/architecture/PRODUCT_ARCHITECTURE.md) · [Decisões](docs/architecture/ADR_REGISTER.md) · [Interfaces](docs/architecture/RUNTIME_CONTRACTS.md) · [Aceite e operação](docs/architecture/ACCEPTANCE_AND_OPERATIONS.md) · [Matriz rastreável](templates/architecture-product-v1.json). Cobertura de desenho dos 15 módulos, sem homologação ou implantação. A versão zero e os snapshots canônicos de referência permanecem congelados; revisões candidatas na árvore ativa são reconciliadas separadamente, sem inferência de equivalência semântica.
+[Arquitetura instanciada](docs/architecture/PRODUCT_ARCHITECTURE.md) · [Decisões](docs/architecture/ADR_REGISTER.md) · [Interfaces](docs/architecture/RUNTIME_CONTRACTS.md) · [Aceite e operação](docs/architecture/ACCEPTANCE_AND_OPERATIONS.md) · [Matriz rastreável](docs/architecture/product-architecture-index.json). Cobertura de desenho dos 15 módulos, sem homologação ou implantação. A versão zero e os snapshots canônicos de referência permanecem congelados; revisões candidatas na árvore ativa são reconciliadas separadamente, sem inferência de equivalência semântica.
 
 ## Decisão de arquitetura
 

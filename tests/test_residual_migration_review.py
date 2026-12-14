@@ -6,8 +6,8 @@ from residual_migration_review import derive_residual, load, residual_review, mi
 class ResidualMigrationTests(unittest.TestCase):
     def inputs(self):
         return (load("templates/AGCKO-DAT-004_MODELO_LOGICO.json"),
-                load("templates/field-identity-review-rc94.json"),
-                load("templates/semantic-contracts-rc63.json"), load(REGISTER))
+                load("management/field-identity-review.json"),
+                load("templates/semantic-contracts.json"), load(REGISTER))
 
     def test_full_population(self):
         result = residual_review(*self.inputs())

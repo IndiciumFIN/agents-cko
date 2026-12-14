@@ -8,7 +8,7 @@ import subprocess
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tests"))
 from reorganization_layout import resolve
-REGISTER="templates/architecture-product-v1.json"
+REGISTER="docs/architecture/product-architecture-index.json"
 SOURCE_COMMIT="222c40f563e637fcec3d6c8687b3054b9193a401"
 
 def require(ok,message):

@@ -23657,4 +23657,116 @@
       "deleted_files": 0
     }
   }
+,
+  "targeted_template_review": {
+    "scope": "TARGETED_16_ARTIFACT_CLASSIFICATION_AND_BYTE_PRESERVING_RELOCATION_NOT_APPROVAL",
+    "observed_commit": "0750860a5c33a4ab7f7684352e7cbda228cd1429",
+    "source_files": 450,
+    "reviewed": 16,
+    "moves": [
+      {
+        "source": "templates/architecture-product-v1.json",
+        "destination": "docs/architecture/product-architecture-index.json",
+        "classification": "INSTANTIATED_PRODUCT_DESIGN",
+        "git_blob": "95104a01c4eb273d9399aa9f639bc3fe201779ae",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      },
+      {
+        "source": "templates/container-pin-policy.json",
+        "destination": "templates/container-pin-contract.json",
+        "classification": "DERIVED_PIN_CONTRACT",
+        "git_blob": "a7d0b40b98dd488b455b766ff44132718d8e9e59",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      },
+      {
+        "source": "templates/container-remediation.json",
+        "destination": "tests/fixture_container_candidates.json",
+        "classification": "EVALUATION_ONLY_FIXTURE",
+        "git_blob": "6fb8da1046c6878a73201a6f1725b0e8a8045fcf",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      },
+      {
+        "source": "templates/field-identity-review-rc94.json",
+        "destination": "management/field-identity-review.json",
+        "classification": "FILLED_CANDIDATE_REVIEW_REGISTER",
+        "git_blob": "2dc648d1beddb1b74aa2a9562036d516661b604c",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      },
+      {
+        "source": "templates/residual-contracts-rc95.json",
+        "destination": "templates/residual-contracts.json",
+        "classification": "DERIVED_CANDIDATE_CONTRACT",
+        "git_blob": "c126492d42d4d1e8ecc05cbabcba84ed2f3cc8de",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      },
+      {
+        "source": "templates/semantic-contracts-rc63.json",
+        "destination": "templates/semantic-contracts.json",
+        "classification": "DERIVED_CANDIDATE_CONTRACT",
+        "git_blob": "46c0af5375c826dd96936a7fa9aca01ac06d0980",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      },
+      {
+        "source": "templates/semantic-reconciliation-rc62.json",
+        "destination": "management/semantic-reconciliation.json",
+        "classification": "FILLED_RECONCILIATION_REGISTER",
+        "git_blob": "61a7d33b1d33286b07656b07dd6e522b139cc24a",
+        "mode": "100644",
+        "byte_identity_preserved": true
+      }
+    ],
+    "retained": [
+      {
+        "path": "templates/AGCKO-TST-001_CASOS_RESULTADOS.json",
+        "git_blob": "396942548a3e892e70601c55b9ce7b29cd74c121"
+      },
+      {
+        "path": "templates/cvss-score.schema.json",
+        "git_blob": "8c3a2b1e2ba738e4ffa40be7a40ade6bb791d877"
+      },
+      {
+        "path": "templates/divergence-class.schema.json",
+        "git_blob": "7a74382bbebf42ef1d621d199935bbe996d4243a"
+      },
+      {
+        "path": "templates/engineering_template.yml",
+        "git_blob": "90223e89036cfb96e0cc22ff97be72415039c6b8"
+      },
+      {
+        "path": "templates/normative-observations.schema.json",
+        "git_blob": "e8d58a6e28af90b5cf985c29db70d4155edab060"
+      },
+      {
+        "path": "templates/pull_request_template.md",
+        "git_blob": "c2ec18fb1cd8630ec26f2566ac25b7ba0ac44c5d"
+      },
+      {
+        "path": "templates/source-observation.schema.json",
+        "git_blob": "0b54dfa6e6d64a45bd7e34ced1dae1e225b0ad9a"
+      },
+      {
+        "path": "templates/vex-interoperability-contract.json",
+        "git_blob": "4e8ec84f2912bf93227f602baaeb5457227850ac"
+      }
+    ],
+    "deferred": [
+      {
+        "path": "templates/prospective-acceptance-scope.json",
+        "reason": "EXACT_SCOPE_REVISION_PROJECTION_IN_MASTER_BACKLOG_INDEPENDENT_COMPARISON_RETAINED_PENDING_REGRESSION"
+      }
+    ],
+    "new_artifacts": 0,
+    "deleted_artifacts": 0,
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "functional_regression": "PENDING",
+    "historical_references_preserved": true
+  }
 }
