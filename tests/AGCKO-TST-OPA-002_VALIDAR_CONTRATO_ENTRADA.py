@@ -3,7 +3,7 @@ import copy, importlib.util, pathlib, sys
 root=pathlib.Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location("validator", sys.argv[2] if len(sys.argv)>2 else root/"AGCKO-OPA-005_VALIDADOR_SCHEMA.py")
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-v=mod.SchemaValidator(sys.argv[1] if len(sys.argv)>1 else root/"AGCKO-OPA-004_CONTRATO_ENTRADA_AUTORIZACAO.json")
+v=mod.SchemaValidator(sys.argv[1] if len(sys.argv)>1 else root.parent/"templates"/"AGCKO-OPA-004_CONTRATO_ENTRADA_AUTORIZACAO.json")
 h="a"*64
 p={"context":{"verified":True,"policy_version":"0.1.0","now_ns":100,"kill_switch":False,"within_limits":True,"audit_ready":True,"trace_id":"t","request_id":"q"},"agent":{"id":"a","version":"1","tenant_id":"t","status":"active"},"action":{"id":"x","tenant_id":"t","prohibited":False,"financial":False,"contractual":False,"irreversible":False,"external":False,"risk_level":"low","operation":"read","resource_id":"r","digest":h},"tool":{"id":"tool","version":"1","risk_level":"low"},"rights":{"decision":"ALLOW","verified":True,"action_digest":h,"tenant_id":"t","expires_ns":200},"permissions":[{"verified":True,"agent_id":"a","agent_version":"1","tenant_id":"t","tool_id":"tool","tool_version":"1","operation":"read","resource_id":"r","expires_ns":200}]}
 cases=[("valid",p,True)]

@@ -30,9 +30,11 @@ def zero_bytes(path):
 
 def main():
     require(git("rev-parse", ZERO+"^{tree}").decode().strip()==ZERO_TREE, "zero tree drift")
-    for path in (REGISTER, ".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json",
-                 "scripts/medium_plus_policy.py"):
-        require(git("show", BASE+":"+path)==(ROOT/path).read_bytes(), "protected reference drift: "+path)
+    for path, base_path in (
+            (REGISTER, "audit/version-zero.json"),
+            (".github/administration/AGCKO-GH-010_INVENTARIO_DEPENDENCIAS_ENGENHARIA.json", "audit/action-dependencies.json"),
+            ("scripts/medium_plus_policy.py", "scripts/medium_plus_policy.py")):
+        require(git("show", BASE+":"+base_path)==(ROOT/path).read_bytes(), "protected reference drift: "+path)
     z=json.loads((ROOT/REGISTER).read_bytes())
     require(z["version"]=="0.0.0" and z["source"]["commit"]==ZERO and z["source"]["tree"]==ZERO_TREE
             and z["formal_approval"] is False and z["production_authorized"] is False

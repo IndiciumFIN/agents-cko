@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
+from reorganization_layout import resolve
 ROOT=Path(__file__).resolve().parents[1]
 FILES=("AGCKO-AGT-001_ESPECIFICACAO_AGENTE.json","AGCKO-ARC-001_ARQUITETURA.json",
        "AGCKO-KRN-001_ESPECIFICACAO_KERNEL.json","AGCKO-MAS-001_TOPOLOGIA_MULTIAGENTE.json",
@@ -35,7 +36,7 @@ def check(request, trusted, seen):
 def main():
     contracts=[]
     for name in FILES:
-        doc=json.loads((ROOT/"canonical"/name).read_text(encoding="utf-8-sig"))
+        doc=json.loads(resolve(ROOT,"canonical/"+name).read_text(encoding="utf-8-sig"))
         require(doc["artifact_id"]==name.split("_",1)[0] and doc["approval"]=="PENDING"
                 and doc["effective"]=="NOT_EFFECTIVE","unexpected effective contract")
         schema=doc["instance_schema"]

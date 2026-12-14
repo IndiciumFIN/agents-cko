@@ -125,10 +125,9 @@ def policy_input(conn, args):
 
 def evaluate(value):
     cmd = ["docker","run","--rm","-i","--network","none",
-           "-v",str(ROOT/"canonical")+":/work:ro",
            "-v",str(ROOT/"tests/authorization")+":/candidate:ro",OPA,
            "eval","--format","json","--stdin-input",
-           "-d","/work/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
+           "-d","/candidate/AGCKO-OPA-003_AUTORIZACAO_AGENTES.rego",
            "-d","/candidate/candidate_gateway.rego",
            "-d","/candidate/receipt_gateway_candidate.rego",
            "data.agents_cko.receipt_gateway_candidate.outcome"]
