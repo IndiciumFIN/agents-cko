@@ -44,3 +44,7 @@ A tabela registra a política de destino para as 56 regras candidatas (quatro po
 | AGCKO-RET-004 | [AGCKO-DAT-015](AGCKO-DAT-015_POLITICA_RETENCAO.md) |
 | AGCKO-SEC-003 | [AGCKO-RSK-002](AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md) |
 | AGCKO-SUP-001 | [AGCKO-RSK-002](AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md) |
+
+## Aquisição normativa R17–R22 — proposta
+
+[AGCKO-GOV-NRM-001](normative-r17/AGCKO-GOV-NRM-001_REGISTRO_AQUISICAO.md) é uma proposta especializada em identidade, proveniência, aquisição e interoperabilidade normativa, em HOLD. Interpretá-la em conjunto com SRC-001 (fontes), LIC-001 (direitos por ação/finalidade), DAT-021 (governança de dados), DAT-015 (custódia), TPL-STD-001 (contratos derivados) e RSK-002 (Medium+). Em conflito ou falta de decisão independente, manter HOLD/BLOCK; testes sintéticos não concedem direitos. Não há promoção canônica ou vigência por merge.

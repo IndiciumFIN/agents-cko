@@ -17146,5 +17146,190 @@
     "formal_approval": false,
     "production_authorized": false,
     "automatic_ci_reactivated": false
+  },
+  "normative_r17_r22_integration": {
+    "scope": "R17_R22_PUBLIC_SAFE_POST_MERGE_INVENTORY_NOT_HOMOLOGATION",
+    "observed_commit": "c44c2e2d8e0027d6e8360e209012c4c57568c8c1",
+    "observed_tree": "c44c2e2d8e0027d6e8360e209012c4c57568c8c1",
+    "files": 445,
+    "unique_git_blobs": 445,
+    "root_counts": {
+      ".devcontainer": 1,
+      "root": 7,
+      ".github": 12,
+      "database": 1,
+      "docs": 43,
+      "management": 8,
+      "normative": 13,
+      "policies": 13,
+      "releases": 1,
+      "requirements": 1,
+      "scripts": 103,
+      "templates": 105,
+      "tests": 133,
+      "versioning": 4
+    },
+    "prior_org_population": 426,
+    "increment": 19,
+    "records": [
+      {
+        "path": "docs/normative-r17/HANDOFF.md",
+        "git_blob": "ad2a22bda93684427ea4e3923f3276b82a677b78",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R18_CLOSEOUT.md",
+        "git_blob": "3d4346412b09e608ea7bb76f71ea533740714e71",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R19_CLOSEOUT.md",
+        "git_blob": "72cff054609c0e48e5f5fbccbbc9120961db29c4",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R20_CLOSEOUT.md",
+        "git_blob": "9f9bee11e5059701bc604b4ae22440df31d9a897",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R21_CLOSEOUT.md",
+        "git_blob": "65eda8b4d75a1ee14da7ab8fc6a9365418e66bb3",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R22_DECOMPOSITION_CLOSEOUT.md",
+        "git_blob": "acb0e28d8333c89652639ac97eab3842e92be33f",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R22_EXTERNAL_RECONCILIATION.md",
+        "git_blob": "8fe6562b5003cad9a1dad50fc6309204fe34fed9",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R22_PROPOSAL_INTAKE.md",
+        "git_blob": "f47238d25ec028df528d934fb2973715f028f68c",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "docs/normative-r17/R22_SOURCE_REVALIDATION.md",
+        "git_blob": "c079018f44c5f1f20b4a75c5a8031279cba5615f",
+        "mode": "100644",
+        "classification": "HISTORICAL_ROUND_EVIDENCE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "normative/r22-decomposition/candidates.json",
+        "git_blob": "540a52def6325eca6e63616798813fec0a1e23d5",
+        "mode": "100644",
+        "classification": "PUBLIC_METADATA_OVERLAY_NOT_ADOPTED",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "policies/normative-r17/AGCKO-GOV-NRM-001_REGISTRO_AQUISICAO.md",
+        "git_blob": "0abb53300a568679b6257d2e0bdea3068e30494d",
+        "mode": "100644",
+        "classification": "CANDIDATE_POLICY_NOT_EFFECTIVE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "templates/normative-r17/handoff.json",
+        "git_blob": "b64234faa9bf019f2146d26b825f638a7c0cee73",
+        "mode": "100644",
+        "classification": "CUSTODY_RECORD_NOT_REUSABLE_TEMPLATE",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "templates/normative-r17/sheet-projection.schema.json",
+        "git_blob": "21a8a29c762c836cb51cf67e6c86e7673826d04d",
+        "mode": "100644",
+        "classification": "CANDIDATE_SCHEMA",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "tests/pilots/normative-r17/convert_xlsx.py",
+        "git_blob": "459484d2326d11276320d9a3b35c4c484c62ebfc",
+        "mode": "100644",
+        "classification": "OFFLINE_PILOT_OR_TEST",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "tests/pilots/normative-r17/registry_integrity.py",
+        "git_blob": "2c90b9da4802d6ea8e38e3f6a54c8f4b1a4fe926",
+        "mode": "100644",
+        "classification": "OFFLINE_PILOT_OR_TEST",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "tests/pilots/normative-r17/test_acquisition_envelope.py",
+        "git_blob": "aa185138651972a73c05917c3f3cfc3ade75c213",
+        "mode": "100644",
+        "classification": "OFFLINE_PILOT_OR_TEST",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "tests/pilots/normative-r17/test_registry_integrity.py",
+        "git_blob": "480eae2bbfb6882df8682648e2bfa834e88125eb",
+        "mode": "100644",
+        "classification": "OFFLINE_PILOT_OR_TEST",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "tests/pilots/normative-r17/test_rights_gate.py",
+        "git_blob": "c79c882d62278c52ed1142eb12eedfa333bee795",
+        "mode": "100644",
+        "classification": "OFFLINE_PILOT_OR_TEST",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      },
+      {
+        "path": "tests/pilots/normative-r17/test_semantic_gate.py",
+        "git_blob": "0ac7d874ae78ebd2fc800069cd5a18d070aa982e",
+        "mode": "100644",
+        "classification": "OFFLINE_PILOT_OR_TEST",
+        "disposition": "RETAIN_CURRENT_PATH_PENDING_FUNCTIONAL_AND_CONSUMER_REVIEW"
+      }
+    ],
+    "merges": [
+      8,
+      9,
+      7
+    ],
+    "candidate_overlay": {
+      "groups": 11,
+      "objects": 23,
+      "parent_links": 23,
+      "expanded_metadata_dispositions": 92,
+      "exact_edition_uri_dispositions": 46,
+      "documentary_population": 94,
+      "unresolved_rifc": 2
+    },
+    "decision": "Retain exact imported paths and bytes; reclassify handoff after exhaustive consumer census; do not overwrite frozen source or manifest. No public corpus import.",
+    "ci_state": "NOT_EXECUTED_FOR_OBSERVED_COMMIT",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "external_acquisition_authorized": false,
+    "remaining": [
+      "Full consumer census and 29 reported suite failures; frozen vs candidate policy sources must be separated",
+      "ORG-08 manual CI and closure suspension remains",
+      "Private corpus rights, RIFC identity, applicability and independent acceptance"
+    ]
   }
 }

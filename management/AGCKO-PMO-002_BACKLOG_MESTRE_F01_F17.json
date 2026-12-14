@@ -1654,5 +1654,26 @@
         "COMPLETE_VENDOR_COVERAGE"
       ]
     }
+  },
+  "normative_r17_r22_integration": {
+    "scope": "PUBLIC_SAFE_R17_R22_INTEGRATED_NOT_ADOPTED",
+    "observed_commit": "c44c2e2d8e0027d6e8360e209012c4c57568c8c1",
+    "source": "management/repository-reorganization.json#normative_r17_r22_integration",
+    "f03_status": "OPEN",
+    "documentary_population": 94,
+    "expanded_metadata_dispositions": 92,
+    "exact_edition_uri_dispositions": 46,
+    "unresolved_rifc": 2,
+    "rights_decisions_historical": 1260,
+    "operational_acquisition_approvals": 0,
+    "ci": "PENDING",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "remaining": [
+      "Reconcile private registry with existing NOR-009 and SRC-002 by exact identity and approved rights, without automatic merge",
+      "RIFC, exact editions, independent applicability and rights review",
+      "F03 technical gaps remain unchanged"
+    ]
   }
 }

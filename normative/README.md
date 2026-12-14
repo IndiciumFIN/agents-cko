@@ -11,8 +11,18 @@ O acervo original é preservado no histórico Git e no [manifesto de migração]
 - [SRC-002 — inventário de fontes](AGCKO-SRC-002_INVENTARIO_FONTES.csv): cadastro a reconciliar com as referências complementares.
 - [Políticas internas](../policies/README.md) e [templates](../templates/): regras próprias e contratos derivados, sem duplicar o referencial.
 
-A pasta history/ foi excluída da árvore ativa; referências históricas usam commit fixo, sem recriar arquivos. Nenhuma alteração na branch normativa separada ou na versão zero.
+A pasta history/ foi excluída da árvore ativa; referências históricas usam commit fixo, sem recriar arquivos. A versão zero permanece preservada; a frente normativa pública R17–R22 foi integrada pelas PRs #8 e #9. O acervo privado não foi incorporado.
 
 ## Implementação externa de referência — CVSS 4.0
 
 O código JavaScript original da FIRST está em [scripts/cvss4/](../scripts/cvss4/), separado dos referenciais documentais. A [licença](../.github/administration/cvss4/LICENSE) e o [registro de proveniência](../.github/administration/cvss4/PROVENANCE.json) estão na administração de engenharia. O adaptador próprio fica em [scripts/normative_cvss.py](../scripts/normative_cvss.py); testes em [tests/test_normative_integration.py](../tests/test_normative_integration.py). Os sete arquivos de origem foram preservados sem modificação. O cálculo é diagnóstico, não certificação, aprovação de licença ou autorização operacional; as decisões existentes e o Medium+ permanecem intactos.
+
+## Integração R17–R22
+
+- [Handoff e limites de publicação](../docs/normative-r17/HANDOFF.md); [identidade de custódia R17](../templates/normative-r17/handoff.json) (registro, não modelo reutilizável; caminho conservado até reconciliação dos consumidores).
+- [Proposta de aquisição](../policies/normative-r17/AGCKO-GOV-NRM-001_REGISTRO_AQUISICAO.md), subordinada às políticas SRC-001, LIC-001 e RSK-002; não vigente.
+- [Contrato de projeção](../templates/normative-r17/sheet-projection.schema.json) e [pilotos offline](../tests/pilots/normative-r17/).
+- [R18 — identidade](../docs/normative-r17/R18_CLOSEOUT.md), [R19 — aquisição](../docs/normative-r17/R19_CLOSEOUT.md), [R20 — direitos](../docs/normative-r17/R20_CLOSEOUT.md), [R21 — semântica](../docs/normative-r17/R21_CLOSEOUT.md), [R22 — proposta](../docs/normative-r17/R22_PROPOSAL_INTAKE.md), [revalidação](../docs/normative-r17/R22_SOURCE_REVALIDATION.md), [reconciliação externa](../docs/normative-r17/R22_EXTERNAL_RECONCILIATION.md) e [decomposição](../docs/normative-r17/R22_DECOMPOSITION_CLOSEOUT.md).
+- [Overlay público R22](r22-decomposition/candidates.json): 11 grupos, 23 objetos candidatos e 23 vínculos de pai; 92/94 disposições ampliadas, 46/94 edições/URIs exatas, dois itens RIFC em HOLD. Não substituir NOR-009, SRC-002, IDs, UUIDs ou direitos existentes. A população privada de 216 normativos é distinta dos 609 registros históricos da reconciliação anterior; não somar os denominadores.
+
+Nenhuma aquisição externa, adoção, publicação de corpus restrito ou conformidade formal autorizada. O backlog F03 permanece aberto; a verificação CI do estado integrado continua pendente.

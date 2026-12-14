@@ -38,3 +38,7 @@ A visibilidade pública do repositório não constitui por si só concessão de 
 ## Referências externas de cálculo
 
 Os cinco módulos originais do calculador CVSS 4.0 da FIRST estão em [scripts/cvss4/](scripts/cvss4/). A [licença](.github/administration/cvss4/LICENSE) e o [registro de proveniência](.github/administration/cvss4/PROVENANCE.json) estão na administração de engenharia, preservados byte a byte e vinculados à mesma dependência. O adaptador [normative_cvss.py](scripts/normative_cvss.py) verifica os blobs fixados. A pasta normative/ concentra referenciais documentais. Uso diagnóstico, sem homologação ou nova autorização de distribuição/produção.
+
+## Integração normativa R17–R22
+
+A PR #8 incorporou o handoff público seguro, complementado pela PR #9. Consulte o [índice normativo](normative/README.md#integração-r17r22), os [pilotos offline](tests/pilots/normative-r17/) e o registro incremental `normative_r17_r22_integration` em [repository-reorganization.json](management/repository-reorganization.json). A integração Git não é adoção normativa, autorização de aquisição, licenciamento ou homologação. ORG-08 permanece HOLD.
