@@ -23843,6 +23843,145 @@
         "lot_state": "OPEN"
       },
       {
+        "task": "L04",
+        "criterion": "Immutable blob and pinned Markdown consumer revalidation for already retired documents",
+        "state": "PASS_SCOPE",
+        "observed_commit": "fdf53c1cd01e24f2db764408443ca0cbb9daa015",
+        "completed": 12,
+        "total": 12,
+        "historical_links_verified": 10,
+        "records": [
+          {
+            "path": "docs/DOIS-PORTOES-R1.4.md",
+            "last_present_commit": "ba8cd7f477b792ec0965bb2371c868c514f6cdb3",
+            "git_blob": "a5412d6d29698654af68179398a942877291fb69",
+            "historical_links_validated": []
+          },
+          {
+            "path": "docs/F04_MEDIUM_EVIDENCE_R1.6.md",
+            "last_present_commit": "ba8cd7f477b792ec0965bb2371c868c514f6cdb3",
+            "git_blob": "278f9fa4df5f30ab4f09d3b020271ca66844d3d5",
+            "historical_links_validated": []
+          },
+          {
+            "path": "docs/ENGINEERING_ACCEPTANCE.md",
+            "last_present_commit": "ba8cd7f477b792ec0965bb2371c868c514f6cdb3",
+            "git_blob": "23324406477abf101a95804977360ee8daa7ec9b",
+            "historical_links_validated": [
+              {
+                "consumer": "docs/GITHUB_SECURITY_ACCEPTANCE.md",
+                "pinned_commit": "ba8cd7f477b792ec0965bb2371c868c514f6cdb3"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R18_CLOSEOUT.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "3d4346412b09e608ea7bb76f71ea533740714e71",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R19_CLOSEOUT.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "72cff054609c0e48e5f5fbccbbc9120961db29c4",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R20_CLOSEOUT.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "9f9bee11e5059701bc604b4ae22440df31d9a897",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R21_CLOSEOUT.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "65eda8b4d75a1ee14da7ab8fc6a9365418e66bb3",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R22_DECOMPOSITION_CLOSEOUT.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "acb0e28d8333c89652639ac97eab3842e92be33f",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R22_EXTERNAL_RECONCILIATION.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "8fe6562b5003cad9a1dad50fc6309204fe34fed9",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R22_PROPOSAL_INTAKE.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "f47238d25ec028df528d934fb2973715f028f68c",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/R22_SOURCE_REVALIDATION.md",
+            "last_present_commit": "fd77db82445fdb2ece57820233d4baebf3b91436",
+            "git_blob": "c079018f44c5f1f20b4a75c5a8031279cba5615f",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "fd77db82445fdb2ece57820233d4baebf3b91436"
+              }
+            ]
+          },
+          {
+            "path": "docs/normative-r17/HANDOFF.md",
+            "last_present_commit": "8f64d478de8e8947685259b2447bdfbf3163b75b",
+            "git_blob": "90eade718b57c0ab43cda1454cdf146f3cd925d1",
+            "historical_links_validated": [
+              {
+                "consumer": "normative/README.md",
+                "pinned_commit": "8f64d478de8e8947685259b2447bdfbf3163b75b"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "This scope is only the 12 recorded retirements; it does not replace the original 24-document denominator or authorize further deletion.",
+          "Exact basename search and pinned URL verification do not prove absence of dynamic consumers.",
+          "Remaining consolidation is open; CI NOT_RUN."
+        ],
+        "lot_state": "OPEN"
+      },
+      {
         "task": "L05",
         "criterion": "R17 custody record relocation byte identity",
         "state": "PASS_SCOPE",
