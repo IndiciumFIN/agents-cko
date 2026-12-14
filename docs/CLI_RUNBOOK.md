@@ -66,3 +66,29 @@ gh codespace list -R IndiciumFIN/agents-cko
 ```
 
 A ausência de autorização, autenticação, quota ou evidência é HOLD, não PASS. Não executar gh auth token, não persistir segredos e não usar --force. Conferir a origem antes de executar qualquer bootstrap. Para verificações locais, usar o bootstrap com lock revisado e os macrolotes estáticos; testes nativos e evidências de CI continuam obrigatórios quando aplicáveis. A CLI de Dev Containers e gh foram ensaiadas em runner hospedado conforme docs/ENGINEERING_DEVCONTAINER_LIFECYCLE.md; isso não valida o computador do usuário nem um Codespace real. A criação de tag, release, Codespace, Packages e ambiente de staging exige decisão separada; não executar exemplos históricos de escrita sem autorização. Versão zero permanece 0.0.0, commit 0e1740017bb2634ca1842a8eec35d220211dd056, conforme versioning/AGCKO-VER-003_BASELINE_VERSAO_ZERO.json; não alterar esse registro.
+
+## Encerramento da engenharia — procedimento consolidado L04
+
+Durante a reorganização autorizada, não reativar a CI automática antecipadamente. No L12, restaurar os gatilhos e executar a validação integral do commit exato. Quando autorizado a executar a CI manualmente:
+
+```sh
+gh workflow run engineering.yml -R IndiciumFIN/agents-cko --ref main
+```
+
+A execução não cria release, tag, registry, ambiente ou Codespace. O relatório engineering-closure.json consolida nove gates baseline. A evidência de candidatos e experimentos é separada da baseline; o pacote candidato não comprova encerramento. Exigir identidade de commit/run/attempt, resultados íntegros, relatórios e attestations da mesma tentativa, sem gates duplicados, discrepância agregada ou autorização injetada. Consultas administrativas são somente leitura; 403/404 ou indisponibilidade não provam configuração desabilitada e permanecem HOLD.
+
+| Gate | Evidência requerida |
+|---|---|
+| P0-01 | CodeQL do commit exato e triagem independente dos alertas |
+| P0-02 | Baseline e candidatos com identidade exata, varredura Medium+ válida, smoke e adoção independente autorizada; [protocolo de cadeia de suprimentos](SUPPLY_CHAIN_GUARD.md) |
+| P0-03 | Secret scanning/push protection e revisão privada dos alertas |
+| P0-04 | Regras administrativas efetivas, proteção contra exclusão e force push e autorização para mudanças |
+| P1-01 | Inventário autorizado de Projects/Packages, acesso, custos e escopo |
+| P1-02 | CD/ambientes, separação e proteção, revisão e rollback testado |
+| P1-03 | Feature/lifecycle Dev Container e bootstrap real com isolamento |
+| P1-04 | Quota, autorização e lifecycle Codespaces |
+| P2-01 | Release imutável, proveniência, retenção, rollback e aprovação |
+
+O backlog de execução [PMO-003](../management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json) é o registro corrente; o backlog mestre [PMO-002](../management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json) mantém as frentes de plataforma. HOLD permite documentar coleta, nunca homologar. Requerer revisão independente, decisões de direitos e evidências exatas, sem flexibilizar Medium+, versão zero, regras de administração ou produção. Não tratar resultados antigos como CI do commit atual.
+
+Fonte histórica preservada: [ENGINEERING_CLOSURE](https://github.com/IndiciumFIN/agents-cko/blob/299629e6c1f624f7668dbcaac4d58e8182d9f0ae/docs/ENGINEERING_CLOSURE.md).

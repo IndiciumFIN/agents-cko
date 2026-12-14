@@ -1,7 +1,0 @@
-# R1.7 — candidate runtime and evidence separation
-
-F12: versioned local model registry selection (no inference), SQLite versioned tenant knowledge, hash verification, allowlisted local read connector. F13: read-only candidate HTML projection and telemetry derived from the existing tenant-scoped journal. Trusted contexts are supplied by the caller; this is not production authentication or a deployed portal. Local tests use synthetic data and actual SQLite operations; no external calls or customer data. F12 and F13 retain HOLD_NO_SOURCE for external operational evidence, but report the separately attested candidate results. Each has a distinct matrix runner. F01 is included as the 17th master scope using original attested crypto proof.
-
-The secondary core is a separate implementation copy of the same specification, not independent human review or independently designed algorithm; domain validators remain shared. The two gates still fail closed. License batch drafts are unsigned HOLD groups; do not use as approvals. No versions, image pins, Medium+ or frozen zero artifacts changed. No external API credentials, actual model execution, deployed portal or operational telemetry supplied. All new runtime results require CI validation.
-
-Initial R1.7 run 49133847123: independent F12 8/8 and F13 5/5 tests passed, with retained attested evidence. Follow-up adds persistent registry/knowledge reopen and WSGI read-only routes (no deployed listener or authentication claim), unsigned batch generation in CI and three batch tests. Final validation pending.

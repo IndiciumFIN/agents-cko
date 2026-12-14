@@ -24024,6 +24024,132 @@
           "CI NOT_RUN"
         ],
         "lot_state": "OPEN"
+      },
+      {
+        "task": "L04",
+        "criterion": "Consolidation and physical retirement of eleven remaining historical narratives",
+        "state": "PASS_SCOPE",
+        "source_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+        "source_tree": "93693c7fbd1f4f9d2bcb0f1070be791b0af176e9",
+        "records": [
+          {
+            "path": "docs/ENGINEERING_BINARY_AND_LIFECYCLE_EVIDENCE.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "cbdb8d9ea4a44115edfd6ce3da2dbd96dc7be7c1",
+            "current_routes": [
+              "docs/SUPPLY_CHAIN_GUARD.md",
+              "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/ENGINEERING_CLOSURE.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "c7db73883d06cc81c55624971148497ea25ca3f0",
+            "current_routes": [
+              "docs/CLI_RUNBOOK.md",
+              "management/AGCKO-PMO-003_BACKLOG_EXECUCAO.json"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/ENGINEERING_CORRECTIVE_MACROLOT.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "972f42d00127d33254c12677ec0db113f472492f",
+            "current_routes": [
+              "docs/SUPPLY_CHAIN_GUARD.md",
+              "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/ENGINEERING_MEDIUM_REMEDIATION.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "3cc82cd956fa52d6f6eaf29823d2d9d320f442f5",
+            "current_routes": [
+              "docs/SUPPLY_CHAIN_GUARD.md",
+              "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/ENGINEERING_P002_CORRECTIVE.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "6990785743a58e176189e18cb56ab256eeeccc4e",
+            "current_routes": [
+              "docs/SUPPLY_CHAIN_GUARD.md",
+              "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/ENGINEERING_PACKAGE_INVENTORY.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "56c2d438d556f2fd9757e15a146ec409d66ef7ff",
+            "current_routes": [
+              "docs/SUPPLY_CHAIN_GUARD.md",
+              "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/ENGINEERING_REMEDIATION_EVIDENCE.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "9ea282477b01c8125cfb2d80e4ca7c5824424536",
+            "current_routes": [
+              "docs/SUPPLY_CHAIN_GUARD.md",
+              "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/F02_PROSPECTIVE_LOCK.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "ae0a373ad59e23573629bd4fb68c8a5bc711dc5f",
+            "current_routes": [
+              "docs/SUPPLY_CHAIN_GUARD.md",
+              "policies/AGCKO-RSK-002_POLITICA_RISCOS_APETITE.md",
+              "templates/prospective-acceptance-scope.json"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/F03_NORMATIVE_INTEGRATION.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "7d84fa3d6d87fb50acdaca86a89e4eea948fe1b7",
+            "current_routes": [
+              "normative/README.md",
+              "management/AGCKO-PMO-002_BACKLOG_MESTRE_F01_F17.json"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/GAPS_FINALIZACAO_INTEGRATION.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "5f1847d32603a6e5d00aa7ca6d5e04243b8ed00d",
+            "current_routes": [
+              "docs/architecture/RUNTIME_CONTRACTS.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          },
+          {
+            "path": "docs/R17_RUNTIME_AND_EVIDENCE.md",
+            "historical_commit": "299629e6c1f624f7668dbcaac4d58e8182d9f0ae",
+            "historical_blob": "095cd33ea8ae0f92d470731bc73229f04b89cf47",
+            "current_routes": [
+              "docs/architecture/RUNTIME_CONTRACTS.md"
+            ],
+            "disposition": "CONSOLIDATE_CURRENT_CRITERIA_AND_RETIRE_HISTORICAL_NARRATIVE"
+          }
+        ],
+        "completed_physical_retirements_after_change": 24,
+        "total": 24,
+        "limitations": [
+          "Source blobs matched against dd93a89 for all 11 records; current destinations inspected.",
+          "Selected README, contribution, changelog, runbooks, workflow and validator consumers checked; exhaustive content census and dynamic consumer checks not executed.",
+          "Full structural verification and CI NOT_RUN; no formal approval, adoption or risk acceptance."
+        ],
+        "lot_state": "HOLD"
       }
     ],
     "global_state": "HOLD",

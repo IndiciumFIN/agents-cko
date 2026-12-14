@@ -75,3 +75,11 @@ python -B tests/reorganization_reference_census.py --all-recovery --summary-only
 ```
 
 O comando requer histórico local completo; ainda não executado neste ambiente. Os 105 registros históricos e as rotas pendentes mantêm revisão aberta. Nenhum gate promovido.
+
+## F03 — requisitos remanescentes e integração de evidências (L04)
+
+O produtor normativo deve vincular fontes fixadas, identidade SPDX/CPE, versões, proveniência, USN, CVSS, OVAL/SCAP e classes de divergência aos relatórios validados e às evidências da tentativa exata, conforme contratos derivados e backlog mestre. Identificação de fonte, intervalo de versão ou relação em grafo não demonstra aplicabilidade. O subconjunto dpkg de OVAL, com limites de descompressão, preserva UNKNOWN quando a definição não é suportada. CVSS de referência é diagnóstico; verificações GPG sintéticas não demonstram autenticidade de provedor real.
+
+F03 permanece OPEN até autenticação por trust anchor real do emissor, avaliação OVAL completa nas imagens exatas, cobertura USN/Alpine, benchmark SCAP autorizado em ambiente isolado, retenção/reexecução dos bytes relevantes e evidência operacional CI. Não publicar corpus privado, promover candidatos, dispensar achados ou confundir testes locais do pacote de origem com a suíte adaptada. Direitos de aquisição, revisão independente, limites de licença e Medium+ continuam preservados. A recuperação global normativa e os respectivos registros de custódia já descritos neste índice permanecem inalterados.
+
+Fonte histórica preservada: [F03_NORMATIVE_INTEGRATION](https://github.com/IndiciumFIN/agents-cko/blob/299629e6c1f624f7668dbcaac4d58e8182d9f0ae/docs/F03_NORMATIVE_INTEGRATION.md).

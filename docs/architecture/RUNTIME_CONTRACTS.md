@@ -40,3 +40,14 @@ Fluxo planejado: DRAFT -> VALIDATED -> QUEUED -> RUNNING -> SUCCEEDED | FAILED |
 ## Cenário vertical de referência (ainda não executado)
 
 Operador autenticado cria projeto, registra agente de leitura e modelo aprovado; revisão independente habilita versões; API enfileira tarefa idempotente; worker consulta kernel e política; recupera fonte permitida, chama modelo, valida saída e registra evidências; operador visualiza resultado e auditor reconcilia trilha. Negativos obrigatórios: tenant trocado, prompt injection, ferramenta proibida, política vencida, quota esgotada, revogação, timeout e cancelamento. Não liberar efeitos externos até aceitação específica.
+
+## Protótipos locais F12/F13 e limites de evidência (L04)
+
+Além do adaptador candidato de observações, os registros R1.7 descrevem experimentos locais delimitados, não endpoints de produto implantados:
+
+- F12: seleção de modelo por registro local versionado (sem inferência), conhecimento SQLite persistente e isolado por tenant, verificação de hash, recuperação determinística por sobreposição de tokens e conector local de leitura allowlisted. Testes usam entradas sintéticas e operações reais de leitura/escrita no armazenamento local, sem credenciais de clientes ou MCP externo.
+- F13: projeção HTML somente leitura e telemetria do journal por tenant. O experimento WSGI loopback com bearer sintético efêmero verifica negação e reconcilia telemetria com contagens SQL independentes. Contexto confiável fornecido pelo chamador não comprova IAM de produção, autenticação implantada, listener público ou portal operacional.
+- Os resultados candidatos e as saídas dos testes devem ser vinculados ao artefato atestado da mesma execução/tentativa; o verificador reconstitui a fixture. Valores truthy, flags ou contagens controladas pelo ambiente não comprovam uma fonte externa. F12/F13 permanecem HOLD_NO_SOURCE quanto à operação externa. O segundo gate é implementação separada da mesma especificação com validadores compartilhados, não revisão humana independente nem algoritmo totalmente independente; ambos falham de forma fechada.
+- Rascunhos de lotes de licença sem assinatura permanecem HOLD. F01 continua limitado ao encerramento técnico registrado em management/f01-technical-closure.json, com prova criptográfica real obrigatória. Nenhuma execução de modelo externo, produção, promoção, troca de pin ou concessão de licença é autorizada por estes protótipos. Validar novamente na CI do commit exato.
+
+Fontes históricas preservadas: [GAPS_FINALIZACAO_INTEGRATION](https://github.com/IndiciumFIN/agents-cko/blob/299629e6c1f624f7668dbcaac4d58e8182d9f0ae/docs/GAPS_FINALIZACAO_INTEGRATION.md); [R17_RUNTIME_AND_EVIDENCE](https://github.com/IndiciumFIN/agents-cko/blob/299629e6c1f624f7668dbcaac4d58e8182d9f0ae/docs/R17_RUNTIME_AND_EVIDENCE.md).
