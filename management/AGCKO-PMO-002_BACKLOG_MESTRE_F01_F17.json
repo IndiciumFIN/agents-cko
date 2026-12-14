@@ -1898,5 +1898,15 @@
     "production_authorized": false,
     "promotion_authorized": false,
     "ci_state": "PENDING_ORG08"
+  },
+  "normative_recovery_offline_replay": {
+    "scope": "LOCAL_OFFLINE_STRUCTURAL_REPLAY_NOT_HOMOLOGATION",
+    "observed_commit": "2c33aba47a7da833060faf08ebd55a660a8d9e01",
+    "record": "management/repository-reorganization.json#normative_recovery_offline_replay",
+    "state": "LOCAL_STRUCTURAL_PASS_REMOTE_CUSTODY_HOLD",
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "ci": "PENDING_ORG08"
   }
 }

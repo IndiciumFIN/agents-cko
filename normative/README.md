@@ -31,3 +31,13 @@ Nenhuma aquisição externa, adoção, publicação de corpus restrito ou confor
 ## Recuperação global normativa — escopo REC-NRM-01 a REC-NRM-12
 
 O [registro de reorganização](../management/repository-reorganization.json) contém `global_normative_recovery`, inventário de impacto fixado à árvore de 446 arquivos, rotas de dependência e limites de publicação. A baseline privada R11+R12 recuperada contém 216 identidades, 210 fontes, 64 autoridades, 511 aliases, 424 vínculos normativo–fonte, 26 aliases de fonte e 1.260 avaliações (669 HOLD, 591 BLOCK). Os 73 IDs SRC e 43 IDs legados estão representados como aliases, apontando a 104 identidades distintas; 112 outras identidades completam a baseline. Não implica equivalência de edição, licença ou adoção. Os 23 objetos R22 permanecem candidatos separados. Os 48 hashes de projeção e dois workbooks do manifesto foram conferidos localmente. Cinco planilhas enviadas correspondem aos bytes arquivados. Não foi comprovado um cadastro anterior superior a 300 identidades; censo histórico exaustivo pendente. O pacote privado não é publicado. O catálogo público e o registro de direitos existente não são substituídos. F03 permanece OPEN, ORG-08 HOLD; nenhum gate formal promovido.
+
+## Reexecução offline da recuperação
+
+O piloto [audit_recovery_bundle.py](../tests/pilots/normative-r17/audit_recovery_bundle.py) valida exclusivamente o ZIP privado confiável, com SHA-256 independente, sem rede e sem extração permanente. Reconstrói as 48 projeções a partir de dois Excel, confronta os bytes e as 15.938 linhas, audita as relações, as seis ações por fonte e a partição do índice (42.805 vínculos; 534 linhas não vinculadas). Em ambiente autorizado, fora da CI pública:
+
+```sh
+python tests/pilots/normative-r17/audit_recovery_bundle.py /caminho/privado/agents-cko-normative-R22-decomposition.zip --sha256 33fbf9b4bb260475bc98874bc548eea0ce945dea01fedc5062423f26710fdb1a
+```
+
+O resultado em `normative_recovery_offline_replay` registra 134.800 células, quatro testes sintéticos e duas mutações privadas rejeitadas. A CI existente descobre apenas os testes sintéticos; o corpus não deve ser copiado para o GitHub público. Integridade referencial não é aprovação da semântica do índice. F03 OPEN e ORG-08 HOLD.

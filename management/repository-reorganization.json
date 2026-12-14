@@ -20146,5 +20146,61 @@
         "approval": false
       }
     ]
+  },
+  "normative_recovery_offline_replay": {
+    "scope": "LOCAL_OFFLINE_STRUCTURAL_REPLAY_NOT_HOMOLOGATION",
+    "observed_commit": "2c33aba47a7da833060faf08ebd55a660a8d9e01",
+    "bundle_sha256": "33fbf9b4bb260475bc98874bc548eea0ce945dea01fedc5062423f26710fdb1a",
+    "sheets": 48,
+    "workbooks": 2,
+    "explicit_cells": 134800,
+    "table_rows": 15938,
+    "normatives": 216,
+    "sources": 210,
+    "aliases": 511,
+    "source_links": 424,
+    "source_aliases": 26,
+    "rights": {
+      "HOLD": 669,
+      "BLOCK": 591
+    },
+    "index_links": 42805,
+    "unlinked_rows": 534,
+    "linked_distinct_rows": 15404,
+    "local_synthetic_unit_tests_passed": 4,
+    "local_private_mutations_rejected": [
+      "TABLE_ROUNDTRIP",
+      "INDEX_EDGE"
+    ],
+    "source_pins": [
+      {
+        "path": "tests/pilots/normative-r17/audit_recovery_bundle.py",
+        "git_blob": "126f2b1e33d93fb649d0f7fc6fe737b7d9cccdfa"
+      },
+      {
+        "path": "tests/pilots/normative-r17/test_recovery_bundle.py",
+        "git_blob": "ad8d225a5407f1a0e3e464dea6a1d4a180fc8f57"
+      },
+      {
+        "path": "tests/pilots/normative-r17/convert_xlsx.py",
+        "git_blob": "459484d2326d11276320d9a3b35c4c484c62ebfc"
+      },
+      {
+        "path": "tests/pilots/normative-r17/registry_integrity.py",
+        "git_blob": "2c90b9da4802d6ea8e38e3f6a54c8f4b1a4fe926"
+      }
+    ],
+    "disposition": "REC_NRM_01_STRUCTURAL_LOCAL_PASS_ONLY",
+    "limitations": [
+      "Private custody remote remains HOLD",
+      "534 transversal or unresolved rows not assumed applicable",
+      "Index target integrity does not prove semantic correctness of every edge",
+      "144 impacted files still require detailed review",
+      "CI remains suspended under ORG-08"
+    ],
+    "formal_approval": false,
+    "production_authorized": false,
+    "promotion_authorized": false,
+    "external_acquisition_authorized": false
   }
 }
