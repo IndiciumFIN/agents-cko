@@ -1,0 +1,159 @@
+name: Foundation validation candidate
+# Candidate on PR #10. Manual only; no automatic trigger, promotion or deployment.
+# Must not become a required check until independently homologated.
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  inventory-syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Candidate inventory and non-executing syntax review
+        shell: bash
+        run: |
+          python -I - <<'PY'
+          import ast
+          import collections
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import sys
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], timeout=60)
+
+          head = git("rev-parse", "HEAD").decode().strip()
+          if head != os.environ["GITHUB_SHA"]:
+              raise SystemExit("HOLD: checkout digest mismatch")
+          report = {"scope": "PRIMARY_REPOSITORY_SYNTAX_ONLY",
+                    "head": head, "python": sys.version,
+                    "node": subprocess.check_output(["node", "--version"], text=True).strip(),
+                    "files": [], "errors": [], "promotion_authorized": False}
+          counts = collections.Counter()
+          for item in git("ls-tree", "-rz", "HEAD").split(b"\0"):
+              if not item:
+                  continue
+              meta, raw_path = item.split(b"\t", 1)
+              mode, kind, oid = meta.decode("ascii").split()
+              path = raw_path.decode("utf-8", errors="strict")
+              ext = pathlib.PurePosixPath(path).suffix.lower()
+              counts[ext] += 1
+              row = {"path": path, "mode": mode, "kind": kind, "git_oid": oid,
+                     "status": "INVENTORIED_NOT_VALIDATED"}
+              report["files"].append(row)
+              if kind != "blob" or mode not in ("100644", "100755"):
+                  report["errors"].append({"path": path, "reason": "HOLD_UNSUPPORTED_ENTRY"})
+                  continue
+              raw = git("cat-file", "blob", oid)
+              row["sha256"] = hashlib.sha256(raw).hexdigest()
+              try:
+                  if ext == ".py":
+                      ast.parse(raw, filename=path)
+                      compile(raw, path, "exec", dont_inherit=True)
+                  elif ext in (".js", ".mjs", ".cjs", ".sh"):
+                      local = pathlib.Path(path)
+                      if local.is_symlink() or local.read_bytes() != raw:
+                          raise ValueError("checkout bytes differ")
+                      cmd = ["bash", "-n", "--", path] if ext == ".sh" else ["node", "--check", "--", path]
+                      subprocess.run(cmd, check=True, timeout=30, capture_output=True)
+                  else:
+                      continue
+                  row["status"] = "PASS_SYNTAX_SCOPE"
+              except (SyntaxError, ValueError, OSError, subprocess.SubprocessError) as exc:
+                  row["status"] = "FAIL"
+                  report["errors"].append({"path": path, "reason": type(exc).__name__})
+          report["counts"] = dict(counts)
+          if not report["files"] or not counts[".py"]:
+              report["errors"].append({"reason": "HOLD_EMPTY_POPULATION"})
+          output = pathlib.Path(os.environ["RUNNER_TEMP"]) / "foundation-inventory.json"
+          output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("Tracked entries:", len(report["files"]), "syntax/entry failures:", len(report["errors"]))
+          raise SystemExit(1 if report["errors"] else 0)
+          PY
+      - name: Preserve candidate inventory
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: foundation-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/foundation-inventory.json
+          if-no-files-found: error
+          retention-days: 30
+  normative-validator-trust:
+    needs: [inventory-syntax]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mandatory gate not yet independently homologated
+        shell: bash
+        run: |
+          echo "::error::HOLD P01: normative-validator-trust requires independent implementation and evidence."
+          exit 3
+  catalog-contracts:
+    needs: [normative-validator-trust]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mandatory gate not yet independently homologated
+        shell: bash
+        run: |
+          echo "::error::HOLD P02: catalog-contracts requires independent implementation and evidence."
+          exit 3
+  preventive-controls:
+    needs: [catalog-contracts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mandatory gate not yet independently homologated
+        shell: bash
+        run: |
+          echo "::error::HOLD P03: preventive-controls requires independent implementation and evidence."
+          exit 3
+  kernel-factory:
+    needs: [preventive-controls]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mandatory gate not yet independently homologated
+        shell: bash
+        run: |
+          echo "::error::HOLD P04: kernel-factory requires independent implementation and evidence."
+          exit 3
+  adversarial-enforcement:
+    needs: [kernel-factory]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mandatory gate not yet independently homologated
+        shell: bash
+        run: |
+          echo "::error::HOLD P05: adversarial-enforcement requires independent implementation and evidence."
+          exit 3
+  platform-integration:
+    needs: [adversarial-enforcement]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mandatory gate not yet independently homologated
+        shell: bash
+        run: |
+          echo "::error::HOLD P06: platform-integration requires independent implementation and evidence."
+          exit 3
+  homologation:
+    needs: [platform-integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mandatory gate not yet independently homologated
+        shell: bash
+        run: |
+          echo "::error::HOLD P07: homologation requires independent implementation and evidence."
+          exit 3

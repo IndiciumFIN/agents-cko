@@ -25125,5 +25125,184 @@
         "state": "HOLD"
       }
     ]
+  },
+  "foundation_ci_candidate": {
+    "revision": "0.1.0",
+    "scope": "MANUAL_CANDIDATE_WORKFLOW_NOT_HOMOLOGATION",
+    "source_head": "7752f32ee46a98d830518f1856f6b4bf1f63eff8",
+    "source_pr": 10,
+    "formal_approval": false,
+    "promotion_authorized": false,
+    "automatic_ci": "SUSPENDED_UNTIL_L12",
+    "workflow": ".github/workflows/foundation-validation.yml",
+    "preliminary_inventory": [
+      {
+        "repository": "IndiciumFIN/agents-cko",
+        "commit": "7752f32ee46a98d830518f1856f6b4bf1f63eff8",
+        "blobs": 435,
+        "extensions": {
+          "py": 232,
+          "js": 5,
+          "rego": 6,
+          "sql": 4,
+          "sh": 3,
+          "json": 106,
+          "yml": 4
+        }
+      },
+      {
+        "repository": "IndiciumFIN/lagoon-horizon-pixel-birch",
+        "commit": "c763711ef0ffab45addf02812ad364337f191ab3",
+        "blobs": 6266,
+        "extensions": {
+          "py": 55,
+          "js": 2,
+          "ts": 40,
+          "tsx": 7,
+          "sql": 183,
+          "sh": 1,
+          "json": 18
+        }
+      }
+    ],
+    "references": [
+      {
+        "source": "NIST SP 800-218 v1.1",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+        "scope": "secure development; source review and executable testing; clause mapping pending"
+      },
+      {
+        "source": "Python 3.12 AST",
+        "url": "https://docs.python.org/3.12/library/ast.html",
+        "scope": "AST and compilation distinct; syntax-only"
+      },
+      {
+        "source": "ECMA-262",
+        "url": "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+        "scope": "language specification; applicable edition/runtime profile pending"
+      },
+      {
+        "source": "GitHub workflow syntax",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "scope": "needs failure propagation; manual dispatch limitations"
+      }
+    ],
+    "phases": [
+      {
+        "phase": "P00",
+        "job": "inventory-syntax",
+        "fronts": [
+          "F01"
+        ],
+        "gate": "Tracked tree and preliminary syntax checks; no execution of repository source. Record runtime versions, exact head, Git blob, mode, SHA-256 and coverage. Both repositories ultimately mandatory.",
+        "state": "CANDIDATE_IMPLEMENTED_NOT_RUN",
+        "needs": []
+      },
+      {
+        "phase": "P01",
+        "job": "normative-validator-trust",
+        "fronts": [
+          "F06",
+          "F12"
+        ],
+        "gate": "Authorized normative snapshots, exact editions, requirement denominators, policy approval, independent primary/secondary validator evidence, trusted bootstrap. Validate all languages and formats, including SQL/Rego/TS/TSX/YAML, and code supply chain. No self-declared PASS.",
+        "state": "HOLD_NOT_IMPLEMENTED",
+        "needs": [
+          "inventory-syntax"
+        ]
+      },
+      {
+        "phase": "P02",
+        "job": "catalog-contracts",
+        "fronts": [
+          "F02",
+          "F03",
+          "F04",
+          "F05"
+        ],
+        "gate": "Complete catalog, master/reference data, metamodels, dictionary, schema, naming, lifecycle and approval evidence; finish F01 cross-repo census.",
+        "state": "HOLD_NOT_IMPLEMENTED",
+        "needs": [
+          "normative-validator-trust"
+        ]
+      },
+      {
+        "phase": "P03",
+        "job": "preventive-controls",
+        "fronts": [
+          "F07",
+          "F08",
+          "F09",
+          "F10",
+          "F11",
+          "F12"
+        ],
+        "gate": "PR control, duplicate detection, context conservation, horizontal/vertical coverage, template-first construction and validated validators; no waiver.",
+        "state": "HOLD_NOT_IMPLEMENTED",
+        "needs": [
+          "catalog-contracts"
+        ]
+      },
+      {
+        "phase": "P04",
+        "job": "kernel-factory",
+        "fronts": [
+          "F13",
+          "F14"
+        ],
+        "gate": "Kernel/CLI and reproducible artifact factory, authenticated authorization and independent trust root; no side effects without enforcement.",
+        "state": "HOLD_NOT_IMPLEMENTED",
+        "needs": [
+          "preventive-controls"
+        ]
+      },
+      {
+        "phase": "P05",
+        "job": "adversarial-enforcement",
+        "fronts": [
+          "F15",
+          "F16"
+        ],
+        "gate": "All required adversarial, mutation, bypass and supply-chain tests; protected CI checks and Medium+; no automatic activation before L12.",
+        "state": "HOLD_NOT_IMPLEMENTED",
+        "needs": [
+          "kernel-factory"
+        ]
+      },
+      {
+        "phase": "P06",
+        "job": "platform-integration",
+        "fronts": [
+          "F17",
+          "F18",
+          "F19"
+        ],
+        "gate": "L05 and P01–P15 with source, contract, data, API, agent and workflow integration, no duplicated mechanisms.",
+        "state": "HOLD_NOT_IMPLEMENTED",
+        "needs": [
+          "adversarial-enforcement"
+        ]
+      },
+      {
+        "phase": "P07",
+        "job": "homologation",
+        "fronts": [
+          "F20"
+        ],
+        "gate": "Full applicable denominators, 80 criteria reconciled and verified, independent approval, authenticated Kernel decision, no unresolved mandatory gate; no release/production without separate authorization.",
+        "state": "HOLD_NOT_IMPLEMENTED",
+        "needs": [
+          "platform-integration"
+        ]
+      }
+    ],
+    "limitations": [
+      "Workflow only exists on PR branch; workflow_dispatch normally requires workflow on default branch. Do not merge or activate to run without authorization.",
+      "P00 checks only current repository syntax (Python/JS/Shell); it does not establish language conformance, security, semantic equivalence or normative approval.",
+      "Parallel repository raw content, remaining formats, runtime pinning, exact normative editions/rights and independent validator verification remain HOLD.",
+      "P01–P07 are deliberate nonzero blockers until independently implemented and validated; no editable status flag may release them.",
+      "Existing F01–F20 closeout dependencies remain unchanged; phase labels P00–P07 are local CI labels, not product P01–P15.",
+      "No repository code execution or secret access in P00; no new operational validator admitted."
+    ]
   }
 }
